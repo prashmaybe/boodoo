@@ -5,7 +5,8 @@ section: components
 order: 7
 -->
 <h1>Card</h1>
-<p class="lead">boodoo's cards provide a flexible and extensible content container with multiple variants and options.</p>
+<p class="lead">boodoo's cards provide a flexible and extensible content container with multiple variants and options.
+</p>
 
 <h2 id="about">About</h2>
 <p>A <strong>card</strong> is a flexible and extensible content container. It includes options for headers and footers,
@@ -177,7 +178,8 @@ order: 7
 
 <h2 id="hover">Interaction</h2>
 <p>Add <code>.card-hover</code> (or <code>.hoverable</code>) for a Material lift-and-shadow on hover, or
-  <code>.card-clickable</code> for an interactive card that raises and tints its border.</p>
+  <code>.card-clickable</code> for an interactive card that raises and tints its border.
+</p>
 <div class="bd-example">
   <div class="row g-3">
     <div class="col-md-4">
@@ -304,14 +306,19 @@ order: 7
   with cards for equal-width layouts.</p>
 
 <h2 id="container-queries">Container Queries (@container)</h2>
-<p>Unlike legacy frameworks that only adapt cards according to the browser viewport, boodoo features first-class CSS container queries. Wrap your card in <code>.card-container</code> and use <code>.card-responsive</code>: the card automatically reorganizes from vertical to horizontal based on its parent container's width.</p>
+<p>Unlike legacy frameworks that only adapt cards according to the browser viewport, boodoo features first-class CSS
+  container queries. Wrap your card in <code>.card-container</code> and use <code>.card-responsive</code>: the card
+  automatically reorganizes from vertical to horizontal based on its parent container's width.</p>
 <div class="bd-example">
   <div class="card-container demo-max-w600">
     <div class="card card-responsive">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='200'%3E%3Crect width='384' height='200' fill='%23ece6fd'/%3E%3C/svg%3E" class="card-img-top" alt="...">
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='200'%3E%3Crect width='384' height='200' fill='%23ece6fd'/%3E%3C/svg%3E"
+        class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title"><span>Container-Responsive Card</span></h5>
-        <p class="card-text"><span>When parent width exceeds 480px, this card automatically shifts to a horizontal layout without viewport media queries.</span></p>
+        <p class="card-text"><span>When parent width exceeds 480px, this card automatically shifts to a horizontal
+            layout without viewport media queries.</span></p>
         <div><a href="#" class="btn btn-primary btn-sm"><span>Learn more</span></a></div>
       </div>
     </div>
@@ -331,21 +338,24 @@ order: 7
 </div>
 
 <h2 id="has-selectors">Modern CSS :has() Parent Styling</h2>
-<p>boodoo automatically enhances cards based on their child elements using native CSS <code>:has()</code> parent selectors without JavaScript watchers:</p>
+<p>boodoo automatically enhances cards based on their child elements using native CSS <code>:has()</code> parent
+  selectors without JavaScript watchers:</p>
 <div class="bd-example d-flex flex-wrap gap-3">
   <div class="card p-3 demo-card-sm">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h6 class="mb-0"><span>Urgent Issue</span></h6>
       <span class="badge badge-danger"><span>Alert</span></span>
     </div>
-    <p class="card-text small"><span>Cards containing <code>.badge-danger</code> automatically tint their border red via <code>:has(.badge-danger)</code>.</span></p>
+    <p class="card-text small"><span>Cards containing <code>.badge-danger</code> automatically tint their border red via
+        <code>:has(.badge-danger)</code>.</span></p>
   </div>
   <div class="card p-3 demo-card-sm">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h6 class="mb-0"><span>Verified</span></h6>
       <span class="badge badge-success"><span>Active</span></span>
     </div>
-    <p class="card-text small"><span>Cards containing <code>.badge-success</code> automatically tint their border green.</span></p>
+    <p class="card-text small"><span>Cards containing <code>.badge-success</code> automatically tint their border
+        green.</span></p>
   </div>
 </div>
 <div class="highlight">

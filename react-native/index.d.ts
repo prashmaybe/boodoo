@@ -540,3 +540,52 @@ export declare const Accordion: ComponentType<any> & {
 export declare const AccordionItem: ComponentType<any>;
 export declare const SwipeActionItem: ComponentType<any>;
 export declare const SwipeableRow: ComponentType<any>;
+
+// Game Components
+export declare const HealthBar: ComponentType<{
+  current?: number;
+  max?: number;
+  label?: string;
+  color?: string;
+  style?: any;
+}>;
+export declare const XPProgressBar: ComponentType<{
+  level?: number;
+  xp?: number;
+  xpToNextLevel?: number;
+  color?: string;
+  style?: any;
+}>;
+export declare const CurrencyBadge: ComponentType<{
+  label?: string;
+  amount?: number;
+  accentColor?: string;
+  style?: any;
+}>;
+export declare const RarityBadge: ComponentType<{
+  rarity?: string;
+  style?: any;
+}>;
+export declare const EquipmentSlotCard: ComponentType<{
+  slotLabel: string;
+  itemName?: string;
+  rarity?: string;
+  equipped?: boolean;
+  onPress?: () => void;
+  style?: any;
+}>;
+export declare const RewardTile: ComponentType<{
+  title: string;
+  subtitle?: string;
+  claimed?: boolean;
+  locked?: boolean;
+  onPress?: () => void;
+  style?: any;
+}>;
+export declare const GameStatBar: ComponentType<{
+  label: string;
+  value?: number;
+  maxValue?: number;
+  color?: string;
+  style?: any;
+}>;

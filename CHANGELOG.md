@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.6] - 2026-12-02
+### Added
+- **Homepage Developer & AI Cost-Savings Overhaul**: Added direct `npm` package links, `npx create-boodoo` CLI tab, live runtime `--boodoo-primary` theme switcher, 1-click copyable MCP config (Cursor, Claude, Windsurf), interactive modular subpath bundle size calculator, 4-platform code switcher (HTML/JS, React, Vue, React Native), `npx boodoo migrate` callout, and framework comparison matrix.
+
 ## [1.3.5] - 2026-11-23
 
 ### Fixed & Security Hardening
