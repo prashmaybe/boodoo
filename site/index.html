@@ -433,8 +433,25 @@
               </h5>
               <p class="text-muted small mb-2"><span>Query real-time component docs, design tokens, and runnable
                   examples directly within Claude Desktop, Cursor, Cline, or Windsurf:</span></p>
-              <pre
-                class="bg-dark text-light py-0.5 px-1 rounded fs-7 mb-2"><code>node &lt;boodoo-path&gt;/mcp/server.mjs</code></pre>
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="MCP client config">
+                  <button type="button" class="btn btn-outline-primary active mcp-tab-btn" data-mcp-client="cursor"><span>Cursor</span></button>
+                  <button type="button" class="btn btn-outline-primary mcp-tab-btn" data-mcp-client="claude"><span>Claude</span></button>
+                  <button type="button" class="btn btn-outline-primary mcp-tab-btn" data-mcp-client="windsurf"><span>Windsurf</span></button>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" id="copyMcpConfigBtn">
+                  <i class="hi-copy" aria-hidden="true"></i>
+                  <span>Copy MCP Config</span>
+                </button>
+              </div>
+              <pre class="bg-dark text-light py-2 px-2 rounded fs-8 mb-2"><code id="mcpConfigCode">{
+  "mcpServers": {
+    "boodoo": {
+      "command": "npx",
+      "args": ["-y", "boodoo-mcp"]
+    }
+  }
+}</code></pre>
               <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                 <span class="text-muted fs-8"><span>8 Tools · Token Inspector · A11y Linter</span></span>
                 <a href="docs/getting-started/mcp.html" class="text-primary fw-medium fs-8 text-decoration-none">
@@ -485,32 +502,136 @@
         </div>
         <div class="row g-3">
           <div class="col-6 col-lg-3">
-            <div class="card border p-3">
-              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/grid</span></div>
+            <label class="card border p-3 cursor-pointer" for="bundleGrid">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold font-monospace small text-primary">boodoo/css/grid</span>
+                <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleGrid" name="bundleGrid" data-kb="{{gridMinKb}}" checked>
+              </div>
               <div class="fs-5 fw-bold mb-1"><span>{{gridMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>12-column mobile-first Flexbox &amp; CSS Grid</span></p>
-            </div>
+            </label>
           </div>
           <div class="col-6 col-lg-3">
-            <div class="card border p-3">
-              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/utilities</span></div>
+            <label class="card border p-3 cursor-pointer" for="bundleUtils">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold font-monospace small text-primary">boodoo/css/utilities</span>
+                <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleUtils" name="bundleUtils" data-kb="{{utilsMinKb}}" checked>
+              </div>
               <div class="fs-5 fw-bold mb-1"><span>{{utilsMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>150+ responsive spacing, flex &amp; color utilities</span></p>
-            </div>
+            </label>
           </div>
           <div class="col-6 col-lg-3">
-            <div class="card border p-3">
-              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/reboot</span></div>
+            <label class="card border p-3 cursor-pointer" for="bundleReboot">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold font-monospace small text-primary">boodoo/css/reboot</span>
+                <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleReboot" name="bundleReboot" data-kb="{{rebootMinKb}}">
+              </div>
               <div class="fs-5 fw-bold mb-1"><span>{{rebootMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>Cross-browser normalization &amp; typography</span></p>
-            </div>
+            </label>
           </div>
           <div class="col-6 col-lg-3">
-            <div class="card border p-3">
-              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/animations</span></div>
+            <label class="card border p-3 cursor-pointer" for="bundleAnim">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold font-monospace small text-primary">boodoo/css/animations</span>
+                <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleAnim" name="bundleAnim" data-kb="{{animMinKb}}">
+              </div>
               <div class="fs-5 fw-bold mb-1"><span>{{animMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>Reduced-motion compliant keyframes</span></p>
+            </label>
+          </div>
+        </div>
+        <div class="text-center mt-3 mb-5">
+          <span class="badge bg-soft-primary text-primary px-3 py-2 rounded-pill fs-7">
+            <span>Selected Bundle Total: <strong id="bundleTotalKb">0</strong> kB minified (vs {{cssMinKb}} kB full)</span>
+          </span>
+        </div>
+
+        <!-- 4-Platform Code Switcher & Bootstrap Migration -->
+        <div class="row g-4 align-items-stretch mb-5">
+          <div class="col-lg-7">
+            <div class="card border h-100 p-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <h5 class="fw-bold mb-0"><span>One Design System · 4 Platforms</span></h5>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Platform code examples">
+                  <button type="button" class="btn btn-outline-primary active platform-tab-btn" data-platform="html"><span>HTML/JS</span></button>
+                  <button type="button" class="btn btn-outline-primary platform-tab-btn" data-platform="react"><span>React</span></button>
+                  <button type="button" class="btn btn-outline-primary platform-tab-btn" data-platform="vue"><span>Vue</span></button>
+                  <button type="button" class="btn btn-outline-primary platform-tab-btn" data-platform="rn"><span>React Native</span></button>
+                </div>
+              </div>
+              <pre class="bg-dark text-light p-3 rounded fs-8 mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
+  Open Modal
+&lt;/button&gt;</code></pre>
             </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card border h-100 p-3">
+              <span class="badge bg-soft-primary text-primary rounded-pill px-2 py-1 align-self-start mb-2"><span>1-Command Codemod</span></span>
+              <h5 class="fw-bold mb-1"><span>Migrate from Bootstrap</span></h5>
+              <p class="text-muted small mb-2"><span>Convert legacy Bootstrap classes to Boodoo automatically across HTML, JSX, and Vue templates:</span></p>
+              <pre class="bg-dark text-light p-2 rounded fs-8 mb-2"><code>$ npx boodoo migrate ./src --from bootstrap</code></pre>
+              <div class="d-flex flex-wrap gap-2 mt-auto pt-2 border-top">
+                <a class="btn btn-sm btn-outline-primary rounded-pill" href="examples/"><span>Live Examples</span></a>
+                <a class="btn btn-sm btn-outline-secondary rounded-pill" href="https://stackblitz.com/github/prashmaybe/boodoo/tree/main/examples/vanilla-js/combobox" target="_blank" rel="noopener"><span>Open in StackBlitz</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Comparison Matrix -->
+        <div class="card border p-3">
+          <h5 class="fw-bold mb-3 text-center"><span>How Boodoo Compares</span></h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th><span>Capability</span></th>
+                  <th class="text-primary"><span>boodoo</span></th>
+                  <th><span>Bootstrap</span></th>
+                  <th><span>Tailwind CSS</span></th>
+                  <th><span>MUI</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span>Runtime Dependencies</span></td>
+                  <td class="fw-bold text-primary"><span>0</span></td>
+                  <td><span>Popper.js</span></td>
+                  <td><span>0 (CSS only)</span></td>
+                  <td><span>Emotion + React</span></td>
+                </tr>
+                <tr>
+                  <td><span>Build Step Required</span></td>
+                  <td class="fw-bold text-primary"><span>Optional (CDN-ready)</span></td>
+                  <td><span>Optional</span></td>
+                  <td><span>Required</span></td>
+                  <td><span>Required</span></td>
+                </tr>
+                <tr>
+                  <td><span>Web + React Native Parity</span></td>
+                  <td class="fw-bold text-primary"><span>Yes (boodoo/react-native)</span></td>
+                  <td><span>No</span></td>
+                  <td><span>Community</span></td>
+                  <td><span>No</span></td>
+                </tr>
+                <tr>
+                  <td><span>Built-in MCP Server &amp; llms.txt</span></td>
+                  <td class="fw-bold text-primary"><span>Yes (Native)</span></td>
+                  <td><span>No</span></td>
+                  <td><span>No</span></td>
+                  <td><span>No</span></td>
+                </tr>
+                <tr>
+                  <td><span>Runtime Theme Switch (No Recompile)</span></td>
+                  <td class="fw-bold text-primary"><span>Yes (--boodoo-*)</span></td>
+                  <td><span>Partial</span></td>
+                  <td><span>Rebuild</span></td>
+                  <td><span>JS Context</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1480,6 +1601,63 @@
           if (hover) {
             document.documentElement.style.setProperty('--boodoo-primary-hover', hover);
           }
+        });
+      });
+    })();
+
+    // MCP Config Tabs & Copy
+    (function () {
+      const mcpConfigs = {
+        cursor: '{\n  "mcpServers": {\n    "boodoo": {\n      "command": "npx",\n      "args": ["-y", "boodoo-mcp"]\n    }\n  }\n}',
+        claude: '{\n  "mcpServers": {\n    "boodoo": {\n      "command": "node",\n      "args": ["node_modules/boodoo/mcp/server.mjs"]\n    }\n  }\n}',
+        windsurf: '{\n  "mcpServers": {\n    "boodoo": {\n      "command": "npx",\n      "args": ["-y", "boodoo-mcp"]\n    }\n  }\n}'
+      };
+      const codeEl = document.getElementById('mcpConfigCode');
+      const btns = document.querySelectorAll('.mcp-tab-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          btns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const client = this.getAttribute('data-mcp-client');
+          if (mcpConfigs[client] && codeEl) codeEl.textContent = mcpConfigs[client];
+        });
+      });
+      document.getElementById('copyMcpConfigBtn')?.addEventListener('click', function () {
+        if (codeEl) copyText(codeEl.textContent, this);
+      });
+    })();
+
+    // Interactive Bundle Size Calculator
+    (function () {
+      const cbs = document.querySelectorAll('.bundle-calc-cb');
+      const totalEl = document.getElementById('bundleTotalKb');
+      function updateTotal() {
+        let sum = 0;
+        cbs.forEach(cb => {
+          if (cb.checked) sum += parseFloat(cb.getAttribute('data-kb') || '0');
+        });
+        if (totalEl) totalEl.textContent = sum.toFixed(1);
+      }
+      cbs.forEach(cb => cb.addEventListener('change', updateTotal));
+      updateTotal();
+    })();
+
+    // 4-Platform Code Switcher
+    (function () {
+      const snippets = {
+        html: '<button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal">\n  Open Modal\n</button>',
+        react: 'import { useDisclosure } from "boodoo/react";\n\nconst { isOpen, onOpen, onClose } = useDisclosure();\nreturn <button className="btn btn-primary" onClick={onOpen}>Open Modal</button>;',
+        vue: '<script setup>\nimport { useDisclosure } from "boodoo/vue";\nconst { isOpen, onOpen } = useDisclosure();\n<\/script>',
+        rn: 'import { Button, BoodooProvider } from "boodoo/react-native";\n\n<BoodooProvider><Button variant="primary" onPress={onOpen}>Open</Button></BoodooProvider>'
+      };
+      const btns = document.querySelectorAll('.platform-tab-btn');
+      const codeEl = document.getElementById('platformCodeSnippet');
+      btns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          btns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const p = this.getAttribute('data-platform');
+          if (snippets[p] && codeEl) codeEl.textContent = snippets[p];
         });
       });
     })();
