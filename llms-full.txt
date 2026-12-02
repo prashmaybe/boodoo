@@ -5,7 +5,7 @@
 Canonical Documentation: https://boodooframework.com/
 Source Repository: https://github.com/prashmaybe/boodoo
 npm Package: https://www.npmjs.com/package/boodoo
-Latest Framework Version: 1.3.5
+Latest Framework Version: 1.3.6
 
 ---
 
@@ -37,7 +37,7 @@ import boodoo, { Modal, Toast, Collapse, Dropdown, a11y } from 'boodoo';
 import 'boodoo/css';
 
 // Initialize auto data-attribute listeners
-boodoo.init();
+// Components auto-initialize via data-boodoo-* attributes on DOMContentLoaded
 
 // Programmatic Modal
 const myModal = Modal.getOrCreateInstance(document.getElementById('myModal'));
