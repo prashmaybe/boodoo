@@ -15,7 +15,7 @@ description: In-browser live HTML, CSS, and component experimentation sandbox.
       <h5 class="card-title mb-0"><span>Live Code Editor</span></h5>
       <button type="button" class="btn btn-sm btn-outline-primary" id="resetReplBtn"><span>Reset Example</span></button>
     </div>
-    <div class="card-body p-0">
+    <div class="card-body">
       <div class="row g-0">
         <div class="col-12 col-lg-6 border-end">
           <div class="p-3 bg-dark text-white font-monospace small" style="border-top-left-radius: inherit;">
@@ -61,7 +61,7 @@ description: In-browser live HTML, CSS, and component experimentation sandbox.
         initialCode = storedSnippet;
         sessionStorage.removeItem('boodoo_playground_snippet');
       }
-    } catch (e) {}
+    } catch (e) { }
 
     if (editor && initialCode !== defaultCode) {
       editor.value = initialCode;

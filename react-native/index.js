@@ -17,6 +17,17 @@ export { boodooPaperLightTheme, boodooPaperDarkTheme } from './paper.js';
 // Typography
 export { Text, Heading } from './typography.js';
 
+// Game Components
+export {
+  HealthBar,
+  XPProgressBar,
+  CurrencyBadge,
+  RarityBadge,
+  EquipmentSlotCard,
+  RewardTile,
+  GameStatBar,
+} from './game.js';
+
 // Layout Primitives (Gluestack / Tamagui)
 export { Box, HStack, XStack, VStack, YStack, Center, ZStack, Pressable, Grid } from './layout.js';
 

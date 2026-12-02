@@ -100,6 +100,9 @@
             <span class="theme-icon"><i class="hi-moon" aria-hidden="true"></i></span>
           </button>
           <a class="btn btn-outline-primary btn-sm rounded-pill px-3 d-none d-sm-inline-flex"
+            href="https://www.npmjs.com/package/boodoo" target="_blank" rel="noopener"
+            title="boodoo on npm"><span>npm</span></a>
+          <a class="btn btn-outline-primary btn-sm rounded-pill px-3 d-none d-sm-inline-flex"
             href="docs/getting-started/usage.html"><span>CDN</span></a>
           <a class="btn btn-primary btn-sm rounded-pill px-3 d-none d-sm-inline-flex"
             href="docs/getting-started/download.html"><span>Download</span></a>
@@ -210,6 +213,13 @@
             </svg>
             <span>MCP Server Guide</span>
           </a>
+          <a class="btn btn-outline-primary" href="https://www.npmjs.com/package/boodoo" target="_blank" rel="noopener">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331z" />
+            </svg>
+            <span>npm (v{{version}})</span>
+          </a>
           <a class="btn btn-outline-dark" href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -230,10 +240,15 @@
               </div>
               <div class="terminal-tabs">
                 <button class="terminal-tab-btn active" data-tab="npm">npm</button>
+                <button class="terminal-tab-btn" data-tab="cli">create-boodoo</button>
                 <button class="terminal-tab-btn" data-tab="pnpm">pnpm</button>
                 <button class="terminal-tab-btn" data-tab="yarn">yarn</button>
                 <button class="terminal-tab-btn" data-tab="cdn">cdn</button>
               </div>
+              <a class="btn btn-link btn-sm text-decoration-none text-muted d-none d-md-inline-flex align-items-center gap-1 py-0 px-2"
+                href="https://www.npmjs.com/package/boodoo" target="_blank" rel="noopener" title="View boodoo on npm">
+                <span>npmjs.com/package/boodoo</span>
+              </a>
               <button class="copy-btn" id="copyCodeBtn">
                 <i class="hi-copy" aria-hidden="true"></i>
                 <span>Copy</span>
@@ -242,6 +257,39 @@
             <pre><code id="terminalCode"><span class="terminal-prompt">$</span> npm install boodoo
 <span class="terminal-prompt">$</span> sass scss/boodoo.scss css/boodoo.css
 <span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>   <span class="terminal-comment"># 50+ components · 150+ utilities</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Live Runtime Theme Switcher -->
+        <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mt-3 mb-2" id="liveThemeBar"
+          aria-label="Live runtime theme customizer">
+          <span class="text-muted small fw-medium"><span>Try live runtime theming (zero recompile):</span></span>
+          <div class="d-flex align-items-center gap-1" role="group" aria-label="Brand color presets">
+            <button type="button" class="btn btn-sm rounded-pill px-2 py-1 border live-theme-swatch active"
+              data-theme-color="#7c3aed" data-theme-hover="#6d28d9" title="Violet (Default)">
+              <span class="d-inline-block rounded-circle me-1"
+                style="width:10px;height:10px;background:#7c3aed"></span><span>Violet</span>
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-2 py-1 border live-theme-swatch"
+              data-theme-color="#2563eb" data-theme-hover="#1d4ed8" title="Ocean Blue">
+              <span class="d-inline-block rounded-circle me-1"
+                style="width:10px;height:10px;background:#2563eb"></span><span>Blue</span>
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-2 py-1 border live-theme-swatch"
+              data-theme-color="#059669" data-theme-hover="#047857" title="Emerald">
+              <span class="d-inline-block rounded-circle me-1"
+                style="width:10px;height:10px;background:#059669"></span><span>Emerald</span>
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-2 py-1 border live-theme-swatch"
+              data-theme-color="#e11d48" data-theme-hover="#be123c" title="Rose">
+              <span class="d-inline-block rounded-circle me-1"
+                style="width:10px;height:10px;background:#e11d48"></span><span>Rose</span>
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-2 py-1 border live-theme-swatch"
+              data-theme-color="#d97706" data-theme-hover="#b45309" title="Amber">
+              <span class="d-inline-block rounded-circle me-1"
+                style="width:10px;height:10px;background:#d97706"></span><span>Amber</span>
+            </button>
           </div>
         </div>
 
@@ -343,14 +391,29 @@
       <div class="container">
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
-            <span class="badge bg-primary text-white rounded-pill px-3 py-1 mb-2"><span>First-Class AI Support &amp;
-                Compliance</span></span>
-            <h2 class="fw-bold"><span>Engineered for AI Assistants &amp; Autonomous Agents</span></h2>
-            <p class="text-muted lead fs-6 mb-3"><span>Boodoo is built ground-up to eliminate hallucinations. With
-                native Model Context Protocol (MCP) tooling, machine-readable specifications (<code>llms.txt</code>,
-                <code>component-index.json</code>), zero external runtime dependencies, and tailored instruction files
-                for Claude, Cursor, Copilot, Gemini, Windsurf, and Cline, AI models generate production-ready code with
-                100% accuracy.</span></p>
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1 mb-2"><span>Lower AI Token Costs · Zero
+                Hallucinations</span></span>
+            <h2 class="fw-bold"><span>Cut AI Usage Costs &amp; Local Dev Friction</span></h2>
+            <p class="text-muted lead fs-6 mb-3"><span>Stop burning tokens on AI retry loops and bloated context.
+                Boodoo's built-in Model Context Protocol (MCP) server, <code>llms.txt</code>, and
+                <code>component-index.json</code> let Claude, Cursor, Copilot, Gemini, Windsurf, and Cline fetch exact
+                classes, tokens, and a11y rules in one shot—cutting prompt retries and local debugging time.</span></p>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <div class="p-2 rounded border bg-body">
+                  <div class="fw-semibold text-danger small mb-1"><span>Without Boodoo</span></div>
+                  <p class="text-muted small mb-0"><span>AI guesses utility classes, invents props, and dumps 400+ lines
+                      of custom CSS → costly retry loops.</span></p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-2 rounded border border-primary bg-body">
+                  <div class="fw-semibold text-primary small mb-1"><span>With Boodoo MCP</span></div>
+                  <p class="text-muted small mb-0"><span>Agent queries exact component specs in ~200 tokens → first-try,
+                      zero-dependency, accessible UI.</span></p>
+                </div>
+              </div>
+            </div>
             <div class="d-flex flex-wrap gap-1">
               <a class="btn btn-primary rounded-pill px-3" href="docs/getting-started/mcp.html"><span>MCP Server
                   Guide</span></a>
@@ -409,6 +472,50 @@
         </div>
       </div>
     </section>
+    <!-- Modular Subpath Imports & Multi-Platform Parity -->
+    <section class="py-5 border-bottom" id="subpaths">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="badge bg-soft-primary text-primary rounded-pill px-3 py-1 mb-2"><span>Ship Only What You
+              Need</span></span>
+          <h2 class="fw-bold"><span>Modular Subpath Imports &amp; Multi-Platform Parity</span></h2>
+          <p class="text-muted mx-auto" style="max-width: 640px;"><span>Import just the grid, utilities, or
+              animations—or share the exact same <code>boodoo/tokens</code> across Vanilla JS, React, Vue, and React
+              Native.</span></p>
+        </div>
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="card border p-3">
+              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/grid</span></div>
+              <div class="fs-5 fw-bold mb-1"><span>{{gridMinKb}} kB</span></div>
+              <p class="text-muted small mb-0"><span>12-column mobile-first Flexbox &amp; CSS Grid</span></p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border p-3">
+              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/utilities</span></div>
+              <div class="fs-5 fw-bold mb-1"><span>{{utilsMinKb}} kB</span></div>
+              <p class="text-muted small mb-0"><span>150+ responsive spacing, flex &amp; color utilities</span></p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border p-3">
+              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/reboot</span></div>
+              <div class="fs-5 fw-bold mb-1"><span>{{rebootMinKb}} kB</span></div>
+              <p class="text-muted small mb-0"><span>Cross-browser normalization &amp; typography</span></p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border p-3">
+              <div class="fw-bold font-monospace small text-primary mb-1"><span>boodoo/css/animations</span></div>
+              <div class="fs-5 fw-bold mb-1"><span>{{animMinKb}} kB</span></div>
+              <p class="text-muted small mb-0"><span>Reduced-motion compliant keyframes</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="components" class="py-5 landing-section-alt">
       <div class="container py-2">
         <div class="text-center mb-5">
@@ -1060,10 +1167,10 @@
           <div class="col-md-6 col-lg-3">
             <a href="docs/tokens/index.html" class="text-decoration-none">
               <div class="card pillar-card bootstrap-pillar shadow-sm p-2">
-                <div class="card-body p-0">
+                <div class="card-body">
                   <div class="card-icon-avatar bg-soft-primary text-primary mx-auto mb-2"><i class="hi-paintbox"
                       aria-hidden="true"></i></div>
-                  <h3 class="card-title h6 fw-bold text-primary">Universal Tokens</h3>
+                  <h3 class="card-title fw-bold text-primary">Universal Tokens</h3>
                   <p class="card-text small text-muted mb-0">Shared design tokens in JSON, ESM, and CJS syncing
                     palettes, spacing, and typography across Web &amp; Native.</p>
                 </div>
@@ -1074,9 +1181,9 @@
             <a href="docs/about/production-readiness.html" class="text-decoration-none">
               <div class="card pillar-card foundation-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-success text-success mx-auto mb-3"><i class="hi-lightning"
+                  <div class="card-icon-avatar bg-soft-success text-success mx-auto mb-2"><i class="hi-lightning"
                       aria-hidden="true"></i></div>
-                  <h3 class="card-title h6 fw-bold text-success">Zero Dependencies</h3>
+                  <h3 class="card-title fw-bold text-success">Zero Dependencies</h3>
                   <p class="card-text small text-muted mb-0">Self-contained vanilla ES runtime and lightweight modular
                     styling with zero external supply-chain risk.</p>
                 </div>
@@ -1087,9 +1194,9 @@
             <a href="docs/getting-started/platforms.html" class="text-decoration-none">
               <div class="card pillar-card tailwind-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-info text-info mx-auto mb-3"><i class="hi-stack"
+                  <div class="card-icon-avatar bg-soft-info text-info mx-auto mb-2"><i class="hi-stack"
                       aria-hidden="true"></i></div>
-                  <h3 class="card-title h6 fw-bold text-info">Multi-Platform Parity</h3>
+                  <h3 class="card-title fw-bold text-info">Multi-Platform Parity</h3>
                   <p class="card-text small text-muted mb-0">First-class support across Vanilla HTML, React DOM, Vue 3,
                     and pure React Native mobile primitives.</p>
                 </div>
@@ -1100,9 +1207,9 @@
             <a href="docs/about/design-principles.html" class="text-decoration-none">
               <div class="card pillar-card material-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-warning text-warning mx-auto mb-3"><i class="hi-shield-check"
+                  <div class="card-icon-avatar bg-soft-warning text-warning mx-auto mb-2"><i class="hi-shield-check"
                       aria-hidden="true"></i></div>
-                  <h3 class="card-title h6 fw-bold text-warning">Accessible &amp; Strict</h3>
+                  <h3 class="card-title fw-bold text-warning">Accessible &amp; Strict</h3>
                   <p class="card-text small text-muted mb-0">WCAG 2.2 AA target, automated focus management, roving
                     tabindex, ARIA live announcer, and strict dark mode.</p>
                 </div>
@@ -1265,6 +1372,7 @@
     (function () {
       const codeSnippets = {
         npm: '<span class="terminal-prompt">$</span> npm install boodoo\n<span class="terminal-prompt">$</span> sass scss/boodoo.scss css/boodoo.css\n<span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>   <span class="terminal-comment"># 50+ components · 150+ utilities</span>',
+        cli: '<span class="terminal-prompt">$</span> npx create-boodoo my-app\n<span class="terminal-success">✔ Scaffolded React / Vue / HTML starter in 2s</span>\n<span class="terminal-comment"># Zero config · Design tokens + MCP ready</span>',
         pnpm: '<span class="terminal-prompt">$</span> pnpm add boodoo\n<span class="terminal-prompt">$</span> pnpm exec sass scss/boodoo.scss css/boodoo.css\n<span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>',
         yarn: '<span class="terminal-prompt">$</span> yarn add boodoo\n<span class="terminal-prompt">$</span> yarn sass scss/boodoo.scss css/boodoo.css\n<span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>',
         cdn: '<span class="terminal-comment">&lt;!-- Drop CDN link into head --&gt;</span>\n<span class="terminal-prompt">&lt;link href="{{cdnCssMin}}" rel="stylesheet"&gt;</span>\n<span class="terminal-prompt">&lt;script src="{{cdnJsRaw}}"&gt;&lt;/script&gt;</span>'
@@ -1356,6 +1464,25 @@
         });
       }
     });
+
+    // Live Runtime Theme Switcher
+    (function () {
+      const swatches = document.querySelectorAll('.live-theme-swatch');
+      swatches.forEach(btn => {
+        btn.addEventListener('click', function () {
+          swatches.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const color = this.getAttribute('data-theme-color');
+          const hover = this.getAttribute('data-theme-hover');
+          if (color) {
+            document.documentElement.style.setProperty('--boodoo-primary', color);
+          }
+          if (hover) {
+            document.documentElement.style.setProperty('--boodoo-primary-hover', hover);
+          }
+        });
+      });
+    })();
   </script>
 </body>
 
