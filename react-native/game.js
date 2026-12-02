@@ -13,13 +13,7 @@ const RARITY_COLORS = {
 /**
  * HealthBar — Displays character or boss health with smooth percentage fill.
  */
-export const HealthBar = ({
-  current = 100,
-  max = 100,
-  label,
-  color = '#9E2029',
-  style,
-}) => {
+export const HealthBar = ({ current = 100, max = 100, label, color = '#9E2029', style }) => {
   const theme = useTheme();
   const safeMax = max > 0 ? max : 1;
   const pct = Math.min(100, Math.max(0, (current / safeMax) * 100));
@@ -28,9 +22,7 @@ export const HealthBar = ({
     <View style={[styles.barContainer, style]}>
       {label ? (
         <View style={styles.barHeader}>
-          <Text style={[styles.barLabel, { color: theme.colors?.text || '#E9DFC9' }]}>
-            {label}
-          </Text>
+          <Text style={[styles.barLabel, { color: theme.colors?.text || '#E9DFC9' }]}>{label}</Text>
           <Text style={[styles.barValue, { color: theme.colors?.muted || '#9A9388' }]}>
             {current} / {max}
           </Text>
@@ -165,13 +157,7 @@ export const RewardTile = ({
 /**
  * GameStatBar — Character attribute bar (Attack, Defense, Speed, Spirit).
  */
-export const GameStatBar = ({
-  label,
-  value = 0,
-  maxValue = 200,
-  color = '#C29A52',
-  style,
-}) => {
+export const GameStatBar = ({ label, value = 0, maxValue = 200, color = '#C29A52', style }) => {
   const safeMax = maxValue > 0 ? maxValue : 1;
   const pct = Math.min(100, Math.max(0, (value / safeMax) * 100));
 
