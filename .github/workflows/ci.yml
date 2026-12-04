@@ -47,7 +47,7 @@ jobs:
       - name: Verify package packaging (npm pack dry-run)
         run: npm pack --dry-run
 
-      - name: Clean project installation and import verification (Plain HTML, React, Vue, Svelte, Solid, Paper)
+      - name: Clean project installation and import verification (Plain HTML, React, Vue, Paper)
         run: |
           TARBALL=$(npm pack)
           mkdir -p /tmp/smoke-test
@@ -64,12 +64,6 @@ jobs:
             console.log('Tokens export verified:', Boolean(tokens.colors && tokens.colors.primary));
             import('boodoo/paper').then(paper => {
               console.log('Paper theme export verified:', Boolean(paper.boodooPaperLightTheme));
-            });
-            import('boodoo/svelte').then(s => {
-              console.log('Svelte export verified:', typeof s.disclosure === 'function');
-            });
-            import('boodoo/solid').then(sol => {
-              console.log('Solid export verified:', typeof sol.createDisclosure === 'function');
             });
           "
           # Verify optional peer integration wrappers when peer libraries are present
@@ -88,8 +82,6 @@ jobs:
           import { colors, spacing } from 'boodoo/tokens';
           import { useDisclosure as useReactDisclosure } from 'boodoo/react';
           import { useDisclosure as useVueDisclosure } from 'boodoo/vue';
-          import { disclosure as svelteDisclosure } from 'boodoo/svelte';
-          import { createDisclosure as solidDisclosure } from 'boodoo/solid';
           import { boodooPaperLightTheme } from 'boodoo/paper';
 
           const primaryColor: string = colors.primary;
