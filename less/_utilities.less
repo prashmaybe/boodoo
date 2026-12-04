@@ -351,3 +351,112 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+// =====================================================================
+// Modern CSS Features (v1.3.7)
+// =====================================================================
+
+// 1. margin-trim
+.margin-trim-none { margin-trim: none; }
+.margin-trim-block { margin-trim: block; }
+.margin-trim-inline { margin-trim: inline; }
+.margin-trim-block-start { margin-trim: block-start; }
+.margin-trim-block-end { margin-trim: block-end; }
+.margin-trim-inline-start { margin-trim: inline-start; }
+.margin-trim-inline-end { margin-trim: inline-end; }
+
+// 2. symbols()
+.list-symbols-check { list-style-type: symbols(cyclic "✓"); }
+.list-symbols-arrow { list-style-type: symbols(cyclic "→"); }
+.list-symbols-star { list-style-type: symbols(cyclic "★"); }
+.list-symbols-custom { list-style-type: var(--boodoo-list-symbols, symbols(cyclic "•")); }
+
+// 3. progress()
+.progress-fn {
+  --boodoo-progress: ~"progress(var(--boodoo-value, 50), var(--boodoo-min, 0), var(--boodoo-max, 100))";
+}
+
+// 4. light-dark() with images
+.bg-light-dark {
+  background-image: ~"light-dark(var(--boodoo-bg-light, none), var(--boodoo-bg-dark, none))";
+}
+
+// 5. alpha()
+.bg-alpha-50 {
+  background-color: ~"alpha(var(--boodoo-primary) / 50%)";
+}
+.color-alpha {
+  color: ~"alpha(var(--boodoo-alpha-color, var(--boodoo-primary)) / var(--boodoo-alpha, 50%))";
+}
+
+// 6. random()
+.random-delay {
+  animation-delay: ~"random(0s, 1s)";
+}
+
+// 7. text-overflow
+.text-overflow-clip { text-overflow: clip; }
+.text-overflow-ellipsis { text-overflow: ellipsis; }
+.text-overflow-fade { text-overflow: fade; }
+
+// 8. scroll-snap: both
+.snap-both-proximity { scroll-snap-type: both proximity; }
+
+// 9. sibling-index() & sibling-count()
+.stagger-sibling {
+  animation-delay: ~"calc((sibling-index() - 1) * var(--boodoo-stagger-step, 50ms))";
+}
+.sibling-progress {
+  --boodoo-sibling-ratio: ~"calc(sibling-index() / sibling-count())";
+}
+
+// 10. gap decorations
+.gap-rule {
+  column-rule: var(--boodoo-gap-rule, 1px solid var(--boodoo-border-color, #dee2e6));
+  row-rule: var(--boodoo-gap-rule, 1px solid var(--boodoo-border-color, #dee2e6));
+}
+.column-rule-sm { column-rule: 1px solid var(--boodoo-border-color, #dee2e6); }
+.row-rule-sm { row-rule: 1px solid var(--boodoo-border-color, #dee2e6); }
+
+// 11. contrast-color()
+.text-contrast {
+  color: ~"contrast-color(var(--boodoo-bg, var(--boodoo-primary)))";
+}
+
+// 12. shape()
+.clip-shape {
+  clip-path: ~"var(--boodoo-shape, shape(from 0% 0%, line to 100% 0%, line to 100% 100%, line to 0% 100%, close))";
+}
+
+// 13. corner-shape
+.corner-round { corner-shape: round; }
+.corner-squircle { corner-shape: squircle; }
+.corner-scoop { corner-shape: scoop; }
+.corner-bevel { corner-shape: bevel; }
+.corner-notch { corner-shape: notch; }
+
+// 14. anchor positioning
+.anchor-name { anchor-name: var(--boodoo-anchor-name, --boodoo-anchor); }
+.anchor-target {
+  position: fixed;
+  position-anchor: var(--boodoo-anchor-name, --boodoo-anchor);
+}
+.anchor-top { position-area: top; }
+.anchor-bottom { position-area: bottom; }
+.anchor-left { position-area: left; }
+.anchor-right { position-area: right; }
+
+// 15. video pseudo-classes
+.video-state:playing { --boodoo-video-state: playing; }
+.video-state:paused { --boodoo-video-state: paused; }
+.video-state:seeking { --boodoo-video-state: seeking; }
+.video-state:buffering { --boodoo-video-state: buffering; opacity: 0.75; }
+.video-state:stalled { --boodoo-video-state: stalled; }
+.video-state:muted { --boodoo-video-state: muted; }
+.video-state:volume-locked { --boodoo-video-state: volume-locked; }
+
+// 16. text-decoration-inset
+.underline-inset-auto { text-decoration-inset: auto; }
+.underline-inset-sm { text-decoration-inset: 0.125em; }
+.underline-inset-md { text-decoration-inset: 0.25em; }

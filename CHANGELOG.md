@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.7] - 2026-12-04
+### Added
+- **Modern CSS Features (SCSS & LESS Parity)**: Added 16 new CSS utilities and custom-property helpers across `scss/_utilities.scss` and `less/_utilities.less`: `margin-trim` (`.margin-trim-*`), `symbols()` (`.list-symbols-*`), `progress()` (`.progress-fn`), `light-dark()` image backgrounds (`.bg-light-dark`), `alpha()` (`.bg-alpha-50`, `.color-alpha`), `random()` (`.random-delay`), `text-overflow` (`.text-overflow-clip`, `.text-overflow-ellipsis`, `.text-overflow-fade`), `scroll-snap: both` (`.snap-both-proximity`), `sibling-index()` & `sibling-count()` (`.stagger-sibling`, `.sibling-progress`), gap decorations (`.gap-rule`, `.column-rule-sm`, `.row-rule-sm`), `contrast-color()` (`.text-contrast`), `shape()` (`.clip-shape`), `corner-shape` (`.corner-round`, `.corner-squircle`, `.corner-scoop`, `.corner-bevel`, `.corner-notch`), CSS Anchor Positioning (`.anchor-name`, `.anchor-target`, `.anchor-top`, `.anchor-bottom`, `.anchor-left`, `.anchor-right`), video pseudo-classes (`.video-state:playing`, `:paused`, `:seeking`, `:buffering`, `:stalled`, `:muted`, `:volume-locked`), and `text-decoration-inset` (`.underline-inset-*`).
+
 ## [1.3.6] - 2026-12-02
 ### Added
 - **Homepage Developer & AI Cost-Savings Overhaul**: Added direct `npm` package links, `npx create-boodoo` CLI tab, live runtime `--boodoo-primary` theme switcher, 1-click copyable MCP config (Cursor, Claude, Windsurf), interactive modular subpath bundle size calculator, 4-platform code switcher (HTML/JS, React, Vue, React Native), `npx boodoo migrate` callout, and framework comparison matrix.
