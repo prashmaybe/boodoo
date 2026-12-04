@@ -37,7 +37,10 @@ const jsExportMatches = [...jsEntry.matchAll(/export\s*\{([^}]+)\}/g)];
 const jsExports = new Set();
 for (const m of jsExportMatches) {
   for (const name of m[1].split(',')) {
-    const clean = name.trim().split(/\s+as\s+/)[0].trim();
+    const clean = name
+      .trim()
+      .split(/\s+as\s+/)[0]
+      .trim();
     if (clean && /^[A-Z]/.test(clean)) {
       jsExports.add(clean);
     }
