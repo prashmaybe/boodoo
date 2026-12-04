@@ -463,4 +463,110 @@ test('dialog open background scroll lock and overscroll-behavior parity across S
   );
 });
 
+test('v1.3.7 16 modern CSS features parity across SCSS, utilities bundle, and LESS', () => {
+  const scssCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.css'), 'utf8');
+  const utilitiesCss = readFileSync(resolve(rootDir, 'dist/css/boodoo-utilities.css'), 'utf8');
+  const lessCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.less.css'), 'utf8');
+
+  const selectors = [
+    // 1. margin-trim
+    '.margin-trim-none',
+    '.margin-trim-block',
+    '.margin-trim-inline',
+    '.margin-trim-block-start',
+    '.margin-trim-block-end',
+    '.margin-trim-inline-start',
+    '.margin-trim-inline-end',
+    // 2. symbols()
+    '.list-symbols-check',
+    '.list-symbols-arrow',
+    '.list-symbols-star',
+    '.list-symbols-custom',
+    // 3. progress()
+    '.progress-fn',
+    // 4. light-dark() with images
+    '.bg-light-dark',
+    // 5. alpha()
+    '.bg-alpha-50',
+    '.color-alpha',
+    // 6. random()
+    '.random-delay',
+    // 7. text-overflow
+    '.text-overflow-clip',
+    '.text-overflow-ellipsis',
+    '.text-overflow-fade',
+    // 8. scroll-snap: both
+    '.snap-both-proximity',
+    // 9. sibling-index() & sibling-count()
+    '.stagger-sibling',
+    '.sibling-progress',
+    // 10. gap decorations
+    '.gap-rule',
+    '.column-rule-sm',
+    '.row-rule-sm',
+    // 11. contrast-color()
+    '.text-contrast',
+    // 12. shape()
+    '.clip-shape',
+    // 13. corner-shape
+    '.corner-round',
+    '.corner-squircle',
+    '.corner-scoop',
+    '.corner-bevel',
+    '.corner-notch',
+    // 14. anchor positioning
+    '.anchor-name',
+    '.anchor-target',
+    '.anchor-top',
+    '.anchor-bottom',
+    '.anchor-left',
+    '.anchor-right',
+    // 15. video pseudo-classes
+    '.video-state:playing',
+    '.video-state:paused',
+    '.video-state:seeking',
+    '.video-state:buffering',
+    '.video-state:stalled',
+    '.video-state:muted',
+    '.video-state:volume-locked',
+    // 16. text-decoration-inset
+    '.underline-inset-auto',
+    '.underline-inset-sm',
+    '.underline-inset-md',
+  ];
+
+  for (const selector of selectors) {
+    assert.ok(scssCss.includes(selector), `SCSS dist CSS must contain ${selector}`);
+    assert.ok(utilitiesCss.includes(selector), `Utilities dist CSS must contain ${selector}`);
+    assert.ok(lessCss.includes(selector), `LESS dist CSS must contain ${selector}`);
+  }
+
+  const propertiesAndFunctions = [
+    'margin-trim:',
+    'symbols(cyclic',
+    'progress(',
+    'light-dark(',
+    'alpha(',
+    'random(',
+    'text-overflow: fade',
+    'scroll-snap-type: both proximity',
+    'sibling-index()',
+    'sibling-count()',
+    'column-rule:',
+    'row-rule:',
+    'contrast-color(',
+    'shape(',
+    'corner-shape:',
+    'anchor-name:',
+    'position-anchor:',
+    'position-area:',
+    'text-decoration-inset:',
+  ];
+
+  for (const token of propertiesAndFunctions) {
+    assert.ok(scssCss.includes(token), `SCSS dist CSS must contain ${token}`);
+    assert.ok(lessCss.includes(token), `LESS dist CSS must contain ${token}`);
+  }
+});
+
 
