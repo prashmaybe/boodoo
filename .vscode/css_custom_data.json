@@ -20,9 +20,7 @@
     {
       "name": "text-decoration-inset",
       "description": "Adjusts the start and end points of text-decoration lines (CSS Text Decoration Level 4).",
-      "values": [
-        { "name": "auto" }
-      ]
+      "values": [{ "name": "auto" }]
     }
   ]
 }
