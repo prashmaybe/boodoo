@@ -154,8 +154,6 @@ test('Package Artifact Smoke: package.json exports mapping and built assets', as
       { sub: './vue', file: 'vue/index.js', expected: ['useDisclosure', 'useCombobox'] },
       { sub: './react-native', file: 'react-native/index.js', expected: ['BoodooProvider', 'Button'] },
       { sub: './paper', file: 'react-native/paper.js', expected: ['boodooPaperLightTheme', 'boodooPaperDarkTheme'] },
-      { sub: './svelte', file: 'svelte/index.js', expected: ['disclosure', 'tooltip'] },
-      { sub: './solid', file: 'solid/index.js', expected: ['createDisclosure'] },
     ];
 
     for (const { sub, file, expected } of wrapperChecks) {
@@ -320,10 +318,6 @@ test('Package Artifact Smoke: package.json exports mapping and built assets', as
       'react/index.d.ts',
       'vue/index.js',
       'vue/index.d.ts',
-      'svelte/index.js',
-      'svelte/index.d.ts',
-      'solid/index.js',
-      'solid/index.d.ts',
       'react-native/index.js',
       'react-native/index.d.ts',
       'react-native/paper.js',

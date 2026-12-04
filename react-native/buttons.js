@@ -87,9 +87,10 @@ export function Button({
   };
 
   const getVariantStyles = () => {
+    const onSolid = theme.colors.white || '#ffffff';
     switch (effectiveVariant) {
       case 'secondary':
-        return { bg: theme.colors.secondary, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.secondary, text: onSolid, border: 'transparent' };
       case 'outline':
       case 'outlined':
         return { bg: 'transparent', text: theme.colors.primary, border: theme.colors.primary };
@@ -99,20 +100,20 @@ export function Button({
         return { bg: 'transparent', text: theme.colors.primary, border: 'transparent' };
       case 'soft':
         return {
-          bg: theme.dark ? 'rgba(124, 58, 237, 0.2)' : '#ede9fe',
+          bg: theme.colors.primarySoft || (theme.dark ? 'rgba(124, 58, 237, 0.2)' : '#ede9fe'),
           text: theme.colors.primary,
           border: 'transparent',
         };
       case 'danger':
-        return { bg: theme.colors.danger, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.danger, text: onSolid, border: 'transparent' };
       case 'success':
-        return { bg: theme.colors.success, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.success, text: onSolid, border: 'transparent' };
       case 'warning':
-        return { bg: theme.colors.warning, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.warning, text: onSolid, border: 'transparent' };
       case 'info':
-        return { bg: theme.colors.info, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.info, text: onSolid, border: 'transparent' };
       default:
-        return { bg: theme.colors.primary, text: '#ffffff', border: 'transparent' };
+        return { bg: theme.colors.primary, text: onSolid, border: 'transparent' };
     }
   };
 

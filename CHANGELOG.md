@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.8] - 2026-12-04
+
+### Changed & Improved
+- **Code-Generated AI Component Index**: Added `build/ai-index-build.mjs` to generate `docs/ai/component-index.json` directly from the codebase (72 components) so MCP `search_components` stays in sync.
+- **Tree-Shakeable JS Subpath Exports**: Added `"./js/*"` subpath export in `package.json` for direct per-component ES module imports (e.g. `boodoo/js/modal`).
+- **Adapter & Token Cleanup**: Removed experimental `svelte`/`solid` stub exports from `package.json` and aligned React Native `Button` with `theme.colors.white` and `theme.colors.primarySoft` tokens.
+- **Behavioral DOM Tests**: Added `happy-dom` behavioral tests for `Modal`, `Combobox`, and `DatePicker` in `tests/components-dom.test.mjs`.
+
 ## [1.3.7] - 2026-12-04
 ### Added
 - **Modern CSS Features (SCSS & LESS Parity)**: Added 16 new CSS utilities and custom-property helpers across `scss/_utilities.scss` and `less/_utilities.less`: `margin-trim` (`.margin-trim-*`), `symbols()` (`.list-symbols-*`), `progress()` (`.progress-fn`), `light-dark()` image backgrounds (`.bg-light-dark`), `alpha()` (`.bg-alpha-50`, `.color-alpha`), `random()` (`.random-delay`), `text-overflow` (`.text-overflow-clip`, `.text-overflow-ellipsis`, `.text-overflow-fade`), `scroll-snap: both` (`.snap-both-proximity`), `sibling-index()` & `sibling-count()` (`.stagger-sibling`, `.sibling-progress`), gap decorations (`.gap-rule`, `.column-rule-sm`, `.row-rule-sm`), `contrast-color()` (`.text-contrast`), `shape()` (`.clip-shape`), `corner-shape` (`.corner-round`, `.corner-squircle`, `.corner-scoop`, `.corner-bevel`, `.corner-notch`), CSS Anchor Positioning (`.anchor-name`, `.anchor-target`, `.anchor-top`, `.anchor-bottom`, `.anchor-left`, `.anchor-right`), video pseudo-classes (`.video-state:playing`, `:paused`, `:seeking`, `:buffering`, `:stalled`, `:muted`, `:volume-locked`), and `text-decoration-inset` (`.underline-inset-*`).
