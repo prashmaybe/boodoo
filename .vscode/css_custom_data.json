@@ -1,0 +1,28 @@
+{
+  "version": 1.1,
+  "properties": [
+    {
+      "name": "row-rule",
+      "description": "Sets the width, style, and color of the rule drawn between rows in a grid or flex layout (CSS Gap Decorations)."
+    },
+    {
+      "name": "corner-shape",
+      "description": "Specifies the shape of the box's corners (CSS Borders and Box Decorations Level 4).",
+      "values": [
+        { "name": "round" },
+        { "name": "squircle" },
+        { "name": "scoop" },
+        { "name": "bevel" },
+        { "name": "notch" },
+        { "name": "square" }
+      ]
+    },
+    {
+      "name": "text-decoration-inset",
+      "description": "Adjusts the start and end points of text-decoration lines (CSS Text Decoration Level 4).",
+      "values": [
+        { "name": "auto" }
+      ]
+    }
+  ]
+}
