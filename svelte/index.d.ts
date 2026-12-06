@@ -88,9 +88,7 @@ export interface SvelteComboboxStore extends Readable<SvelteComboboxState> {
   selectItem(item: SvelteComboboxItem): void;
 }
 
-export declare function createComboboxStore(
-  options?: SvelteComboboxOptions
-): SvelteComboboxStore;
+export declare function createComboboxStore(options?: SvelteComboboxOptions): SvelteComboboxStore;
 
 export interface SvelteAccordionOptions {
   allowMultiple?: boolean;
