@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.9] - 2026-12-06
+
+### Added & Improved
+- **Svelte & Solid Framework Adapters**: Expanded `svelte/index.js`, `svelte/index.d.ts`, `solid/index.js`, and `solid/index.d.ts` with full component, hook/primitive, and TypeScript declaration support, backed by `tests/framework-adapters.test.mjs`.
+- **Enhanced `create-boodoo` CLI**: Expanded `bin/create-boodoo.mjs` scaffolding templates, added `site/src/getting-started/create-boodoo.html` documentation, and updated `tests/cli.test.mjs`.
+- **Documentation & Site Updates**: Updated `README.md`, `site/index.html`, `site/layout.html`, `site/sitemap.xml`, `site/data/docs-nav.json`, `site/assets/search.js`, and getting-started/about pages.
+
 ## [1.3.8] - 2026-12-04
 
 ### Changed & Improved

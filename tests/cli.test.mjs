@@ -340,16 +340,20 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
   assert.equal(parseArgs(['--template=photon']).template, '8');
   assert.equal(parseArgs(['--template=rnw']).template, '9');
   assert.equal(parseArgs(['--template=html5']).template, '1');
+  assert.equal(parseArgs(['--template=vite-react']).template, '12');
+  assert.equal(parseArgs(['--template=vue']).template, '13');
+  assert.equal(parseArgs(['--template=svelte']).template, '14');
+  assert.equal(parseArgs(['--template=solid']).template, '15');
   assert.equal(parseArgs(['--template=custom']).template, 'custom');
   assert.equal(parseArgs([]).projectName, '');
 
-  // 2. scaffoldProject across all 11 templates in both JS and TS
+  // 2. scaffoldProject across all 15 templates in both JS and TS
   const tempScaffold = resolve(rootDir, 'tests/temp_scaffold_test');
   rmSync(tempScaffold, { recursive: true, force: true });
   mkdirSync(tempScaffold, { recursive: true });
 
   try {
-    for (let c = 1; c <= 11; c++) {
+    for (let c = 1; c <= 15; c++) {
       const choice = String(c);
       const dirJs = join(tempScaffold, `t_${c}_js`);
       const dirTs = join(tempScaffold, `t_${c}_ts`);

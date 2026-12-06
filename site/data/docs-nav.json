@@ -89,6 +89,10 @@
       {
         "route": "getting-started/ai-guidelines",
         "title": "AI Rules, Context & Platform Maps"
+      },
+      {
+        "route": "getting-started/create-boodoo",
+        "title": "create-boodoo CLI"
       }
     ]
   },

@@ -1,0 +1,246 @@
+<!--
+title: create-boodoo CLI
+description: Complete reference for the create-boodoo CLI: all 15 project templates, TypeScript/JavaScript flags, AI rule scaffolding (--ai), interactive setup, and usage examples.
+section: getting-started
+order: 15
+-->
+<div class="bd-intro mb-4">
+  <h1 class="bd-title fw-bold" id="content"><span>create-boodoo CLI</span></h1>
+  <p class="bd-lead lead text-muted"><span>The official zero-config project scaffolder for Boodoo. Create a ready-to-run project across 15 templates—including React, Next.js, Vue 3, Svelte, SolidJS, Angular, Electron, and React Native—with TypeScript/JavaScript support and optional AI rules.</span></p>
+</div>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="quick-start"><span>Quick Start</span></h2>
+  <p><span>Run <code>create-boodoo</code> interactively with <code>npx</code> (or via <code>npx boodoo create</code>), or pass flags for zero-prompt scaffolding:</span></p>
+  <div class="highlight">
+    <pre><code># Interactive mode (prompts for name, template, language, and AI rules)
+npx create-boodoo my-app
+
+# Equivalent via the main boodoo CLI
+npx boodoo create my-app
+
+# Non-interactive with template, TypeScript, and AI rules
+npx create-boodoo my-app --template vite-react --ts --ai
+cd my-app
+npm install
+npm run dev</code></pre>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="flags"><span>CLI Flags &amp; Options</span></h2>
+  <p><span>All flags are optional. When omitted, <code>create-boodoo</code> prompts interactively in a TTY terminal.</span></p>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th><span>Flag</span></th>
+          <th><span>Aliases</span></th>
+          <th><span>Description</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>&lt;project-name&gt;</code></td>
+          <td><span>Positional argument</span></td>
+          <td><span>Target directory and <code>package.json</code> name (defaults to <code>my-boodoo-app</code> in interactive mode). Fails if the target directory already exists and is non-empty.</span></td>
+        </tr>
+        <tr>
+          <td><code>--template &lt;name&gt;</code></td>
+          <td><code>-t &lt;name&gt;</code>, <code>--template=&lt;name&gt;</code></td>
+          <td><span>Select a project template by number (<code>1</code>–<code>15</code>) or alias without prompting.</span></td>
+        </tr>
+        <tr>
+          <td><code>--ts</code></td>
+          <td><code>--typescript</code></td>
+          <td><span>Scaffold the project with TypeScript configuration (<code>tsconfig.json</code>) and <code>.ts</code>/<code>.tsx</code> files.</span></td>
+        </tr>
+        <tr>
+          <td><code>--js</code></td>
+          <td><code>--javascript</code></td>
+          <td><span>Scaffold the project with standard JavaScript (<code>.js</code>/<code>.jsx</code>).</span></td>
+        </tr>
+        <tr>
+          <td><code>--ai</code></td>
+          <td><code>--with-ai</code></td>
+          <td><span>Generate AI coding assistant rules in <code>.cursor/rules/boodoo.mdc</code> and <code>CLAUDE.md</code>.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="templates"><span>All 15 Supported Templates</span></h2>
+  <p><span>Pass any template number (<code>1</code>–<code>15</code>) or alias to <code>--template</code> (or <code>-t</code>):</span></p>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th><span>#</span></th>
+          <th><span>Aliases</span></th>
+          <th><span>Stack &amp; Boodoo Integration</span></th>
+          <th><span>Start Command</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span>1</span></td>
+          <td><code>html</code>, <code>sass</code>, <code>html5</code></td>
+          <td><span>HTML5 + Sass starter with Boodoo CSS &amp; JS</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>2</span></td>
+          <td><code>vite</code>, <code>vanilla</code></td>
+          <td><span>Vite + Vanilla JS/TS with Boodoo ES modules</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>3</span></td>
+          <td><code>next</code>, <code>nextjs</code>, <code>react</code></td>
+          <td><span>Next.js / React with <code>boodoo/css</code> and <code>boodoo/react</code></span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>4</span></td>
+          <td><code>electron</code>, <code>desktop</code></td>
+          <td><span>Electron desktop app with Boodoo UI</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>5</span></td>
+          <td><code>angular</code>, <code>ng</code></td>
+          <td><span>Angular starter with Boodoo CSS &amp; tokens (defaults to TypeScript)</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>6</span></td>
+          <td><code>cordova</code>, <code>phonegap</code></td>
+          <td><span>Cordova / PhoneGap hybrid mobile app</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>7</span></td>
+          <td><code>meteor</code>, <code>meteorjs</code></td>
+          <td><span>Meteor.js full-stack app with Boodoo</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>8</span></td>
+          <td><code>photon</code></td>
+          <td><span>Photon desktop UI starter (Electron + Photon UI CSS)</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>9</span></td>
+          <td><code>rnw</code>, <code>react-native-web</code></td>
+          <td><span>React Native Web cross-platform starter (Vite + RN Web)</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>10</span></td>
+          <td><code>expo</code>, <code>rn</code>, <code>react-native</code>, <code>mobile</code></td>
+          <td><span>React Native mobile app (Expo SDK) with <code>boodoo/react-native</code></span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>11</span></td>
+          <td><code>admin</code>, <code>dashboard</code>, <code>react-admin</code>, <code>admin-dashboard</code></td>
+          <td><span>React Admin Dashboard (Vite + React + Boodoo DOM Kit)</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>12</span></td>
+          <td><code>vite-react</code>, <code>react-spa</code></td>
+          <td><span>Vite + React SPA with <code>boodoo/react</code> &amp; <code>boodoo/css</code></span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>13</span></td>
+          <td><code>vue</code>, <code>vue3</code>, <code>vite-vue</code></td>
+          <td><span>Vite + Vue 3 with <code>boodoo/vue</code> composables &amp; SFCs</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>14</span></td>
+          <td><code>svelte</code>, <code>vite-svelte</code></td>
+          <td><span>Vite + Svelte with <code>boodoo/svelte</code> primitives &amp; <code>boodoo/css</code></span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>15</span></td>
+          <td><code>solid</code>, <code>solidjs</code>, <code>vite-solid</code></td>
+          <td><span>Vite + SolidJS with <code>boodoo/solid</code> primitives &amp; <code>boodoo/css</code></span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="interactive-mode"><span>Interactive Mode Walkthrough</span></h2>
+  <p><span>When you run <code>npx create-boodoo</code> without flags, the CLI guides you through four prompts:</span></p>
+  <ol>
+    <li><span><strong>Project name:</strong> Enter a folder name (defaults to <code>my-boodoo-app</code>).</span></li>
+    <li><span><strong>Template [1-15]:</strong> Pick any template from <code>1</code> to <code>15</code> (defaults to <code>1</code>).</span></li>
+    <li><span><strong>Language [1-2]:</strong> Choose <code>1) JavaScript (JS)</code> or <code>2) TypeScript (TS)</code> (Angular defaults to TypeScript).</span></li>
+    <li><span><strong>AI developer rules [y/N]:</strong> Optionally generate <code>.cursor/rules/boodoo.mdc</code> and <code>CLAUDE.md</code>.</span></li>
+  </ol>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="examples"><span>Common Usage Examples</span></h2>
+  <p><span>Copy-paste any of these commands to scaffold a specific stack in one step:</span></p>
+  <div class="highlight">
+    <pre><code># Vite + React (TypeScript)
+npx create-boodoo my-react-app -t vite-react --ts
+
+# Next.js + React (TypeScript + AI rules)
+npx create-boodoo my-next-app -t nextjs --ts --ai
+
+# Vite + Vue 3 (TypeScript)
+npx create-boodoo my-vue-app -t vue --ts
+
+# Vite + Svelte (JavaScript)
+npx create-boodoo my-svelte-app -t svelte --js
+
+# Vite + SolidJS (TypeScript)
+npx create-boodoo my-solid-app -t solid --ts
+
+# Angular Starter (TypeScript)
+npx create-boodoo my-ng-app -t angular --ts
+
+# Electron Desktop App (TypeScript)
+npx create-boodoo my-desktop-app -t electron --ts
+
+# React Native Mobile with Expo (TypeScript)
+npx create-boodoo my-mobile-app -t expo --ts
+
+# React Admin Dashboard (JavaScript)
+npx create-boodoo my-admin -t admin --js</code></pre>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="ai-rules"><span>AI Developer Rules (<code>--ai</code>)</span></h2>
+  <p><span>Passing <code>--ai</code> (or <code>--with-ai</code>) creates <code>.cursor/rules/boodoo.mdc</code> and <code>CLAUDE.md</code> in your new project root. These files instruct AI coding assistants to follow Boodoo's core conventions:</span></p>
+  <ul>
+    <li><span>Wrap text strings in semantic elements (<code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;label&gt;</code>), never naked inside layout <code>&lt;div&gt;</code> containers.</span></li>
+    <li><span>Include an <code>id</code> or <code>name</code> attribute on every form <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>.</span></li>
+    <li><span>Use dynamic CSS custom properties (<code>var(--boodoo-*)</code>) instead of hardcoded hex colors.</span></li>
+    <li><span>Call <code>.dispose()</code> on programmatically managed components (Modals, Toasts, Dropzones).</span></li>
+    <li><span>Use <code>StyleSheet.create()</code> exclusively in React Native without inline style objects.</span></li>
+  </ul>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="manual-react"><span>Manual Vite + React Setup (3 Steps)</span></h2>
+  <p><span>If you already have an existing Vite + React project, add Boodoo in 3 steps:</span></p>
+  <ol>
+    <li><span><strong>Install Boodoo:</strong> <code>npm install boodoo</code></span></li>
+    <li><span><strong>Import the stylesheet in <code>src/main.jsx</code>:</strong> <code>import 'boodoo/css';</code></span></li>
+    <li><span><strong>Use Boodoo classes and <code>boodoo/react</code> hooks</strong> (such as <code>useDisclosure</code> and <code>useCombobox</code>) in your components.</span></li>
+  </ol>
+</section>

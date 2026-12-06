@@ -301,7 +301,8 @@ test('Docs code snippet Playground action copies snippet to playground', () => {
     'layout.html must store snippet in sessionStorage when Playground button is clicked'
   );
   assert.ok(
-    layoutContent.includes("replBtn.target = '_blank'"),
+    layoutContent.includes("replBtn.target = '_blank'") ||
+    layoutContent.includes("window.open('{{rootPrefix}}docs/getting-started/playground.html', '_blank')"),
     'layout.html Playground button must open in new tab'
   );
 
