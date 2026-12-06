@@ -414,3 +414,90 @@ test('Vue 3 SFC components suite (BoodooButton, BoodooAlert, BoodooCard, BoodooB
 });
 
 
+
+test('Svelte adapter exports actions, stores, and helpers with TypeScript declarations', async () => {
+  const svelte = await import('../svelte/index.js');
+  assert.equal(typeof svelte.disclosure, 'function');
+  assert.equal(typeof svelte.tooltip, 'function');
+  assert.equal(typeof svelte.clickOutside, 'function');
+  assert.equal(typeof svelte.focusTrap, 'function');
+  assert.equal(typeof svelte.createDisclosureStore, 'function');
+  assert.equal(typeof svelte.createComboboxStore, 'function');
+  assert.equal(typeof svelte.createAccordionStore, 'function');
+  assert.equal(typeof svelte.createDirectionStore, 'function');
+  assert.equal(typeof svelte.foldAccents, 'function');
+  assert.equal(typeof svelte.highlightMatches, 'function');
+
+  // Store contract verification
+  const disc = svelte.createDisclosureStore({ defaultOpen: false });
+  let latest;
+  const unsub = disc.subscribe((val) => {
+    latest = val;
+  });
+  assert.equal(latest, false);
+  disc.open();
+  assert.equal(latest, true);
+  disc.toggle();
+  assert.equal(latest, false);
+  unsub();
+
+  // Combobox store filtering
+  const combo = svelte.createComboboxStore({
+    items: [
+      { label: 'Café', value: 'cafe' },
+      { label: 'Tea', value: 'tea' },
+    ],
+  });
+  let comboState;
+  combo.subscribe((s) => {
+    comboState = s;
+  });
+  combo.setQuery('cafe');
+  assert.equal(comboState.filteredItems.length, 1);
+  assert.equal(comboState.filteredItems[0].value, 'cafe');
+
+  // Accordion store
+  const acc = svelte.createAccordionStore({ allowMultiple: false });
+  acc.toggle('one');
+  assert.equal(acc.isExpanded('one'), true);
+  acc.toggle('two');
+  assert.equal(acc.isExpanded('one'), false);
+  assert.equal(acc.isExpanded('two'), true);
+});
+
+test('SolidJS adapter exports primitives, prop getters, and helpers with TypeScript declarations', async () => {
+  const solid = await import('../solid/index.js');
+  assert.equal(typeof solid.createDisclosure, 'function');
+  assert.equal(typeof solid.createCombobox, 'function');
+  assert.equal(typeof solid.createAccordion, 'function');
+  assert.equal(typeof solid.createDirection, 'function');
+  assert.equal(typeof solid.foldAccents, 'function');
+  assert.equal(typeof solid.highlightMatches, 'function');
+
+  const disc = solid.createDisclosure({ defaultOpen: false });
+  assert.equal(disc.isOpen(), false);
+  disc.open();
+  assert.equal(disc.isOpen(), true);
+  assert.equal(disc.getTriggerProps()['aria-expanded'], true);
+  assert.equal(disc.getDialogProps().hidden, false);
+  disc.close();
+  assert.equal(disc.isOpen(), false);
+
+  const combo = solid.createCombobox({
+    items: [
+      { label: 'Alpha', value: 'a' },
+      { label: 'Beta', value: 'b' },
+    ],
+  });
+  combo.setQuery('bet');
+  assert.equal(combo.filteredItems().length, 1);
+  assert.equal(combo.filteredItems()[0].value, 'b');
+  combo.selectItem(combo.filteredItems()[0]);
+  assert.equal(combo.selectedValue(), 'b');
+  assert.equal(combo.isOpen(), false);
+
+  const acc = solid.createAccordion({ allowMultiple: true });
+  acc.toggle('k1');
+  acc.toggle('k2');
+  assert.deepEqual(acc.expandedKeys(), ['k1', 'k2']);
+});

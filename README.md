@@ -26,6 +26,84 @@ A modern, high-performance UI framework engineered for scalable web, mobile, and
 
 ---
 
+## ⚡ 3-Step Vite + React Quick Start
+
+Get Boodoo running in any Vite + React project in under 30 seconds:
+
+1. **Install `boodoo`** (or scaffold a ready-to-run project with `npx create-boodoo my-app`):
+   ```bash
+   npm install boodoo
+   ```
+2. **Import the stylesheet** in `src/main.jsx` (required so component styles and `--boodoo-*` CSS variables load):
+   ```jsx
+   import 'boodoo/css';
+   ```
+3. **Use Boodoo classes & hooks** in `src/App.jsx`:
+   ```jsx
+   import { useDisclosure } from 'boodoo/react';
+
+   export default function App() {
+     const { isOpen, onOpen, onClose } = useDisclosure();
+     return (
+       <div className="container py-4">
+         <div className="card p-4">
+           <h1 className="h3 mb-2">Boodoo + React</h1>
+           <p className="text-muted mb-3">Zero-dependency UI with dynamic CSS variables.</p>
+           <button className="btn btn-primary" onClick={onOpen}>Open Modal</button>
+         </div>
+       </div>
+     );
+   }
+   ```
+
+---
+
+## 🚀 Create Boodoo (`create-boodoo`)
+
+Scaffold a ready-to-run project with `boodoo` pre-configured in seconds using the interactive `create-boodoo` CLI:
+
+```bash
+npx create-boodoo my-app
+```
+
+### CLI Options
+
+| Flag | Description |
+| --- | --- |
+| `--template, -t <name>` | Skip the interactive prompt and scaffold a specific template |
+| `--ts`, `--typescript` | Generate a TypeScript project |
+| `--js`, `--javascript` | Generate a JavaScript project |
+| `--ai`, `--with-ai` | Include `.cursor/rules/boodoo.mdc` AI developer rules |
+
+### Available Templates
+
+- `html` (`sass`, `html5`) — HTML5 + Sass starter
+- `vite` (`vanilla`) — Vite + Vanilla JS/TS
+- `next` (`nextjs`, `react`) — Next.js + React
+- `electron` (`desktop`) — Electron Desktop app
+- `angular` (`ng`) — Angular
+- `cordova` (`phonegap`) — Cordova mobile app
+- `meteor` (`meteorjs`) — Meteor.js
+- `photon` — Photon Desktop UI
+- `rnw` (`react-native-web`) — React Native for Web
+- `expo` (`rn`, `react-native`, `mobile`) — Expo / React Native mobile app
+- `admin` (`dashboard`, `react-admin`, `admin-dashboard`) — Admin Dashboard
+
+### Examples
+
+```bash
+# Interactive mode (prompts for project name, template, and language)
+npx create-boodoo
+
+# Scaffold a Next.js + TypeScript app with AI rules
+npx create-boodoo my-next-app --template next --ts --ai
+
+# Scaffold an Expo React Native mobile app
+npx create-boodoo my-mobile-app -t expo
+```
+
+---
+
 ## 🌟 Why boodoo is the Best Framework for AI Development (Zero Hallucinations)
 
 Most legacy UI frameworks were built long before AI coding assistants existed. Dumping thousands of lines of Bootstrap or Tailwind classes into LLMs causes severe context bloat, expensive token bills, and frequent hallucinations (inventing non-existent utility combinations or third-party runtime dependencies like Popper.js).
@@ -142,20 +220,20 @@ When teams choose how to structure layout across web projects, different approac
 
 ```html
 <!-- jsDelivr (Primary CDN) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.8/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/boodoo@1.3.8/dist/js/boodoo.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.9/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/boodoo@1.3.9/dist/js/boodoo.min.js" defer></script>
 
 <!-- unpkg (Alternative CDN) -->
-<link href="https://unpkg.com/boodoo@1.3.8/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://unpkg.com/boodoo@1.3.8/dist/js/boodoo.min.js" defer></script>
+<link href="https://unpkg.com/boodoo@1.3.9/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://unpkg.com/boodoo@1.3.9/dist/js/boodoo.min.js" defer></script>
 ```
 
 #### Lean Modular CDN Builds
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.8/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.4 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.8/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~22 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.8/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.9/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.4 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.9/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~22 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.3.9/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
 ```
 
 ### npm

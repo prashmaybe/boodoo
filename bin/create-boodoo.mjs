@@ -88,6 +88,20 @@ export function parseArgs(rawArgs = []) {
     dashboard: '11',
     'react-admin': '11',
     'admin-dashboard': '11',
+    12: '12',
+    'vite-react': '12',
+    'react-spa': '12',
+    13: '13',
+    vue: '13',
+    vue3: '13',
+    'vite-vue': '13',
+    14: '14',
+    svelte: '14',
+    'vite-svelte': '14',
+    15: '15',
+    solid: '15',
+    solidjs: '15',
+    'vite-solid': '15',
   };
 
   const normalizedTemplate = template ? tMap[template.toLowerCase()] || template : '';
@@ -2718,6 +2732,298 @@ export default function App() {
 `;
       fs.writeFileSync(path.join(targetDir, 'src', 'App.jsx'), appJsx);
     }
+  } else if (choice === '12') {
+    // 12) Vite + React
+    templateName = 'Vite + React';
+    startCmd = 'npm run dev';
+
+    const pkg = {
+      name: projectName,
+      private: true,
+      version: '0.1.0',
+      type: 'module',
+      scripts: {
+        dev: 'vite',
+        build: isTs ? 'tsc && vite build' : 'vite build',
+        preview: 'vite preview',
+      },
+      dependencies: {
+        boodoo: `^${BOODOO_VERSION}`,
+        react: '^18.3.0',
+        'react-dom': '^18.3.0',
+      },
+      devDependencies: {
+        '@vitejs/plugin-react': '^4.3.0',
+        vite: '^5.4.0',
+        ...(isTs
+          ? {
+              typescript: '^5.5.0',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            }
+          : {}),
+      },
+    };
+    fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
+
+    fs.writeFileSync(
+      path.join(targetDir, 'vite.config.js'),
+      `import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n});\n`
+    );
+
+    if (isTs) {
+      fs.writeFileSync(
+        path.join(targetDir, 'tsconfig.json'),
+        JSON.stringify(
+          {
+            compilerOptions: {
+              target: 'ES2020',
+              useDefineForClassFields: true,
+              lib: ['ES2020', 'DOM', 'DOM.Iterable'],
+              module: 'ESNext',
+              skipLibCheck: true,
+              moduleResolution: 'bundler',
+              allowImportingTsExtensions: true,
+              resolveJsonModule: true,
+              isolatedModules: true,
+              noEmit: true,
+              jsx: 'react-jsx',
+              strict: true,
+            },
+            include: ['src'],
+          },
+          null,
+          2
+        )
+      );
+    }
+
+    const ext = isTs ? 'tsx' : 'jsx';
+    fs.writeFileSync(
+      path.join(targetDir, 'index.html'),
+      `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${projectName} — Boodoo + React</title>\n</head>\n<body>\n  <div id="root"></div>\n  <script type="module" src="/src/main.${ext}"></script>\n</body>\n</html>\n`
+    );
+
+    fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `main.${ext}`),
+      `import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport 'boodoo/css';\nimport App from './App.${ext}';\n\nReactDOM.createRoot(document.getElementById('root')${isTs ? '!' : ''}).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n`
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `App.${ext}`),
+      `import { BoodooProvider, Button, Card, Badge, useDisclosure } from 'boodoo/react';\n\nexport default function App() {\n  const { isOpen, toggle } = useDisclosure(false);\n\n  return (\n    <BoodooProvider>\n      <main className="container py-5">\n        <div className="d-flex align-items-center gap-2 mb-3">\n          <h1 className="h2 mb-0">${projectName}</h1>\n          <Badge variant="primary">v${BOODOO_VERSION}</Badge>\n        </div>\n        <Card className="p-4">\n          <p className="text-muted mb-3">Vite + React starter powered by Boodoo React adapters.</p>\n          <Button variant="primary" onClick={toggle}>\n            {isOpen ? 'Hide Details' : 'Show Details'}\n          </Button>\n          {isOpen && (\n            <p className="mt-3 mb-0">Accessible disclosure state managed by <code>useDisclosure()</code>.</p>\n          )}\n        </Card>\n      </main>\n    </BoodooProvider>\n  );\n}\n`
+    );
+  } else if (choice === '13') {
+    // 13) Vite + Vue 3
+    templateName = 'Vite + Vue 3';
+    startCmd = 'npm run dev';
+
+    const pkg = {
+      name: projectName,
+      private: true,
+      version: '0.1.0',
+      type: 'module',
+      scripts: {
+        dev: 'vite',
+        build: isTs ? 'vue-tsc && vite build' : 'vite build',
+        preview: 'vite preview',
+      },
+      dependencies: {
+        boodoo: `^${BOODOO_VERSION}`,
+        vue: '^3.4.0',
+      },
+      devDependencies: {
+        '@vitejs/plugin-vue': '^5.1.0',
+        vite: '^5.4.0',
+        ...(isTs
+          ? {
+              typescript: '^5.5.0',
+              'vue-tsc': '^2.0.0',
+            }
+          : {}),
+      },
+    };
+    fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
+
+    fs.writeFileSync(
+      path.join(targetDir, 'vite.config.js'),
+      `import { defineConfig } from 'vite';\nimport vue from '@vitejs/plugin-vue';\n\nexport default defineConfig({\n  plugins: [vue()],\n});\n`
+    );
+
+    if (isTs) {
+      fs.writeFileSync(
+        path.join(targetDir, 'tsconfig.json'),
+        JSON.stringify(
+          {
+            compilerOptions: {
+              target: 'ES2020',
+              useDefineForClassFields: true,
+              module: 'ESNext',
+              lib: ['ES2020', 'DOM', 'DOM.Iterable'],
+              skipLibCheck: true,
+              moduleResolution: 'bundler',
+              allowImportingTsExtensions: true,
+              resolveJsonModule: true,
+              isolatedModules: true,
+              noEmit: true,
+              jsx: 'preserve',
+              strict: true,
+            },
+            include: ['src/**/*.ts', 'src/**/*.vue'],
+          },
+          null,
+          2
+        )
+      );
+    }
+
+    const mainExt = isTs ? 'ts' : 'js';
+    fs.writeFileSync(
+      path.join(targetDir, 'index.html'),
+      `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${projectName} — Boodoo + Vue 3</title>\n</head>\n<body>\n  <div id="app"></div>\n  <script type="module" src="/src/main.${mainExt}"></script>\n</body>\n</html>\n`
+    );
+
+    fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `main.${mainExt}`),
+      `import { createApp } from 'vue';\nimport 'boodoo/css';\nimport App from './App.vue';\n\ncreateApp(App).mount('#app');\n`
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'App.vue'),
+      `<script setup${isTs ? ' lang="ts"' : ''}>\nimport { BoodooButton, BoodooCard, BoodooBadge, useDisclosure } from 'boodoo/vue';\n\nconst { isOpen, toggle } = useDisclosure(false);\n</script>\n\n<template>\n  <main class="container py-5">\n    <div class="d-flex align-items-center gap-2 mb-3">\n      <h1 class="h2 mb-0">${projectName}</h1>\n      <BoodooBadge variant="primary">v${BOODOO_VERSION}</BoodooBadge>\n    </div>\n    <BoodooCard class="p-4">\n      <p class="text-muted mb-3">Vite + Vue 3 starter powered by Boodoo Vue composables &amp; SFCs.</p>\n      <BoodooButton variant="primary" @click="toggle">\n        {{ isOpen ? 'Hide Details' : 'Show Details' }}\n      </BoodooButton>\n      <p v-if="isOpen" class="mt-3 mb-0">Reactive disclosure state managed by <code>useDisclosure()</code>.</p>\n    </BoodooCard>\n  </main>\n</template>\n`
+    );
+  } else if (choice === '14') {
+    // 14) Vite + Svelte
+    templateName = 'Vite + Svelte';
+    startCmd = 'npm run dev';
+
+    const pkg = {
+      name: projectName,
+      private: true,
+      version: '0.1.0',
+      type: 'module',
+      scripts: {
+        dev: 'vite',
+        build: 'vite build',
+        preview: 'vite preview',
+      },
+      dependencies: {
+        boodoo: `^${BOODOO_VERSION}`,
+      },
+      devDependencies: {
+        '@sveltejs/vite-plugin-svelte': '^4.0.0',
+        svelte: '^5.0.0',
+        vite: '^5.4.0',
+        ...(isTs
+          ? {
+              typescript: '^5.5.0',
+              'svelte-check': '^4.0.0',
+            }
+          : {}),
+      },
+    };
+    fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
+
+    fs.writeFileSync(
+      path.join(targetDir, 'vite.config.js'),
+      `import { defineConfig } from 'vite';\nimport { svelte } from '@sveltejs/vite-plugin-svelte';\n\nexport default defineConfig({\n  plugins: [svelte()],\n});\n`
+    );
+
+    const mainExt = isTs ? 'ts' : 'js';
+    fs.writeFileSync(
+      path.join(targetDir, 'index.html'),
+      `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${projectName} — Boodoo + Svelte</title>\n</head>\n<body>\n  <div id="app"></div>\n  <script type="module" src="/src/main.${mainExt}"></script>\n</body>\n</html>\n`
+    );
+
+    fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `main.${mainExt}`),
+      `import { mount } from 'svelte';\nimport 'boodoo/css';\nimport App from './App.svelte';\n\nmount(App, { target: document.getElementById('app')${isTs ? '!' : ''} });\n`
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'App.svelte'),
+      `<script${isTs ? ' lang="ts"' : ''}>\n  import { createDisclosure } from 'boodoo/svelte';\n\n  const disclosure = createDisclosure(false);\n</script>\n\n<main class="container py-5">\n  <div class="d-flex align-items-center gap-2 mb-3">\n    <h1 class="h2 mb-0">${projectName}</h1>\n    <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n  </div>\n  <div class="card p-4">\n    <p class="text-muted mb-3">Vite + Svelte starter powered by Boodoo Svelte primitives.</p>\n    <button type="button" class="btn btn-primary" onclick={disclosure.toggle}>\n      {$disclosure ? 'Hide Details' : 'Show Details'}\n    </button>\n    {#if $disclosure}\n      <p class="mt-3 mb-0">Reactive store state managed by <code>createDisclosure()</code>.</p>\n    {/if}\n  </div>\n</main>\n`
+    );
+  } else if (choice === '15') {
+    // 15) Vite + SolidJS
+    templateName = 'Vite + SolidJS';
+    startCmd = 'npm run dev';
+
+    const pkg = {
+      name: projectName,
+      private: true,
+      version: '0.1.0',
+      type: 'module',
+      scripts: {
+        dev: 'vite',
+        build: isTs ? 'tsc && vite build' : 'vite build',
+        preview: 'vite preview',
+      },
+      dependencies: {
+        boodoo: `^${BOODOO_VERSION}`,
+        'solid-js': '^1.8.0',
+      },
+      devDependencies: {
+        'vite-plugin-solid': '^2.10.0',
+        vite: '^5.4.0',
+        ...(isTs
+          ? {
+              typescript: '^5.5.0',
+            }
+          : {}),
+      },
+    };
+    fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
+
+    fs.writeFileSync(
+      path.join(targetDir, 'vite.config.js'),
+      `import { defineConfig } from 'vite';\nimport solidPlugin from 'vite-plugin-solid';\n\nexport default defineConfig({\n  plugins: [solidPlugin()],\n});\n`
+    );
+
+    if (isTs) {
+      fs.writeFileSync(
+        path.join(targetDir, 'tsconfig.json'),
+        JSON.stringify(
+          {
+            compilerOptions: {
+              target: 'ESNext',
+              module: 'ESNext',
+              moduleResolution: 'bundler',
+              allowSyntheticDefaultImports: true,
+              esModuleInterop: true,
+              jsx: 'preserve',
+              jsxImportSource: 'solid-js',
+              types: ['vite/client'],
+              noEmit: true,
+              isolatedModules: true,
+            },
+            include: ['src'],
+          },
+          null,
+          2
+        )
+      );
+    }
+
+    const ext = isTs ? 'tsx' : 'jsx';
+    fs.writeFileSync(
+      path.join(targetDir, 'index.html'),
+      `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${projectName} — Boodoo + SolidJS</title>\n</head>\n<body>\n  <div id="root"></div>\n  <script type="module" src="/src/main.${ext}"></script>\n</body>\n</html>\n`
+    );
+
+    fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `main.${ext}`),
+      `import { render } from 'solid-js/web';\nimport 'boodoo/css';\nimport App from './App.${ext}';\n\nrender(() => <App />, document.getElementById('root')${isTs ? '!' : ''});\n`
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', `App.${ext}`),
+      `import { createDisclosure } from 'boodoo/solid';\n\nexport default function App() {\n  const { isOpen, toggle } = createDisclosure(false);\n\n  return (\n    <main class="container py-5">\n      <div class="d-flex align-items-center gap-2 mb-3">\n        <h1 class="h2 mb-0">${projectName}</h1>\n        <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n      </div>\n      <div class="card p-4">\n        <p class="text-muted mb-3">Vite + SolidJS starter powered by Boodoo Solid primitives.</p>\n        <button type="button" class="btn btn-primary" onClick={toggle}>\n          {isOpen() ? 'Hide Details' : 'Show Details'}\n        </button>\n        {isOpen() && (\n          <p class="mt-3 mb-0">Fine-grained signal state managed by <code>createDisclosure()</code>.</p>\n        )}\n      </div>\n    </main>\n  );\n}\n`
+    );
   } else {
     // 1) HTML5 + Sass Starter / Default
     templateName = 'HTML5 + Sass Starter';
@@ -2958,8 +3264,28 @@ export async function main() {
         BOODOO_VERSION +
         ')\x1b[0m'
     );
+    console.log(
+      ' 12) Vite + React                \x1b[90m(Vite ^5.4.0, React ^18.3.0, JS / TS, Boodoo React v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 13) Vite + Vue 3                \x1b[90m(Vite ^5.4.0, Vue ^3.4.0, JS / TS, Boodoo Vue v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 14) Vite + Svelte               \x1b[90m(Vite ^5.4.0, Svelte ^5.0.0, JS / TS, Boodoo Svelte v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 15) Vite + SolidJS              \x1b[90m(Vite ^5.4.0, SolidJS ^1.8.0, JS / TS, Boodoo Solid v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
 
-    choice = await prompt('Choose template [1-11]', '1');
+    choice = await prompt('Choose template [1-15]', '1');
   }
 
   let isTs = parsed.isTs;
