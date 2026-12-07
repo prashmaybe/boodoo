@@ -1230,14 +1230,14 @@ const extraInputStyles = StyleSheet.create({
 });
 
 export function RatingInput({ value = 0, max = 5, onChange, readOnly = false, style }) {
-  const theme = useBoodooTheme();
+  const theme = useTheme();
   return (
     <View style={[extraInputStyles.ratingRow, style]} accessibilityRole="radiogroup">
       {Array.from({ length: max }, (_, i) => {
         const star = i + 1;
         const filled = star <= value;
         return (
-          <Pressable
+          <TouchableOpacity
             key={star}
             disabled={readOnly}
             onPress={() => !readOnly && onChange && onChange(star)}
@@ -1253,7 +1253,7 @@ export function RatingInput({ value = 0, max = 5, onChange, readOnly = false, st
             >
               {filled ? '★' : '☆'}
             </RNText>
-          </Pressable>
+          </TouchableOpacity>
         );
       })}
     </View>
@@ -1266,13 +1266,13 @@ export function ColorSwatchPicker({
   onChange,
   style,
 }) {
-  const theme = useBoodooTheme();
+  const theme = useTheme();
   return (
     <View style={[extraInputStyles.swatchRow, style]}>
       {colors.map((color) => {
         const selected = color === value;
         return (
-          <Pressable
+          <TouchableOpacity
             key={color}
             onPress={() => onChange && onChange(color)}
             accessibilityRole="button"

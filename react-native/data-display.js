@@ -1253,7 +1253,7 @@ const kpiStyles = StyleSheet.create({
 });
 
 export function KpiCard({ label, value, trend, style }) {
-  const theme = useBoodooTheme();
+  const theme = useTheme();
   return (
     <View
       style={[

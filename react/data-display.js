@@ -291,17 +291,3 @@ export function KpiCard({ label, value, trend, trendTone = 'success', className 
     )
   );
 }
-
-export function Timeline({ children, className = '', ...props }) {
-  return React.createElement('ul', { className: `list-unstyled ${className}`.trim(), ...props }, children);
-}
-
-export function TimelineItem({ title, timestamp, description, className = '', ...props }) {
-  return React.createElement(
-    'li',
-    { className: `mb-3 ps-3 border-start ${className}`.trim(), ...props },
-    React.createElement('strong', { className: 'd-block' }, title),
-    timestamp && React.createElement('small', { className: 'text-muted d-block' }, timestamp),
-    description && React.createElement('p', { className: 'mb-0 mt-1' }, description)
-  );
-}
