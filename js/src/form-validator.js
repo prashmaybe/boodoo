@@ -7,7 +7,14 @@
 import { BaseComponent, initDataApi } from './base-component.js';
 import { triggerEvent } from './util.js';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isValidEmail(val) {
+  if (!val || val.length > 254 || /\s/.test(val)) return false;
+  const at = val.indexOf('@');
+  if (at <= 0 || at !== val.lastIndexOf('@')) return false;
+  const domain = val.slice(at + 1);
+  const dot = domain.indexOf('.');
+  return dot > 0 && dot < domain.length - 1 && !domain.endsWith('.');
+}
 
 export class FormValidator extends BaseComponent {
   static get NAME() {
@@ -55,7 +62,7 @@ export class FormValidator extends BaseComponent {
 
     if ((field.required || rule.required) && !val) {
       error = rule.requiredMessage || 'This field is required.';
-    } else if (val && (field.type === 'email' || rule.email) && !EMAIL_RE.test(val)) {
+    } else if (val && (field.type === 'email' || rule.email) && !isValidEmail(val)) {
       error = rule.emailMessage || 'Please enter a valid email address.';
     } else if (val && rule.minLength && val.length < rule.minLength) {
       error = rule.minLengthMessage || `Minimum length is ${rule.minLength} characters.`;
