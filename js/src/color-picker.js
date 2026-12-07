@@ -8,8 +8,16 @@ import { BaseComponent, initDataApi } from './base-component.js';
 import { triggerEvent } from './util.js';
 
 const DEFAULT_SWATCHES = [
-  '#7c3aed', '#6366f1', '#3b82f6', '#06b6d4', '#10b981',
-  '#f59e0b', '#ef4444', '#ec4899', '#111827', '#6b7280',
+  '#7c3aed',
+  '#6366f1',
+  '#3b82f6',
+  '#06b6d4',
+  '#10b981',
+  '#f59e0b',
+  '#ef4444',
+  '#ec4899',
+  '#111827',
+  '#6b7280',
 ];
 
 function isValidHex(hex) {
@@ -29,7 +37,7 @@ export class ColorPicker extends BaseComponent {
       : DEFAULT_SWATCHES;
     this._value = isValidHex(this._config.value)
       ? this._config.value
-      : (this._element.dataset.boodooValue || '#7c3aed');
+      : this._element.dataset.boodooValue || '#7c3aed';
 
     this._input = this._element.querySelector('input[type="text"], input[type="color"], input');
     this._panel = document.createElement('div');

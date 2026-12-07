@@ -32,8 +32,11 @@ export class TimePicker extends BaseComponent {
       ? this._element
       : this._element.querySelector('input');
 
-    this._step = Math.max(1, parseInt(this._config.step || this._element.dataset.boodooStep || '30', 10));
-    this._use24h = this._config.use24h ?? (this._element.dataset.boodoo24h === 'true');
+    this._step = Math.max(
+      1,
+      parseInt(this._config.step || this._element.dataset.boodooStep || '30', 10)
+    );
+    this._use24h = this._config.use24h ?? this._element.dataset.boodoo24h === 'true';
     this._isOpen = false;
     this._activeIndex = -1;
     this._slots = this._buildSlots();

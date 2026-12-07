@@ -276,7 +276,6 @@ export function Icon({ name = '', size = 20, className = '', label = '', ...prop
   );
 }
 
-
 export function KpiCard({ label, value, trend, trendTone = 'success', className = '', ...props }) {
   return React.createElement(
     'div',
@@ -286,8 +285,7 @@ export function KpiCard({ label, value, trend, trendTone = 'success', className 
       'div',
       { className: 'd-flex align-items-baseline justify-content-between mt-1' },
       React.createElement('strong', { className: 'fs-4' }, value),
-      trend != null &&
-        React.createElement('span', { className: `badge bg-${trendTone}` }, trend)
+      trend != null && React.createElement('span', { className: `badge bg-${trendTone}` }, trend)
     )
   );
 }

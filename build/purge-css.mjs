@@ -50,7 +50,11 @@ export function boodooPurgePlugin(options = {}) {
         }
       }
       for (const file of Object.values(bundle)) {
-        if (file.type === 'asset' && file.fileName.endsWith('.css') && typeof file.source === 'string') {
+        if (
+          file.type === 'asset' &&
+          file.fileName.endsWith('.css') &&
+          typeof file.source === 'string'
+        ) {
           file.source = purgeCss(file.source, used, safelist);
         }
       }

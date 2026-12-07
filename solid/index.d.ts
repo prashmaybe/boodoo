@@ -96,5 +96,8 @@ export declare function highlightMatches(
   query: string
 ): Array<{ text: string; match: boolean }>;
 
-export function createTimeSlots(step?: number, use24h?: boolean): Array<{ value: string; label: string }>;
+export function createTimeSlots(
+  step?: number,
+  use24h?: boolean
+): Array<{ value: string; label: string }>;
 export function getKpiCardProps(trendTone?: string): { cardClass: string; badgeClass: string };

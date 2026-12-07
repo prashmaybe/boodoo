@@ -1225,7 +1225,6 @@ export function LineChart({
   );
 }
 
-
 const kpiStyles = StyleSheet.create({
   card: {
     borderRadius: 12,

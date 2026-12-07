@@ -90,7 +90,7 @@ const COMPONENT_MAP = {
   'time-picker': {
     js: 'js/src/time-picker.js',
   },
-  'sortable': {
+  sortable: {
     js: 'js/src/sortable.js',
   },
   'mention-input': {

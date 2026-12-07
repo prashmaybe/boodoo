@@ -311,7 +311,6 @@ export function createDirection(initial = 'ltr') {
   };
 }
 
-
 export function createTimeSlots(step = 30, use24h = false) {
   const slots = [];
   const stepMins = Math.max(1, Number(step) || 30);

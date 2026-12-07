@@ -14,7 +14,8 @@ export class Sortable extends BaseComponent {
   constructor(element, config = {}) {
     super(element, config);
 
-    this._itemSelector = this._config.itemSelector || '[data-boodoo-sortable-item], .list-group-item, li';
+    this._itemSelector =
+      this._config.itemSelector || '[data-boodoo-sortable-item], .list-group-item, li';
     this._dragged = null;
     this._dragStartIndex = -1;
 

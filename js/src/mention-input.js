@@ -75,7 +75,7 @@ export class MentionInput extends BaseComponent {
     this._tokenStart = triggerIdx;
     const q = query.toLowerCase();
     this._filtered = this._items.filter((item) => {
-      const label = typeof item === 'string' ? item : (item.label || item.value || '');
+      const label = typeof item === 'string' ? item : item.label || item.value || '';
       return label.toLowerCase().includes(q);
     });
 
@@ -92,7 +92,7 @@ export class MentionInput extends BaseComponent {
   _renderMenu() {
     this._menu.textContent = '';
     this._filtered.forEach((item, idx) => {
-      const label = typeof item === 'string' ? item : (item.label || item.value);
+      const label = typeof item === 'string' ? item : item.label || item.value;
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -109,7 +109,7 @@ export class MentionInput extends BaseComponent {
   select(index) {
     const item = this._filtered[index];
     if (!item || !this._input) return;
-    const value = typeof item === 'string' ? item : (item.value || item.label);
+    const value = typeof item === 'string' ? item : item.value || item.label;
     const pos = this._input.selectionStart ?? this._input.value.length;
     const before = this._input.value.slice(0, this._tokenStart);
     const after = this._input.value.slice(pos);

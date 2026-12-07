@@ -590,7 +590,6 @@ export declare const GameStatBar: ComponentType<{
   style?: any;
 }>;
 
-
 export function RatingInput(props: {
   value?: number;
   max?: number;

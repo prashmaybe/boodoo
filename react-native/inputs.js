@@ -1206,7 +1206,6 @@ const styles = StyleSheet.create({
   },
 });
 
-
 const extraInputStyles = StyleSheet.create({
   ratingRow: {
     flexDirection: 'row',

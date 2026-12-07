@@ -595,7 +595,6 @@ export interface IconProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 export declare const Icon: React.FC<IconProps>;
 
-
 export function TimePickerInput(props: {
   id?: string;
   name?: string;
@@ -633,11 +632,7 @@ export function KpiCard(props: {
   [key: string]: any;
 }): any;
 
-export function Timeline(props: {
-  children?: any;
-  className?: string;
-  [key: string]: any;
-}): any;
+export function Timeline(props: { children?: any; className?: string; [key: string]: any }): any;
 
 export function TimelineItem(props: {
   title: string;

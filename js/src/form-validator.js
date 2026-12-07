@@ -96,11 +96,10 @@ export class FormValidator extends BaseComponent {
       }
     });
 
-    triggerEvent(
-      this._element,
-      allValid ? 'boodoo:form:valid' : 'boodoo:form:invalid',
-      { valid: allValid, errors }
-    );
+    triggerEvent(this._element, allValid ? 'boodoo:form:valid' : 'boodoo:form:invalid', {
+      valid: allValid,
+      errors,
+    });
     return allValid;
   }
 
