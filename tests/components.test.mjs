@@ -1289,6 +1289,29 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   const { DataTable: VirtualDataTable } = await import(pathToFileURL(resolve(rootDir, 'js/src/data-table.js')).href);
   assert.equal(typeof VirtualDataTable.prototype.virtualize, 'function', 'DataTable must have virtualize() method');
 
+  // Regression: constructor-level getRowId resolves data-row-id before custom callback
+  const dtGetRowIdWrap = {
+    matches: () => false,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => true,
+  };
+  const dtGetRowId = new VirtualDataTable(dtGetRowIdWrap, {
+    getRowId: (item) => item && item.id,
+  });
+  const mockTrWithAttr = {
+    hasAttribute: (attr) => attr === 'data-row-id',
+    getAttribute: (attr) => (attr === 'data-row-id' ? 'attr-101' : null),
+  };
+  assert.equal(
+    dtGetRowId._resolveRowId(mockTrWithAttr, 0),
+    'attr-101',
+    'DataTable._resolveRowId must prefer existing data-row-id attribute before calling getRowId'
+  );
+  dtGetRowId.dispose();
+
   // DataTable selection retains stable record ID after sorting
   const dtTableEl = {
     matches: (sel) => sel === 'table',

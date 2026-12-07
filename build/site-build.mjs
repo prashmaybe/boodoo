@@ -177,7 +177,7 @@ function walk(dir, base = '') {
 }
 
 function parseFrontmatter(content) {
-  const m = content.match(/^<!--([\s\S]*?)-->/);
+  const m = content.match(/^<!--([\s\S]*?)-->/) || content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   const meta = { title: '', description: '', section: '', order: 999 };
   if (m) {
     for (const line of m[1].split('\n')) {

@@ -428,3 +428,40 @@
   color: var(--boodoo-body-secondary-color);
   margin-bottom: 1.25rem;
 }
+
+
+// Print & Forced-Colors Accessibility
+@media print {
+  .navbar,
+  .sidebar,
+  .modal,
+  .modal-backdrop,
+  .offcanvas,
+  .toast-container,
+  .d-print-none {
+    display: none !important;
+  }
+
+  .card,
+  .table {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .form-control,
+  .form-select,
+  .card,
+  .modal-content,
+  .dropdown-menu {
+    border: 1px solid CanvasText !important;
+  }
+
+  .btn:focus-visible,
+  .form-control:focus-visible,
+  .form-select:focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}

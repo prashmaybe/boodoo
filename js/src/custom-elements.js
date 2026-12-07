@@ -75,6 +75,61 @@ export function registerCustomElements() {
     }
     customElements.define('bd-rating', BdRating);
   }
+
+  if (!customElements.get('bd-modal')) {
+    class BdModal extends HTMLElement {
+      connectedCallback() {
+        this.classList.add('modal');
+        this.setAttribute('role', 'dialog');
+        this.setAttribute('aria-modal', 'true');
+      }
+      show() {
+        this.classList.add('show');
+        this.style.display = 'block';
+      }
+      hide() {
+        this.classList.remove('show');
+        this.style.display = 'none';
+      }
+    }
+    customElements.define('bd-modal', BdModal);
+  }
+
+  if (!customElements.get('bd-tabs')) {
+    class BdTabs extends HTMLElement {
+      connectedCallback() {
+        this.classList.add('nav', 'nav-tabs');
+        this.setAttribute('role', 'tablist');
+      }
+    }
+    customElements.define('bd-tabs', BdTabs);
+  }
+
+  if (!customElements.get('bd-toast')) {
+    class BdToast extends HTMLElement {
+      connectedCallback() {
+        this.classList.add('toast');
+        this.setAttribute('role', 'status');
+        this.setAttribute('aria-live', 'polite');
+      }
+      show() {
+        this.classList.add('show');
+      }
+      hide() {
+        this.classList.remove('show');
+      }
+    }
+    customElements.define('bd-toast', BdToast);
+  }
+
+  if (!customElements.get('bd-dropdown')) {
+    class BdDropdown extends HTMLElement {
+      connectedCallback() {
+        this.classList.add('dropdown');
+      }
+    }
+    customElements.define('bd-dropdown', BdDropdown);
+  }
 }
 
 if (typeof document !== 'undefined') {

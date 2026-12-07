@@ -1,0 +1,20 @@
+---
+title: Form Validator
+description: Zero-dependency form validation tied to .is-valid/.is-invalid classes and ARIA attributes.
+group: components
+---
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">Validated Form</h2>
+  <p>Attach <code>data-boodoo="form-validator"</code> to any <code>&lt;form&gt;</code> element.</p>
+  <div class="bd-example p-3 border rounded mb-3">
+    <form data-boodoo="form-validator">
+      <div class="mb-3">
+        <label for="valEmail" class="form-label">Email</label>
+        <input id="valEmail" name="email" type="email" class="form-control" required>
+        <div class="invalid-feedback"><span>Please enter a valid email address.</span></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</section>

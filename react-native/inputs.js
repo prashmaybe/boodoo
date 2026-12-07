@@ -1205,3 +1205,88 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
 });
+
+const extraInputStyles = StyleSheet.create({
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  ratingStar: {
+    fontSize: 22,
+  },
+  swatchRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  swatchBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 2,
+  },
+});
+
+export function RatingInput({ value = 0, max = 5, onChange, readOnly = false, style }) {
+  const theme = useTheme();
+  return (
+    <View style={[extraInputStyles.ratingRow, style]} accessibilityRole="radiogroup">
+      {Array.from({ length: max }, (_, i) => {
+        const star = i + 1;
+        const filled = star <= value;
+        return (
+          <TouchableOpacity
+            key={star}
+            disabled={readOnly}
+            onPress={() => !readOnly && onChange && onChange(star)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: filled }}
+            accessibilityLabel={`Rate ${star} of ${max}`}
+          >
+            <RNText
+              style={[
+                extraInputStyles.ratingStar,
+                { color: filled ? theme.colors.warning : theme.colors.textSecondary },
+              ]}
+            >
+              {filled ? '★' : '☆'}
+            </RNText>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
+
+export function ColorSwatchPicker({
+  colors = ['#7c3aed', '#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+  value = '#7c3aed',
+  onChange,
+  style,
+}) {
+  const theme = useTheme();
+  return (
+    <View style={[extraInputStyles.swatchRow, style]}>
+      {colors.map((color) => {
+        const selected = color === value;
+        return (
+          <TouchableOpacity
+            key={color}
+            onPress={() => onChange && onChange(color)}
+            accessibilityRole="button"
+            accessibilityLabel={`Select color ${color}`}
+            accessibilityState={{ selected }}
+            style={[
+              extraInputStyles.swatchBtn,
+              {
+                backgroundColor: color,
+                borderColor: selected ? theme.colors.text : 'transparent',
+              },
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}

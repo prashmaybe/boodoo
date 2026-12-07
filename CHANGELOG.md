@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.0] - 2026-12-07
+
+### Added
+- **New Vanilla JS Components**: `TimePicker`, `Sortable`, `MentionInput`, `FormValidator`, and `ViewTransition` (`startViewTransition`) with full TypeScript declarations in `js/boodoo.d.ts`.
+- **Expanded Custom Elements**: Added `<bd-modal>`, `<bd-tabs>`, `<bd-toast>`, and `<bd-dropdown>` in `js/src/custom-elements.js`.
+- **OKLCH Wide-Gamut Tokens**: Added `oklch` semantic color tokens in `tokens/tokens.json`.
+- **Zero-Dependency CSS Purger**: Added `build/purge-css.mjs` (`boodooPurgePlugin`, `purgeCss`, `extractUsedClasses`).
+- **Print & Forced-Colors Accessibility**: Added `@media print` and `@media (forced-colors: active)` rules across SCSS and LESS.
+- **React & React Native Expansion**: Added `TimePickerInput`, `ColorSwatchPicker`, `RatingInput`, `KpiCard`, `Timeline`, and `TimelineItem` to `boodoo/react`, plus `RatingInput`, `ColorSwatchPicker`, and `KpiCard` (`StyleSheet.create()` only) to `boodoo/react-native`.
+- **Svelte & SolidJS Parity**: Added `createTimeSlots` and `getKpiCardProps` with `.d.ts` declarations.
+- **CLI & Documentation**: Registered `time-picker`, `sortable`, `mention-input`, and `form-validator` in `bin/boodoo.mjs` and added docs pages + search catalog entries.
+
 ## [1.3.9] - 2026-12-06
 
 ### Added & Improved

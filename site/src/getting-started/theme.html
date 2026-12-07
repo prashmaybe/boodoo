@@ -123,16 +123,27 @@ boodoo.theme.toggle();</code></pre>
 
         sandbox.style.setProperty('--boodoo-primary', color);
         sandbox.style.setProperty('--boodoo-border-radius', radius);
+        sandbox.style.setProperty('--boodoo-btn-border-radius', radius);
+        sandbox.style.setProperty('--boodoo-card-border-radius', radius);
         sandbox.style.setProperty('--boodoo-font-family-base', font);
         sandbox.style.fontFamily = font;
+        sandbox.style.borderRadius = radius;
 
         var btn = document.getElementById('demoPrimaryBtn');
-        if (btn) btn.style.backgroundColor = color;
+        if (btn) {
+          btn.style.backgroundColor = color;
+          btn.style.borderRadius = radius;
+        }
         var outlineBtn = document.getElementById('demoOutlineBtn');
         if (outlineBtn) {
           outlineBtn.style.color = color;
           outlineBtn.style.borderColor = color;
+          outlineBtn.style.borderRadius = radius;
         }
+        var softBtn = document.getElementById('demoSoftBtn');
+        if (softBtn) softBtn.style.borderRadius = radius;
+        var card = document.getElementById('demoCard');
+        if (card) card.style.borderRadius = radius;
 
         var snippet = ':root {\n  --boodoo-primary: ' + color + ';\n  --boodoo-border-radius: ' + radius + ';\n  --boodoo-font-family-base: ' + font + ';\n}';
         if (cssOut) cssOut.textContent = snippet;

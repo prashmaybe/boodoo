@@ -594,3 +594,40 @@ export interface IconProps extends React.HTMLAttributes<HTMLSpanElement> {
   label?: string;
 }
 export declare const Icon: React.FC<IconProps>;
+
+export function TimePickerInput(props: {
+  id?: string;
+  name?: string;
+  value?: string;
+  onChange?: (value: string, event: any) => void;
+  step?: number;
+  use24h?: boolean;
+  className?: string;
+  [key: string]: any;
+}): any;
+
+export function ColorSwatchPicker(props: {
+  colors?: string[];
+  value?: string;
+  onChange?: (color: string) => void;
+  className?: string;
+  [key: string]: any;
+}): any;
+
+export function RatingInput(props: {
+  value?: number;
+  max?: number;
+  onChange?: (value: number) => void;
+  readOnly?: boolean;
+  className?: string;
+  [key: string]: any;
+}): any;
+
+export function KpiCard(props: {
+  label: string;
+  value: string | number;
+  trend?: string;
+  trendTone?: string;
+  className?: string;
+  [key: string]: any;
+}): any;

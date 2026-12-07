@@ -1,8 +1,8 @@
 {
-  "version": "1.3.9",
+  "version": "1.4.0",
   "framework": "boodoo",
   "canonicalUrl": "https://boodooframework.com/",
-  "generatedAt": "2026-12-04T11:00:49.405Z",
+  "generatedAt": "2026-12-07T11:44:20.817Z",
   "components": [
     {
       "name": "Accordion",
@@ -371,6 +371,16 @@
       "examples": []
     },
     {
+      "name": "FormValidator",
+      "category": "component",
+      "frameworks": ["vanilla-js"],
+      "cssClasses": [".form-validator"],
+      "jsExport": "FormValidator",
+      "documentation": "https://boodooframework.com/docs/components/form-validator.html",
+      "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
       "name": "Gestures",
       "category": "component",
       "frameworks": ["vanilla-js"],
@@ -447,6 +457,16 @@
       "cssClasses": [".markdown"],
       "jsExport": "Markdown",
       "documentation": "https://boodooframework.com/docs/components/markdown.html",
+      "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "MentionInput",
+      "category": "component",
+      "frameworks": ["vanilla-js"],
+      "cssClasses": [".mention-input"],
+      "jsExport": "MentionInput",
+      "documentation": "https://boodooframework.com/docs/components/mention-input.html",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -645,6 +665,16 @@
       "examples": []
     },
     {
+      "name": "Sortable",
+      "category": "component",
+      "frameworks": ["vanilla-js"],
+      "cssClasses": [".sortable"],
+      "jsExport": "Sortable",
+      "documentation": "https://boodooframework.com/docs/components/sortable.html",
+      "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
       "name": "Speed Dial",
       "category": "layout",
       "frameworks": ["css", "vanilla-js", "react-native"],
@@ -705,6 +735,16 @@
       "examples": []
     },
     {
+      "name": "TimePicker",
+      "category": "component",
+      "frameworks": ["vanilla-js"],
+      "cssClasses": [".time-picker"],
+      "jsExport": "TimePicker",
+      "documentation": "https://boodooframework.com/docs/components/time-picker.html",
+      "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
       "name": "Toasts",
       "category": "feedback",
       "frameworks": ["css", "vanilla-js", "vue", "react-native"],
@@ -752,6 +792,16 @@
       "jsExport": "TreeView",
       "documentation": "https://boodooframework.com/docs/components/tree-view.html",
       "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "ViewTransition",
+      "category": "component",
+      "frameworks": ["vanilla-js"],
+      "cssClasses": [".view-transition"],
+      "jsExport": "ViewTransition",
+      "documentation": "https://boodooframework.com/docs/components/view-transition.html",
+      "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
     {

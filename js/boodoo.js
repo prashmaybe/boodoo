@@ -140,6 +140,12 @@ const boodoo = {
   Markdown,
   Gestures,
   Icon,
+  TimePicker,
+  Sortable,
+  MentionInput,
+  FormValidator,
+  ViewTransition,
+  startViewTransition,
 };
 
 // Programmatic Toast API: boodoo.toast(message, options) / boodoo.toast.show() / .success() / etc.
@@ -261,6 +267,12 @@ if (typeof document === 'undefined') {
 
 // Public default export
 export default boodoo;
+import TimePicker from './src/time-picker.js';
+import Sortable from './src/sortable.js';
+import MentionInput from './src/mention-input.js';
+import FormValidator from './src/form-validator.js';
+import ViewTransition, { startViewTransition } from './src/view-transition.js';
+
 export {
   Alert,
   Banner,
@@ -314,4 +326,10 @@ export {
   Markdown,
   Gestures,
   Icon,
+  TimePicker,
+  Sortable,
+  MentionInput,
+  FormValidator,
+  ViewTransition,
+  startViewTransition,
 };

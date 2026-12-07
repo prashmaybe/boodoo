@@ -302,3 +302,25 @@ export function createDirectionStore(initial = 'ltr') {
     toggleDirection,
   };
 }
+
+export function createTimeSlots(step = 30, use24h = false) {
+  const slots = [];
+  const stepMins = Math.max(1, Number(step) || 30);
+  for (let total = 0; total < 24 * 60; total += stepMins) {
+    const h = Math.floor(total / 60);
+    const m = total % 60;
+    const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const label = use24h
+      ? value
+      : `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+    slots.push({ value, label });
+  }
+  return slots;
+}
+
+export function getKpiCardProps(trendTone = 'success') {
+  return {
+    cardClass: 'card p-3',
+    badgeClass: `badge bg-${trendTone}`,
+  };
+}
