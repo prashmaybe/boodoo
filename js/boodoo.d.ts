@@ -320,6 +320,35 @@ export interface BoodooGlobal {
 declare const boodoo: BoodooGlobal;
 export default boodoo;
 
+declare class TimePicker extends BaseComponent {
+  show(): void;
+  hide(): void;
+  toggle(): void;
+  select(index: number): void;
+}
+declare class Sortable extends BaseComponent {
+  getOrder(): string[];
+}
+declare class MentionInput extends BaseComponent {
+  setItems(items: Array<string | { label?: string; value?: string }>): void;
+  select(index: number): void;
+  show(): void;
+  hide(): void;
+}
+declare class FormValidator extends BaseComponent {
+  validateField(field: HTMLElement): boolean;
+  validate(): boolean;
+  reset(): void;
+}
+declare const ViewTransition: {
+  start: typeof startViewTransition;
+  prefersReducedMotion: () => boolean;
+};
+declare function startViewTransition(
+  callback: () => any,
+  options?: { element?: HTMLElement | null; name?: string | null }
+): Promise<any>;
+
 export {
   Alert,
   Banner,

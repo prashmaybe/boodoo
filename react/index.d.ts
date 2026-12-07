@@ -631,13 +631,3 @@ export function KpiCard(props: {
   className?: string;
   [key: string]: any;
 }): any;
-
-export function Timeline(props: { children?: any; className?: string; [key: string]: any }): any;
-
-export function TimelineItem(props: {
-  title: string;
-  timestamp?: string;
-  description?: string;
-  className?: string;
-  [key: string]: any;
-}): any;
