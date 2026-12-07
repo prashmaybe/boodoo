@@ -87,6 +87,18 @@ const COMPONENT_MAP = {
     scss: 'scss/components/_date-picker.scss',
     js: 'js/src/date-picker.js',
   },
+  'time-picker': {
+    js: 'js/src/time-picker.js',
+  },
+  'sortable': {
+    js: 'js/src/sortable.js',
+  },
+  'mention-input': {
+    js: 'js/src/mention-input.js',
+  },
+  'form-validator': {
+    js: 'js/src/form-validator.js',
+  },
   sidebar: {
     scss: 'scss/components/_sidebar.scss',
     js: 'js/src/sidebar.js',

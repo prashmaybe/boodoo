@@ -589,3 +589,26 @@ export declare const GameStatBar: ComponentType<{
   color?: string;
   style?: any;
 }>;
+
+
+export function RatingInput(props: {
+  value?: number;
+  max?: number;
+  onChange?: (value: number) => void;
+  readOnly?: boolean;
+  style?: any;
+}): any;
+
+export function ColorSwatchPicker(props: {
+  colors?: string[];
+  value?: string;
+  onChange?: (color: string) => void;
+  style?: any;
+}): any;
+
+export function KpiCard(props: {
+  label: string;
+  value: string | number;
+  trend?: string;
+  style?: any;
+}): any;

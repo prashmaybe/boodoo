@@ -373,4 +373,10 @@ export {
   Markdown,
   Gestures,
   Icon,
+  TimePicker,
+  Sortable,
+  MentionInput,
+  FormValidator,
+  ViewTransition,
+  startViewTransition,
 };

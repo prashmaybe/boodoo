@@ -1,0 +1,15 @@
+---
+title: View Transitions
+description: Progressive-enhancement wrapper around document.startViewTransition with prefers-reduced-motion support.
+group: components
+---
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">Usage</h2>
+  <p>Import <code>startViewTransition</code> or <code>ViewTransition</code> from <code>boodoo</code> to animate DOM updates smoothly while respecting <code>prefers-reduced-motion</code>.</p>
+  <pre class="p-3 bg-light rounded"><code>import { startViewTransition } from 'boodoo';
+
+await startViewTransition(() => {
+  // Update DOM state
+});</code></pre>
+</section>

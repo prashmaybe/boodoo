@@ -1224,3 +1224,54 @@ export function LineChart({
     </View>
   );
 }
+
+
+const kpiStyles = StyleSheet.create({
+  card: {
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 16,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    marginTop: 6,
+  },
+  value: {
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  trend: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+});
+
+export function KpiCard({ label, value, trend, style }) {
+  const theme = useBoodooTheme();
+  return (
+    <View
+      style={[
+        kpiStyles.card,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.border,
+        },
+        style,
+      ]}
+    >
+      <RNText style={[kpiStyles.label, { color: theme.colors.textSecondary }]}>{label}</RNText>
+      <View style={kpiStyles.row}>
+        <RNText style={[kpiStyles.value, { color: theme.colors.text }]}>{String(value)}</RNText>
+        {trend != null ? (
+          <RNText style={[kpiStyles.trend, { color: theme.colors.success }]}>{trend}</RNText>
+        ) : null}
+      </View>
+    </View>
+  );
+}

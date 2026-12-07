@@ -25,24 +25,33 @@ description: Step-by-step product walkthrough and interactive onboarding tour gu
     <h3 class="fw-bold"><span>Tour Configuration</span></h3>
     <pre class="boodoo-code-block"><code class="language-javascript">import { Tour } from 'boodoo';
 
-const tour = new Tour({
-  steps: [
-    {
-      target: '#nav-home',
-      title: 'Navigation Header',
-      content: 'Access all documentation and starters here.',
-      placement: 'bottom'
-    },
-    {
-      target: '#searchDocs',
-      title: 'Global Search',
-      content: 'Instantly find any utility, class, or component.',
-      placement: 'bottom'
-    }
-  ]
-});
+let tour = null;
 
-document.getElementById('startTourBtn').addEventListener('click', () => {
+document.getElementById('startTourBtn').addEventListener('click', () =&gt; {
+  if (!tour) {
+    tour = new Tour(document.body, {
+      steps: [
+        {
+          target: '#startTourBtn',
+          title: 'Product Tour Demo',
+          content: 'Click Next to walk through key elements on this page.',
+          placement: 'bottom'
+        },
+        {
+          target: '#themeToggle',
+          title: 'Theme Switcher',
+          content: 'Toggle between light and dark mode at any time.',
+          placement: 'bottom'
+        },
+        {
+          target: '#tour-configuration',
+          title: 'Tour Configuration',
+          content: 'Configure steps, targets, and placements in JavaScript.',
+          placement: 'top'
+        }
+      ]
+    });
+  }
   tour.start();
 });</code></pre>
     <div class="docs-section mb-4">
@@ -94,3 +103,40 @@ document.getElementById('startTourBtn').addEventListener('click', () => {
       </div>
     </div>
   </div>
+
+<script>
+  (function () {
+    const startBtn = document.getElementById('startTourBtn');
+    if (!startBtn) return;
+
+    let tour = null;
+    startBtn.addEventListener('click', () => {
+      if (typeof boodoo === 'undefined' || !boodoo.Tour) return;
+      if (!tour) {
+        tour = new boodoo.Tour(document.body, {
+          steps: [
+            {
+              target: '#startTourBtn',
+              title: 'Product Tour Demo',
+              content: 'Click Next to walk through key elements on this page.',
+              placement: 'bottom'
+            },
+            {
+              target: '#themeToggle',
+              title: 'Theme Switcher',
+              content: 'Toggle between light and dark mode at any time.',
+              placement: 'bottom'
+            },
+            {
+              target: '#tour-configuration',
+              title: 'Tour Configuration',
+              content: 'Configure steps, targets, and placements in JavaScript.',
+              placement: 'top'
+            }
+          ]
+        });
+      }
+      tour.start();
+    });
+  })();
+</script>

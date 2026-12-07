@@ -407,3 +407,95 @@ export function Combobox({
       )
   );
 }
+
+
+export function TimePickerInput({
+  id,
+  name,
+  value = '',
+  onChange,
+  step = 30,
+  use24h = false,
+  className = '',
+  ...props
+}) {
+  const slots = [];
+  const stepMins = Math.max(1, Number(step) || 30);
+  for (let total = 0; total < 24 * 60; total += stepMins) {
+    const h = Math.floor(total / 60);
+    const m = total % 60;
+    const val = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const label = use24h
+      ? val
+      : `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+    slots.push({ val, label });
+  }
+  return React.createElement(
+    'select',
+    {
+      id: id || name || 'boodoo-time-picker',
+      name: name || id || 'time',
+      className: `form-select ${className}`.trim(),
+      value,
+      onChange: (e) => onChange && onChange(e.target.value, e),
+      ...props,
+    },
+    React.createElement('option', { value: '' }, 'Select time'),
+    slots.map((s) => React.createElement('option', { key: s.val, value: s.val }, s.label))
+  );
+}
+
+export function ColorSwatchPicker({
+  colors = ['#7c3aed', '#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+  value = '#7c3aed',
+  onChange,
+  className = '',
+  ...props
+}) {
+  return React.createElement(
+    'div',
+    { className: `d-flex flex-wrap gap-1 ${className}`.trim(), role: 'group', ...props },
+    colors.map((color) =>
+      React.createElement('button', {
+        key: color,
+        type: 'button',
+        className: `btn btn-sm ${color === value ? 'active' : ''}`.trim(),
+        style: { backgroundColor: color, width: '1.75rem', height: '1.75rem' },
+        'aria-label': `Select color ${color}`,
+        'aria-pressed': color === value,
+        onClick: () => onChange && onChange(color),
+      })
+    )
+  );
+}
+
+export function RatingInput({
+  value = 0,
+  max = 5,
+  onChange,
+  readOnly = false,
+  className = '',
+  ...props
+}) {
+  return React.createElement(
+    'div',
+    { className: `d-inline-flex gap-1 ${className}`.trim(), role: 'radiogroup', ...props },
+    Array.from({ length: max }, (_, i) => {
+      const star = i + 1;
+      const filled = star <= value;
+      return React.createElement(
+        'button',
+        {
+          key: star,
+          type: 'button',
+          className: `btn btn-sm ${filled ? 'text-warning' : 'text-muted'}`.trim(),
+          disabled: readOnly,
+          'aria-label': `Rate ${star} of ${max}`,
+          'aria-checked': filled,
+          onClick: () => !readOnly && onChange && onChange(star),
+        },
+        filled ? '★' : '☆'
+      );
+    })
+  );
+}

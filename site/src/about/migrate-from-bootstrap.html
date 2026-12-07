@@ -5,15 +5,19 @@ section: about
 order: 10
 -->
 <h1><span>Migrate from Bootstrap to boodoo</span></h1>
-<p class="lead"><span>Upgrading from <strong>Bootstrap</strong> to <strong>boodoo</strong> is fast and painless. Because boodoo preserves standard grid and component semantics while adding modern utility classes and 0-dependency JS, most templates work with minimal adjustments.</span></p>
+<p class="lead"><span>Upgrading from <strong>Bootstrap</strong> to <strong>boodoo</strong> is fast and painless. Because
+    boodoo preserves standard grid and component semantics while adding modern utility classes and 0-dependency JS, most
+    templates work with minimal adjustments.</span></p>
 
 <div class="card p-3 border-0 bg-light shadow-sm rounded-4 mb-4">
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
     <div>
       <h5 class="mb-1"><span>Curious about how they compare first?</span></h5>
-      <p class="text-muted small mb-0"><span>Review our deep dive on architectural differences, runtime sizes, and features.</span></p>
+      <p class="text-muted small mb-0"><span>Review our deep dive on architectural differences, runtime sizes, and
+          features.</span></p>
     </div>
-    <a href="vs-bootstrap.html" class="btn btn-outline-primary btn-sm rounded-pill px-3"><span>View boodoo vs Bootstrap →</span></a>
+    <a href="vs-bootstrap.html" class="btn btn-outline-primary btn-sm rounded-pill px-2"><span>View boodoo vs Bootstrap
+        →</span></a>
   </div>
 </div>
 
@@ -76,7 +80,8 @@ order: 10
 </table>
 
 <h2 id="step-3"><span>Step 3: Data Attribute JS API</span></h2>
-<p><span>If you use declarative toggles, boodoo supports both standard <code>data-boodoo-*</code> and standard <code>data-bs-*</code> attributes:</span></p>
+<p><span>If you use declarative toggles, boodoo supports both standard <code>data-boodoo-*</code> and standard
+    <code>data-bs-*</code> attributes:</span></p>
 
 <div class="highlight">
   <pre><code class="language-html">&lt;!-- Dropdown toggle in boodoo --&gt;
@@ -91,7 +96,8 @@ order: 10
 </div>
 
 <h2 id="step-4"><span>Step 4: Automated CLI Migration Tooling</span></h2>
-<p><span>You can run the Boodoo migration codemod to automatically transform Bootstrap HTML classes and attributes across your templates:</span></p>
+<p><span>You can run the Boodoo migration codemod to automatically transform Bootstrap HTML classes and attributes
+    across your templates:</span></p>
 
 <div class="highlight">
   <pre><code class="language-bash"># Automatically codemod files in ./src or a specific template
@@ -100,7 +106,8 @@ npx boodoo migrate --from=bootstrap index.html</code></pre>
 </div>
 
 <h2 id="limitations"><span>Tested Compatibility &amp; Known Limitations</span></h2>
-<p><span>To ensure predictable adoption, here is what is tested and supported out-of-the-box, along with current boundaries:</span></p>
+<p><span>To ensure predictable adoption, here is what is tested and supported out-of-the-box, along with current
+    boundaries:</span></p>
 
 <table class="table table-bordered table-striped">
   <thead>
@@ -114,32 +121,41 @@ npx boodoo migrate --from=bootstrap index.html</code></pre>
     <tr>
       <td><strong><span>Grid System</span></strong></td>
       <td><span class="badge bg-success"><span>100% Compatible</span></span></td>
-      <td><span><code>.container</code>, <code>.row</code>, <code>.col-*</code>, responsive breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>), and gutter utilities map 1:1.</span></td>
+      <td><span><code>.container</code>, <code>.row</code>, <code>.col-*</code>, responsive breakpoints
+          (<code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>), and gutter utilities
+          map 1:1.</span></td>
     </tr>
     <tr>
       <td><strong><span>Data Attributes</span></strong></td>
       <td><span class="badge bg-success"><span>Supported</span></span></td>
-      <td><span>Both <code>data-boodoo-*</code> and standard Bootstrap <code>data-bs-*</code> attributes are recognized by the JS runtime.</span></td>
+      <td><span>Both <code>data-boodoo-*</code> and standard Bootstrap <code>data-bs-*</code> attributes are recognized
+          by the JS runtime.</span></td>
     </tr>
     <tr>
       <td><strong><span>Core Components</span></strong></td>
       <td><span class="badge bg-success"><span>Supported</span></span></td>
-      <td><span>Buttons, cards, alerts, modals, dropdowns, navbars, offcanvas, toasts, badges, and forms work with matching semantic classes.</span></td>
+      <td><span>Buttons, cards, alerts, modals, dropdowns, navbars, offcanvas, toasts, badges, and forms work with
+          matching semantic classes.</span></td>
     </tr>
     <tr>
       <td><strong><span>Floating Labels</span></strong></td>
       <td><span class="badge bg-success"><span>Supported</span></span></td>
-      <td><span><code>.form-floating</code> styling requires no JavaScript; powered purely by CSS <code>:placeholder-shown</code>.</span></td>
+      <td><span><code>.form-floating</code> styling requires no JavaScript; powered purely by CSS
+          <code>:placeholder-shown</code>.</span></td>
     </tr>
     <tr>
       <td><strong><span>jQuery Plugins</span></strong></td>
       <td><span class="badge bg-warning text-dark"><span>Limitation</span></span></td>
-      <td><span>Boodoo has zero jQuery dependencies. Custom jQuery plugins that monkey-patch Bootstrap internals (e.g. <code>$('#el').modal('toggle')</code>) must use <code>boodoo.Modal.getOrCreateInstance('#el').toggle()</code> or declarative HTML data attributes.</span></td>
+      <td><span>Boodoo has zero jQuery dependencies. Custom jQuery plugins that monkey-patch Bootstrap internals (e.g.
+          <code>$('#el').modal('toggle')</code>) must use <code>boodoo.Modal.getOrCreateInstance('#el').toggle()</code>
+          or declarative HTML data attributes.</span></td>
     </tr>
     <tr>
       <td><strong><span>Custom Bootstrap Sass Functions</span></strong></td>
       <td><span class="badge bg-warning text-dark"><span>Limitation</span></span></td>
-      <td><span>Proprietary Sass mixins like <code>rfs()</code> (Responsive Font Sizes) or internal <code>tint-color()</code> are replaced with Boodoo CSS custom properties (<code>var(--boodoo-*)</code>) and rem-based scales.</span></td>
+      <td><span>Proprietary Sass mixins like <code>rfs()</code> (Responsive Font Sizes) or internal
+          <code>tint-color()</code> are replaced with Boodoo CSS custom properties (<code>var(--boodoo-*)</code>) and
+          rem-based scales.</span></td>
     </tr>
   </tbody>
 </table>
@@ -147,7 +163,10 @@ npx boodoo migrate --from=bootstrap index.html</code></pre>
 <h2 id="step-5"><span>Step 5: Unlock Modern boodoo Superpowers</span></h2>
 <p><span>Once migrated, you can immediately begin utilizing features Bootstrap doesn't provide natively:</span></p>
 <ul>
-  <li><span><strong>150+ Functional Utility Classes:</strong> Precise gap, positioning, sizing, and typography utilities inspired by Tailwind.</span></li>
-  <li><span><strong>Material Elevation &amp; Motion:</strong> Add tactile depth with <code>.elevation-1</code> through <code>.elevation-5</code> and keyframe animations like <code>.anim-pulse</code>.</span></li>
-  <li><span><strong>Next-Gen Native UI:</strong> Draggable desktop titlebars (<code>-webkit-app-region: drag</code>) and Photon layout panes for Electron / Tauri.</span></li>
+  <li><span><strong>150+ Functional Utility Classes:</strong> Precise gap, positioning, sizing, and typography utilities
+      inspired by Tailwind.</span></li>
+  <li><span><strong>Material Elevation &amp; Motion:</strong> Add tactile depth with <code>.elevation-1</code> through
+      <code>.elevation-5</code> and keyframe animations like <code>.anim-pulse</code>.</span></li>
+  <li><span><strong>Next-Gen Native UI:</strong> Draggable desktop titlebars (<code>-webkit-app-region: drag</code>) and
+      Photon layout panes for Electron / Tauri.</span></li>
 </ul>

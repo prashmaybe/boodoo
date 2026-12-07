@@ -275,3 +275,33 @@ export function Icon({ name = '', size = 20, className = '', label = '', ...prop
     React.createElement('i', { className: `hi hi-${name}` })
   );
 }
+
+
+export function KpiCard({ label, value, trend, trendTone = 'success', className = '', ...props }) {
+  return React.createElement(
+    'div',
+    { className: `card p-3 ${className}`.trim(), ...props },
+    React.createElement('span', { className: 'text-muted small' }, label),
+    React.createElement(
+      'div',
+      { className: 'd-flex align-items-baseline justify-content-between mt-1' },
+      React.createElement('strong', { className: 'fs-4' }, value),
+      trend != null &&
+        React.createElement('span', { className: `badge bg-${trendTone}` }, trend)
+    )
+  );
+}
+
+export function Timeline({ children, className = '', ...props }) {
+  return React.createElement('ul', { className: `list-unstyled ${className}`.trim(), ...props }, children);
+}
+
+export function TimelineItem({ title, timestamp, description, className = '', ...props }) {
+  return React.createElement(
+    'li',
+    { className: `mb-3 ps-3 border-start ${className}`.trim(), ...props },
+    React.createElement('strong', { className: 'd-block' }, title),
+    timestamp && React.createElement('small', { className: 'text-muted d-block' }, timestamp),
+    description && React.createElement('p', { className: 'mb-0 mt-1' }, description)
+  );
+}

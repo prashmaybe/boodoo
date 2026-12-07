@@ -31,12 +31,12 @@ export class DataTable extends BaseComponent {
 
   _resolveRowId(tr, fallbackIndex) {
     if (!tr) return fallbackIndex !== undefined ? this._normalizeId(fallbackIndex) : null;
+    if (tr.hasAttribute && tr.hasAttribute('data-row-id')) {
+      return this._normalizeId(tr.getAttribute('data-row-id'));
+    }
     if (typeof this._getRowId === 'function') {
       const customId = this._getRowId(tr, fallbackIndex);
       if (customId !== null && customId !== undefined) return this._normalizeId(customId);
-    }
-    if (tr.hasAttribute && tr.hasAttribute('data-row-id')) {
-      return this._normalizeId(tr.getAttribute('data-row-id'));
     }
     if (tr.id) {
       return this._normalizeId(tr.id);
