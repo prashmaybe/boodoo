@@ -27,6 +27,7 @@
 - [Sass Customization](https://boodooframework.com/docs/getting-started/sass.html): Overriding Sass variables, maps, and compiling.
 - [Less Customization](https://boodooframework.com/docs/getting-started/less.html): Overriding Less variables and compiling.
 - [Starter Template](https://boodooframework.com/docs/getting-started/starter.html): Ready-to-use HTML template structure.
+- [Official Starter Repositories](https://boodooframework.com/docs/getting-started/starters.html): Clone, install, and run official Boodoo Framework starter kits in under 2 minutes.
 - [Browser Support](https://boodooframework.com/docs/getting-started/browser-support.html): Supported browsers and target compatibility.
 - [Accessibility](https://boodooframework.com/docs/getting-started/accessibility.html): ARIA attributes, keyboard focus management, and WCAG compliance.
 - [React Component Kit](https://boodooframework.com/docs/getting-started/react.html): Pure DOM React components, scoped stylesheets, and accessible controls.

@@ -60,7 +60,7 @@ Get Boodoo running in any Vite + React project in under 30 seconds:
 
 ## 🚀 Create Boodoo (`create-boodoo`)
 
-Scaffold a ready-to-run project with `boodoo` pre-configured in seconds using the interactive `create-boodoo` CLI:
+Scaffold a ready-to-run project with `boodoo` pre-configured in seconds using the interactive `create-boodoo` CLI, or browse our [**Official Starter Repositories**](https://boodooframework.com/docs/getting-started/starters.html):
 
 ```bash
 npx create-boodoo my-app
