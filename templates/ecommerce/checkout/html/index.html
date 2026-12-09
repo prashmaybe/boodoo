@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · Cart & Checkout</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Cart & Checkout preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <main class="container py-5">
+    <h1 class="h3 mb-4">Checkout</h1>
+    <div class="row g-4">
+      <div class="col-12 col-lg-7">
+        <div class="card">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Shipping Details</h2>
+            <form id="checkout-form">
+              <div class="mb-3">
+                <label for="checkout-name" class="form-label">Full name</label>
+                <input id="checkout-name" name="fullName" type="text" class="form-control" placeholder="Alex Morgan" required />
+              </div>
+              <div class="mb-3">
+                <label for="checkout-address" class="form-label">Street address</label>
+                <input id="checkout-address" name="address" type="text" class="form-control" placeholder="123 Market St" required />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Place Order ($199)</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="card">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Order Summary</h2>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Studio Headphones</span>
+              <strong>$199</strong>
+            </div>
+            <div class="d-flex justify-content-between text-muted small">
+              <span>Shipping</span>
+              <span>Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

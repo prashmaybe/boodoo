@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · Dashboard</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dashboard preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Overview</h1>
+        <p class="text-muted mb-0">Real-time metrics and recent activity</p>
+      </div>
+      <a href="#new-report" class="btn btn-primary">New Report</a>
+    </header>
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <p class="text-muted small mb-1">Monthly Revenue</p>
+            <h2 class="h4 mb-0">$48,290</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <p class="text-muted small mb-1">Active Users</p>
+            <h2 class="h4 mb-0">12,840</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <p class="text-muted small mb-1">Conversion Rate</p>
+            <h2 class="h4 mb-0">4.6%</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Recent Activity</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>User</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span>Workspace created</span></td>
+                <td><span>alex@company.com</span></td>
+                <td><span class="badge bg-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td><span>Subscription upgraded</span></td>
+                <td><span>sam@studio.io</span></td>
+                <td><span class="badge bg-primary">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

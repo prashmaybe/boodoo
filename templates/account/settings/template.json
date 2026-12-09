@@ -1,0 +1,9 @@
+{
+  "id": "settings",
+  "name": "Settings",
+  "category": "account",
+  "description": "Account settings with tabbed navigation for general, security, and notification preferences.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

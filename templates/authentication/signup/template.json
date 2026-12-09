@@ -1,0 +1,9 @@
+{
+  "id": "signup",
+  "name": "Signup",
+  "category": "authentication",
+  "description": "User registration form with password strength indicator, terms agreement, and social signup.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark", "split"],
+  "boodooVersion": "^1.4.0"
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · 404 Not Found</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.pexels.com/photos/1252890/pexels-photo-1252890.jpeg?auto=compress&cs=tinysrgb&w=900" alt="404 Not Found preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <main class="container py-5 text-center">
+    <span class="badge bg-secondary mb-3">404</span>
+    <h1 class="display-5 mb-2">Page not found</h1>
+    <p class="text-muted mb-4">The page you are looking for does not exist or has been moved.</p>
+    <a href="/" class="btn btn-primary">Go back home</a>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

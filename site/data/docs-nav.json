@@ -35,6 +35,10 @@
         "title": "Starter template"
       },
       {
+        "route": "getting-started/templates",
+        "title": "UI Templates"
+      },
+      {
         "route": "getting-started/starters",
         "title": "Official Starters"
       },

@@ -28,6 +28,7 @@ export function prompt(question, defaultVal = '') {
 export function parseArgs(rawArgs = []) {
   let projectName = '';
   let template = '';
+  let platform = '';
   let lang = ''; // 'js' | 'ts'
   let withAi = false;
 
@@ -43,6 +44,10 @@ export function parseArgs(rawArgs = []) {
       template = arg.split('=')[1];
     } else if (arg === '-t' || arg === '--template') {
       template = rawArgs[++i] || '';
+    } else if (arg.startsWith('--platform=')) {
+      platform = arg.split('=')[1];
+    } else if (arg === '-p' || arg === '--platform') {
+      platform = rawArgs[++i] || '';
     } else if (!arg.startsWith('-') && !projectName) {
       projectName = arg;
     }
@@ -109,10 +114,45 @@ export function parseArgs(rawArgs = []) {
   return {
     projectName,
     template: normalizedTemplate,
+    platform: platform.toLowerCase(),
     lang,
     withAi,
     isTs: lang === 'ts' ? true : lang === 'js' ? false : null,
   };
+}
+
+export function loadTemplateCatalog() {
+  const catalogPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../templates/index.json');
+  if (!fs.existsSync(catalogPath)) return { categories: [], templates: [] };
+  return JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+}
+
+export function scaffoldUiTemplate({ targetDir, templateId, platform = 'html' }) {
+  const catalog = loadTemplateCatalog();
+  const entry = catalog.templates.find((t) => t.id === templateId);
+  if (!entry) {
+    throw new Error(`UI template "${templateId}" not found.`);
+  }
+  const normalizedPlatform = (platform || 'html').toLowerCase();
+  if (!entry.platforms.includes(normalizedPlatform)) {
+    throw new Error(`Platform "${normalizedPlatform}" is not supported for "${templateId}". Available: ${entry.platforms.join(', ')}`);
+  }
+
+  const templatesRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../templates');
+  const srcDir = path.join(templatesRoot, entry.path, normalizedPlatform);
+  if (!fs.existsSync(srcDir)) {
+    throw new Error(`Template source directory not found: ${srcDir}`);
+  }
+
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.cpSync(srcDir, targetDir, { recursive: true });
+
+  const metaSrc = path.join(templatesRoot, entry.path, 'template.json');
+  if (fs.existsSync(metaSrc)) {
+    fs.copyFileSync(metaSrc, path.join(targetDir, 'template.json'));
+  }
+
+  return { template: entry, platform: normalizedPlatform, targetDir };
 }
 
 export function scaffoldProject({

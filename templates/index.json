@@ -1,0 +1,214 @@
+{
+  "name": "boodoo-templates",
+  "version": "1.0.0",
+  "description": "BooDoo Templates — Beautiful interfaces. Ready to build. Production-oriented, responsive UI templates powered by BooDoo Framework.",
+  "categories": [
+    {
+      "id": "authentication",
+      "name": "Authentication",
+      "description": "Login, signup, password recovery, and verification flows."
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "description": "Landing pages, about, contact, and pricing pages."
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "description": "Shop home, product listings, product details, and checkout."
+    },
+    {
+      "id": "account",
+      "name": "Account",
+      "description": "User profile, settings, dashboard, and notifications."
+    },
+    {
+      "id": "content",
+      "name": "Content",
+      "description": "Blog, article, FAQ, and 404 pages."
+    }
+  ],
+  "templates": [
+    {
+      "id": "login",
+      "name": "Login",
+      "category": "authentication",
+      "description": "Responsive login interface with email/password, social sign-in, and remember-me options.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark", "split", "creative"],
+      "path": "authentication/login"
+    },
+    {
+      "id": "signup",
+      "name": "Signup",
+      "category": "authentication",
+      "description": "User registration form with password strength indicator, terms agreement, and social signup.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark", "split"],
+      "path": "authentication/signup"
+    },
+    {
+      "id": "forgot-password",
+      "name": "Forgot Password",
+      "category": "authentication",
+      "description": "Password reset request form with email validation and confirmation state.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "authentication/forgot-password"
+    },
+    {
+      "id": "otp-verification",
+      "name": "OTP Verification",
+      "category": "authentication",
+      "description": "6-digit one-time passcode verification form with resend action.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "authentication/otp-verification"
+    },
+    {
+      "id": "home",
+      "name": "Landing / Home",
+      "category": "marketing",
+      "description": "Modern SaaS/product landing page with hero, feature grid, testimonials, and CTA.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark", "creative"],
+      "path": "marketing/home"
+    },
+    {
+      "id": "about",
+      "name": "About",
+      "category": "marketing",
+      "description": "Company story, mission statement, and team highlights.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "marketing/about"
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "category": "marketing",
+      "description": "Contact page with validated inquiry form, office details, and response-time badge.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "split"],
+      "path": "marketing/contact"
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing",
+      "category": "marketing",
+      "description": "Tiered pricing table with monthly/annual billing toggle and feature comparison.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "marketing/pricing"
+    },
+    {
+      "id": "shop-home",
+      "name": "Shop Home",
+      "category": "ecommerce",
+      "description": "Storefront landing page with featured collection banner and category cards.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "ecommerce/shop-home"
+    },
+    {
+      "id": "product-list",
+      "name": "Product Listing",
+      "category": "ecommerce",
+      "description": "E-commerce catalog grid with category filters, sorting, and quick-add actions.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "ecommerce/product-list"
+    },
+    {
+      "id": "product-detail",
+      "name": "Product Details",
+      "category": "ecommerce",
+      "description": "Product detail view with image gallery, variant/size selector, quantity, and reviews.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "split"],
+      "path": "ecommerce/product-detail"
+    },
+    {
+      "id": "checkout",
+      "name": "Cart & Checkout",
+      "category": "ecommerce",
+      "description": "Checkout flow with shipping address form and order summary.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "ecommerce/checkout"
+    },
+    {
+      "id": "profile",
+      "name": "Profile",
+      "category": "account",
+      "description": "User profile page with avatar header, bio, activity feed, and quick stats.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "account/profile"
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "category": "account",
+      "description": "Account settings with tabbed navigation for general, security, and notification preferences.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "account/settings"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "category": "account",
+      "description": "Analytics and operations dashboard with KPI cards, activity table, and responsive sidebar.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "account/dashboard"
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "category": "account",
+      "description": "Activity and alert feed with unread badges and mark-all-read action.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "account/notifications"
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "category": "content",
+      "description": "Blog post index grid with category badges, excerpts, and publish dates.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "content/blog"
+    },
+    {
+      "id": "article",
+      "name": "Article",
+      "category": "content",
+      "description": "Long-form article reader layout with author metadata and readable typography.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "content/article"
+    },
+    {
+      "id": "faq",
+      "name": "FAQ",
+      "category": "content",
+      "description": "Frequently asked questions with expandable accordion items.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "content/faq"
+    },
+    {
+      "id": "404",
+      "name": "404 Not Found",
+      "category": "content",
+      "description": "Clean 404 error page with back-to-home action.",
+      "platforms": ["html", "react", "vue"],
+      "variations": ["minimal", "dark"],
+      "path": "content/404"
+    }
+  ]
+}

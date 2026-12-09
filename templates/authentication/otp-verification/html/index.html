@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Verification — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · OTP Verification</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=900" alt="OTP Verification preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <header class="text-center mb-4">
+              <h1 class="h3 mb-1">Verify your email</h1>
+              <p class="text-muted mb-0">Enter the 6-digit code sent to your inbox</p>
+            </header>
+            <form id="otp-form">
+              <div class="mb-3">
+                <label for="otp-code" class="form-label">Verification code</label>
+                <input id="otp-code" name="otp" type="text" inputmode="numeric" maxlength="6" class="form-control text-center" placeholder="000000" required />
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mb-3">Verify code</button>
+            </form>
+            <p class="text-center text-muted small mb-0">
+              <span>Didn't receive a code? </span>
+              <a href="#resend">Resend</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

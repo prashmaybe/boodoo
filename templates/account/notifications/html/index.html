@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · Notifications</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Notifications preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <header class="d-flex justify-content-between align-items-center mb-4">
+          <h1 class="h3 mb-0">Notifications</h1>
+          <button type="button" class="btn btn-outline-secondary btn-sm">Mark all as read</button>
+        </header>
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start pb-3 mb-3 border-bottom">
+              <div>
+                <h2 class="h6 mb-1">Deployment succeeded</h2>
+                <p class="text-muted small mb-0">Production build v1.4.0 is now live.</p>
+              </div>
+              <span class="badge bg-primary">New</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h2 class="h6 mb-1">New team member</h2>
+                <p class="text-muted small mb-0">Sam joined your workspace.</p>
+              </div>
+              <small class="text-muted">2h ago</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

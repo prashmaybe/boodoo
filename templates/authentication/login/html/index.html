@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-split-aside {
+      background: linear-gradient(135deg, var(--boodoo-primary, #7c3aed), #4f46e5);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.16), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.14), transparent 50%);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="border-bottom py-1 px-2 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · Login</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="split">Split</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+
+  <main id="login-shell" class="container py-5">
+    <div class="row justify-content-center align-items-center g-4">
+      <div id="split-panel" class="col-12 col-lg-5 d-none">
+        <div class="card boodoo-split-aside border-0 shadow-sm">
+          <div class="card-body p-5">
+            <span class="badge bg-light text-dark mb-3">BooDoo Design System</span>
+            <h2 class="h3 mb-3">Build faster with ready-to-ship interfaces</h2>
+            <p class="mb-4 opacity-75">Zero runtime dependencies, dynamic CSS custom properties, and accessible
+              components out of the box.</p>
+            <p class="small mb-0 opacity-75">Trusted by modern product teams.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4 p-md-5">
+            <header class="text-center mb-4">
+              <span class="badge bg-primary mb-2">Sign In</span>
+              <h1 class="h3 mb-1">Welcome back</h1>
+              <p class="text-muted mb-0">Sign in to your account to continue</p>
+            </header>
+            <form id="login-form">
+              <div class="mb-3">
+                <label for="login-email" class="form-label">Email address</label>
+                <input id="login-email" name="email" type="email" class="form-control" placeholder="you@example.com"
+                  required />
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="login-password" class="form-label mb-0">Password</label>
+                  <a href="#forgot-password" class="small">Forgot password?</a>
+                </div>
+                <input id="login-password" name="password" type="password" class="form-control"
+                  placeholder="Enter your password" required />
+              </div>
+              <div class="form-check mb-3">
+                <input id="login-remember" name="remember" type="checkbox" class="form-check-input" />
+                <label for="login-remember" class="form-check-label">Remember me for 30 days</label>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mb-3">Sign in</button>
+            </form>
+            <div class="d-grid gap-2 mb-3">
+              <button type="button" class="btn btn-outline-secondary">Continue with Google</button>
+              <button type="button" class="btn btn-outline-secondary">Continue with GitHub</button>
+            </div>
+            <p class="text-center text-muted small mb-0">
+              <span>Don't have an account? </span>
+              <a href="#signup">Create one</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-variation]');
+    const html = document.documentElement;
+    const splitPanel = document.getElementById('split-panel');
+    const body = document.body;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-variation');
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+        splitPanel.classList.toggle('d-none', v !== 'split');
+        body.classList.toggle('boodoo-creative-bg', v === 'creative');
+      });
+    });
+  </script>
+</body>
+
+</html>

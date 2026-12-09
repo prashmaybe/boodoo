@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-boodoo-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — BooDoo Template</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <style>
+    .boodoo-creative-bg {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body>
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+    <span class="small fw-semibold">BooDoo Template · Product Listing</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
+    </div>
+  </nav>
+  <div class="container pt-4">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Product Listing preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
+  </div>
+  <main class="container py-5">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Catalog</h1>
+        <p class="text-muted mb-0">Explore our latest collection</p>
+      </div>
+      <div>
+        <label for="product-sort" class="visually-hidden">Sort products</label>
+        <select id="product-sort" name="sort" class="form-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </header>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-secondary align-self-start mb-2">Audio</span>
+            <h2 class="h5 mb-1">Studio Headphones</h2>
+            <p class="text-muted small mb-3">Wireless noise-canceling over-ear headphones.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong class="h5 mb-0">$199</strong>
+              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-secondary align-self-start mb-2">Accessories</span>
+            <h2 class="h5 mb-1">Mechanical Keyboard</h2>
+            <p class="text-muted small mb-3">Compact 75% wireless tactile keyboard.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong class="h5 mb-0">$149</strong>
+              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-secondary align-self-start mb-2">Desk</span>
+            <h2 class="h5 mb-1">Minimalist Desk Lamp</h2>
+            <p class="text-muted small mb-3">Adjustable warm-to-cool LED task light.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong class="h5 mb-0">$79</strong>
+              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const body = document.body;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
