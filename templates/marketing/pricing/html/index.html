@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,43 +8,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
-    .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); color: #fff; }
-    .boodoo-creative-bg .card { color: var(--boodoo-body-color, #1e293b); border-radius: 1.25rem; }
-    .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg .card {
+      color: var(--boodoo-body-color, #1e293b);
+      border-radius: 1.25rem;
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
+
     [data-boodoo-theme="dark"] .table {
       color: var(--boodoo-body-color, #f1f5f9);
     }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Pricing</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
         <option value="/templates/authentication/login/html/index.html">Login</option>
         <option value="/templates/authentication/signup/html/index.html">Signup</option>
         <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
@@ -79,7 +100,8 @@
       <p class="text-muted mb-3">Start free and scale as your team grows.</p>
       <div class="d-inline-flex align-items-center gap-2">
         <input id="billing-toggle" name="billingToggle" type="checkbox" class="form-check-input" />
-        <label for="billing-toggle" class="form-check-label">Annual billing <span class="badge bg-success">Save 20%</span></label>
+        <label for="billing-toggle" class="form-check-label">Annual billing <span class="badge bg-success">Save
+            20%</span></label>
       </div>
     </header>
     <div class="row g-4">
@@ -90,11 +112,14 @@
             <p class="h2 mb-3">$0 <small class="text-muted fs-6">/mo</small></p>
             <p class="text-muted small mb-3">For personal projects and prototypes.</p>
             <ul class="list-unstyled small mb-4">
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Up to 3 projects</span></li>
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Core UI components</span></li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Up to 3 projects</span>
+              </li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Core UI components</span>
+              </li>
               <li><i class="hi-check text-success" aria-hidden="true"></i> <span>Community support</span></li>
             </ul>
-            <a href="/templates/authentication/signup/html/index.html" class="btn btn-outline-primary mt-auto">Get Started</a>
+            <a href="/templates/authentication/signup/html/index.html" class="btn btn-outline-primary mt-auto">Get
+              Started</a>
           </div>
         </div>
       </div>
@@ -106,11 +131,14 @@
             <p class="h2 mb-3"><span id="pro-price">$29</span> <small class="text-muted fs-6">/mo</small></p>
             <p class="text-muted small mb-3">For growing teams shipping production apps.</p>
             <ul class="list-unstyled small mb-4">
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Unlimited projects</span></li>
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>All 20+ UI templates</span></li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Unlimited projects</span>
+              </li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>All 20+ UI
+                  templates</span></li>
               <li><i class="hi-check text-success" aria-hidden="true"></i> <span>Priority email support</span></li>
             </ul>
-            <a href="/templates/authentication/signup/html/index.html" class="btn btn-primary mt-auto">Start Free Trial</a>
+            <a href="/templates/authentication/signup/html/index.html" class="btn btn-primary mt-auto">Start Free
+              Trial</a>
           </div>
         </div>
       </div>
@@ -121,11 +149,14 @@
             <p class="h2 mb-3"><span id="ent-price">$99</span> <small class="text-muted fs-6">/mo</small></p>
             <p class="text-muted small mb-3">Dedicated support, SSO, and custom SLAs.</p>
             <ul class="list-unstyled small mb-4">
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>SAML SSO &amp; audit logs</span></li>
-              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Custom design tokens</span></li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>SAML SSO &amp; audit
+                  logs</span></li>
+              <li class="mb-2"><i class="hi-check text-success" aria-hidden="true"></i> <span>Custom design
+                  tokens</span></li>
               <li><i class="hi-check text-success" aria-hidden="true"></i> <span>Dedicated Slack channel</span></li>
             </ul>
-            <a href="/templates/marketing/contact/html/index.html" class="btn btn-outline-primary mt-auto">Contact Sales</a>
+            <a href="/templates/marketing/contact/html/index.html" class="btn btn-outline-primary mt-auto">Contact
+              Sales</a>
           </div>
         </div>
       </div>
@@ -150,4 +181,5 @@
     })();
   </script>
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,43 +8,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
-    .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); color: #fff; }
-    .boodoo-creative-bg .card { color: var(--boodoo-body-color, #1e293b); border-radius: 1.25rem; }
-    .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg .card {
+      color: var(--boodoo-body-color, #1e293b);
+      border-radius: 1.25rem;
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
+
     [data-boodoo-theme="dark"] .table {
       color: var(--boodoo-body-color, #f1f5f9);
     }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · FAQ</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
         <option value="/templates/authentication/login/html/index.html">Login</option>
         <option value="/templates/authentication/signup/html/index.html">Signup</option>
         <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
@@ -81,30 +102,43 @@
           <p class="text-muted mb-0">Everything you need to know about BooDoo</p>
         </header>
 
-        <div class="card mb-3">
+        <div class="card">
           <div class="card-body">
-            <button type="button" class="btn btn-link w-100 text-start text-decoration-none fw-semibold p-0 faq-toggle" aria-expanded="true">
-              Does BooDoo have runtime dependencies?
+            <button type="button"
+              class="btn btn-link w-100 d-flex justify-content-between align-items-center text-start text-decoration-none fw-semibold p-0 faq-toggle"
+              aria-expanded="true">
+              <span>Does BooDoo have runtime dependencies?</span>
+              <i class="hi-chevron-up faq-icon" aria-hidden="true"></i>
             </button>
-            <p class="text-muted small mt-2 mb-0 faq-answer">No. Core BooDoo ships zero external runtime dependencies — only native browser ES modules and CSS custom properties.</p>
-          </div>
-        </div>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <button type="button" class="btn btn-link w-100 text-start text-decoration-none fw-semibold p-0 faq-toggle" aria-expanded="false">
-              Which frameworks are supported?
-            </button>
-            <p class="text-muted small mt-2 mb-0 faq-answer d-none">HTML, React, Vue, Svelte, SolidJS, and React Native are all supported out of the box.</p>
+            <p class="text-muted small mt-2 mb-0 faq-answer">No. Core BooDoo ships zero external runtime dependencies —
+              only native browser ES modules and CSS custom properties.</p>
           </div>
         </div>
 
         <div class="card">
           <div class="card-body">
-            <button type="button" class="btn btn-link w-100 text-start text-decoration-none fw-semibold p-0 faq-toggle" aria-expanded="false">
-              How does dark mode work?
+            <button type="button"
+              class="btn btn-link w-100 d-flex justify-content-between align-items-center text-start text-decoration-none fw-semibold p-0 faq-toggle"
+              aria-expanded="false">
+              <span>Which frameworks are supported?</span>
+              <i class="hi-chevron-down faq-icon" aria-hidden="true"></i>
             </button>
-            <p class="text-muted small mt-2 mb-0 faq-answer d-none">BooDoo supports both automatic <code>prefers-color-scheme: dark</code> and explicit <code>[data-boodoo-theme="dark"]</code> attributes.</p>
+            <p class="text-muted small mt-2 mb-0 faq-answer d-none">HTML, React, Vue, Svelte, SolidJS, and React Native
+              are all supported out of the box.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <button type="button"
+              class="btn btn-link w-100 d-flex justify-content-between align-items-center text-start text-decoration-none fw-semibold p-0 faq-toggle"
+              aria-expanded="false">
+              <span>How does dark mode work?</span>
+              <i class="hi-chevron-down faq-icon" aria-hidden="true"></i>
+            </button>
+            <p class="text-muted small mt-2 mb-0 faq-answer d-none">BooDoo supports both automatic
+              <code>prefers-color-scheme: dark</code> and explicit <code>[data-boodoo-theme="dark"]</code> attributes.
+            </p>
           </div>
         </div>
       </div>
@@ -124,12 +158,17 @@
       document.querySelectorAll('.faq-toggle').forEach((btn) => {
         btn.addEventListener('click', () => {
           const answer = btn.parentElement.querySelector('.faq-answer');
+          const icon = btn.querySelector('.faq-icon');
           const expanded = btn.getAttribute('aria-expanded') === 'true';
           btn.setAttribute('aria-expanded', String(!expanded));
           answer.classList.toggle('d-none', expanded);
+          if (icon) {
+            icon.className = expanded ? 'hi-chevron-down faq-icon' : 'hi-chevron-up faq-icon';
+          }
         });
       });
     })();
   </script>
 </body>
+
 </html>

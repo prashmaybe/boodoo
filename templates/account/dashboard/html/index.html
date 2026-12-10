@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,43 +8,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
-    .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); color: #fff; }
-    .boodoo-creative-bg .card { color: var(--boodoo-body-color, #1e293b); border-radius: 1.25rem; }
-    .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg .card {
+      color: var(--boodoo-body-color, #1e293b);
+      border-radius: 1.25rem;
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
+
     [data-boodoo-theme="dark"] .table {
       color: var(--boodoo-body-color, #f1f5f9);
     }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Dashboard</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
         <option value="/templates/authentication/login/html/index.html">Login</option>
         <option value="/templates/authentication/signup/html/index.html">Signup</option>
         <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
@@ -81,9 +102,12 @@
             <p class="small text-muted text-uppercase fw-semibold mb-2">Workspace</p>
             <ul class="nav flex-column">
               <li class="nav-item"><a class="nav-link active" href="#overview">Overview</a></li>
-              <li class="nav-item"><a class="nav-link" href="/templates/account/profile/html/index.html">Profile</a></li>
-              <li class="nav-item"><a class="nav-link" href="/templates/account/notifications/html/index.html">Notifications</a></li>
-              <li class="nav-item"><a class="nav-link" href="/templates/account/settings/html/index.html">Settings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/templates/account/profile/html/index.html">Profile</a>
+              </li>
+              <li class="nav-item"><a class="nav-link"
+                  href="/templates/account/notifications/html/index.html">Notifications</a></li>
+              <li class="nav-item"><a class="nav-link" href="/templates/account/settings/html/index.html">Settings</a>
+              </li>
             </ul>
           </div>
         </div>
@@ -97,7 +121,8 @@
           </div>
           <div class="d-flex gap-2">
             <label for="activity-filter" class="visually-hidden">Filter activity</label>
-            <input id="activity-filter" name="activityFilter" type="search" class="form-control form-control-sm" placeholder="Filter events..." />
+            <input id="activity-filter" name="activityFilter" type="search" class="form-control form-control-sm"
+              placeholder="Filter events..." />
           </div>
         </header>
 
@@ -189,4 +214,5 @@
     })();
   </script>
 </body>
+
 </html>

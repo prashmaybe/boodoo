@@ -13,8 +13,8 @@ const posts = [
 
 <template>
   <main class="container py-5" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
-    <header class="mb-5">
-      <h1 class="h2 mb-1">Latest Articles</h1>
+    <header class="mb-2">
+      <h1 class="mb-1">Latest Articles</h1>
       <p class="text-muted mb-0">Engineering notes, design system updates, and tutorials</p>
     </header>
     <div class="row g-4">

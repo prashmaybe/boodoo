@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,43 +8,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
-    .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); }
-    .boodoo-creative-bg .card { border: 1px solid rgba(255,255,255,0.18); border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); }
-    .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+    }
+
+    .boodoo-creative-bg .card {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
+
     [data-boodoo-theme="dark"] .table {
       color: var(--boodoo-body-color, #f1f5f9);
     }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Forgot Password</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
         <option value="/templates/authentication/login/html/index.html">Login</option>
         <option value="/templates/authentication/signup/html/index.html">Signup</option>
         <option value="/templates/authentication/forgot-password/html/index.html" selected>Forgot Password</option>
@@ -77,7 +98,7 @@
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-5">
         <div class="card shadow-sm">
-          <div class="card-body p-4 p-md-5">
+          <div class="card-body p-3">
             <header class="text-center mb-4">
               <span class="badge bg-primary mb-2"><i class="hi-lock" aria-hidden="true"></i> Account Recovery</span>
               <h1 class="h3 mb-1">Reset your password</h1>
@@ -89,7 +110,8 @@
             <form id="forgot-form" novalidate>
               <div class="mb-3">
                 <label for="forgot-email" class="form-label">Work email</label>
-                <input id="forgot-email" name="email" type="email" class="form-control" placeholder="alex@company.com" required />
+                <input id="forgot-email" name="email" type="email" class="form-control" placeholder="alex@company.com"
+                  required />
               </div>
               <button type="submit" class="btn btn-primary w-100 mb-3">Send reset link</button>
             </form>
@@ -121,4 +143,5 @@
     })();
   </script>
 </body>
+
 </html>

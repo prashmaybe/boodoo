@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,43 +8,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
-    .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); color: #fff; }
-    .boodoo-creative-bg .card { color: var(--boodoo-body-color, #1e293b); border-radius: 1.25rem; }
-    .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg .card {
+      color: var(--boodoo-body-color, #1e293b);
+      border-radius: 1.25rem;
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
+
     [data-boodoo-theme="dark"] .table {
       color: var(--boodoo-body-color, #f1f5f9);
     }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Product Details</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
         <option value="/templates/authentication/login/html/index.html">Login</option>
         <option value="/templates/authentication/signup/html/index.html">Signup</option>
         <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
@@ -77,7 +98,8 @@
     <div class="row g-5 align-items-start">
       <div class="col-12 col-md-6">
         <div class="card">
-          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Studio Headphones" class="card-img-top" style="max-height: 360px; object-fit: cover;" />
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+            alt="Studio Headphones" class="card-img-top" style="max-height: 360px; object-fit: cover;" />
           <div class="card-body d-flex justify-content-between align-items-center">
             <span class="small text-muted">Free 2-day shipping</span>
             <span class="badge bg-secondary">2-Year Warranty</span>
@@ -89,10 +111,12 @@
         <h1 class="h2 mb-2">Studio Headphones Pro</h1>
         <p class="h3 text-primary mb-2">$199</p>
         <p class="small text-muted mb-3">4.9 / 5.0 (128 verified reviews)</p>
-        <p class="text-muted mb-4">Active noise cancellation, 40-hour battery life, USB-C fast charging, and ultra-soft memory foam ear cushions.</p>
+        <p class="text-muted mb-4">Active noise cancellation, 40-hour battery life, USB-C fast charging, and ultra-soft
+          memory foam ear cushions.</p>
 
         <div id="cart-alert" class="alert alert-success d-none mb-3" role="status">
-          <p class="small mb-0">Added to cart! <a href="/templates/ecommerce/checkout/html/index.html">Proceed to checkout</a></p>
+          <p class="small mb-0">Added to cart! <a href="/templates/ecommerce/checkout/html/index.html">Proceed to
+              checkout</a></p>
         </div>
 
         <form id="product-detail-form">
@@ -131,4 +155,5 @@
     })();
   </script>
 </body>
+
 </html>

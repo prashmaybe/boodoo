@@ -1,50 +1,86 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Products — BooDoo Template</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
     .boodoo-creative-bg {
-      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
-                  radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      color: #fff;
+    }
+
+    .boodoo-creative-bg .card {
+      color: var(--boodoo-body-color, #1e293b);
+      border-radius: 1.25rem;
+    }
+
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
     }
 
     body {
       background-color: var(--boodoo-body-bg, #ffffff);
       color: var(--boodoo-body-color, #1e293b);
     }
+
     [data-boodoo-theme="dark"] body {
       background-color: var(--boodoo-body-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
     }
+
     [data-boodoo-theme="dark"] .card {
       background-color: var(--boodoo-card-bg, #1e293b);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .form-control,
     [data-boodoo-theme="dark"] .form-select {
       background-color: var(--boodoo-form-control-bg, #0f172a);
       color: var(--boodoo-body-color, #f1f5f9);
       border-color: var(--boodoo-border-color, #334155);
     }
+
     [data-boodoo-theme="dark"] .text-muted {
       color: #94a3b8 !important;
     }
-    [data-boodoo-theme="dark"] .table {
-      color: var(--boodoo-body-color, #f1f5f9);
-    }
   </style>
 </head>
+
 <body>
-  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Product Listing</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
-        <option value="/templates/authentication/login/html/index.html">Login</option><option value="/templates/authentication/signup/html/index.html">Signup</option><option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option><option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option><option value="/templates/marketing/home/html/index.html">Landing / Home</option><option value="/templates/marketing/about/html/index.html">About</option><option value="/templates/marketing/contact/html/index.html">Contact</option><option value="/templates/marketing/pricing/html/index.html">Pricing</option><option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option><option value="/templates/ecommerce/product-list/html/index.html" selected>Product Listing</option><option value="/templates/ecommerce/product-detail/html/index.html">Product Details</option><option value="/templates/ecommerce/checkout/html/index.html">Cart & Checkout</option><option value="/templates/account/profile/html/index.html">Profile</option><option value="/templates/account/settings/html/index.html">Settings</option><option value="/templates/account/dashboard/html/index.html">Dashboard</option><option value="/templates/account/notifications/html/index.html">Notifications</option><option value="/templates/content/blog/html/index.html">Blog</option><option value="/templates/content/article/html/index.html">Article</option><option value="/templates/content/faq/html/index.html">FAQ</option><option value="/templates/content/404/html/index.html">404 Not Found</option>
+      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
+        onchange="if(this.value)window.location.href=this.value">
+        <option value="/templates/authentication/login/html/index.html">Login</option>
+        <option value="/templates/authentication/signup/html/index.html">Signup</option>
+        <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
+        <option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option>
+        <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
+        <option value="/templates/marketing/about/html/index.html">About</option>
+        <option value="/templates/marketing/contact/html/index.html">Contact</option>
+        <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
+        <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
+        <option value="/templates/ecommerce/product-list/html/index.html" selected>Product Listing</option>
+        <option value="/templates/ecommerce/product-detail/html/index.html">Product Details</option>
+        <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
+        <option value="/templates/account/profile/html/index.html">Profile</option>
+        <option value="/templates/account/settings/html/index.html">Settings</option>
+        <option value="/templates/account/dashboard/html/index.html">Dashboard</option>
+        <option value="/templates/account/notifications/html/index.html">Notifications</option>
+        <option value="/templates/content/blog/html/index.html">Blog</option>
+        <option value="/templates/content/article/html/index.html">Article</option>
+        <option value="/templates/content/faq/html/index.html">FAQ</option>
+        <option value="/templates/content/404/html/index.html">404 Not Found</option>
       </select>
     </div>
     <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
@@ -53,106 +89,142 @@
       <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
     </div>
   </nav>
-  <div class="container pt-4">
-    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Product Listing preview" class="img-fluid rounded shadow-sm w-100" style="max-height: 220px; object-fit: cover;" />
-  </div>
+
   <main class="container py-5">
-    <header class="d-flex justify-content-between align-items-center mb-4">
+    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
       <div>
         <h1 class="h3 mb-1">Catalog</h1>
-        <p class="text-muted mb-0">Explore our latest collection</p>
+        <p class="text-muted mb-0">Explore our latest workspace collection</p>
       </div>
-      <div>
-        <label for="product-sort" class="visually-hidden">Sort products</label>
-        <select id="product-sort" name="sort" class="form-select">
-          <option value="featured">Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-        </select>
+      <div class="d-flex align-items-center gap-3">
+        <a href="/templates/ecommerce/checkout/html/index.html" class="btn btn-outline-primary btn-sm">
+          <span>Cart</span>
+          <span id="cart-count" class="badge bg-primary ms-1">0</span>
+        </a>
+        <div>
+          <label for="product-sort" class="visually-hidden">Sort products</label>
+          <select id="product-sort" name="sort" class="form-select form-select-sm">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
       </div>
     </header>
-    <div class="row g-4">
-      <div class="col-12 col-sm-6 col-lg-4">
+
+    <div class="d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Category filters">
+      <button type="button" class="btn btn-sm btn-primary filter-btn" data-category="all">All</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-category="Audio">Audio</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary filter-btn"
+        data-category="Accessories">Accessories</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-category="Desk">Desk</button>
+    </div>
+
+    <div id="product-grid" class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="Audio" data-price="199">
         <div class="card">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+            alt="Studio Headphones" class="card-img-top" style="height: 200px; object-fit: cover;" />
           <div class="card-body d-flex flex-column">
             <span class="badge bg-secondary align-self-start mb-2">Audio</span>
-            <h2 class="h5 mb-1">Studio Headphones</h2>
-            <p class="text-muted small mb-3">Wireless noise-canceling over-ear headphones.</p>
+            <h2 class="h5 mb-1"><a href="/templates/ecommerce/product-detail/html/index.html"
+                class="text-decoration-none">Studio Headphones</a></h2>
+            <p class="text-muted small mb-3">Wireless noise-canceling over-ear headphones with 40h battery.</p>
             <div class="d-flex justify-content-between align-items-center mt-auto">
               <strong class="h5 mb-0">$199</strong>
-              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+              <button type="button" class="btn btn-primary btn-sm add-cart-btn">Add to cart</button>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-lg-4">
+
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="Accessories" data-price="149">
         <div class="card">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80"
+            alt="Mechanical Keyboard" class="card-img-top" style="height: 200px; object-fit: cover;" />
           <div class="card-body d-flex flex-column">
             <span class="badge bg-secondary align-self-start mb-2">Accessories</span>
-            <h2 class="h5 mb-1">Mechanical Keyboard</h2>
-            <p class="text-muted small mb-3">Compact 75% wireless tactile keyboard.</p>
+            <h2 class="h5 mb-1"><a href="/templates/ecommerce/product-detail/html/index.html"
+                class="text-decoration-none">Mechanical Keyboard</a></h2>
+            <p class="text-muted small mb-3">Compact 75% wireless tactile keyboard with hot-swap switches.</p>
             <div class="d-flex justify-content-between align-items-center mt-auto">
               <strong class="h5 mb-0">$149</strong>
-              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+              <button type="button" class="btn btn-primary btn-sm add-cart-btn">Add to cart</button>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-lg-4">
+
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="Desk" data-price="79">
         <div class="card">
+          <img src="https://images.pexels.com/photos/1037992/pexels-photo-1037992.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Minimalist Desk Lamp" class="card-img-top" style="height: 200px; object-fit: cover;" />
           <div class="card-body d-flex flex-column">
             <span class="badge bg-secondary align-self-start mb-2">Desk</span>
-            <h2 class="h5 mb-1">Minimalist Desk Lamp</h2>
-            <p class="text-muted small mb-3">Adjustable warm-to-cool LED task light.</p>
+            <h2 class="h5 mb-1"><a href="/templates/ecommerce/product-detail/html/index.html"
+                class="text-decoration-none">Minimalist Desk Lamp</a></h2>
+            <p class="text-muted small mb-3">Adjustable warm-to-cool LED task light with touch dimmer.</p>
             <div class="d-flex justify-content-between align-items-center mt-auto">
               <strong class="h5 mb-0">$79</strong>
-              <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
+              <button type="button" class="btn btn-primary btn-sm add-cart-btn">Add to cart</button>
             </div>
           </div>
         </div>
       </div>
     </div>
-  
-  <section class="container pb-5">
-    <h2 class="h4 mb-3">Featured Collections</h2>
-    <div class="row g-4">
-      <div class="col-12 col-md-6">
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80" alt="Mechanical keyboards" class="card-img-top" style="max-height: 200px; object-fit: cover;" />
-          <div class="card-body">
-            <h3 class="h5 mb-1">Keyboards &amp; Input</h3>
-            <p class="text-muted small mb-0">Tactile wireless keyboards built for daily focus.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 col-md-6">
-        <div class="card">
-          <img src="https://images.pexels.com/photos/1037992/pexels-photo-1037992.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Desk lighting" class="card-img-top" style="max-height: 200px; object-fit: cover;" />
-          <div class="card-body">
-            <h3 class="h5 mb-1">Studio Lighting</h3>
-            <p class="text-muted small mb-0">Warm-to-cool LED task lamps for any workspace.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+  </main>
 
   <script>
     (function () {
       const buttons = document.querySelectorAll('[data-variation]');
-      const html = document.documentElement;
-      const body = document.body;
-      buttons.forEach((btn) => {
+      buttons.forEach((btn) => btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-variation');
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+        document.body.classList.toggle('boodoo-creative-bg', v === 'creative');
+      }));
+
+      let cart = 0;
+      const cartBadge = document.getElementById('cart-count');
+      document.querySelectorAll('.add-cart-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const v = btn.getAttribute('data-variation');
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
-          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+          cart += 1;
+          cartBadge.textContent = String(cart);
+          btn.textContent = 'Added';
+          setTimeout(() => { btn.textContent = 'Add to cart'; }, 1000);
         });
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const items = Array.from(document.querySelectorAll('.product-item'));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-category');
+          filterBtns.forEach((b) => {
+            b.classList.toggle('btn-primary', b === btn);
+            b.classList.toggle('btn-outline-secondary', b !== btn);
+          });
+          items.forEach((el) => {
+            el.classList.toggle('d-none', cat !== 'all' && el.getAttribute('data-category') !== cat);
+          });
+        });
+      });
+
+      const grid = document.getElementById('product-grid');
+      document.getElementById('product-sort').addEventListener('change', (e) => {
+        const mode = e.target.value;
+        const sorted = [...items].sort((a, b) => {
+          const pa = Number(a.getAttribute('data-price'));
+          const pb = Number(b.getAttribute('data-price'));
+          if (mode === 'price-asc') return pa - pb;
+          if (mode === 'price-desc') return pb - pa;
+          return 0;
+        });
+        sorted.forEach((el) => grid.appendChild(el));
       });
     })();
   </script>
 </body>
+
 </html>
