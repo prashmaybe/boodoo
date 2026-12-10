@@ -1,159 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-boodoo-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — BooDoo Template</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css"
+    />
+    <style>
+      .boodoo-creative-bg {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+        color: #fff;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Details — BooDoo Template</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
-  <style>
-    .boodoo-creative-bg {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
-      color: #fff;
-    }
+      .boodoo-creative-bg .card {
+        color: var(--boodoo-body-color, #1e293b);
+        border-radius: 1.25rem;
+      }
 
-    .boodoo-creative-bg .card {
-      color: var(--boodoo-body-color, #1e293b);
-      border-radius: 1.25rem;
-    }
+      .boodoo-creative-bg nav {
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+      }
 
-    .boodoo-creative-bg nav {
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
-    }
+      body {
+        background-color: var(--boodoo-body-bg, #ffffff);
+        color: var(--boodoo-body-color, #1e293b);
+      }
 
-    body {
-      background-color: var(--boodoo-body-bg, #ffffff);
-      color: var(--boodoo-body-color, #1e293b);
-    }
+      [data-boodoo-theme='dark'] body {
+        background-color: var(--boodoo-body-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
 
-    [data-boodoo-theme="dark"] body {
-      background-color: var(--boodoo-body-bg, #0f172a);
-      color: var(--boodoo-body-color, #f1f5f9);
-    }
+      [data-boodoo-theme='dark'] .card {
+        background-color: var(--boodoo-card-bg, #1e293b);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
 
-    [data-boodoo-theme="dark"] .card {
-      background-color: var(--boodoo-card-bg, #1e293b);
-      color: var(--boodoo-body-color, #f1f5f9);
-      border-color: var(--boodoo-border-color, #334155);
-    }
+      [data-boodoo-theme='dark'] .form-control,
+      [data-boodoo-theme='dark'] .form-select {
+        background-color: var(--boodoo-form-control-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
 
-    [data-boodoo-theme="dark"] .form-control,
-    [data-boodoo-theme="dark"] .form-select {
-      background-color: var(--boodoo-form-control-bg, #0f172a);
-      color: var(--boodoo-body-color, #f1f5f9);
-      border-color: var(--boodoo-border-color, #334155);
-    }
+      [data-boodoo-theme='dark'] .text-muted {
+        color: #94a3b8 !important;
+      }
 
-    [data-boodoo-theme="dark"] .text-muted {
-      color: #94a3b8 !important;
-    }
+      [data-boodoo-theme='dark'] .table {
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
+    </style>
+  </head>
 
-    [data-boodoo-theme="dark"] .table {
-      color: var(--boodoo-body-color, #f1f5f9);
-    }
-  </style>
-</head>
+  <body>
+    <nav
+      class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2"
+    >
+      <span class="small fw-semibold">BooDoo Template · Product Details</span>
+      <div class="d-flex align-items-center gap-2">
+        <label for="template-switcher" class="visually-hidden">Switch template</label>
+        <select
+          id="template-switcher"
+          name="templateSwitcher"
+          class="form-select form-select-sm"
+          onchange="if (this.value) window.location.href = this.value;"
+        >
+          <option value="/templates/authentication/login/html/index.html">Login</option>
+          <option value="/templates/authentication/signup/html/index.html">Signup</option>
+          <option value="/templates/authentication/forgot-password/html/index.html">
+            Forgot Password
+          </option>
+          <option value="/templates/authentication/otp-verification/html/index.html">
+            OTP Verification
+          </option>
+          <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
+          <option value="/templates/marketing/about/html/index.html">About</option>
+          <option value="/templates/marketing/contact/html/index.html">Contact</option>
+          <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
+          <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
+          <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
+          <option value="/templates/ecommerce/product-detail/html/index.html" selected>
+            Product Details
+          </option>
+          <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
+          <option value="/templates/account/profile/html/index.html">Profile</option>
+          <option value="/templates/account/settings/html/index.html">Settings</option>
+          <option value="/templates/account/dashboard/html/index.html">Dashboard</option>
+          <option value="/templates/account/notifications/html/index.html">Notifications</option>
+          <option value="/templates/content/blog/html/index.html">Blog</option>
+          <option value="/templates/content/article/html/index.html">Article</option>
+          <option value="/templates/content/faq/html/index.html">FAQ</option>
+          <option value="/templates/content/404/html/index.html">404 Not Found</option>
+        </select>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+        <button type="button" class="btn btn-outline-primary active" data-variation="minimal">
+          Minimal
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+        <button type="button" class="btn btn-outline-primary" data-variation="creative">
+          Creative
+        </button>
+      </div>
+    </nav>
 
-<body>
-  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <span class="small fw-semibold">BooDoo Template · Product Details</span>
-    <div class="d-flex align-items-center gap-2">
-      <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
-        onchange="if(this.value)window.location.href=this.value">
-        <option value="/templates/authentication/login/html/index.html">Login</option>
-        <option value="/templates/authentication/signup/html/index.html">Signup</option>
-        <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
-        <option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option>
-        <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
-        <option value="/templates/marketing/about/html/index.html">About</option>
-        <option value="/templates/marketing/contact/html/index.html">Contact</option>
-        <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
-        <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
-        <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
-        <option value="/templates/ecommerce/product-detail/html/index.html" selected>Product Details</option>
-        <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
-        <option value="/templates/account/profile/html/index.html">Profile</option>
-        <option value="/templates/account/settings/html/index.html">Settings</option>
-        <option value="/templates/account/dashboard/html/index.html">Dashboard</option>
-        <option value="/templates/account/notifications/html/index.html">Notifications</option>
-        <option value="/templates/content/blog/html/index.html">Blog</option>
-        <option value="/templates/content/article/html/index.html">Article</option>
-        <option value="/templates/content/faq/html/index.html">FAQ</option>
-        <option value="/templates/content/404/html/index.html">404 Not Found</option>
-      </select>
-    </div>
-    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
-      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
-      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
-      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
-    </div>
-  </nav>
-
-  <main class="container py-5">
-    <div class="row g-5 align-items-start">
-      <div class="col-12 col-md-6">
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
-            alt="Studio Headphones" class="card-img-top" style="max-height: 360px; object-fit: cover;" />
-          <div class="card-body d-flex justify-content-between align-items-center">
-            <span class="small text-muted">Free 2-day shipping</span>
-            <span class="badge bg-secondary">2-Year Warranty</span>
+    <main class="container py-5">
+      <div class="row g-5 align-items-start">
+        <div class="col-12 col-md-6">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+              alt="Studio Headphones"
+              class="card-img-top"
+              style="max-height: 360px; object-fit: cover"
+            />
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <span class="small text-muted">Free 2-day shipping</span>
+              <span class="badge bg-secondary">2-Year Warranty</span>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-12 col-md-6">
-        <span class="badge bg-success mb-2">In Stock</span>
-        <h1 class="h2 mb-2">Studio Headphones Pro</h1>
-        <p class="h3 text-primary mb-2">$199</p>
-        <p class="small text-muted mb-3">4.9 / 5.0 (128 verified reviews)</p>
-        <p class="text-muted mb-4">Active noise cancellation, 40-hour battery life, USB-C fast charging, and ultra-soft
-          memory foam ear cushions.</p>
+        <div class="col-12 col-md-6">
+          <span class="badge bg-success mb-2">In Stock</span>
+          <h1 class="h2 mb-2">Studio Headphones Pro</h1>
+          <p class="h3 text-primary mb-2">$199</p>
+          <p class="small text-muted mb-3">4.9 / 5.0 (128 verified reviews)</p>
+          <p class="text-muted mb-4">
+            Active noise cancellation, 40-hour battery life, USB-C fast charging, and ultra-soft
+            memory foam ear cushions.
+          </p>
 
-        <div id="cart-alert" class="alert alert-success d-none mb-3" role="status">
-          <p class="small mb-0">Added to cart! <a href="/templates/ecommerce/checkout/html/index.html">Proceed to
-              checkout</a></p>
+          <div id="cart-alert" class="alert alert-success d-none mb-3" role="status">
+            <p class="small mb-0">
+              Added to cart!
+              <a href="/templates/ecommerce/checkout/html/index.html">Proceed to checkout</a>
+            </p>
+          </div>
+
+          <form id="product-detail-form">
+            <div class="mb-3">
+              <label for="product-color" class="form-label">Color</label>
+              <select id="product-color" name="color" class="form-select">
+                <option value="obsidian">Obsidian Black</option>
+                <option value="silver">Silver Frost</option>
+                <option value="midnight">Midnight Blue</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label for="product-qty" class="form-label">Quantity</label>
+              <input
+                id="product-qty"
+                name="quantity"
+                type="number"
+                class="form-control"
+                value="1"
+                min="1"
+                max="10"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
+          </form>
         </div>
-
-        <form id="product-detail-form">
-          <div class="mb-3">
-            <label for="product-color" class="form-label">Color</label>
-            <select id="product-color" name="color" class="form-select">
-              <option value="obsidian">Obsidian Black</option>
-              <option value="silver">Silver Frost</option>
-              <option value="midnight">Midnight Blue</option>
-            </select>
-          </div>
-          <div class="mb-4">
-            <label for="product-qty" class="form-label">Quantity</label>
-            <input id="product-qty" name="quantity" type="number" class="form-control" value="1" min="1" max="10" />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
-        </form>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <script>
-    (function () {
-      const buttons = document.querySelectorAll('[data-variation]');
-      buttons.forEach((btn) => btn.addEventListener('click', () => {
-        const v = btn.getAttribute('data-variation');
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.documentElement.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
-        document.body.classList.toggle('boodoo-creative-bg', v === 'creative');
-      }));
-      document.getElementById('product-detail-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        document.getElementById('cart-alert').classList.remove('d-none');
-      });
-    })();
-  </script>
-</body>
-
+    <script>
+      (function () {
+        const buttons = document.querySelectorAll('[data-variation]');
+        buttons.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-variation');
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.documentElement.setAttribute(
+              'data-boodoo-theme',
+              v === 'dark' ? 'dark' : 'light'
+            );
+            document.body.classList.toggle('boodoo-creative-bg', v === 'creative');
+          })
+        );
+        document.getElementById('product-detail-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('cart-alert').classList.remove('d-none');
+        });
+      })();
+    </script>
+  </body>
 </html>

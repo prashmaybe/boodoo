@@ -20,10 +20,25 @@ export default function OtpVerificationTemplate({ variation = 'minimal' }) {
               </header>
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                  <label htmlFor="otp-code" className="form-label">Verification code</label>
-                  <input id="otp-code" name="otp" type="text" inputMode="numeric" maxLength={6} className="form-control text-center" value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="000000" required />
+                  <label htmlFor="otp-code" className="form-label">
+                    Verification code
+                  </label>
+                  <input
+                    id="otp-code"
+                    name="otp"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    className="form-control text-center"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    placeholder="000000"
+                    required
+                  />
                 </div>
-                <button type="submit" className="btn btn-primary w-100 mb-3">Verify code</button>
+                <button type="submit" className="btn btn-primary w-100 mb-3">
+                  Verify code
+                </button>
               </form>
               <p className="text-center text-muted small mb-0">
                 <span>Didn't receive a code? </span>

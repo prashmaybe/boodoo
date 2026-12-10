@@ -1,8 +1,14 @@
 import 'boodoo/css';
 
 const FAQS = [
-  { q: 'Does BooDoo have runtime dependencies?', a: 'No. Core BooDoo ships zero external runtime dependencies.' },
-  { q: 'Which frameworks are supported?', a: 'HTML, React, Vue, Svelte, SolidJS, and React Native.' },
+  {
+    q: 'Does BooDoo have runtime dependencies?',
+    a: 'No. Core BooDoo ships zero external runtime dependencies.',
+  },
+  {
+    q: 'Which frameworks are supported?',
+    a: 'HTML, React, Vue, Svelte, SolidJS, and React Native.',
+  },
 ];
 
 export default function FaqTemplate({ variation = 'minimal' }) {

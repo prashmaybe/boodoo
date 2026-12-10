@@ -8,9 +8,27 @@ const props = defineProps({
 
 const sort = ref('featured');
 const products = [
-  { id: 1, category: 'Audio', name: 'Studio Headphones', desc: 'Wireless noise-canceling over-ear headphones.', price: 199 },
-  { id: 2, category: 'Accessories', name: 'Mechanical Keyboard', desc: 'Compact 75% wireless tactile keyboard.', price: 149 },
-  { id: 3, category: 'Desk', name: 'Minimalist Desk Lamp', desc: 'Adjustable warm-to-cool LED task light.', price: 79 },
+  {
+    id: 1,
+    category: 'Audio',
+    name: 'Studio Headphones',
+    desc: 'Wireless noise-canceling over-ear headphones.',
+    price: 199,
+  },
+  {
+    id: 2,
+    category: 'Accessories',
+    name: 'Mechanical Keyboard',
+    desc: 'Compact 75% wireless tactile keyboard.',
+    price: 149,
+  },
+  {
+    id: 3,
+    category: 'Desk',
+    name: 'Minimalist Desk Lamp',
+    desc: 'Adjustable warm-to-cool LED task light.',
+    price: 79,
+  },
 ];
 
 const sorted = computed(() => {

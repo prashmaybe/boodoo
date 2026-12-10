@@ -6,8 +6,20 @@ const props = defineProps({
 });
 
 const items = [
-  { id: 1, title: 'Deployment succeeded', desc: 'Production build v1.4.0 is now live.', unread: true, time: 'Just now' },
-  { id: 2, title: 'New team member', desc: 'Sam joined your workspace.', unread: false, time: '2h ago' },
+  {
+    id: 1,
+    title: 'Deployment succeeded',
+    desc: 'Production build v1.4.0 is now live.',
+    unread: true,
+    time: 'Just now',
+  },
+  {
+    id: 2,
+    title: 'New team member',
+    desc: 'Sam joined your workspace.',
+    unread: false,
+    time: '2h ago',
+  },
 ];
 </script>
 
@@ -21,7 +33,16 @@ const items = [
         </header>
         <div class="card">
           <div class="card-body">
-            <div v-for="(item, idx) in items" :key="item.id" :class="['d-flex', 'justify-content-between', 'align-items-start', idx < items.length - 1 ? 'pb-3 mb-3 border-bottom' : '']">
+            <div
+              v-for="(item, idx) in items"
+              :key="item.id"
+              :class="[
+                'd-flex',
+                'justify-content-between',
+                'align-items-start',
+                idx < items.length - 1 ? 'pb-3 mb-3 border-bottom' : '',
+              ]"
+            >
               <div>
                 <h2 class="h6 mb-1">{{ item.title }}</h2>
                 <p class="text-muted small mb-0">{{ item.desc }}</p>

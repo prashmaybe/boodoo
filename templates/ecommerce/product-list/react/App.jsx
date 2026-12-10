@@ -2,9 +2,27 @@ import { useState } from 'react';
 import 'boodoo/css';
 
 const PRODUCTS = [
-  { id: 1, category: 'Audio', name: 'Studio Headphones', desc: 'Wireless noise-canceling over-ear headphones.', price: 199 },
-  { id: 2, category: 'Accessories', name: 'Mechanical Keyboard', desc: 'Compact 75% wireless tactile keyboard.', price: 149 },
-  { id: 3, category: 'Desk', name: 'Minimalist Desk Lamp', desc: 'Adjustable warm-to-cool LED task light.', price: 79 },
+  {
+    id: 1,
+    category: 'Audio',
+    name: 'Studio Headphones',
+    desc: 'Wireless noise-canceling over-ear headphones.',
+    price: 199,
+  },
+  {
+    id: 2,
+    category: 'Accessories',
+    name: 'Mechanical Keyboard',
+    desc: 'Compact 75% wireless tactile keyboard.',
+    price: 149,
+  },
+  {
+    id: 3,
+    category: 'Desk',
+    name: 'Minimalist Desk Lamp',
+    desc: 'Adjustable warm-to-cool LED task light.',
+    price: 79,
+  },
 ];
 
 export default function ProductListTemplate({ variation = 'minimal' }) {
@@ -24,8 +42,16 @@ export default function ProductListTemplate({ variation = 'minimal' }) {
           <p className="text-muted mb-0">Explore our latest collection</p>
         </div>
         <div>
-          <label htmlFor="product-sort" className="visually-hidden">Sort products</label>
-          <select id="product-sort" name="sort" className="form-select" value={sort} onChange={(e) => setSort(e.target.value)}>
+          <label htmlFor="product-sort" className="visually-hidden">
+            Sort products
+          </label>
+          <select
+            id="product-sort"
+            name="sort"
+            className="form-select"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
             <option value="featured">Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
@@ -42,7 +68,9 @@ export default function ProductListTemplate({ variation = 'minimal' }) {
                 <p className="text-muted small mb-3">{p.desc}</p>
                 <div className="d-flex justify-content-between align-items-center mt-auto">
                   <strong className="h5 mb-0">${p.price}</strong>
-                  <button type="button" className="btn btn-primary btn-sm">Add to cart</button>
+                  <button type="button" className="btn btn-primary btn-sm">
+                    Add to cart
+                  </button>
                 </div>
               </div>
             </div>

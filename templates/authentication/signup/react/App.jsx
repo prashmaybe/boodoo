@@ -23,22 +23,68 @@ export default function SignupTemplate({ variation = 'minimal' }) {
               </header>
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                  <label htmlFor="signup-name" className="form-label">Full name</label>
-                  <input id="signup-name" name="name" type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Morgan" required />
+                  <label htmlFor="signup-name" className="form-label">
+                    Full name
+                  </label>
+                  <input
+                    id="signup-name"
+                    name="name"
+                    type="text"
+                    className="form-control"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Alex Morgan"
+                    required
+                  />
                 </div>
                 <div className="mb-3">
-                  <label htmlFor="signup-email" className="form-label">Work email</label>
-                  <input id="signup-email" name="email" type="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="alex@company.com" required />
+                  <label htmlFor="signup-email" className="form-label">
+                    Work email
+                  </label>
+                  <input
+                    id="signup-email"
+                    name="email"
+                    type="email"
+                    className="form-control"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="alex@company.com"
+                    required
+                  />
                 </div>
                 <div className="mb-3">
-                  <label htmlFor="signup-password" className="form-label">Password</label>
-                  <input id="signup-password" name="password" type="password" className="form-control" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" minLength={8} required />
+                  <label htmlFor="signup-password" className="form-label">
+                    Password
+                  </label>
+                  <input
+                    id="signup-password"
+                    name="password"
+                    type="password"
+                    className="form-control"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="At least 8 characters"
+                    minLength={8}
+                    required
+                  />
                 </div>
                 <div className="form-check mb-3">
-                  <input id="signup-terms" name="terms" type="checkbox" className="form-check-input" checked={terms} onChange={(e) => setTerms(e.target.checked)} required />
-                  <label htmlFor="signup-terms" className="form-check-label">I agree to the Terms of Service and Privacy Policy</label>
+                  <input
+                    id="signup-terms"
+                    name="terms"
+                    type="checkbox"
+                    className="form-check-input"
+                    checked={terms}
+                    onChange={(e) => setTerms(e.target.checked)}
+                    required
+                  />
+                  <label htmlFor="signup-terms" className="form-check-label">
+                    I agree to the Terms of Service and Privacy Policy
+                  </label>
                 </div>
-                <button type="submit" className="btn btn-primary w-100 mb-3">Create account</button>
+                <button type="submit" className="btn btn-primary w-100 mb-3">
+                  Create account
+                </button>
               </form>
               <p className="text-center text-muted small mb-0">
                 <span>Already have an account? </span>

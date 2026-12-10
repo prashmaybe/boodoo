@@ -22,7 +22,9 @@ export default function LoginTemplate({ variation = 'minimal' }) {
               </header>
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                  <label htmlFor="login-email" className="form-label">Email address</label>
+                  <label htmlFor="login-email" className="form-label">
+                    Email address
+                  </label>
                   <input
                     id="login-email"
                     name="email"
@@ -36,8 +38,12 @@ export default function LoginTemplate({ variation = 'minimal' }) {
                 </div>
                 <div className="mb-3">
                   <div className="d-flex justify-content-between align-items-center mb-1">
-                    <label htmlFor="login-password" className="form-label mb-0">Password</label>
-                    <a href="#forgot-password" className="small">Forgot password?</a>
+                    <label htmlFor="login-password" className="form-label mb-0">
+                      Password
+                    </label>
+                    <a href="#forgot-password" className="small">
+                      Forgot password?
+                    </a>
                   </div>
                   <input
                     id="login-password"
@@ -59,9 +65,13 @@ export default function LoginTemplate({ variation = 'minimal' }) {
                     checked={remember}
                     onChange={(e) => setRemember(e.target.checked)}
                   />
-                  <label htmlFor="login-remember" className="form-check-label">Remember me for 30 days</label>
+                  <label htmlFor="login-remember" className="form-check-label">
+                    Remember me for 30 days
+                  </label>
                 </div>
-                <button type="submit" className="btn btn-primary w-100 mb-3">Sign in</button>
+                <button type="submit" className="btn btn-primary w-100 mb-3">
+                  Sign in
+                </button>
               </form>
               <p className="text-center text-muted small mb-0">
                 <span>Don't have an account? </span>

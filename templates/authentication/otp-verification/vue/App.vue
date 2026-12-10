@@ -26,7 +26,17 @@ function handleSubmit() {
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="otp-code" class="form-label">Verification code</label>
-                <input id="otp-code" v-model="otp" name="otp" type="text" inputmode="numeric" maxlength="6" class="form-control text-center" placeholder="000000" required />
+                <input
+                  id="otp-code"
+                  v-model="otp"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  class="form-control text-center"
+                  placeholder="000000"
+                  required
+                />
               </div>
               <button type="submit" class="btn btn-primary w-100 mb-3">Verify code</button>
             </form>

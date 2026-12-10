@@ -28,17 +28,39 @@ function handleSubmit() {
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="login-email" class="form-label">Email address</label>
-                <input id="login-email" v-model="email" name="email" type="email" class="form-control" placeholder="you@example.com" required />
+                <input
+                  id="login-email"
+                  v-model="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                />
               </div>
               <div class="mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label for="login-password" class="form-label mb-0">Password</label>
                   <a href="#forgot-password" class="small">Forgot password?</a>
                 </div>
-                <input id="login-password" v-model="password" name="password" type="password" class="form-control" placeholder="Enter your password" required />
+                <input
+                  id="login-password"
+                  v-model="password"
+                  name="password"
+                  type="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                />
               </div>
               <div class="form-check mb-3">
-                <input id="login-remember" v-model="remember" name="remember" type="checkbox" class="form-check-input" />
+                <input
+                  id="login-remember"
+                  v-model="remember"
+                  name="remember"
+                  type="checkbox"
+                  class="form-check-input"
+                />
                 <label for="login-remember" class="form-check-label">Remember me for 30 days</label>
               </div>
               <button type="submit" class="btn btn-primary w-100 mb-3">Sign in</button>

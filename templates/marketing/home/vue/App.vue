@@ -6,9 +6,18 @@ const props = defineProps({
 });
 
 const features = [
-  { title: 'Zero Dependencies', desc: 'Pure native ES modules and CSS custom properties with no third-party bloat.' },
-  { title: 'Dynamic Theming', desc: 'Customize tokens at runtime with automatic dark mode support.' },
-  { title: 'Accessible by Default', desc: 'Built to WCAG 2.2 AA standards with keyboard navigation and ARIA support.' },
+  {
+    title: 'Zero Dependencies',
+    desc: 'Pure native ES modules and CSS custom properties with no third-party bloat.',
+  },
+  {
+    title: 'Dynamic Theming',
+    desc: 'Customize tokens at runtime with automatic dark mode support.',
+  },
+  {
+    title: 'Accessible by Default',
+    desc: 'Built to WCAG 2.2 AA standards with keyboard navigation and ARIA support.',
+  },
 ];
 </script>
 
@@ -17,7 +26,9 @@ const features = [
     <header class="container py-5 text-center">
       <span class="badge bg-primary mb-3">New Release</span>
       <h1 class="display-5 mb-3">Ship faster with BooDoo</h1>
-      <p class="lead text-muted mb-4">One design system across HTML, React, Vue, and React Native with zero runtime dependencies.</p>
+      <p class="lead text-muted mb-4">
+        One design system across HTML, React, Vue, and React Native with zero runtime dependencies.
+      </p>
       <div class="d-flex justify-content-center gap-2">
         <a href="#get-started" class="btn btn-primary">Get Started</a>
         <a href="#docs" class="btn btn-outline-secondary">Read Docs</a>

@@ -122,7 +122,10 @@ export function parseArgs(rawArgs = []) {
 }
 
 export function loadTemplateCatalog() {
-  const catalogPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../templates/index.json');
+  const catalogPath = path.resolve(
+    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+    '../templates/index.json'
+  );
   if (!fs.existsSync(catalogPath)) return { categories: [], templates: [] };
   return JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 }
@@ -135,10 +138,15 @@ export function scaffoldUiTemplate({ targetDir, templateId, platform = 'html' })
   }
   const normalizedPlatform = (platform || 'html').toLowerCase();
   if (!entry.platforms.includes(normalizedPlatform)) {
-    throw new Error(`Platform "${normalizedPlatform}" is not supported for "${templateId}". Available: ${entry.platforms.join(', ')}`);
+    throw new Error(
+      `Platform "${normalizedPlatform}" is not supported for "${templateId}". Available: ${entry.platforms.join(', ')}`
+    );
   }
 
-  const templatesRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../templates');
+  const templatesRoot = path.resolve(
+    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+    '../templates'
+  );
   const srcDir = path.join(templatesRoot, entry.path, normalizedPlatform);
   if (!fs.existsSync(srcDir)) {
     throw new Error(`Template source directory not found: ${srcDir}`);
@@ -3255,7 +3263,9 @@ export async function main() {
       templateId: uiMatch.id,
       platform: parsed.platform || 'html',
     });
-    console.log(`\x1b[32m✔ Scaffolded UI template '${res.template.name}' (${res.platform}) into ${projectName}/\x1b[0m`);
+    console.log(
+      `\x1b[32m✔ Scaffolded UI template '${res.template.name}' (${res.platform}) into ${projectName}/\x1b[0m`
+    );
     return;
   }
 

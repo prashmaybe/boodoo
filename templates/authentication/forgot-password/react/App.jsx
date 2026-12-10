@@ -18,7 +18,9 @@ export default function ForgotPasswordTemplate({ variation = 'minimal' }) {
             <div className="card-body p-4">
               <header className="text-center mb-4">
                 <h1 className="h3 mb-1">Reset your password</h1>
-                <p className="text-muted mb-0">Enter your email and we will send you a reset link</p>
+                <p className="text-muted mb-0">
+                  Enter your email and we will send you a reset link
+                </p>
               </header>
               {sent ? (
                 <div className="alert alert-success mb-3" role="status">
@@ -27,10 +29,23 @@ export default function ForgotPasswordTemplate({ variation = 'minimal' }) {
               ) : (
                 <form onSubmit={handleSubmit}>
                   <div className="mb-3">
-                    <label htmlFor="forgot-email" className="form-label">Email address</label>
-                    <input id="forgot-email" name="email" type="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+                    <label htmlFor="forgot-email" className="form-label">
+                      Email address
+                    </label>
+                    <input
+                      id="forgot-email"
+                      name="email"
+                      type="email"
+                      className="form-control"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      required
+                    />
                   </div>
-                  <button type="submit" className="btn btn-primary w-100 mb-3">Send reset link</button>
+                  <button type="submit" className="btn btn-primary w-100 mb-3">
+                    Send reset link
+                  </button>
                 </form>
               )}
               <p className="text-center text-muted small mb-0">

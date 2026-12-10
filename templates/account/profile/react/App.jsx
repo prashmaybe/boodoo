@@ -14,13 +14,17 @@ export default function ProfileTemplate({ variation = 'minimal' }) {
                   <p className="text-muted mb-0">Product Designer · San Francisco, CA</p>
                 </div>
               </div>
-              <button type="button" className="btn btn-outline-primary">Edit Profile</button>
+              <button type="button" className="btn btn-outline-primary">
+                Edit Profile
+              </button>
             </div>
           </div>
           <div className="card">
             <div className="card-body">
               <h2 className="h5 mb-2">About</h2>
-              <p className="text-muted mb-0">Designing accessible, fast, and token-driven interfaces with BooDoo Framework.</p>
+              <p className="text-muted mb-0">
+                Designing accessible, fast, and token-driven interfaces with BooDoo Framework.
+              </p>
             </div>
           </div>
         </div>

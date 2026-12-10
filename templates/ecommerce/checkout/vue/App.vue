@@ -25,11 +25,27 @@ function handleSubmit() {
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="checkout-name" class="form-label">Full name</label>
-                <input id="checkout-name" v-model="fullName" name="fullName" type="text" class="form-control" placeholder="Alex Morgan" required />
+                <input
+                  id="checkout-name"
+                  v-model="fullName"
+                  name="fullName"
+                  type="text"
+                  class="form-control"
+                  placeholder="Alex Morgan"
+                  required
+                />
               </div>
               <div class="mb-3">
                 <label for="checkout-address" class="form-label">Street address</label>
-                <input id="checkout-address" v-model="address" name="address" type="text" class="form-control" placeholder="123 Market St" required />
+                <input
+                  id="checkout-address"
+                  v-model="address"
+                  name="address"
+                  type="text"
+                  class="form-control"
+                  placeholder="123 Market St"
+                  required
+                />
               </div>
               <button type="submit" class="btn btn-primary w-100">Place Order ($199)</button>
             </form>

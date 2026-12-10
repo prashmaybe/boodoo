@@ -1,8 +1,18 @@
 import 'boodoo/css';
 
 const POSTS = [
-  { id: 1, tag: 'Design Systems', title: 'Dynamic Theming with CSS Custom Properties', excerpt: 'How BooDoo enables runtime re-theming without stylesheet recompilation.' },
-  { id: 2, tag: 'Performance', title: 'Shipping Zero-Dependency UI Components', excerpt: 'Why native ES modules keep bundle sizes small and predictable.' },
+  {
+    id: 1,
+    tag: 'Design Systems',
+    title: 'Dynamic Theming with CSS Custom Properties',
+    excerpt: 'How BooDoo enables runtime re-theming without stylesheet recompilation.',
+  },
+  {
+    id: 2,
+    tag: 'Performance',
+    title: 'Shipping Zero-Dependency UI Components',
+    excerpt: 'Why native ES modules keep bundle sizes small and predictable.',
+  },
 ];
 
 export default function BlogTemplate({ variation = 'minimal' }) {
@@ -20,7 +30,9 @@ export default function BlogTemplate({ variation = 'minimal' }) {
                 <span className="badge bg-primary mb-2">{post.tag}</span>
                 <h2 className="h5 mb-2">{post.title}</h2>
                 <p className="text-muted small mb-3">{post.excerpt}</p>
-                <a href="#article" className="btn btn-outline-primary btn-sm">Read more</a>
+                <a href="#article" className="btn btn-outline-primary btn-sm">
+                  Read more
+                </a>
               </div>
             </article>
           </div>

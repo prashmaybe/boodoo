@@ -14,7 +14,9 @@ export default function DashboardTemplate({ variation = 'minimal' }) {
           <h1 className="h3 mb-1">Overview</h1>
           <p className="text-muted mb-0">Real-time metrics and recent activity</p>
         </div>
-        <button type="button" className="btn btn-primary">New Report</button>
+        <button type="button" className="btn btn-primary">
+          New Report
+        </button>
       </header>
       <div className="row g-3 mb-4">
         {METRICS.map((m) => (
@@ -42,14 +44,26 @@ export default function DashboardTemplate({ variation = 'minimal' }) {
               </thead>
               <tbody>
                 <tr>
-                  <td><span>Workspace created</span></td>
-                  <td><span>alex@company.com</span></td>
-                  <td><span className="badge bg-success">Completed</span></td>
+                  <td>
+                    <span>Workspace created</span>
+                  </td>
+                  <td>
+                    <span>alex@company.com</span>
+                  </td>
+                  <td>
+                    <span className="badge bg-success">Completed</span>
+                  </td>
                 </tr>
                 <tr>
-                  <td><span>Subscription upgraded</span></td>
-                  <td><span>sam@studio.io</span></td>
-                  <td><span className="badge bg-primary">Active</span></td>
+                  <td>
+                    <span>Subscription upgraded</span>
+                  </td>
+                  <td>
+                    <span>sam@studio.io</span>
+                  </td>
+                  <td>
+                    <span className="badge bg-primary">Active</span>
+                  </td>
                 </tr>
               </tbody>
             </table>

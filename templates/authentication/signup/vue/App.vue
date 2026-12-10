@@ -29,19 +29,53 @@ function handleSubmit() {
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="signup-name" class="form-label">Full name</label>
-                <input id="signup-name" v-model="name" name="name" type="text" class="form-control" placeholder="Alex Morgan" required />
+                <input
+                  id="signup-name"
+                  v-model="name"
+                  name="name"
+                  type="text"
+                  class="form-control"
+                  placeholder="Alex Morgan"
+                  required
+                />
               </div>
               <div class="mb-3">
                 <label for="signup-email" class="form-label">Work email</label>
-                <input id="signup-email" v-model="email" name="email" type="email" class="form-control" placeholder="alex@company.com" required />
+                <input
+                  id="signup-email"
+                  v-model="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="alex@company.com"
+                  required
+                />
               </div>
               <div class="mb-3">
                 <label for="signup-password" class="form-label">Password</label>
-                <input id="signup-password" v-model="password" name="password" type="password" class="form-control" placeholder="At least 8 characters" minlength="8" required />
+                <input
+                  id="signup-password"
+                  v-model="password"
+                  name="password"
+                  type="password"
+                  class="form-control"
+                  placeholder="At least 8 characters"
+                  minlength="8"
+                  required
+                />
               </div>
               <div class="form-check mb-3">
-                <input id="signup-terms" v-model="terms" name="terms" type="checkbox" class="form-check-input" required />
-                <label for="signup-terms" class="form-check-label">I agree to the Terms of Service and Privacy Policy</label>
+                <input
+                  id="signup-terms"
+                  v-model="terms"
+                  name="terms"
+                  type="checkbox"
+                  class="form-check-input"
+                  required
+                />
+                <label for="signup-terms" class="form-check-label"
+                  >I agree to the Terms of Service and Privacy Policy</label
+                >
               </div>
               <button type="submit" class="btn btn-primary w-100 mb-3">Create account</button>
             </form>

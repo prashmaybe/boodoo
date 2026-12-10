@@ -28,7 +28,9 @@ function handleAdd() {
         <span class="badge bg-success mb-2">In Stock</span>
         <h1 class="h2 mb-2">Studio Headphones</h1>
         <p class="h3 text-primary mb-3">$199</p>
-        <p class="text-muted mb-4">Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear cushions.</p>
+        <p class="text-muted mb-4">
+          Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear cushions.
+        </p>
         <form @submit.prevent="handleAdd">
           <div class="mb-3">
             <label for="product-color" class="form-label">Color</label>
@@ -39,7 +41,15 @@ function handleAdd() {
           </div>
           <div class="mb-4">
             <label for="product-qty" class="form-label">Quantity</label>
-            <input id="product-qty" v-model.number="quantity" name="quantity" type="number" class="form-control" min="1" max="10" />
+            <input
+              id="product-qty"
+              v-model.number="quantity"
+              name="quantity"
+              type="number"
+              class="form-control"
+              min="1"
+              max="10"
+            />
           </div>
           <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
         </form>

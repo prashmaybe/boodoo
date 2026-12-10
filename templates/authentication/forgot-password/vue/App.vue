@@ -30,7 +30,15 @@ function handleSubmit() {
             <form v-else @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="forgot-email" class="form-label">Email address</label>
-                <input id="forgot-email" v-model="email" name="email" type="email" class="form-control" placeholder="you@example.com" required />
+                <input
+                  id="forgot-email"
+                  v-model="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                />
               </div>
               <button type="submit" class="btn btn-primary w-100 mb-3">Send reset link</button>
             </form>

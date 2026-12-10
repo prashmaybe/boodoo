@@ -14,7 +14,9 @@ export default function ShopHomeTemplate({ variation = 'minimal' }) {
           <span className="badge bg-primary mb-2">Season Drop</span>
           <h1 className="display-6 mb-2">Everyday Workspace Essentials</h1>
           <p className="text-muted mb-4">Thoughtfully designed hardware and desk accessories.</p>
-          <a href="#catalog" className="btn btn-primary">Shop Collection</a>
+          <a href="#catalog" className="btn btn-primary">
+            Shop Collection
+          </a>
         </div>
       </header>
       <div className="row g-4">

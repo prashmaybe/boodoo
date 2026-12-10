@@ -23,20 +23,44 @@ export default function ProductDetailTemplate({ variation = 'minimal' }) {
           <span className="badge bg-success mb-2">In Stock</span>
           <h1 className="h2 mb-2">Studio Headphones</h1>
           <p className="h3 text-primary mb-3">$199</p>
-          <p className="text-muted mb-4">Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear cushions.</p>
+          <p className="text-muted mb-4">
+            Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear
+            cushions.
+          </p>
           <form onSubmit={handleAdd}>
             <div className="mb-3">
-              <label htmlFor="product-color" className="form-label">Color</label>
-              <select id="product-color" name="color" className="form-select" value={color} onChange={(e) => setColor(e.target.value)}>
+              <label htmlFor="product-color" className="form-label">
+                Color
+              </label>
+              <select
+                id="product-color"
+                name="color"
+                className="form-select"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+              >
                 <option value="obsidian">Obsidian Black</option>
                 <option value="silver">Silver Frost</option>
               </select>
             </div>
             <div className="mb-4">
-              <label htmlFor="product-qty" className="form-label">Quantity</label>
-              <input id="product-qty" name="quantity" type="number" className="form-control" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} min={1} max={10} />
+              <label htmlFor="product-qty" className="form-label">
+                Quantity
+              </label>
+              <input
+                id="product-qty"
+                name="quantity"
+                type="number"
+                className="form-control"
+                value={quantity}
+                onChange={(e) => setQuantity(Number(e.target.value))}
+                min={1}
+                max={10}
+              />
             </div>
-            <button type="submit" className="btn btn-primary w-100">Add to Cart</button>
+            <button type="submit" className="btn btn-primary w-100">
+              Add to Cart
+            </button>
           </form>
         </div>
       </div>

@@ -28,15 +28,37 @@ function handleSubmit() {
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="settings-display-name" class="form-label">Display name</label>
-                <input id="settings-display-name" v-model="displayName" name="displayName" type="text" class="form-control" required />
+                <input
+                  id="settings-display-name"
+                  v-model="displayName"
+                  name="displayName"
+                  type="text"
+                  class="form-control"
+                  required
+                />
               </div>
               <div class="mb-3">
                 <label for="settings-email" class="form-label">Email address</label>
-                <input id="settings-email" v-model="email" name="email" type="email" class="form-control" required />
+                <input
+                  id="settings-email"
+                  v-model="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  required
+                />
               </div>
               <div class="form-check form-switch mb-4">
-                <input id="settings-notifications" v-model="notifications" name="notifications" type="checkbox" class="form-check-input" />
-                <label for="settings-notifications" class="form-check-label">Email me product updates and security alerts</label>
+                <input
+                  id="settings-notifications"
+                  v-model="notifications"
+                  name="notifications"
+                  type="checkbox"
+                  class="form-check-input"
+                />
+                <label for="settings-notifications" class="form-check-label"
+                  >Email me product updates and security alerts</label
+                >
               </div>
               <button type="submit" class="btn btn-primary">Save changes</button>
             </form>

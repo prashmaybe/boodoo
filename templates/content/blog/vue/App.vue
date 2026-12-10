@@ -6,8 +6,18 @@ const props = defineProps({
 });
 
 const posts = [
-  { id: 1, tag: 'Design Systems', title: 'Dynamic Theming with CSS Custom Properties', excerpt: 'How BooDoo enables runtime re-theming without stylesheet recompilation.' },
-  { id: 2, tag: 'Performance', title: 'Shipping Zero-Dependency UI Components', excerpt: 'Why native ES modules keep bundle sizes small and predictable.' },
+  {
+    id: 1,
+    tag: 'Design Systems',
+    title: 'Dynamic Theming with CSS Custom Properties',
+    excerpt: 'How BooDoo enables runtime re-theming without stylesheet recompilation.',
+  },
+  {
+    id: 2,
+    tag: 'Performance',
+    title: 'Shipping Zero-Dependency UI Components',
+    excerpt: 'Why native ES modules keep bundle sizes small and predictable.',
+  },
 ];
 </script>
 

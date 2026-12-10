@@ -1,334 +1,491 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-boodoo-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — BooDoo Template</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css"
+    />
+    <style>
+      .boodoo-creative-bg {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+        color: #fff;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — BooDoo Template</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
-  <style>
-    .boodoo-creative-bg {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
-      color: #fff;
-    }
+      .boodoo-creative-bg .card {
+        color: var(--boodoo-body-color, #1e293b);
+        border-radius: 1.25rem;
+      }
 
-    .boodoo-creative-bg .card {
-      color: var(--boodoo-body-color, #1e293b);
-      border-radius: 1.25rem;
-    }
+      .boodoo-creative-bg nav {
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+      }
 
-    .boodoo-creative-bg nav {
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
-    }
+      body {
+        background-color: var(--boodoo-body-bg, #ffffff);
+        color: var(--boodoo-body-color, #1e293b);
+      }
 
-    body {
-      background-color: var(--boodoo-body-bg, #ffffff);
-      color: var(--boodoo-body-color, #1e293b);
-    }
+      [data-boodoo-theme='dark'] body {
+        background-color: var(--boodoo-body-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
 
-    [data-boodoo-theme="dark"] body {
-      background-color: var(--boodoo-body-bg, #0f172a);
-      color: var(--boodoo-body-color, #f1f5f9);
-    }
+      [data-boodoo-theme='dark'] .card {
+        background-color: var(--boodoo-card-bg, #1e293b);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
 
-    [data-boodoo-theme="dark"] .card {
-      background-color: var(--boodoo-card-bg, #1e293b);
-      color: var(--boodoo-body-color, #f1f5f9);
-      border-color: var(--boodoo-border-color, #334155);
-    }
+      [data-boodoo-theme='dark'] .form-control,
+      [data-boodoo-theme='dark'] .form-select {
+        background-color: var(--boodoo-form-control-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
 
-    [data-boodoo-theme="dark"] .form-control,
-    [data-boodoo-theme="dark"] .form-select {
-      background-color: var(--boodoo-form-control-bg, #0f172a);
-      color: var(--boodoo-body-color, #f1f5f9);
-      border-color: var(--boodoo-border-color, #334155);
-    }
+      [data-boodoo-theme='dark'] .text-muted {
+        color: #94a3b8 !important;
+      }
 
-    [data-boodoo-theme="dark"] .text-muted {
-      color: #94a3b8 !important;
-    }
+      [data-boodoo-theme='dark'] .table {
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
+    </style>
+  </head>
 
-    [data-boodoo-theme="dark"] .table {
-      color: var(--boodoo-body-color, #f1f5f9);
-    }
-  </style>
-</head>
+  <body>
+    <nav
+      class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2"
+    >
+      <span class="small fw-semibold">BooDoo Template · Dashboard</span>
+      <div class="d-flex align-items-center gap-2">
+        <label for="template-switcher" class="visually-hidden">Switch template</label>
+        <select
+          id="template-switcher"
+          name="templateSwitcher"
+          class="form-select form-select-sm"
+          onchange="if (this.value) window.location.href = this.value;"
+        >
+          <option value="/templates/authentication/login/html/index.html">Login</option>
+          <option value="/templates/authentication/signup/html/index.html">Signup</option>
+          <option value="/templates/authentication/forgot-password/html/index.html">
+            Forgot Password
+          </option>
+          <option value="/templates/authentication/otp-verification/html/index.html">
+            OTP Verification
+          </option>
+          <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
+          <option value="/templates/marketing/about/html/index.html">About</option>
+          <option value="/templates/marketing/contact/html/index.html">Contact</option>
+          <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
+          <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
+          <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
+          <option value="/templates/ecommerce/product-detail/html/index.html">
+            Product Details
+          </option>
+          <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
+          <option value="/templates/account/profile/html/index.html">Profile</option>
+          <option value="/templates/account/settings/html/index.html">Settings</option>
+          <option value="/templates/account/dashboard/html/index.html" selected>Dashboard</option>
+          <option value="/templates/account/notifications/html/index.html">Notifications</option>
+          <option value="/templates/content/blog/html/index.html">Blog</option>
+          <option value="/templates/content/article/html/index.html">Article</option>
+          <option value="/templates/content/faq/html/index.html">FAQ</option>
+          <option value="/templates/content/404/html/index.html">404 Not Found</option>
+        </select>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+        <button type="button" class="btn btn-outline-primary active" data-variation="minimal">
+          Minimal
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+        <button type="button" class="btn btn-outline-primary" data-variation="creative">
+          Creative
+        </button>
+      </div>
+    </nav>
 
-<body>
-  <nav class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <span class="small fw-semibold">BooDoo Template · Dashboard</span>
-    <div class="d-flex align-items-center gap-2">
-      <label for="template-switcher" class="visually-hidden">Switch template</label>
-      <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm"
-        onchange="if(this.value)window.location.href=this.value">
-        <option value="/templates/authentication/login/html/index.html">Login</option>
-        <option value="/templates/authentication/signup/html/index.html">Signup</option>
-        <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
-        <option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option>
-        <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
-        <option value="/templates/marketing/about/html/index.html">About</option>
-        <option value="/templates/marketing/contact/html/index.html">Contact</option>
-        <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
-        <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
-        <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
-        <option value="/templates/ecommerce/product-detail/html/index.html">Product Details</option>
-        <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
-        <option value="/templates/account/profile/html/index.html">Profile</option>
-        <option value="/templates/account/settings/html/index.html">Settings</option>
-        <option value="/templates/account/dashboard/html/index.html" selected>Dashboard</option>
-        <option value="/templates/account/notifications/html/index.html">Notifications</option>
-        <option value="/templates/content/blog/html/index.html">Blog</option>
-        <option value="/templates/content/article/html/index.html">Article</option>
-        <option value="/templates/content/faq/html/index.html">FAQ</option>
-        <option value="/templates/content/404/html/index.html">404 Not Found</option>
-      </select>
+    <div class="container py-4">
+      <div class="row g-4">
+        <aside class="col-12 col-lg-3">
+          <div class="card">
+            <div class="card-body">
+              <p class="small text-muted text-uppercase fw-semibold mb-2">Workspace</p>
+              <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link active" href="#overview">Overview</a></li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/templates/account/profile/html/index.html">Profile</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/templates/account/notifications/html/index.html"
+                    >Notifications</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/templates/account/settings/html/index.html"
+                    >Settings</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <main class="col-12 col-lg-9">
+          <header class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <div>
+              <h1 class="h3 mb-1">Overview</h1>
+              <p class="text-muted mb-0">Real-time metrics and recent activity</p>
+            </div>
+            <div class="d-flex gap-2">
+              <label for="activity-filter" class="visually-hidden">Filter activity</label>
+              <input
+                id="activity-filter"
+                name="activityFilter"
+                type="search"
+                class="form-control form-control-sm"
+                placeholder="Filter events..."
+              />
+            </div>
+          </header>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card">
+                <div class="card-body">
+                  <p class="text-muted small mb-1">Monthly Revenue</p>
+                  <h2 class="h4 mb-1">$48,290</h2>
+                  <span class="badge bg-success">+14.2%</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card">
+                <div class="card-body">
+                  <p class="text-muted small mb-1">Active Users</p>
+                  <h2 class="h4 mb-1">12,840</h2>
+                  <span class="badge bg-primary">+8.1%</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card">
+                <div class="card-body">
+                  <p class="text-muted small mb-1">Conversion Rate</p>
+                  <h2 class="h4 mb-1">4.6%</h2>
+                  <span class="badge bg-info">Steady</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card">
+                <div class="card-body">
+                  <p class="text-muted small mb-1">Avg. Latency</p>
+                  <h2 class="h4 mb-1">142ms</h2>
+                  <span class="badge bg-success">-12%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-12 col-md-7">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Revenue Trend</h2>
+                    <span class="badge bg-success">+14.2% MoM</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 400 140"
+                    class="w-100"
+                    style="height: 150px"
+                    role="img"
+                    aria-label="Monthly revenue trend chart"
+                  >
+                    <defs>
+                      <linearGradient id="rev-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                          offset="0%"
+                          stop-color="var(--boodoo-primary, #7c3aed)"
+                          stop-opacity="0.35"
+                        />
+                        <stop
+                          offset="100%"
+                          stop-color="var(--boodoo-primary, #7c3aed)"
+                          stop-opacity="0.02"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M10,115 L75,92 L140,98 L205,64 L270,72 L335,38 L390,22 L390,130 L10,130 Z"
+                      fill="url(#rev-grad)"
+                    />
+                    <polyline
+                      fill="none"
+                      stroke="var(--boodoo-primary, #7c3aed)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      points="10,115 75,92 140,98 205,64 270,72 335,38 390,22"
+                    />
+                    <circle cx="390" cy="22" r="4" fill="var(--boodoo-primary, #7c3aed)" />
+                  </svg>
+                  <div class="d-flex justify-content-between text-muted small mt-2">
+                    <span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span
+                    ><span>Nov</span><span>Dec</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-5">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Weekly Signups</h2>
+                    <span class="small text-muted">Last 7 days</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 280 140"
+                    class="w-100"
+                    style="height: 150px"
+                    role="img"
+                    aria-label="Weekly signups bar chart"
+                  >
+                    <rect
+                      x="12"
+                      y="70"
+                      width="24"
+                      height="60"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.55"
+                    />
+                    <rect
+                      x="50"
+                      y="50"
+                      width="24"
+                      height="80"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.7"
+                    />
+                    <rect
+                      x="88"
+                      y="82"
+                      width="24"
+                      height="48"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.5"
+                    />
+                    <rect
+                      x="126"
+                      y="38"
+                      width="24"
+                      height="92"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.85"
+                    />
+                    <rect
+                      x="164"
+                      y="46"
+                      width="24"
+                      height="84"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.75"
+                    />
+                    <rect
+                      x="202"
+                      y="24"
+                      width="24"
+                      height="106"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                    />
+                    <rect
+                      x="240"
+                      y="56"
+                      width="24"
+                      height="74"
+                      rx="4"
+                      fill="var(--boodoo-primary, #7c3aed)"
+                      opacity="0.65"
+                    />
+                  </svg>
+                  <div class="d-flex justify-content-between text-muted small mt-2">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span
+                    ><span>S</span><span>S</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-12 col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h2 class="h5 mb-3">Traffic Channels</h2>
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span>Organic Search</span>
+                      <span>54%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-primary"
+                        style="width: 54%"
+                        role="progressbar"
+                        aria-valuenow="54"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span>Direct</span>
+                      <span>28%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-success"
+                        style="width: 28%"
+                        role="progressbar"
+                        aria-valuenow="28"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span>Referral &amp; Social</span>
+                      <span>18%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-info"
+                        style="width: 18%"
+                        role="progressbar"
+                        aria-valuenow="18"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h2 class="h5 mb-3">Quick Tasks</h2>
+                  <div class="form-check mb-2">
+                    <input
+                      id="task-1"
+                      name="task1"
+                      type="checkbox"
+                      class="form-check-input"
+                      checked
+                    />
+                    <label for="task-1" class="form-check-label small"
+                      >Review Q4 billing invoice</label
+                    >
+                  </div>
+                  <div class="form-check mb-2">
+                    <input id="task-2" name="task2" type="checkbox" class="form-check-input" />
+                    <label for="task-2" class="form-check-label small"
+                      >Rotate staging API key</label
+                    >
+                  </div>
+                  <div class="form-check">
+                    <input id="task-3" name="task3" type="checkbox" class="form-check-input" />
+                    <label for="task-3" class="form-check-label small"
+                      >Approve 3 pending team invites</label
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Recent Activity</h2>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>User</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activity-rows">
+                    <tr>
+                      <td><span>Workspace created</span></td>
+                      <td><span>alex@company.com</span></td>
+                      <td><span class="badge bg-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td><span>Subscription upgraded</span></td>
+                      <td><span>sam@studio.io</span></td>
+                      <td><span class="badge bg-primary">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td><span>API key rotated</span></td>
+                      <td><span>maya@acme.dev</span></td>
+                      <td><span class="badge bg-warning text-dark">Pending</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
-    <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
-      <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
-      <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
-      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
-    </div>
-  </nav>
 
-  <div class="container py-4">
-    <div class="row g-4">
-      <aside class="col-12 col-lg-3">
-        <div class="card">
-          <div class="card-body">
-            <p class="small text-muted text-uppercase fw-semibold mb-2">Workspace</p>
-            <ul class="nav flex-column">
-              <li class="nav-item"><a class="nav-link active" href="#overview">Overview</a></li>
-              <li class="nav-item"><a class="nav-link" href="/templates/account/profile/html/index.html">Profile</a>
-              </li>
-              <li class="nav-item"><a class="nav-link"
-                  href="/templates/account/notifications/html/index.html">Notifications</a></li>
-              <li class="nav-item"><a class="nav-link" href="/templates/account/settings/html/index.html">Settings</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </aside>
-
-      <main class="col-12 col-lg-9">
-        <header class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-          <div>
-            <h1 class="h3 mb-1">Overview</h1>
-            <p class="text-muted mb-0">Real-time metrics and recent activity</p>
-          </div>
-          <div class="d-flex gap-2">
-            <label for="activity-filter" class="visually-hidden">Filter activity</label>
-            <input id="activity-filter" name="activityFilter" type="search" class="form-control form-control-sm"
-              placeholder="Filter events..." />
-          </div>
-        </header>
-
-        <div class="row g-3 mb-4">
-          <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card">
-              <div class="card-body">
-                <p class="text-muted small mb-1">Monthly Revenue</p>
-                <h2 class="h4 mb-1">$48,290</h2>
-                <span class="badge bg-success">+14.2%</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card">
-              <div class="card-body">
-                <p class="text-muted small mb-1">Active Users</p>
-                <h2 class="h4 mb-1">12,840</h2>
-                <span class="badge bg-primary">+8.1%</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card">
-              <div class="card-body">
-                <p class="text-muted small mb-1">Conversion Rate</p>
-                <h2 class="h4 mb-1">4.6%</h2>
-                <span class="badge bg-info">Steady</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card">
-              <div class="card-body">
-                <p class="text-muted small mb-1">Avg. Latency</p>
-                <h2 class="h4 mb-1">142ms</h2>
-                <span class="badge bg-success">-12%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-4 mb-4">
-          <div class="col-12 col-md-7">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h2 class="h5 mb-0">Revenue Trend</h2>
-                  <span class="badge bg-success">+14.2% MoM</span>
-                </div>
-                <svg viewBox="0 0 400 140" class="w-100" style="height: 150px;" role="img" aria-label="Monthly revenue trend chart">
-                  <defs>
-                    <linearGradient id="rev-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="var(--boodoo-primary, #7c3aed)" stop-opacity="0.35" />
-                      <stop offset="100%" stop-color="var(--boodoo-primary, #7c3aed)" stop-opacity="0.02" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M10,115 L75,92 L140,98 L205,64 L270,72 L335,38 L390,22 L390,130 L10,130 Z" fill="url(#rev-grad)" />
-                  <polyline fill="none" stroke="var(--boodoo-primary, #7c3aed)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,115 75,92 140,98 205,64 270,72 335,38 390,22" />
-                  <circle cx="390" cy="22" r="4" fill="var(--boodoo-primary, #7c3aed)" />
-                </svg>
-                <div class="d-flex justify-content-between text-muted small mt-2">
-                  <span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-5">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h2 class="h5 mb-0">Weekly Signups</h2>
-                  <span class="small text-muted">Last 7 days</span>
-                </div>
-                <svg viewBox="0 0 280 140" class="w-100" style="height: 150px;" role="img" aria-label="Weekly signups bar chart">
-                  <rect x="12" y="70" width="24" height="60" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.55" />
-                  <rect x="50" y="50" width="24" height="80" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.7" />
-                  <rect x="88" y="82" width="24" height="48" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.5" />
-                  <rect x="126" y="38" width="24" height="92" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.85" />
-                  <rect x="164" y="46" width="24" height="84" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.75" />
-                  <rect x="202" y="24" width="24" height="106" rx="4" fill="var(--boodoo-primary, #7c3aed)" />
-                  <rect x="240" y="56" width="24" height="74" rx="4" fill="var(--boodoo-primary, #7c3aed)" opacity="0.65" />
-                </svg>
-                <div class="d-flex justify-content-between text-muted small mt-2">
-                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-4 mb-4">
-          <div class="col-12 col-md-6">
-            <div class="card">
-              <div class="card-body">
-                <h2 class="h5 mb-3">Traffic Channels</h2>
-                <div class="mb-3">
-                  <div class="d-flex justify-content-between small mb-1">
-                    <span>Organic Search</span>
-                    <span>54%</span>
-                  </div>
-                  <div class="progress" style="height: 6px;">
-                    <div class="progress-bar bg-primary" style="width: 54%;" role="progressbar" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-                <div class="mb-3">
-                  <div class="d-flex justify-content-between small mb-1">
-                    <span>Direct</span>
-                    <span>28%</span>
-                  </div>
-                  <div class="progress" style="height: 6px;">
-                    <div class="progress-bar bg-success" style="width: 28%;" role="progressbar" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="d-flex justify-content-between small mb-1">
-                    <span>Referral &amp; Social</span>
-                    <span>18%</span>
-                  </div>
-                  <div class="progress" style="height: 6px;">
-                    <div class="progress-bar bg-info" style="width: 18%;" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="card">
-              <div class="card-body">
-                <h2 class="h5 mb-3">Quick Tasks</h2>
-                <div class="form-check mb-2">
-                  <input id="task-1" name="task1" type="checkbox" class="form-check-input" checked />
-                  <label for="task-1" class="form-check-label small">Review Q4 billing invoice</label>
-                </div>
-                <div class="form-check mb-2">
-                  <input id="task-2" name="task2" type="checkbox" class="form-check-input" />
-                  <label for="task-2" class="form-check-label small">Rotate staging API key</label>
-                </div>
-                <div class="form-check">
-                  <input id="task-3" name="task3" type="checkbox" class="form-check-input" />
-                  <label for="task-3" class="form-check-label small">Approve 3 pending team invites</label>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-body">
-            <h2 class="h5 mb-3">Recent Activity</h2>
-            <div class="table-responsive">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th>Event</th>
-                    <th>User</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="activity-rows">
-                  <tr>
-                    <td><span>Workspace created</span></td>
-                    <td><span>alex@company.com</span></td>
-                    <td><span class="badge bg-success">Completed</span></td>
-                  </tr>
-                  <tr>
-                    <td><span>Subscription upgraded</span></td>
-                    <td><span>sam@studio.io</span></td>
-                    <td><span class="badge bg-primary">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td><span>API key rotated</span></td>
-                    <td><span>maya@acme.dev</span></td>
-                    <td><span class="badge bg-warning text-dark">Pending</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const buttons = document.querySelectorAll('[data-variation]');
-      buttons.forEach((btn) => btn.addEventListener('click', () => {
-        const v = btn.getAttribute('data-variation');
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.documentElement.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
-        document.body.classList.toggle('boodoo-creative-bg', v === 'creative');
-      }));
-      const filter = document.getElementById('activity-filter');
-      const rows = document.querySelectorAll('#activity-rows tr');
-      filter.addEventListener('input', () => {
-        const q = filter.value.toLowerCase();
-        rows.forEach((tr) => {
-          tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    <script>
+      (function () {
+        const buttons = document.querySelectorAll('[data-variation]');
+        buttons.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-variation');
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.documentElement.setAttribute(
+              'data-boodoo-theme',
+              v === 'dark' ? 'dark' : 'light'
+            );
+            document.body.classList.toggle('boodoo-creative-bg', v === 'creative');
+          })
+        );
+        const filter = document.getElementById('activity-filter');
+        const rows = document.querySelectorAll('#activity-rows tr');
+        filter.addEventListener('input', () => {
+          const q = filter.value.toLowerCase();
+          rows.forEach((tr) => {
+            tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+          });
         });
-      });
-    })();
-  </script>
-</body>
-
+      })();
+    </script>
+  </body>
 </html>

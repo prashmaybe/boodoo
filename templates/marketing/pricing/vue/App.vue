@@ -6,9 +6,27 @@ const props = defineProps({
 });
 
 const plans = [
-  { name: 'Starter', price: '$0', desc: 'For personal projects and prototypes.', cta: 'Get Started', featured: false },
-  { name: 'Pro', price: '$29', desc: 'For growing teams shipping production apps.', cta: 'Start Free Trial', featured: true },
-  { name: 'Enterprise', price: '$99', desc: 'Dedicated support, SSO, and custom SLAs.', cta: 'Contact Sales', featured: false },
+  {
+    name: 'Starter',
+    price: '$0',
+    desc: 'For personal projects and prototypes.',
+    cta: 'Get Started',
+    featured: false,
+  },
+  {
+    name: 'Pro',
+    price: '$29',
+    desc: 'For growing teams shipping production apps.',
+    cta: 'Start Free Trial',
+    featured: true,
+  },
+  {
+    name: 'Enterprise',
+    price: '$99',
+    desc: 'Dedicated support, SSO, and custom SLAs.',
+    cta: 'Contact Sales',
+    featured: false,
+  },
 ];
 </script>
 
@@ -26,7 +44,10 @@ const plans = [
             <h2 class="h5 mb-1">{{ plan.name }}</h2>
             <p class="h2 mb-3">{{ plan.price }}</p>
             <p class="text-muted mb-4">{{ plan.desc }}</p>
-            <button type="button" :class="['btn', plan.featured ? 'btn-primary' : 'btn-outline-primary', 'mt-auto']">
+            <button
+              type="button"
+              :class="['btn', plan.featured ? 'btn-primary' : 'btn-outline-primary', 'mt-auto']"
+            >
               {{ plan.cta }}
             </button>
           </div>
