@@ -10,6 +10,32 @@
     .boodoo-creative-bg { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%); }
     .boodoo-creative-bg .card { border: 1px solid rgba(255,255,255,0.18); border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); }
     .boodoo-creative-bg nav { background: rgba(15,23,42,0.75); color: #fff; border-bottom-color: rgba(255,255,255,0.15) !important; }
+
+    body {
+      background-color: var(--boodoo-body-bg, #ffffff);
+      color: var(--boodoo-body-color, #1e293b);
+    }
+    [data-boodoo-theme="dark"] body {
+      background-color: var(--boodoo-body-bg, #0f172a);
+      color: var(--boodoo-body-color, #f1f5f9);
+    }
+    [data-boodoo-theme="dark"] .card {
+      background-color: var(--boodoo-card-bg, #1e293b);
+      color: var(--boodoo-body-color, #f1f5f9);
+      border-color: var(--boodoo-border-color, #334155);
+    }
+    [data-boodoo-theme="dark"] .form-control,
+    [data-boodoo-theme="dark"] .form-select {
+      background-color: var(--boodoo-form-control-bg, #0f172a);
+      color: var(--boodoo-body-color, #f1f5f9);
+      border-color: var(--boodoo-border-color, #334155);
+    }
+    [data-boodoo-theme="dark"] .text-muted {
+      color: #94a3b8 !important;
+    }
+    [data-boodoo-theme="dark"] .table {
+      color: var(--boodoo-body-color, #f1f5f9);
+    }
   </style>
 </head>
 <body>

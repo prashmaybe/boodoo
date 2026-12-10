@@ -10,6 +10,32 @@
       background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 55%),
                   radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.12), transparent 50%);
     }
+
+    body {
+      background-color: var(--boodoo-body-bg, #ffffff);
+      color: var(--boodoo-body-color, #1e293b);
+    }
+    [data-boodoo-theme="dark"] body {
+      background-color: var(--boodoo-body-bg, #0f172a);
+      color: var(--boodoo-body-color, #f1f5f9);
+    }
+    [data-boodoo-theme="dark"] .card {
+      background-color: var(--boodoo-card-bg, #1e293b);
+      color: var(--boodoo-body-color, #f1f5f9);
+      border-color: var(--boodoo-border-color, #334155);
+    }
+    [data-boodoo-theme="dark"] .form-control,
+    [data-boodoo-theme="dark"] .form-select {
+      background-color: var(--boodoo-form-control-bg, #0f172a);
+      color: var(--boodoo-body-color, #f1f5f9);
+      border-color: var(--boodoo-border-color, #334155);
+    }
+    [data-boodoo-theme="dark"] .text-muted {
+      color: #94a3b8 !important;
+    }
+    [data-boodoo-theme="dark"] .table {
+      color: var(--boodoo-body-color, #f1f5f9);
+    }
   </style>
 </head>
 <body>
