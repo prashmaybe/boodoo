@@ -94,8 +94,8 @@
           name="templateSwitcher"
           class="form-select form-select-sm"
           onchange="
-            if (this.value && this.value.startsWith('/templates/'))
-              window.location.href = this.value;
+            if (/^\/templates\/[a-z0-9-]+\/[a-z0-9-]+\/html\/index\.html$/.test(this.value))
+              window.location.assign(encodeURI(this.value));
           "
         >
           <option value="/templates/authentication/login/html/index.html" selected>Login</option>
