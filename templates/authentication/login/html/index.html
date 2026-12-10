@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-boodoo-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — BooDoo Template</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css"
+    />
+    <style>
+      .boodoo-split-aside {
+        background: linear-gradient(135deg, var(--boodoo-primary, #7c3aed), #4f46e5);
+        color: #fff;
+      }
+
+      .boodoo-creative-bg {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+      }
+
+      .boodoo-creative-bg .card {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      }
+
+      .boodoo-creative-bg nav {
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+      }
+
+      .boodoo-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .boodoo-divider::before,
+      .boodoo-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--boodoo-border-color, #dee2e6);
+      }
+
+      body {
+        background-color: var(--boodoo-body-bg, #ffffff);
+        color: var(--boodoo-body-color, #1e293b);
+      }
+
+      [data-boodoo-theme='dark'] body {
+        background-color: var(--boodoo-body-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
+
+      [data-boodoo-theme='dark'] .card {
+        background-color: var(--boodoo-card-bg, #1e293b);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
+
+      [data-boodoo-theme='dark'] .form-control,
+      [data-boodoo-theme='dark'] .form-select {
+        background-color: var(--boodoo-form-control-bg, #0f172a);
+        color: var(--boodoo-body-color, #f1f5f9);
+        border-color: var(--boodoo-border-color, #334155);
+      }
+
+      [data-boodoo-theme='dark'] .text-muted {
+        color: #94a3b8 !important;
+      }
+
+      [data-boodoo-theme='dark'] .table {
+        color: var(--boodoo-body-color, #f1f5f9);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav
+      class="border-bottom py-0.5 px-2 d-flex justify-content-between align-items-center flex-wrap gap-2"
+    >
+      <span class="small fw-semibold">BooDoo Template · Login</span>
+      <div class="d-flex align-items-center gap-2">
+        <label for="template-switcher" class="visually-hidden">Switch template</label>
+        <select
+          id="template-switcher"
+          name="templateSwitcher"
+          class="form-select form-select-sm"
+          onchange="
+            if (/^\/templates\/[a-z0-9-]+\/[a-z0-9-]+\/html\/index\.html$/.test(this.value))
+              window.location.assign(encodeURI(this.value));
+          "
+        >
+          <option value="/templates/authentication/login/html/index.html" selected>Login</option>
+          <option value="/templates/authentication/signup/html/index.html">Signup</option>
+          <option value="/templates/authentication/forgot-password/html/index.html">
+            Forgot Password
+          </option>
+          <option value="/templates/authentication/otp-verification/html/index.html">
+            OTP Verification
+          </option>
+          <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
+          <option value="/templates/marketing/about/html/index.html">About</option>
+          <option value="/templates/marketing/contact/html/index.html">Contact</option>
+          <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
+          <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
+          <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
+          <option value="/templates/ecommerce/product-detail/html/index.html">
+            Product Details
+          </option>
+          <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
+          <option value="/templates/account/profile/html/index.html">Profile</option>
+          <option value="/templates/account/settings/html/index.html">Settings</option>
+          <option value="/templates/account/dashboard/html/index.html">Dashboard</option>
+          <option value="/templates/account/notifications/html/index.html">Notifications</option>
+          <option value="/templates/content/blog/html/index.html">Blog</option>
+          <option value="/templates/content/article/html/index.html">Article</option>
+          <option value="/templates/content/faq/html/index.html">FAQ</option>
+          <option value="/templates/content/404/html/index.html">404 Not Found</option>
+        </select>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
+        <button type="button" class="btn btn-outline-primary active" data-variation="minimal">
+          Minimal
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
+        <button type="button" class="btn btn-outline-primary" data-variation="split">Split</button>
+        <button type="button" class="btn btn-outline-primary" data-variation="creative">
+          Creative
+        </button>
+      </div>
+    </nav>
+
+    <main id="login-shell" class="container py-5">
+      <div class="row justify-content-center align-items-center g-4">
+        <div id="split-panel" class="col-12 col-lg-5 d-none">
+          <div class="card boodoo-split-aside border-0 shadow-sm">
+            <div class="card-body p-3">
+              <img
+                src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Product team collaborating"
+                class="img-fluid rounded mb-4"
+                style="max-height: 180px; width: 100%; object-fit: cover"
+              />
+              <span class="badge bg-light text-dark mb-3">BooDoo Design System</span>
+              <h2 class="h4 mb-3">Ship consistent interfaces across every platform</h2>
+              <p class="mb-4 opacity-75">
+                “BooDoo cut our UI build time in half. Same tokens across our web app and mobile
+                clients.”
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+                  alt="Maya Lin"
+                  class="rounded-circle"
+                  width="40"
+                  height="40"
+                  style="object-fit: cover"
+                />
+                <div>
+                  <p class="small fw-semibold mb-0">Maya Lin</p>
+                  <p class="small opacity-75 mb-0">Staff Engineer, Acme Cloud</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-8 col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-body p-3">
+              <header class="text-center mb-4">
+                <span class="badge bg-primary mb-2">Sign In</span>
+                <h1 class="h3 mb-1">Welcome back</h1>
+                <p class="text-muted mb-0">Enter your credentials to access your workspace</p>
+              </header>
+
+              <div id="login-alert" class="alert alert-success d-none mb-3" role="status">
+                <p class="small mb-0">Signed in! Redirecting to your dashboard…</p>
+              </div>
+
+              <form id="login-form" novalidate>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label">Work email</label>
+                  <input
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    class="form-control"
+                    placeholder="alex@company.com"
+                    required
+                  />
+                  <div id="email-error" class="text-danger small mt-1 d-none">
+                    <span>Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="login-password" class="form-label mb-0">Password</label>
+                    <a
+                      href="/templates/authentication/forgot-password/html/index.html"
+                      class="small"
+                      >Forgot password?</a
+                    >
+                  </div>
+                  <div class="input-group">
+                    <input
+                      id="login-password"
+                      name="password"
+                      type="password"
+                      class="form-control"
+                      placeholder="Enter your password"
+                      minlength="6"
+                      required
+                    />
+                    <button
+                      type="button"
+                      id="toggle-password"
+                      class="btn btn-outline-secondary"
+                      aria-label="Toggle password visibility"
+                    >
+                      <i class="hi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div id="password-error" class="text-danger small mt-1 d-none">
+                    <span>Password must be at least 6 characters.</span>
+                  </div>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input
+                    id="login-remember"
+                    name="remember"
+                    type="checkbox"
+                    class="form-check-input"
+                  />
+                  <label for="login-remember" class="form-check-label"
+                    >Keep me signed in for 30 days</label
+                  >
+                </div>
+
+                <button type="submit" id="login-submit" class="btn btn-primary w-100 mb-3">
+                  Sign in
+                </button>
+              </form>
+
+              <div class="boodoo-divider text-muted small my-3">
+                <span>or continue with</span>
+              </div>
+
+              <div class="d-grid gap-2 mb-4">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-2"
+                >
+                  <i class="hi-google" aria-hidden="true"></i>
+                  <span>Continue with Google</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-2"
+                >
+                  <i class="hi-github" aria-hidden="true"></i>
+                  <span>Continue with GitHub</span>
+                </button>
+              </div>
+
+              <p class="text-center text-muted small mb-0">
+                <span>Don't have an account? </span>
+                <a href="/templates/authentication/signup/html/index.html">Create one free</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const buttons = document.querySelectorAll('[data-variation]');
+        const html = document.documentElement;
+        const splitPanel = document.getElementById('split-panel');
+        const body = document.body;
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-variation');
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+            splitPanel.classList.toggle('d-none', v !== 'split');
+            body.classList.toggle('boodoo-creative-bg', v === 'creative');
+          });
+        });
+
+        const toggleBtn = document.getElementById('toggle-password');
+        const pwInput = document.getElementById('login-password');
+        toggleBtn.addEventListener('click', () => {
+          const isPw = pwInput.type === 'password';
+          pwInput.type = isPw ? 'text' : 'password';
+          toggleBtn.innerHTML = isPw
+            ? '<i class="hi-lock" aria-hidden="true"></i>'
+            : '<i class="hi-eye" aria-hidden="true"></i>';
+        });
+
+        const form = document.getElementById('login-form');
+        const emailInput = document.getElementById('login-email');
+        const emailErr = document.getElementById('email-error');
+        const pwErr = document.getElementById('password-error');
+        const alertBox = document.getElementById('login-alert');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailValid = emailInput.value.includes('@') && emailInput.value.includes('.');
+          const pwValid = pwInput.value.length >= 6;
+          emailErr.classList.toggle('d-none', emailValid);
+          pwErr.classList.toggle('d-none', pwValid);
+          if (emailValid && pwValid) {
+            alertBox.classList.remove('d-none');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

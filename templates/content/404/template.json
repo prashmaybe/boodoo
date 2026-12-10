@@ -1,0 +1,9 @@
+{
+  "id": "404",
+  "name": "404 Not Found",
+  "category": "content",
+  "description": "Clean 404 error page with back-to-home action.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

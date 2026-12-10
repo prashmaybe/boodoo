@@ -1,0 +1,9 @@
+{
+  "id": "otp-verification",
+  "name": "OTP Verification",
+  "category": "authentication",
+  "description": "6-digit one-time passcode verification form with resend action.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

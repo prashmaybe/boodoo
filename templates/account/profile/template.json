@@ -1,0 +1,9 @@
+{
+  "id": "profile",
+  "name": "Profile",
+  "category": "account",
+  "description": "User profile page with avatar header, bio, activity feed, and quick stats.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

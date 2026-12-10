@@ -1,0 +1,9 @@
+{
+  "id": "shop-home",
+  "name": "Shop Home",
+  "category": "ecommerce",
+  "description": "Storefront landing page with featured collection banner and category cards.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

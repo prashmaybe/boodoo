@@ -84,6 +84,7 @@ fs.writeFileSync(path.join(www, 'index.html'), indexContent, 'utf8');
 
 copy(path.join(root, 'site', 'docs'), 'docs'); // Docs pages
 copy(path.join(root, 'site', 'examples'), 'examples'); // Examples & templates
+copy(path.join(root, 'templates'), 'templates'); // UI Templates
 // Copy archives metadata (JSON manifest only, exclude local zip files)
 const archivesOutDir = path.join(www, 'archives');
 fs.mkdirSync(archivesOutDir, { recursive: true });

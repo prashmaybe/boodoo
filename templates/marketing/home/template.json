@@ -1,0 +1,9 @@
+{
+  "id": "home",
+  "name": "Landing / Home",
+  "category": "marketing",
+  "description": "Modern SaaS/product landing page with hero, feature grid, testimonials, and CTA.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark", "creative"],
+  "boodooVersion": "^1.4.0"
+}

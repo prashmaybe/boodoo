@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.1] - 2026-12-09
+
+### Added
+- **BooDoo UI Templates (`templates/`)**: Added 20 production-oriented, responsive UI templates across 5 categories (`authentication`, `marketing`, `ecommerce`, `account`, `content`) with HTML, React, and Vue implementations, live variation switchers (`Minimal`, `Dark`, `Split`, `Creative`), and theme-switching support.
+- **`create-boodoo` CLI Template Support**: Added `--platform` flag and `scaffoldUiTemplate()` / `loadTemplateCatalog()` in `bin/create-boodoo.mjs`.
+- **Documentation & Preview**: Added `getting-started/templates` documentation page with live preview buttons, sidebar navigation, search catalog entry, and home page link.
+- **MCP Stock Image Rule**: Added approved royalty-free stock image providers (`pexels.com`, `unsplash.com`, `pixabay.com`, `kaboompics.com`) in `mcp/README.md`.
+
 ## [1.4.0] - 2026-12-07
 
 ### Added

@@ -51,3 +51,10 @@ In your project workspace MCP settings or `.cursor/mcp.json`:
 }
 ```
 
+
+## Stock Image Sourcing Rule
+When generating templates, examples, or UI previews that require photography or stock images, always source images from approved royalty-free providers:
+- `https://www.pexels.com/` (`images.pexels.com`)
+- `https://unsplash.com/` (`images.unsplash.com`)
+- `https://pixabay.com/` (`cdn.pixabay.com`)
+- `https://kaboompics.com/`

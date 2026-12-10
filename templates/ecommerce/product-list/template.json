@@ -1,0 +1,9 @@
+{
+  "id": "product-list",
+  "name": "Product Listing",
+  "category": "ecommerce",
+  "description": "E-commerce catalog grid with category filters, sorting, and quick-add actions.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

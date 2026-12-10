@@ -1,0 +1,9 @@
+{
+  "id": "pricing",
+  "name": "Pricing",
+  "category": "marketing",
+  "description": "Tiered pricing table with monthly/annual billing toggle and feature comparison.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

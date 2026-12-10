@@ -1,0 +1,9 @@
+{
+  "id": "about",
+  "name": "About",
+  "category": "marketing",
+  "description": "Company story, mission statement, and team highlights.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

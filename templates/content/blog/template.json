@@ -1,0 +1,9 @@
+{
+  "id": "blog",
+  "name": "Blog",
+  "category": "content",
+  "description": "Blog post index grid with category badges, excerpts, and publish dates.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}

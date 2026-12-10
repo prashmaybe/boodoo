@@ -1,0 +1,9 @@
+{
+  "id": "dashboard",
+  "name": "Dashboard",
+  "category": "account",
+  "description": "Analytics and operations dashboard with KPI cards, activity table, and responsive sidebar.",
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
+  "boodooVersion": "^1.4.0"
+}
