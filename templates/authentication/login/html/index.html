@@ -93,7 +93,10 @@
           id="template-switcher"
           name="templateSwitcher"
           class="form-select form-select-sm"
-          onchange="if (this.value) window.location.href = this.value;"
+          onchange="
+            if (this.value && this.value.startsWith('/templates/'))
+              window.location.href = this.value;
+          "
         >
           <option value="/templates/authentication/login/html/index.html" selected>Login</option>
           <option value="/templates/authentication/signup/html/index.html">Signup</option>
