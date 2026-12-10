@@ -1,32 +1,77 @@
 <!DOCTYPE html>
 <html lang="en" data-boodoo-theme="light">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign Up — BooDoo Template</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.0/dist/css/boodoo.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css" />
   <style>
     .boodoo-split-aside {
       background: linear-gradient(135deg, var(--boodoo-primary, #7c3aed), #4f46e5);
       color: #fff;
     }
+    .boodoo-creative-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #7c3aed 100%);
+    }
+    .boodoo-creative-bg .card {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+    .boodoo-creative-bg nav {
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+    }
+    .boodoo-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .boodoo-divider::before,
+    .boodoo-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--boodoo-border-color, #dee2e6);
+    }
   </style>
 </head>
-
 <body>
-  <nav class="border-bottom py-1 px-2 d-flex justify-content-between align-items-center">
+  <nav class="border-bottom py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <span class="small fw-semibold">BooDoo Template · Signup</span>
     <div class="d-flex align-items-center gap-2">
       <label for="template-switcher" class="visually-hidden">Switch template</label>
       <select id="template-switcher" name="templateSwitcher" class="form-select form-select-sm" onchange="if(this.value)window.location.href=this.value">
-        <option value="/templates/authentication/login/html/index.html">Login</option><option value="/templates/authentication/signup/html/index.html" selected>Signup</option><option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option><option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option><option value="/templates/marketing/home/html/index.html">Landing / Home</option><option value="/templates/marketing/about/html/index.html">About</option><option value="/templates/marketing/contact/html/index.html">Contact</option><option value="/templates/marketing/pricing/html/index.html">Pricing</option><option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option><option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option><option value="/templates/ecommerce/product-detail/html/index.html">Product Details</option><option value="/templates/ecommerce/checkout/html/index.html">Cart & Checkout</option><option value="/templates/account/profile/html/index.html">Profile</option><option value="/templates/account/settings/html/index.html">Settings</option><option value="/templates/account/dashboard/html/index.html">Dashboard</option><option value="/templates/account/notifications/html/index.html">Notifications</option><option value="/templates/content/blog/html/index.html">Blog</option><option value="/templates/content/article/html/index.html">Article</option><option value="/templates/content/faq/html/index.html">FAQ</option><option value="/templates/content/404/html/index.html">404 Not Found</option>
+        <option value="/templates/authentication/login/html/index.html">Login</option>
+        <option value="/templates/authentication/signup/html/index.html" selected>Signup</option>
+        <option value="/templates/authentication/forgot-password/html/index.html">Forgot Password</option>
+        <option value="/templates/authentication/otp-verification/html/index.html">OTP Verification</option>
+        <option value="/templates/marketing/home/html/index.html">Landing / Home</option>
+        <option value="/templates/marketing/about/html/index.html">About</option>
+        <option value="/templates/marketing/contact/html/index.html">Contact</option>
+        <option value="/templates/marketing/pricing/html/index.html">Pricing</option>
+        <option value="/templates/ecommerce/shop-home/html/index.html">Shop Home</option>
+        <option value="/templates/ecommerce/product-list/html/index.html">Product Listing</option>
+        <option value="/templates/ecommerce/product-detail/html/index.html">Product Details</option>
+        <option value="/templates/ecommerce/checkout/html/index.html">Cart &amp; Checkout</option>
+        <option value="/templates/account/profile/html/index.html">Profile</option>
+        <option value="/templates/account/settings/html/index.html">Settings</option>
+        <option value="/templates/account/dashboard/html/index.html">Dashboard</option>
+        <option value="/templates/account/notifications/html/index.html">Notifications</option>
+        <option value="/templates/content/blog/html/index.html">Blog</option>
+        <option value="/templates/content/article/html/index.html">Article</option>
+        <option value="/templates/content/faq/html/index.html">FAQ</option>
+        <option value="/templates/content/404/html/index.html">404 Not Found</option>
       </select>
     </div>
     <div class="btn-group btn-group-sm" role="group" aria-label="Template variations">
       <button type="button" class="btn btn-outline-primary active" data-variation="minimal">Minimal</button>
       <button type="button" class="btn btn-outline-primary" data-variation="dark">Dark</button>
       <button type="button" class="btn btn-outline-primary" data-variation="split">Split</button>
+      <button type="button" class="btn btn-outline-primary" data-variation="creative">Creative</button>
     </div>
   </nav>
 
@@ -34,10 +79,24 @@
     <div class="row justify-content-center align-items-center g-4">
       <div id="split-panel" class="col-12 col-lg-5 d-none">
         <div class="card boodoo-split-aside border-0 shadow-sm">
-          <div class="card-body p-5">
-            <span class="badge bg-light text-dark mb-3">Get Started Free</span>
-            <h2 class="h3 mb-3">One design system for every platform</h2>
-            <p class="mb-0 opacity-75">Ship consistent HTML, React, Vue, and React Native interfaces in minutes.</p>
+          <div class="card-body p-4 p-md-5">
+            <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team onboarding" class="img-fluid rounded mb-4" style="max-height: 180px; width: 100%; object-fit: cover;" />
+            <span class="badge bg-light text-dark mb-3">14-Day Free Trial</span>
+            <h2 class="h4 mb-3">Everything you need to launch</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex align-items-center gap-2 mb-2">
+                <i class="hi-check" aria-hidden="true"></i>
+                <span>50+ accessible UI components</span>
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-2">
+                <i class="hi-check" aria-hidden="true"></i>
+                <span>Shared tokens for Web &amp; React Native</span>
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="hi-check" aria-hidden="true"></i>
+                <span>Zero runtime dependencies</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -48,34 +107,70 @@
             <header class="text-center mb-4">
               <span class="badge bg-primary mb-2">Create Account</span>
               <h1 class="h3 mb-1">Start your free trial</h1>
-              <p class="text-muted mb-0">Start building with BooDoo in seconds</p>
+              <p class="text-muted mb-0">No credit card required</p>
             </header>
-            <form id="signup-form">
-              <div class="mb-3">
-                <label for="signup-name" class="form-label">Full name</label>
-                <input id="signup-name" name="name" type="text" class="form-control" placeholder="Alex Morgan"
-                  required />
+
+            <div id="signup-alert" class="alert alert-success d-none mb-3" role="status">
+              <p class="small mb-0">Account created! Check your inbox to verify your email.</p>
+            </div>
+
+            <form id="signup-form" novalidate>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6">
+                  <label for="signup-first" class="form-label">First name</label>
+                  <input id="signup-first" name="firstName" type="text" class="form-control" placeholder="Alex" required />
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="signup-last" class="form-label">Last name</label>
+                  <input id="signup-last" name="lastName" type="text" class="form-control" placeholder="Morgan" required />
+                </div>
               </div>
+
               <div class="mb-3">
                 <label for="signup-email" class="form-label">Work email</label>
-                <input id="signup-email" name="email" type="email" class="form-control" placeholder="alex@company.com"
-                  required />
+                <input id="signup-email" name="email" type="email" class="form-control" placeholder="alex@company.com" required />
               </div>
+
               <div class="mb-3">
                 <label for="signup-password" class="form-label">Password</label>
-                <input id="signup-password" name="password" type="password" class="form-control"
-                  placeholder="At least 8 characters" minlength="8" required />
+                <div class="input-group">
+                  <input id="signup-password" name="password" type="password" class="form-control" placeholder="At least 8 characters" minlength="8" required />
+                  <button type="button" id="toggle-password" class="btn btn-outline-secondary" aria-label="Toggle password visibility">
+                    <i class="hi-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="progress mt-2" style="height: 6px;">
+                  <div id="pw-strength-bar" class="progress-bar bg-danger" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <p id="pw-strength-text" class="text-muted small mt-1 mb-0">Use 8+ characters with a number or symbol.</p>
               </div>
+
               <div class="form-check mb-3">
                 <input id="signup-terms" name="terms" type="checkbox" class="form-check-input" required />
-                <label for="signup-terms" class="form-check-label">I agree to the Terms of Service and Privacy
-                  Policy</label>
+                <label for="signup-terms" class="form-check-label">I agree to the Terms of Service and Privacy Policy</label>
               </div>
+
               <button type="submit" class="btn btn-primary w-100 mb-3">Create account</button>
             </form>
+
+            <div class="boodoo-divider text-muted small my-3">
+              <span>or sign up with</span>
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+              <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="hi-google" aria-hidden="true"></i>
+                <span>Sign up with Google</span>
+              </button>
+              <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="hi-github" aria-hidden="true"></i>
+                <span>Sign up with GitHub</span>
+              </button>
+            </div>
+
             <p class="text-center text-muted small mb-0">
               <span>Already have an account? </span>
-              <a href="#login">Sign in</a>
+              <a href="/templates/authentication/login/html/index.html">Sign in</a>
             </p>
           </div>
         </div>
@@ -84,20 +179,53 @@
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('[data-variation]');
-    const html = document.documentElement;
-    const splitPanel = document.getElementById('split-panel');
+    (function () {
+      const buttons = document.querySelectorAll('[data-variation]');
+      const html = document.documentElement;
+      const splitPanel = document.getElementById('split-panel');
+      const body = document.body;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const v = btn.getAttribute('data-variation');
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
-        splitPanel.classList.toggle('d-none', v !== 'split');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-variation');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          html.setAttribute('data-boodoo-theme', v === 'dark' ? 'dark' : 'light');
+          splitPanel.classList.toggle('d-none', v !== 'split');
+          body.classList.toggle('boodoo-creative-bg', v === 'creative');
+        });
       });
-    });
+
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwInput = document.getElementById('signup-password');
+      toggleBtn.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        toggleBtn.innerHTML = isPw
+          ? '<i class="hi-eye-slash" aria-hidden="true"></i>'
+          : '<i class="hi-eye" aria-hidden="true"></i>';
+      });
+
+      const bar = document.getElementById('pw-strength-bar');
+      const label = document.getElementById('pw-strength-text');
+      pwInput.addEventListener('input', () => {
+        const val = pwInput.value;
+        let score = 0;
+        if (val.length >= 8) score += 40;
+        if (/[0-9]/.test(val)) score += 30;
+        if (/[^A-Za-z0-9]/.test(val)) score += 30;
+        bar.style.width = `${score}%`;
+        bar.className = `progress-bar ${score >= 70 ? 'bg-success' : score >= 40 ? 'bg-warning' : 'bg-danger'}`;
+        label.textContent = score >= 70 ? 'Strong password' : score >= 40 ? 'Fair password — add a number or symbol' : 'Use 8+ characters with a number or symbol.';
+      });
+
+      document.getElementById('signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (pwInput.value.length >= 8) {
+          document.getElementById('signup-alert').classList.remove('d-none');
+        }
+      });
+    })();
   </script>
 </body>
-
 </html>
