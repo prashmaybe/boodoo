@@ -1,5 +1,6 @@
 # BOODOO Web Server Configuration (.htaccess)
 
+DirectoryIndex index.html
 RewriteEngine On
 
 # 1. Redirect www to non-www
@@ -31,6 +32,12 @@ RewriteRule ^docs/?$ /docs/getting-started/introduction.html [R=301,L]
 # 4b. Redirect /privacy and /terms shortcuts to docs pages
 RewriteRule ^privacy(\.html)?$ /docs/about/privacy.html [R=301,L]
 RewriteRule ^terms(-and-conditions)?(\.html)?$ /docs/about/terms.html [R=301,L]
+
+# 4c. Redirect extensionless /docs/<path> or /docs/<path>/ to /docs/<path>.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(docs/.+?)/?$ /$1.html [R=301,L]
 
 # 5. Canonical index.html redirect to clean directory / root
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
