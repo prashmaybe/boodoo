@@ -3247,6 +3247,18 @@ export async function main() {
   }
 
   let choice = parsed.template;
+  const uiCatalog = loadTemplateCatalog();
+  const uiMatch = choice && uiCatalog.templates.find((t) => t.id === choice.toLowerCase());
+  if (uiMatch) {
+    const res = scaffoldUiTemplate({
+      targetDir,
+      templateId: uiMatch.id,
+      platform: parsed.platform || 'html',
+    });
+    console.log(`\x1b[32m✔ Scaffolded UI template '${res.template.name}' (${res.platform}) into ${projectName}/\x1b[0m`);
+    return;
+  }
+
   if (!choice) {
     console.log('\nSelect a template:');
     console.log(

@@ -139,6 +139,7 @@
     "svelte/",
     "solid/",
     "bin/",
+    "templates/",
     "docs/ai/",
     "llms.txt",
     "llms-full.txt",
