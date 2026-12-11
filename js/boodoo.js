@@ -250,6 +250,9 @@ function autoInit() {
     true
   );
   // Ripple on dynamic content is initialized on DOM mutations
+  document.querySelectorAll('[data-boodoo="api-key-field"]').forEach((el) => ApiKeyField.getOrCreateInstance(el));
+  document.querySelectorAll('[data-boodoo="notification-center"]').forEach((el) => NotificationCenter.getOrCreateInstance(el));
+  document.querySelectorAll('[data-boodoo="usage-meter"]').forEach((el) => UsageMeter.getOrCreateInstance(el));
 }
 
 if (typeof document === 'undefined') {
@@ -332,4 +335,16 @@ export {
   FormValidator,
   ViewTransition,
   startViewTransition,
+};
+
+import {
+  ApiKeyField,
+  NotificationCenter,
+  UsageMeter,
+} from './src/saas-components.js';
+
+export {
+  ApiKeyField,
+  NotificationCenter,
+  UsageMeter,
 };

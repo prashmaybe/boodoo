@@ -409,3 +409,25 @@ export {
   ViewTransition,
   startViewTransition,
 };
+
+export class ApiKeyField {
+  constructor(element: Element, config?: { value?: string; masked?: boolean });
+  toggleVisibility(): void;
+  copy(): Promise<void>;
+  dispose(): void;
+}
+
+export class NotificationCenter {
+  constructor(element: Element);
+  toggle(): void;
+  open(): void;
+  close(): void;
+  markAllRead(): void;
+  dispose(): void;
+}
+
+export class UsageMeter {
+  constructor(element: Element, config?: { used?: number; limit?: number });
+  update(used: number, limit: number): void;
+  dispose(): void;
+}
