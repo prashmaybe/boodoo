@@ -9,6 +9,7 @@ Instructions for Google Gemini coding assistants and Vertex AI code generation m
   - 12-column mobile-first grid (`.container`, `.row`, `.col-*`).
   - Modern spacing scale: 8px (`0.5`), 20px (`1`), 36px (`2`), 52px (`3`), 68px (`4`), 84px (`5`).
   - Dynamic tokens via `var(--boodoo-*)` with automatic dark mode support (`prefers-color-scheme: dark` or `[data-boodoo-theme="dark"]`).
+  - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
 - **A11y & Semantics**:
   - Every form input/select/textarea must include an `id` or `name`.
   - Wrap text strings in `<p>`, `<span>`, `<h1>`–`<h6>`, or `<label>`, never naked inside layout `<div>` containers.
