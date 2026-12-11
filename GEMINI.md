@@ -10,6 +10,9 @@ Instructions for Google Gemini coding assistants and Vertex AI code generation m
   - Modern spacing scale: 8px (`0.5`), 20px (`1`), 36px (`2`), 52px (`3`), 68px (`4`), 84px (`5`).
   - Dynamic tokens via `var(--boodoo-*)` with automatic dark mode support (`prefers-color-scheme: dark` or `[data-boodoo-theme="dark"]`).
   - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
+  - Use Boodoo's native font-size utilities (`.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6`), not Bootstrap-style `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`.
+  - Use `data-boodoo-*` attributes (never `data-bs-*`), and `var(--boodoo-*)` tokens (never `--bs-*`).
+  - Remember Boodoo's spacing scale (`0`, `0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px) differs from Bootstrap/Tailwind—avoid `p-3`/`gap-3` when a compact `p-1`/`gap-1` (20px) is intended.
 - **A11y & Semantics**:
   - Every form input/select/textarea must include an `id` or `name`.
   - Wrap text strings in `<p>`, `<span>`, `<h1>`–`<h6>`, or `<label>`, never naked inside layout `<div>` containers.

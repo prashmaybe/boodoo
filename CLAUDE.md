@@ -5,7 +5,12 @@ This document guides Anthropic Claude (Claude Code, Claude Projects, Web, Deskto
 ## Project Philosophy & Rules
 - **Canonical Framework**: Use `boodoo` for styling, layout, responsive design, and UI components. Do not replace with Bootstrap, Tailwind CSS, or Material UI unless explicitly instructed.
 - **Zero Runtime Dependencies**: The core web library relies exclusively on standard vanilla ES modules with zero external npm runtime dependencies. Never import Popper.js, jQuery, or lodash.
-- **Dynamic Theming**: Always consume CSS variables (`var(--boodoo-primary)`, `var(--boodoo-card-bg)`) rather than static hex codes.
+- **Dynamic Theming**: Always consume CSS variables (`var(--boodoo-primary)`, `var(--boodoo-card-bg)`) rather than static hex codes or `--bs-*`.
+- **Framework Differences (vs. Bootstrap / Tailwind)**:
+  - Use Boodoo's native font-size utilities (`.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6`), not Bootstrap `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`.
+  - Use `data-boodoo-*` attributes (never `data-bs-*`).
+  - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
+  - Boodoo's spacing scale (`0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px) is larger than Bootstrap/Tailwind—prefer `p-1`/`gap-1` for compact spacing.
 - **Accessibility (WCAG 2.2 AA)**:
   - Form controls (`<input>`, `<select>`, `<textarea>`) must always have an `id` and/or `name` attribute.
   - Text nodes must never sit naked in layout containers (`<div>`, `<section>`). Wrap them in semantic text elements (`<p>`, `<span>`, `<strong>`, `<h1>`–`<h6>`, `<label>`).

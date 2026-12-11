@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.2] - 2026-12-11
+
+### Added
+- **AI & LLM Framework-Clash Rules**: Documented Boodoo-specific conventions in `GEMINI.md`, `CLAUDE.md`, and `llms.txt` to prevent Bootstrap/Tailwind hallucinations:
+  - Use Boodoo's native font-size utilities (`.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6`), not Bootstrap `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`.
+  - Use `data-boodoo-*` attributes and `var(--boodoo-*)` tokens (never `data-bs-*` or `--bs-*`).
+  - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
+  - Note Boodoo's larger spacing scale (`0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px) and prefer `p-1`/`gap-1` for compact spacing.
+
 ## [1.4.1] - 2026-12-09
 
 ### Added

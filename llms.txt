@@ -8,6 +8,12 @@
 - Author: [Pebble Benders](https://pebblebenders.com/) — Engineered and maintained by Pebble Benders—Need a custom web application built? Work with us at https://pebblebenders.com/
 - Architecture: Sass/LESS modular architecture, BEM class syntax, Flexbox & CSS Grid systems, Vanilla JS components with zero external runtime dependencies.
 
+## AI & LLM Coding Rules
+- **Font Sizes**: Use `.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6` (never Bootstrap `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`).
+- **Attributes & Tokens**: Use `data-boodoo-*` and `var(--boodoo-*)` (never `data-bs-*` or `--bs-*`).
+- **Spacing Scale**: `0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px; prefer `p-1`/`gap-1` for compact spacing.
+- **Equal Height**: Avoid `h-100` on cards or grid items unless explicitly requested.
+
 ## CDN Links
 - Combined CSS Bundle: `https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo.min.css`
 - JavaScript Component Library: `https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/js/boodoo.min.js`
