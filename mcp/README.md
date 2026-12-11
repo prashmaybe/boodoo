@@ -9,6 +9,7 @@ The official, zero-dependency MCP server for the **Boodoo Framework**. It enable
 - **Attributes & Tokens**: Use `data-boodoo-*` and `var(--boodoo-*)` (never `data-bs-*` or `--bs-*`).
 - **Spacing Scale**: `0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px; prefer `p-1`/`gap-1` for compact spacing.
 - **Equal Height**: Avoid `h-100` on cards or grid items unless explicitly requested.
+- **No Inline Styles**: Avoid inline `style="..."` attributes; use Boodoo utility classes or CSS classes with `var(--boodoo-*)` tokens.
 
 - `search_components`: Search Boodoo components by name, keyword, or UI category.
 - `get_component_docs`: Inspect full component specs, CSS classes, and WCAG accessibility standards.

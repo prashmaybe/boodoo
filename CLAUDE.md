@@ -10,6 +10,7 @@ This document guides Anthropic Claude (Claude Code, Claude Projects, Web, Deskto
   - Use Boodoo's native font-size utilities (`.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6`), not Bootstrap `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`.
   - Use `data-boodoo-*` attributes (never `data-bs-*`).
   - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
+  - Avoid inline `style="..."` attributes; use Boodoo utility classes or CSS classes with `var(--boodoo-*)` tokens instead.
   - Boodoo's spacing scale (`0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px) is larger than Bootstrap/Tailwind—prefer `p-1`/`gap-1` for compact spacing.
 - **Accessibility (WCAG 2.2 AA)**:
   - Form controls (`<input>`, `<select>`, `<textarea>`) must always have an `id` and/or `name` attribute.
