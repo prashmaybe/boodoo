@@ -42,18 +42,24 @@ order: 14
   </nav>
 </div>
 <div class="highlight">
-  <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-light bg-white"&gt;
+  <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-light bg-white border rounded-3"&gt;
   &lt;div class="container-fluid"&gt;
     &lt;a class="navbar-brand" href="#"&gt;Navbar&lt;/a&gt;
-    &lt;button class="navbar-toggler" type="button"
-            data-boodoo-toggle="collapse" data-boodoo-target="#nav"&gt;
+    &lt;button class="navbar-toggler" type="button" data-boodoo-toggle="collapse" data-boodoo-target="#navbasic"
+      aria-controls="navbasic" aria-expanded="false" aria-label="Toggle navigation"&gt;
       &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
     &lt;/button&gt;
-    &lt;div class="collapse navbar-collapse" id="nav"&gt;
-      &lt;ul class="navbar-nav me-auto"&gt;
-        &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;div class="collapse navbar-collapse" id="navbasic"&gt;
+      &lt;ul class="navbar-nav me-auto mb-2 mb-lg-0"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link active" aria-current="page" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
         &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Link&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link disabled" href="#"&gt;Disabled&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
+      &lt;form class="d-flex" role="search"&gt;
+        &lt;input class="form-control me-2" type="search" id="navbarSearch" name="q" placeholder="Search"
+          aria-label="Search"&gt;
+        &lt;button class="btn btn-outline-primary" type="submit"&gt;Search&lt;/button&gt;
+      &lt;/form&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</code></pre>

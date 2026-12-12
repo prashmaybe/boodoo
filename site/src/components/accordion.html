@@ -49,18 +49,41 @@ order: 0
     </div>
   </div>
 </div>
-<div class="highlight"><pre><code>&lt;div class="accordion" id="accordionExample"&gt;
+<div class="highlight"><pre><code>&lt;div class="accordion" id="accordionExample" data-boodoo-accordion&gt;
   &lt;div class="accordion-item"&gt;
     &lt;h2 class="accordion-header" id="headingOne"&gt;
-      &lt;button class="accordion-button" type="button"
-              data-boodoo-toggle="collapse" data-boodoo-target="#collapseOne"
-              aria-expanded="true" aria-controls="collapseOne"&gt;
+      &lt;button class="accordion-button" type="button" data-boodoo-toggle="collapse" data-boodoo-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"&gt;
         Accordion Item #1
       &lt;/button&gt;
     &lt;/h2&gt;
-    &lt;div id="collapseOne" class="accordion-collapse collapse show"
-         aria-labelledby="headingOne" data-boodoo-parent="#accordionExample"&gt;
-      &lt;div class="accordion-body"&gt;...&lt;/div&gt;
+    &lt;div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-boodoo-parent="#accordionExample"&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p class="mb-0"&gt;&lt;strong&gt;This is the first item's accordion body.&lt;/strong&gt; It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h2 class="accordion-header" id="headingTwo"&gt;
+      &lt;button class="accordion-button collapsed" type="button" data-boodoo-toggle="collapse" data-boodoo-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"&gt;
+        Accordion Item #2
+      &lt;/button&gt;
+    &lt;/h2&gt;
+    &lt;div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-boodoo-parent="#accordionExample"&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p class="mb-0"&gt;&lt;strong&gt;This is the second item's accordion body.&lt;/strong&gt; It is hidden by default, until the collapse plugin adds the appropriate classes.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h2 class="accordion-header" id="headingThree"&gt;
+      &lt;button class="accordion-button collapsed" type="button" data-boodoo-toggle="collapse" data-boodoo-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree"&gt;
+        Accordion Item #3
+      &lt;/button&gt;
+    &lt;/h2&gt;
+    &lt;div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-boodoo-parent="#accordionExample"&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p class="mb-0"&gt;&lt;strong&gt;This is the third item's accordion body.&lt;/strong&gt; It is hidden by default.&lt;/p&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>

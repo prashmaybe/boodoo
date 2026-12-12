@@ -61,16 +61,46 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="stat-widget stat-widget-interactive"&gt;
-  &lt;div class="stat-header"&gt;
-    &lt;h4 class="stat-title"&gt;&lt;span&gt;Total Revenue&lt;/span&gt;&lt;/h4&gt;
-    &lt;span class="stat-icon stat-icon-success"&gt;&lt;span&gt;$&lt;/span&gt;&lt;/span&gt;
+  <pre><code class="language-html">&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="stat-widget stat-widget-interactive"&gt;
+      &lt;div class="stat-header"&gt;
+        &lt;h4 class="stat-title"&gt;&lt;span&gt;Total Revenue&lt;/span&gt;&lt;/h4&gt;
+        &lt;span class="stat-icon stat-icon-success"&gt;&lt;span&gt;$&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="stat-value"&gt;&lt;span&gt;$128,450&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="stat-footer"&gt;
+        &lt;span class="stat-trend stat-trend-up"&gt;&lt;span&gt;&amp;uarr; 14.8%&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;vs last month&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-  &lt;p class="stat-value"&gt;&lt;span&gt;$128,450&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat-footer"&gt;
-    &lt;span class="stat-trend stat-trend-up"&gt;&lt;span&gt;&amp;uarr; 14.8%&lt;/span&gt;&lt;/span&gt;
-    &lt;span&gt;vs last month&lt;/span&gt;
-  &lt;/p&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="stat-widget stat-widget-interactive"&gt;
+      &lt;div class="stat-header"&gt;
+        &lt;h4 class="stat-title"&gt;&lt;span&gt;Active Subscriptions&lt;/span&gt;&lt;/h4&gt;
+        &lt;span class="stat-icon stat-icon-info"&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="stat-value"&gt;&lt;span&gt;3,420&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="stat-footer"&gt;
+        &lt;span class="stat-trend stat-trend-up"&gt;&lt;span&gt;&amp;uarr; 8.2%&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;new accounts&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="stat-widget stat-widget-interactive"&gt;
+      &lt;div class="stat-header"&gt;
+        &lt;h4 class="stat-title"&gt;&lt;span&gt;Bounce Rate&lt;/span&gt;&lt;/h4&gt;
+        &lt;span class="stat-icon stat-icon-danger"&gt;&lt;span&gt;%&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="stat-value"&gt;&lt;span&gt;24.3%&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="stat-footer"&gt;
+        &lt;span class="stat-trend stat-trend-down"&gt;&lt;span&gt;&amp;darr; 2.1%&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;improved retention&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -107,15 +137,28 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;ul class="activity-feed"&gt;
+  <pre><code class="language-html">&lt;ul class="activity-feed demo-max-w600"&gt;
   &lt;li class="feed-item unread"&gt;
     &lt;div class="feed-avatar"&gt;
       &lt;span class="avatar avatar-circle avatar-sm text-bg-primary"&gt;&lt;span&gt;JD&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="feed-body"&gt;
       &lt;h5 class="feed-title"&gt;&lt;span&gt;New team invitation accepted&lt;/span&gt;&lt;/h5&gt;
-      &lt;p class="feed-text"&gt;&lt;span&gt;Jane Doe joined the workspace.&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="feed-text"&gt;&lt;span&gt;Jane Doe has accepted your invitation to join the design operations workspace.&lt;/span&gt;&lt;/p&gt;
       &lt;p class="feed-meta"&gt;&lt;span&gt;10 minutes ago&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="feed-action"&gt;
+      &lt;span class="badge text-bg-primary"&gt;&lt;span&gt;New&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="feed-item"&gt;
+    &lt;div class="feed-avatar"&gt;
+      &lt;span class="avatar avatar-circle avatar-sm text-bg-success"&gt;&lt;span&gt;DB&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="feed-body"&gt;
+      &lt;h5 class="feed-title"&gt;&lt;span&gt;Deployment successful&lt;/span&gt;&lt;/h5&gt;
+      &lt;p class="feed-text"&gt;&lt;span&gt;Production pipeline #184 completed with 100% test coverage.&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="feed-meta"&gt;&lt;span&gt;2 hours ago&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
@@ -163,14 +206,36 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="mega-menu"&gt;
-  &lt;div class="mega-menu-panel show"&gt;
-    &lt;div class="mega-menu-grid"&gt;
-      &lt;div&gt;
-        &lt;h5 class="mega-menu-heading"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/h5&gt;
-        &lt;ul class="mega-menu-list"&gt;
-          &lt;li&gt;&lt;a href="#"&gt;&lt;span&gt;Analytics Cloud&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
+  <pre><code class="language-html">&lt;div class="position-relative p-3 bg-light rounded"&gt;
+  &lt;button type="button" class="btn btn-outline-primary" onclick="const p = document.getElementById('demoMegaPanel'); p.classList.toggle('show');"&gt;&lt;span&gt;Toggle Mega Menu&lt;/span&gt;&lt;/button&gt;
+
+  &lt;div class="mega-menu"&gt;
+    &lt;div class="mega-menu-panel" id="demoMegaPanel"&gt;
+      &lt;div class="mega-menu-grid"&gt;
+        &lt;div&gt;
+          &lt;h5 class="mega-menu-heading"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/h5&gt;
+          &lt;ul class="mega-menu-list"&gt;
+            &lt;li&gt;&lt;a href="#analytics"&gt;&lt;span&gt;Analytics Cloud&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#security"&gt;&lt;span&gt;Enterprise Shield&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#automation"&gt;&lt;span&gt;Workflow Automator&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h5 class="mega-menu-heading"&gt;&lt;span&gt;Developers&lt;/span&gt;&lt;/h5&gt;
+          &lt;ul class="mega-menu-list"&gt;
+            &lt;li&gt;&lt;a href="#api"&gt;&lt;span&gt;API Documentation&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#sdk"&gt;&lt;span&gt;Client SDKs&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#webhooks"&gt;&lt;span&gt;Event Webhooks&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h5 class="mega-menu-heading"&gt;&lt;span&gt;Solutions&lt;/span&gt;&lt;/h5&gt;
+          &lt;ul class="mega-menu-list"&gt;
+            &lt;li&gt;&lt;a href="#ecommerce"&gt;&lt;span&gt;E-Commerce Engine&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#fintech"&gt;&lt;span&gt;FinTech Infrastructure&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#saas"&gt;&lt;span&gt;SaaS Boilerplates&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;

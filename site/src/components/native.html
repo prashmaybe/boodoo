@@ -59,20 +59,36 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-win"&gt;
-  &lt;div class="native-window"&gt;
+  <pre><code class="language-html">&lt;div class="native-win p-3 demo-native-win-container"&gt;
+  &lt;div class="native-window demo-min-h260"&gt;
     &lt;header class="native-titlebar"&gt;
-      &lt;span class="native-titlebar-title"&gt;&lt;span&gt;Fluent Desktop Application&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="native-titlebar-title"&gt;&lt;span&gt;🪟 Fluent Desktop Application&lt;/span&gt;&lt;/span&gt;
       &lt;div class="native-titlebar-controls"&gt;
-        &lt;button type="button" class="native-titlebar-btn"&gt;&lt;span&gt;—&lt;/span&gt;&lt;/button&gt;
-        &lt;button type="button" class="native-titlebar-btn"&gt;&lt;span&gt;▢&lt;/span&gt;&lt;/button&gt;
-        &lt;button type="button" class="native-titlebar-btn native-titlebar-close"&gt;&lt;span&gt;✕&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="native-titlebar-btn" aria-label="Minimize"&gt;&lt;span&gt;—&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="native-titlebar-btn" aria-label="Maximize"&gt;&lt;span&gt;▢&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="native-titlebar-btn native-titlebar-close"
+          aria-label="Close"&gt;&lt;span&gt;✕&lt;/span&gt;&lt;/button&gt;
       &lt;/div&gt;
     &lt;/header&gt;
+    &lt;div class="native-command-bar"&gt;
+      &lt;button type="button" class="native-btn native-btn-subtle"&gt;&lt;i class="hi-folder"
+          aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Open&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="native-btn native-btn-subtle"&gt;&lt;i class="hi-download"
+          aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Save&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="native-btn native-btn-subtle"&gt;&lt;i class="hi-settings"
+          aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Options&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
     &lt;div class="p-3"&gt;
-      &lt;div class="native-card"&gt;
-        &lt;h5&gt;&lt;span&gt;Fluent Surface Card&lt;/span&gt;&lt;/h5&gt;
-        &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Primary Action&lt;/span&gt;&lt;/button&gt;
+      &lt;div class="native-card mb-3"&gt;
+        &lt;h5 class="fs-6 fw-semibold mb-1"&gt;&lt;span&gt;Fluent Surface Card&lt;/span&gt;&lt;/h5&gt;
+        &lt;p class="text-muted fs-7 mb-3"&gt;&lt;span&gt;Windows 11 layered acrylic surface with authentic elevation and focus
+            border hierarchy.&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="d-flex align-items-center gap-2"&gt;
+          &lt;input type="text" id="winSearchInput" name="winSearchInput" class="native-input"
+            placeholder="Search Windows..." class="form-control native-search-input demo-w220"&gt;
+          &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Primary Action&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="native-btn"&gt;&lt;span&gt;Standard&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -125,22 +141,40 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-mac"&gt;
-  &lt;div class="native-window"&gt;
+  <pre><code class="language-html">&lt;div class="native-mac p-3 demo-native-mac-container"&gt;
+  &lt;div class="native-window demo-min-h270"&gt;
     &lt;header class="native-titlebar"&gt;
       &lt;div class="native-traffic-lights"&gt;
-        &lt;span class="native-dot dot-close"&gt;&lt;/span&gt;
-        &lt;span class="native-dot dot-minimize"&gt;&lt;/span&gt;
-        &lt;span class="native-dot dot-maximize"&gt;&lt;/span&gt;
+        &lt;span class="native-dot dot-close" title="Close"&gt;&lt;/span&gt;
+        &lt;span class="native-dot dot-minimize" title="Minimize"&gt;&lt;/span&gt;
+        &lt;span class="native-dot dot-maximize" title="Zoom"&gt;&lt;/span&gt;
       &lt;/div&gt;
       &lt;span class="native-titlebar-title"&gt;&lt;span&gt;macOS Desktop App&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="native-segmented-control"&gt;
+        &lt;span class="native-segment active"&gt;&lt;span&gt;Grid&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="native-segment"&gt;&lt;span&gt;List&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
     &lt;/header&gt;
     &lt;div class="native-window-content"&gt;
       &lt;aside class="native-sidebar"&gt;
-        &lt;a href="#" class="native-sidebar-item active"&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;
+        &lt;h6 class="native-sidebar-title"&gt;&lt;span&gt;Favorites&lt;/span&gt;&lt;/h6&gt;
+        &lt;a href="#" class="native-sidebar-item active"&gt;&lt;i class="hi-home"
+            aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#" class="native-sidebar-item"&gt;&lt;i class="hi-folder" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Projects&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#" class="native-sidebar-item"&gt;&lt;i class="hi-file" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Documents&lt;/span&gt;&lt;/a&gt;
+        &lt;h6 class="native-sidebar-title mt-2"&gt;&lt;span&gt;System&lt;/span&gt;&lt;/h6&gt;
+        &lt;a href="#" class="native-sidebar-item"&gt;&lt;i class="hi-settings"
+            aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/a&gt;
       &lt;/aside&gt;
-      &lt;main class="p-3"&gt;
-        &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Primary Action&lt;/span&gt;&lt;/button&gt;
+      &lt;main class="p-3 flex-fill bg-white"&gt;
+        &lt;h5 class="fs-6 fw-semibold mb-2"&gt;&lt;span&gt;macOS Push Buttons &amp;amp; Surfaces&lt;/span&gt;&lt;/h5&gt;
+        &lt;p class="text-muted fs-7 mb-3"&gt;&lt;span&gt;Aqua styled gradient bevel buttons with native pressed states and SF Pro
+            text.&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="d-flex align-items-center gap-2"&gt;
+          &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Primary Action&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="native-btn"&gt;&lt;span&gt;Standard&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="native-btn" disabled&gt;&lt;span&gt;Disabled&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
       &lt;/main&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -195,20 +229,44 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-ios"&gt;
-  &lt;nav class="native-navbar"&gt;
-    &lt;a href="#" class="native-nav-link"&gt;&lt;span&gt;‹ Back&lt;/span&gt;&lt;/a&gt;
-    &lt;span class="native-nav-title"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/span&gt;
-    &lt;a href="#" class="native-nav-link"&gt;&lt;span&gt;Done&lt;/span&gt;&lt;/a&gt;
-  &lt;/nav&gt;
-  &lt;div class="p-3"&gt;
-    &lt;div class="native-list-grouped"&gt;
-      &lt;div class="native-list-item"&gt;
-        &lt;span&gt;Notifications&lt;/span&gt;
-        &lt;span class="native-switch active"&gt;&lt;/span&gt;
-      &lt;/div&gt;
+  <pre><code class="language-html">&lt;div class="native-ios p-3 demo-native-ios-container"&gt;
+  &lt;div class="native-ios-container"&gt;
+    &lt;nav class="native-navbar"&gt;
+      &lt;a href="#" class="native-nav-link"&gt;&lt;span&gt;‹ Back&lt;/span&gt;&lt;/a&gt;
+      &lt;span class="native-nav-title"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/span&gt;
+      &lt;a href="#" class="native-nav-link"&gt;&lt;span&gt;Done&lt;/span&gt;&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class="native-ios-large-title"&gt;
+      &lt;span&gt;Preferences&lt;/span&gt;
     &lt;/div&gt;
-    &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Continue&lt;/span&gt;&lt;/button&gt;
+    &lt;div class="px-1 pb-1"&gt;
+      &lt;div class="native-segmented-control mb-3"&gt;
+        &lt;div class="native-segment active"&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="native-segment"&gt;&lt;span&gt;Security&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="native-segment"&gt;&lt;span&gt;Cloud&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="native-list-grouped mb-1"&gt;
+        &lt;div class="native-list-item"&gt;
+          &lt;div class="native-list-label"&gt;
+            &lt;i class="hi-bell" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Notifications&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class="native-switch active"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="native-list-item"&gt;
+          &lt;div class="native-list-label"&gt;
+            &lt;i class="hi-lock" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Privacy &amp;amp; Security&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class="native-list-chevron"&gt;&lt;span&gt;›&lt;/span&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="native-list-item"&gt;
+          &lt;div class="native-list-label"&gt;
+            &lt;i class="hi-globe" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Language &amp;amp; Region&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class="text-muted fs-7"&gt;&lt;span&gt;English ›&lt;/span&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button type="button" class="native-btn native-btn-primary w-100"&gt;&lt;span&gt;Continue&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -245,14 +303,27 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-ipados"&gt;
-  &lt;div class="native-split-view"&gt;
+  <pre><code class="language-html">&lt;div class="native-ipados p-3 demo-native-ipados-container"&gt;
+  &lt;div class="native-split-view demo-min-h240"&gt;
     &lt;aside class="native-sidebar-col"&gt;
-      &lt;h6 class="native-sidebar-title"&gt;&lt;span&gt;Files&lt;/span&gt;&lt;/h6&gt;
-      &lt;a href="#" class="native-nav-item active"&gt;&lt;span&gt;All Documents&lt;/span&gt;&lt;/a&gt;
+      &lt;header class="native-sidebar-header"&gt;
+        &lt;h6 class="native-sidebar-title"&gt;&lt;span&gt;Files&lt;/span&gt;&lt;/h6&gt;
+        &lt;span class="native-sidebar-icon"&gt;&lt;span&gt;＋&lt;/span&gt;&lt;/span&gt;
+      &lt;/header&gt;
+      &lt;a href="#" class="native-nav-item active"&gt;&lt;i class="hi-folder" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;All
+          Documents&lt;/span&gt;&lt;/a&gt;
+      &lt;a href="#" class="native-nav-item"&gt;&lt;i class="hi-clock" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Recent Files&lt;/span&gt;&lt;/a&gt;
+      &lt;a href="#" class="native-nav-item"&gt;&lt;i class="hi-star" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Favorites&lt;/span&gt;&lt;/a&gt;
+      &lt;a href="#" class="native-nav-item"&gt;&lt;i class="hi-trash" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Trash&lt;/span&gt;&lt;/a&gt;
     &lt;/aside&gt;
     &lt;main class="native-detail-col"&gt;
-      &lt;h5&gt;&lt;span&gt;All Documents&lt;/span&gt;&lt;/h5&gt;
+      &lt;header class="native-detail-header"&gt;
+        &lt;h5 class="fs-6 fw-bold mb-0"&gt;&lt;span&gt;All Documents&lt;/span&gt;&lt;/h5&gt;
+        &lt;span class="text-muted fs-7"&gt;&lt;span&gt;12 items&lt;/span&gt;&lt;/span&gt;
+      &lt;/header&gt;
+      &lt;p class="text-muted fs-7 mb-3"&gt;&lt;span&gt;iPadOS multi-column split layout with comfortable touch targets and
+          rounded visual surfaces.&lt;/span&gt;&lt;/p&gt;
+      &lt;button type="button" class="btn btn-outline-primary btn-sm"&gt;&lt;span&gt;Create Folder&lt;/span&gt;&lt;/button&gt;
     &lt;/main&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -294,15 +365,32 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-android"&gt;
-  &lt;header class="native-appbar"&gt;
-    &lt;span class="native-appbar-title"&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/span&gt;
-  &lt;/header&gt;
-  &lt;div class="p-3"&gt;
-    &lt;div class="native-card"&gt;
-      &lt;h6 class="fw-bold"&gt;&lt;span&gt;Material 3 Elevated Card&lt;/span&gt;&lt;/h6&gt;
+  <pre><code class="language-html">&lt;div class="native-android p-3 demo-native-android-container"&gt;
+  &lt;div class="native-android-container"&gt;
+    &lt;header class="native-appbar"&gt;
+      &lt;div class="native-appbar-leading"&gt;
+        &lt;span class="fs-5"&gt;&lt;i class="hi-menu" aria-hidden="true"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="native-appbar-title"&gt;&lt;span&gt;Inbox&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="native-appbar-actions"&gt;
+        &lt;span class="fs-5"&gt;&lt;i class="hi-search" aria-hidden="true"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="fs-5"&gt;&lt;span&gt;⋮&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="p-3"&gt;
+      &lt;div class="native-card mb-3"&gt;
+        &lt;h6 class="fw-bold mb-1"&gt;&lt;span&gt;Material 3 Elevated Card&lt;/span&gt;&lt;/h6&gt;
+        &lt;p class="fs-7 text-muted mb-0"&gt;&lt;span&gt;Dynamic Color surface styling with Google Sans/Roboto typography and
+            16px corner radius.&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="d-flex align-items-center justify-content-between"&gt;
+        &lt;div class="d-flex align-items-center gap-2"&gt;
+          &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Filled Action&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="native-btn native-btn-tonal"&gt;&lt;span&gt;Tonal&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button type="button" class="native-fab" title="Compose"&gt;&lt;i class="hi-edit" aria-hidden="true"&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
-    &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Filled Action&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -336,14 +424,24 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-linux"&gt;
-  &lt;div class="native-window"&gt;
+  <pre><code class="language-html">&lt;div class="native-linux p-3 demo-native-linux-container"&gt;
+  &lt;div class="native-window demo-min-h220"&gt;
     &lt;header class="native-headerbar"&gt;
+      &lt;div class="native-header-controls"&gt;
+        &lt;button type="button" class="native-btn btn-sm"&gt;&lt;span&gt;View&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
       &lt;span class="native-header-title"&gt;&lt;span&gt;Files — Libadwaita&lt;/span&gt;&lt;/span&gt;
-      &lt;button type="button" class="native-window-close"&gt;&lt;span&gt;✕&lt;/span&gt;&lt;/button&gt;
+      &lt;div class="native-header-controls"&gt;
+        &lt;button type="button" class="native-window-close" title="Close"&gt;&lt;span&gt;✕&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
     &lt;/header&gt;
     &lt;div class="p-3"&gt;
+      &lt;div class="native-card mb-3"&gt;
+        &lt;p class="fs-7 mb-0"&gt;&lt;span&gt;GNOME 40+ GTK4 desktop controls with Cantarell typography and soft Adwaita gray
+            surfaces.&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
       &lt;button type="button" class="native-btn native-btn-primary"&gt;&lt;span&gt;Suggested Action&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="native-btn ms-2"&gt;&lt;span&gt;Cancel&lt;/span&gt;&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -405,24 +503,51 @@ order: 26
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="native-photon"&gt;
+  <pre><code class="language-html">&lt;div class="native-photon border rounded overflow-hidden shadow-sm" class="demo-native-multi-container"&gt;
   &lt;header class="toolbar-header"&gt;
+    &lt;div class="toolbar-actions"&gt;
+      &lt;div class="btn-group"&gt;
+        &lt;button type="button" class="btn" title="Back"&gt;&lt;i class="hi-chevron-left" aria-hidden="true"&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;button type="button" class="btn" title="Forward"&gt;&lt;i class="hi-chevron-right" aria-hidden="true"&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     &lt;span class="title"&gt;&lt;span&gt;Photon App Window&lt;/span&gt;&lt;/span&gt;
+    &lt;div class="toolbar-actions"&gt;
+      &lt;button type="button" class="btn btn-primary"&gt;&lt;span&gt;Save&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
   &lt;/header&gt;
   &lt;div class="window-content"&gt;
     &lt;div class="pane-group"&gt;
       &lt;aside class="pane pane-sidebar"&gt;
         &lt;nav class="nav-group"&gt;
           &lt;h6 class="nav-group-title"&gt;&lt;span&gt;Navigation&lt;/span&gt;&lt;/h6&gt;
-          &lt;a href="#" class="nav-group-item active"&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;
+          &lt;a href="#" class="nav-group-item active"&gt;&lt;i class="hi-home" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;
+          &lt;a href="#" class="nav-group-item"&gt;&lt;i class="hi-folder" aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Files&lt;/span&gt;&lt;/a&gt;
+          &lt;a href="#" class="nav-group-item"&gt;&lt;i class="hi-settings"
+              aria-hidden="true"&gt;&lt;/i&gt;&lt;span&gt;Preferences&lt;/span&gt;&lt;/a&gt;
         &lt;/nav&gt;
       &lt;/aside&gt;
       &lt;main class="pane p-3"&gt;
-        &lt;div class="tab-group"&gt;
-          &lt;div class="tab-item active"&gt;&lt;span&gt;Workspace&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="tab-group mb-3"&gt;
+          &lt;div class="tab-item active"&gt;
+            &lt;span&gt;Workspace&lt;/span&gt;
+            &lt;span class="icon-close-tab"&gt;&lt;i class="hi-close" aria-hidden="true"&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="tab-item"&gt;
+            &lt;span&gt;Settings&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class="text-muted small mb-2"&gt;&lt;span&gt;Classic desktop UI components styled with lightweight Boodoo
+            tokens.&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="btn-group"&gt;
+          &lt;button type="button" class="btn btn-positive"&gt;&lt;span&gt;Commit&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" class="btn btn-negative"&gt;&lt;span&gt;Revert&lt;/span&gt;&lt;/button&gt;
         &lt;/div&gt;
       &lt;/main&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+  &lt;footer class="toolbar-footer"&gt;
+    &lt;span&gt;Ready — 1 workspace active&lt;/span&gt;
+  &lt;/footer&gt;
 &lt;/div&gt;</code></pre>
 </div>

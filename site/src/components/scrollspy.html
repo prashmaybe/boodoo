@@ -41,14 +41,26 @@ order: 20
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;body data-boodoo-spy="scroll" data-boodoo-target="#navbar-example"&gt;
-  ...
-  &lt;nav id="navbar-example"&gt;
-    &lt;ul class="nav"&gt;
-      &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#fat"&gt;@fat&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/nav&gt;
-&lt;/body&gt;</code></pre>
+  <pre><code>&lt;div class="row"&gt;
+  &lt;div class="col-4"&gt;
+    &lt;div class="list-group list-group-light" id="spyNav"&gt;
+      &lt;a class="list-group-item list-group-item-action active" href="#spy-simple"&gt;Simple&lt;/a&gt;
+      &lt;a class="list-group-item list-group-item-action" href="#spy-clicks"&gt;Click &amp;amp; keyboard&lt;/a&gt;
+      &lt;a class="list-group-item list-group-item-action" href="#spy-scroll"&gt;Scrolling&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-8"&gt;
+    &lt;div data-boodoo-spy="scroll" data-boodoo-target="#spyNav" data-boodoo-offset="0" tabindex="0"
+      class="border rounded p-2 demo-scroll-box"&gt;
+      &lt;h6 id="spy-simple"&gt;Simple&lt;/h6&gt;
+      &lt;p&gt;This is some placeholder content for the scrollspy page.&lt;/p&gt;
+      &lt;h6 id="spy-clicks"&gt;Click &amp;amp; keyboard&lt;/h6&gt;
+      &lt;p&gt;This is some placeholder content.&lt;/p&gt;
+      &lt;h6 id="spy-scroll"&gt;Scrolling&lt;/h6&gt;
+      &lt;p&gt;This is some placeholder content.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
 </div>
 
 <h2 id="sidebar">Sidebar example</h2>

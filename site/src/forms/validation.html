@@ -69,23 +69,55 @@ order: 7
   </script>
 </div>
 <div class="highlight">
-  <pre><code>&lt;form class="row g-3 needs-validation" novalidate&gt;
+  <pre><code>&lt;form class="row g-3 needs-validation" novalidate id="validationForm"&gt;
   &lt;div class="col-md-4"&gt;
-    &lt;label for="fn" class="form-label"&gt;First name&lt;/label&gt;
-    &lt;input type="text" class="form-control" id="fn" required&gt;
-    &lt;div class="valid-feedback"&gt;Looks good!&lt;/div&gt;
-    &lt;div class="invalid-feedback"&gt;Please provide a first name.&lt;/div&gt;
+    &lt;label for="validationServer01" class="form-label"&gt;First name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="validationServer01" value="Mark" required&gt;
+    &lt;div class="valid-feedback"&gt;&lt;span&gt;Looks good!&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;label for="validationServer02" class="form-label"&gt;Last name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="validationServer02" value="Otto" required&gt;
+    &lt;div class="valid-feedback"&gt;&lt;span&gt;Looks good!&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;label for="validationServerUsername" class="form-label"&gt;Username&lt;/label&gt;
+    &lt;div class="input-group has-validation"&gt;
+      &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+      &lt;input type="text" class="form-control" id="validationServerUsername" required&gt;
+      &lt;div class="invalid-feedback"&gt;&lt;span&gt;Please choose a username.&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;label for="validationServer03" class="form-label"&gt;City&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="validationServer03" required&gt;
+    &lt;div class="invalid-feedback"&gt;&lt;span&gt;Please provide a valid city.&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-3"&gt;
+    &lt;label for="validationServer04" class="form-label"&gt;State&lt;/label&gt;
+    &lt;select class="form-select" id="validationServer04" required&gt;
+      &lt;option selected disabled value=""&gt;Choose...&lt;/option&gt;
+      &lt;option&gt;...&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;div class="invalid-feedback"&gt;&lt;span&gt;Please select a valid state.&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12"&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" type="checkbox" value="" id="invalidCheck" required&gt;
+      &lt;label class="form-check-label" for="invalidCheck"&gt;Agree to terms and conditions&lt;/label&gt;
+      &lt;div class="invalid-feedback"&gt;&lt;span&gt;You must agree before submitting.&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="col-12"&gt;
     &lt;button class="btn btn-primary" type="submit"&gt;Submit form&lt;/button&gt;
   &lt;/div&gt;
 &lt;/form&gt;
-
 &lt;script&gt;
-  document.getElementById('myForm').addEventListener('submit', function (e) {
-    e.preventDefault();
+  document.getElementById('validationForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
     this.classList.add('was-validated');
-  });
+  }, false);
 &lt;/script&gt;</code></pre>
 </div>
 

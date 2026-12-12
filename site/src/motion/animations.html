@@ -41,8 +41,31 @@ order: 0
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="animate-fade-in"&gt;Fades in over 0.4s&lt;/div&gt;
-&lt;div class="animate-slide-up"&gt;Slides up from below&lt;/div&gt;</code></pre>
+  <pre><code>&lt;div class="d-flex flex-wrap gap-3 mb-3" id="animDemoBadges"&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-fade-in"
+    data-anim="animate-fade-in"&gt;&lt;span&gt;fade-in&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-slide-up"
+    data-anim="animate-slide-up"&gt;&lt;span&gt;slide-up&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-slide-down"
+    data-anim="animate-slide-down"&gt;&lt;span&gt;slide-down&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-slide-left"
+    data-anim="animate-slide-left"&gt;&lt;span&gt;slide-left&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-slide-right"
+    data-anim="animate-slide-right"&gt;&lt;span&gt;slide-right&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-zoom-in"
+    data-anim="animate-zoom-in"&gt;&lt;span&gt;zoom-in&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-pulse"
+    data-anim="animate-pulse"&gt;&lt;span&gt;pulse (infinite)&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-shake"
+    data-anim="animate-shake"&gt;&lt;span&gt;shake&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary demo-anim-badge animate-glow"
+    data-anim="animate-glow"&gt;&lt;span&gt;glow (infinite)&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="d-flex align-items-center gap-2"&gt;
+  &lt;button type="button" class="btn btn-sm btn-primary" id="replayEntranceBtn"&gt;
+    &lt;span&gt;Replay animations&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
 </div>
 
 <h2 id="spinning">Spinning</h2>
@@ -74,10 +97,18 @@ order: 0
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class=&quot;d-flex gap-2&quot;&gt;
-  &lt;span class=&quot;animate-fade-in delay-100 border rounded p-3&quot;&gt;delay 100ms&lt;/span&gt;
-  &lt;span class=&quot;animate-fade-in delay-300 border rounded p-3&quot;&gt;delay 300ms&lt;/span&gt;
-  &lt;span class=&quot;animate-fade-in delay-500 border rounded p-3&quot;&gt;delay 500ms&lt;/span&gt;
+  <pre><code>&lt;div class="d-flex flex-wrap gap-1 mb-3" id="animTimingBoxes"&gt;
+  &lt;span class="animate-fade-in delay-100 border rounded p-3 bg-light" data-anim="animate-fade-in"&gt;&lt;span&gt;delay
+      100ms&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="animate-fade-in delay-300 border rounded p-3 bg-light" data-anim="animate-fade-in"&gt;&lt;span&gt;delay
+      300ms&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="animate-fade-in delay-500 border rounded p-3 bg-light" data-anim="animate-fade-in"&gt;&lt;span&gt;delay
+      500ms&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div&gt;
+  &lt;button type="button" class="btn btn-sm btn-outline-primary" id="replayTimingBtn"&gt;
+    &lt;span&gt;Replay staggered delay&lt;/span&gt;
+  &lt;/button&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -111,14 +142,12 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));</cod
 </div>
 
 <div class="highlight">
-  <pre><code>&lt;!-- Zero-JS CSS-driven reading progress bar linked to page scroll --&gt;
-&lt;div class="progress" style="height: 6px;"&gt;
-  &lt;div class="progress-bar scroll-progress-bar bg-primary" style="width: 100%;"&gt;&lt;/div&gt;
-&lt;/div&gt;
-
-&lt;!-- Zero-JS reveal on viewport entry --&gt;
-&lt;div class="card p-4 scroll-reveal"&gt;
-  &lt;p&gt;&lt;span&gt;Reveals smoothly when scrolled into view&lt;/span&gt;&lt;/p&gt;
+  <pre><code>&lt;div class="p-3 border rounded bg-light"&gt;
+  &lt;p class="mb-2"&gt;&lt;span&gt;Scroll progress indicator:&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="progress demo-h6"&gt;
+    &lt;div class="progress-bar scroll-progress-bar bg-primary" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+      aria-valuemax="100" class="progress-bar demo-w100p"&gt;&lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
 

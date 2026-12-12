@@ -34,12 +34,15 @@ order: 27
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="tag-input" data-boodoo="chip-input"&gt;
-  &lt;span class="tag-item"&gt;
-    &lt;span&gt;JavaScript&lt;/span&gt;
-    &lt;button type="button" class="tag-remove" aria-label="Remove JavaScript"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;
-  &lt;/span&gt;
-  &lt;input type="text" id="tagsInput" name="tagsInput" class="tag-input-field chip-input-field" placeholder="Add tag..."&gt;
+  <pre><code class="language-html">&lt;div class="tag-input demo-max-w480" data-boodoo="chip-input"&gt;
+  &lt;span class="tag-item"&gt;&lt;span&gt;JavaScript&lt;/span&gt;&lt;button type="button" class="tag-remove"
+      aria-label="Remove JavaScript"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="tag-item"&gt;&lt;span&gt;CSS3&lt;/span&gt;&lt;button type="button" class="tag-remove"
+      aria-label="Remove CSS3"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="tag-item"&gt;&lt;span&gt;TypeScript&lt;/span&gt;&lt;button type="button" class="tag-remove"
+      aria-label="Remove TypeScript"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;input type="text" id="demoTagInput" name="demoTagInput" class="tag-input-field chip-input-field"
+    placeholder="Add a framework or tag..."&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -98,12 +101,18 @@ order: 27
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="image-compare" data-boodoo="image-compare"&gt;
-  &lt;img src="after.jpg" alt="After"&gt;
-  &lt;div class="image-compare-overlay"&gt;
-    &lt;img src="before.jpg" alt="Before"&gt;
+  <pre><code class="language-html">&lt;div class="image-compare" data-boodoo="image-compare" class="image-compare demo-image-compare-box"&gt;
+  &lt;div class="d-flex align-items-center justify-content-center text-muted fw-bold"
+    class="d-flex align-items-center justify-content-center text-muted fw-bold demo-image-compare-dark"&gt;
+    &lt;span class="fs-4"&gt;&lt;span&gt;AFTER (Theme Overhaul)&lt;/span&gt;&lt;/span&gt;
   &lt;/div&gt;
-  &lt;div class="image-compare-handle"&gt;&lt;/div&gt;
+  &lt;div class="image-compare-overlay" class="image-compare-overlay demo-image-compare-overlay"&gt;
+    &lt;div class="d-flex align-items-center justify-content-center fw-bold"
+      class="d-flex align-items-center justify-content-center fw-bold demo-image-compare-brand"&gt;
+      &lt;span class="fs-4"&gt;&lt;span&gt;BEFORE (Legacy Design)&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="image-compare-handle demo-image-compare-handle"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -169,22 +178,30 @@ order: 27
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="diff-viewer"&gt;
   &lt;div class="diff-header"&gt;
-    &lt;span&gt;src/components/button.js&lt;/span&gt;
-    &lt;span class="badge bg-primary-subtle text-primary"&gt;+1 / -1&lt;/span&gt;
+    &lt;span&gt;&lt;span&gt;src/components/button.js&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="badge bg-primary-subtle text-primary"&gt;&lt;span&gt;+1 / -1&lt;/span&gt;&lt;/span&gt;
   &lt;/div&gt;
   &lt;table class="diff-table"&gt;
     &lt;tbody&gt;
       &lt;tr class="diff-hunk"&gt;
-        &lt;td class="diff-line-num"&gt;...&lt;/td&gt;
-        &lt;td class="diff-line-content"&gt;@@ -24,5 +24,5 @@ class Button&lt;/td&gt;
+        &lt;td class="diff-line-num"&gt;&lt;span&gt;...&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;&lt;span&gt;@@ -24,5 +24,5 @@ class Button&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class="diff-line-num"&gt;&lt;span&gt;24&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;&lt;span&gt; setLoading(state) {&lt;/span&gt;&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr class="diff-del"&gt;
-        &lt;td class="diff-line-num"&gt;25&lt;/td&gt;
-        &lt;td class="diff-line-content"&gt;- this._element.disabled = false;&lt;/td&gt;
+        &lt;td class="diff-line-num"&gt;&lt;span&gt;25&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;&lt;span&gt;- this._element.disabled = false;&lt;/span&gt;&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr class="diff-add"&gt;
-        &lt;td class="diff-line-num"&gt;25&lt;/td&gt;
-        &lt;td class="diff-line-content"&gt;+ this._element.disabled = Boolean(state);&lt;/td&gt;
+        &lt;td class="diff-line-num"&gt;&lt;span&gt;25&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;&lt;span&gt;+ this._element.disabled = Boolean(state);&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class="diff-line-num"&gt;&lt;span&gt;26&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;&lt;span&gt; }&lt;/span&gt;&lt;/td&gt;
       &lt;/tr&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
@@ -243,7 +260,8 @@ order: 27
 </div>
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="code-copy-box"&gt;
-  &lt;button type="button" class="code-copy-btn"&gt;Copy&lt;/button&gt;
+  &lt;button type="button" class="code-copy-btn"
+    onclick="navigator.clipboard.writeText('npm install boodoo@{{version}}'); this.innerText = 'Copied!'; setTimeout(() =&gt; this.innerText = 'Copy', 1500);"&gt;&lt;span&gt;Copy&lt;/span&gt;&lt;/button&gt;
   &lt;pre&gt;&lt;code&gt;npm install boodoo@{{version}}&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;</code></pre>
 </div>

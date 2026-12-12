@@ -25,21 +25,9 @@ order: 12
   </button>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"&gt;
-  &lt;div class="modal-dialog"&gt;
-    &lt;div class="modal-content"&gt;
-      &lt;div class="modal-header"&gt;
-        &lt;h5 class="modal-title" id="exampleModalLabel"&gt;Modal title&lt;/h5&gt;
-        &lt;button type="button" class="btn-close" data-boodoo-dismiss="modal" aria-label="Close"&gt;&lt;/button&gt;
-      &lt;/div&gt;
-      &lt;div class="modal-body"&gt;...&lt;/div&gt;
-      &lt;div class="modal-footer"&gt;
-        &lt;button type="button" class="btn btn-secondary" data-boodoo-dismiss="modal"&gt;Close&lt;/button&gt;
-        &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+  <pre><code>&lt;button type="button" class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#exampleModal"&gt;
+  Launch demo modal
+&lt;/button&gt;</code></pre>
 </div>
 
 <!-- modal demo markup -->
@@ -184,17 +172,19 @@ other.toggle();</code></pre>
   </dialog>
 </div>
 <div class="highlight">
-  <pre><code>&lt;button type="button" class="btn btn-primary" onclick="document.getElementById('myDialog').showModal()"&gt;
-  &lt;span&gt;Open Native Modal&lt;/span&gt;
+  <pre><code>&lt;button type="button" class="btn btn-primary" onclick="document.getElementById('nativeDemoDialog').showModal()"&gt;
+  &lt;span&gt;Open Native &amp;lt;dialog&amp;gt;&lt;/span&gt;
 &lt;/button&gt;
-
-&lt;dialog class="modal" id="myDialog"&gt;
+&lt;dialog class="modal" id="nativeDemoDialog"&gt;
   &lt;div class="modal-header"&gt;
-    &lt;h5 class="modal-title"&gt;&lt;span&gt;Native Dialog&lt;/span&gt;&lt;/h5&gt;
-    &lt;button type="button" class="btn-close" onclick="document.getElementById('myDialog').close()" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;h5 class="modal-title"&gt;&lt;span&gt;Native HTML5 Dialog&lt;/span&gt;&lt;/h5&gt;
+    &lt;button type="button" class="btn-close" onclick="document.getElementById('nativeDemoDialog').close()" aria-label="Close"&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="modal-body"&gt;
-    &lt;p&gt;&lt;span&gt;Native top-layer rendering and backdrop without JS.&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;span&gt;This modal uses the browser's built-in &lt;code&gt;&amp;lt;dialog&amp;gt;&lt;/code&gt; element with native focus trapping, top-layer rendering, and styled &lt;code&gt;::backdrop&lt;/code&gt;.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="modal-footer"&gt;
+    &lt;button type="button" class="btn btn-secondary" onclick="document.getElementById('nativeDemoDialog').close()"&gt;&lt;span&gt;Close&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
 </div>

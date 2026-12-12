@@ -28,8 +28,11 @@ order: 22
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="toast" role="alert" aria-live="assertive" aria-atomic="true"&gt;
+  <pre><code>&lt;div class="toast show" role="alert" aria-live="assertive" aria-atomic="true"&gt;
   &lt;div class="toast-header"&gt;
+    &lt;img
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%235b2ef2'/%3E%3C/svg%3E"
+      class="rounded me-2" alt="" width="20" height="20"&gt;
     &lt;strong class="me-auto"&gt;boodoo&lt;/strong&gt;
     &lt;small&gt;11 mins ago&lt;/small&gt;
     &lt;button type="button" class="btn-close" data-boodoo-dismiss="toast" aria-label="Close"&gt;&lt;/button&gt;
@@ -174,12 +177,15 @@ boodoo.toast.info('New version 1.0.3 is now ready.');</code></pre>
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="toast show" role="alert"&gt;
+  <pre><code>&lt;div class="toast show position-relative overflow-hidden" role="alert"&gt;
   &lt;div class="toast-header"&gt;
     &lt;strong class="me-auto"&gt;&lt;span&gt;System Alert&lt;/span&gt;&lt;/strong&gt;
+    &lt;small&gt;&lt;span&gt;just now&lt;/span&gt;&lt;/small&gt;
     &lt;button type="button" class="btn-close" data-boodoo-dismiss="toast" aria-label="Close"&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="toast-body"&gt;&lt;span&gt;Message content&lt;/span&gt;&lt;/div&gt;
-  &lt;div class="toast-progress"&gt;&lt;/div&gt;
+  &lt;div class="toast-body"&gt;
+    &lt;span&gt;Auto-dismissing notification with visual countdown indicator.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="toast-progress toast-progress-5s"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
