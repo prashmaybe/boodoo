@@ -8,7 +8,7 @@ const count = ref(0);
   <div class="container py-5">
     <header class="pb-3 mb-4 border-bottom d-flex align-items-center justify-content-between">
       <a href="/" class="d-flex align-items-center text-dark text-decoration-none gap-2">
-        <span class="fs-4 fw-bold text-success">boodoo + Vue 3</span>
+        <span class="fw-bold text-success">boodoo + Vue 3</span>
       </a>
       <span class="badge bg-success-soft text-success px-3 py-2 rounded-pill">Vite Starter</span>
     </header>

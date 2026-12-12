@@ -284,7 +284,7 @@ export function KpiCard({ label, value, trend, trendTone = 'success', className 
     React.createElement(
       'div',
       { className: 'd-flex align-items-baseline justify-content-between mt-1' },
-      React.createElement('strong', { className: 'fs-4' }, value),
+      React.createElement('strong', { className: '' }, value),
       trend != null && React.createElement('span', { className: `badge bg-${trendTone}` }, trend)
     )
   );
