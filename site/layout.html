@@ -227,7 +227,7 @@
         <img src="{{rootPrefix}}assets/brand/boodoo-icon.svg" alt="boodoo" height="24" width="24" loading="lazy">
         <span>© {{year}} Pebble Benders · MIT License</span>
       </div>
-      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-2 gap-sm-1">
+      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-0.5">
         <a class="text-muted text-decoration-none"
           href="{{rootPrefix}}docs/getting-started/introduction.html">Documentation</a>
         <span class="footer-dot">·</span>
@@ -477,8 +477,16 @@
         }
       });
 
-      actionsBar.appendChild(penBtn);
-      actionsBar.appendChild(replBtn);
+      var snippetText = (pre.innerText || '').trim();
+      var isInstallOrCdnOnly =
+        /^(npm\s+(install|i)|npx|yarn\s+add|pnpm\s+add|bun\s+add)\b/i.test(snippetText) ||
+        (/cdn\.jsdelivr\.net|unpkg\.com|cdn\.dihadiwala\.com/i.test(snippetText) &&
+          !/<(button|div|section|nav|form|table|ul|ol|h[1-6]|p|span|boodoo-)/i.test(snippetText));
+
+      if (!isInstallOrCdnOnly) {
+        actionsBar.appendChild(penBtn);
+        actionsBar.appendChild(replBtn);
+      }
       actionsBar.appendChild(copyBtn);
       container.appendChild(actionsBar);
     });

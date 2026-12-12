@@ -36,7 +36,7 @@ test('Boodoo CLI component injector (npx boodoo add) and CSS migration codemod (
   }
 
   // 3. Verify Bootstrap migration codemod
-  const bsSample = '<button data-bs-toggle="modal" data-bs-target="#myModal" class="btn btn-primary fw-bold">Open</button>';
+  const bsSample = '<button data-bs-toggle="modal" data-bs-target="#myModal" class="btn btn-primary fs-2 fw-bold">Open</button>';
   const bsResult = runMigration(bsSample, 'bootstrap');
   assert.ok(bsResult.replacementsCount >= 4, 'Should replace multiple bootstrap attributes and classes');
   assert.ok(bsResult.output.includes('data-boodoo-toggle="modal"'), 'Should replace data-bs-toggle');
@@ -295,7 +295,7 @@ test('bin/boodoo.mjs comprehensive edge and branch coverage', async () => {
     mkdirSync(join(tempDir, 'dist'), { recursive: true });
     writeFileSync(join(tempDir, 'dist/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, 'src'), { recursive: true });
-    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div></div></template>', 'utf8');
+    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div class="fw-bold"></div></template>', 'utf8');
 
     const migrateSkip = await handleMigrate(['migrate', tempDir, '--from=bootstrap']);
     assert.equal(migrateSkip.filesScanned, 1);

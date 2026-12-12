@@ -32,22 +32,22 @@ export class Lightbox extends BaseComponent {
           <span class="lightbox-counter" id="lightbox-counter"></span>
           <div class="lightbox-toolbar-actions">
             <button type="button" class="lightbox-btn" id="lightbox-zoom-btn" title="Toggle zoom" aria-label="Toggle zoom">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              <i class="hi-zoom-in" aria-hidden="true"></i>
             </button>
             <button type="button" class="lightbox-btn" id="lightbox-close-btn" title="Close" aria-label="Close">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <i class="hi-x" aria-hidden="true"></i>
             </button>
           </div>
         </div>
         <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev-btn" aria-label="Previous">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <i class="hi-chevron-left" aria-hidden="true"></i>
         </button>
         <div class="lightbox-stage">
           <img class="lightbox-img" id="lightbox-active-img" src="" alt="Enlarged media preview">
           <div class="lightbox-caption" id="lightbox-caption"></div>
         </div>
         <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next-btn" aria-label="Next">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <i class="hi-chevron-right" aria-hidden="true"></i>
         </button>
       `;
       document.body.appendChild(container);
