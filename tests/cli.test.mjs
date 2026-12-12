@@ -428,3 +428,40 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
   }
 });
 
+test('create-boodoo generated dependencies match package.json version and scaffoldUiTemplate works on Windows paths', async () => {
+  const { scaffoldProject, scaffoldUiTemplate } = await import(
+    pathToFileURL(resolve(rootDir, 'bin/create-boodoo.mjs')).href
+  );
+  const pkgVersion = JSON.parse(readFileSync(resolve(rootDir, 'package.json'), 'utf8')).version;
+
+  const tempVersionDir = resolve(rootDir, 'tests', 'temp_cli_version_test');
+  const tempUiDir = resolve(rootDir, 'tests', 'temp_ui_scaffold_test');
+  try {
+    scaffoldProject({
+      projectName: 'version-check-app',
+      template: '1',
+      isTs: false,
+      targetDir: tempVersionDir,
+    });
+    const generatedPkg = JSON.parse(readFileSync(join(tempVersionDir, 'package.json'), 'utf8'));
+    assert.equal(
+      generatedPkg.dependencies.boodoo,
+      `^${pkgVersion}`,
+      'Generated starter package.json must match current package.json version'
+    );
+
+    const uiResult = scaffoldUiTemplate({
+      templateId: 'login',
+      platform: 'html',
+      targetDir: tempUiDir,
+    });
+    assert.equal(uiResult.template.id, 'login');
+    assert.equal(uiResult.platform, 'html');
+    assert.ok(existsSync(join(tempUiDir, 'index.html')), 'Scaffolded UI template index.html must exist on disk');
+    assert.ok(existsSync(join(tempUiDir, 'template.json')), 'Scaffolded UI template template.json must exist on disk');
+  } finally {
+    rmSync(tempVersionDir, { recursive: true, force: true });
+    rmSync(tempUiDir, { recursive: true, force: true });
+  }
+});
+
