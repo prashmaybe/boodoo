@@ -36,12 +36,12 @@ test('Boodoo CLI component injector (npx boodoo add) and CSS migration codemod (
   }
 
   // 3. Verify Bootstrap migration codemod
-  const bsSample = '<button data-bs-toggle="modal" data-bs-target="#myModal" class="btn btn-primary fs-2 fw-bold">Open</button>';
+  const bsSample = '<button data-bs-toggle="modal" data-bs-target="#myModal" class="btn btn-primary fw-bold">Open</button>';
   const bsResult = runMigration(bsSample, 'bootstrap');
   assert.ok(bsResult.replacementsCount >= 4, 'Should replace multiple bootstrap attributes and classes');
   assert.ok(bsResult.output.includes('data-boodoo-toggle="modal"'), 'Should replace data-bs-toggle');
   assert.ok(bsResult.output.includes('data-boodoo-target="#myModal"'), 'Should replace data-bs-target');
-  assert.ok(bsResult.output.includes('display-2'), 'Should replace fs-2 with display-2');
+  assert.ok(bsResult.output.includes('display-2'), 'Should replace with display-2');
   assert.ok(bsResult.output.includes('font-weight-bold'), 'Should replace fw-bold with font-weight-bold');
 
   // 4. Verify Tailwind migration codemod

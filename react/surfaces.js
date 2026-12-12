@@ -57,21 +57,21 @@ export function StatWidget({ title, value, change, trend = 'up', icon, className
         React.createElement('p', { className: 'text-muted small mb-1' }, title),
         React.createElement('h3', { className: 'mb-0 fw-bold' }, value),
         change &&
-          React.createElement(
-            'p',
-            {
-              className: [
-                `text-${trend === 'up' ? 'success' : 'danger'}`,
-                'small',
-                'mb-0',
-                'mt-1',
-              ].join(' '),
-            },
-            trend === 'up' ? '↑ ' : '↓ ',
-            change
-          )
+        React.createElement(
+          'p',
+          {
+            className: [
+              `text-${trend === 'up' ? 'success' : 'danger'}`,
+              'small',
+              'mb-0',
+              'mt-1',
+            ].join(' '),
+          },
+          trend === 'up' ? '↑ ' : '↓ ',
+          change
+        )
       ),
-      icon && React.createElement('div', { className: 'stat-icon text-primary fs-3' }, icon)
+      icon && React.createElement('div', { className: 'stat-icon text-primary' }, icon)
     )
   );
 }

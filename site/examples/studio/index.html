@@ -63,7 +63,7 @@
   <!-- Header Bar -->
   <header class="navbar navbar-dark sticky-top bg-dark flex-nowrap py-1 px-2 shadow">
     <div class="d-flex align-items-center gap-2">
-      <a class="navbar-brand me-0 fs-6 fw-bold text-white d-flex align-items-center gap-2" href="../index.html">
+      <a class="navbar-brand me-0 fw-bold text-white d-flex align-items-center gap-2" href="../index.html">
         <img src="../../assets/brand/boodoo-icon.svg" alt="boodoo" height="22" width="22">
         <span>Boodoo Component Studio</span>
       </a>
@@ -88,7 +88,7 @@
     <div class="row studio-viewport">
       <!-- Left Sidebar Nav -->
       <aside class="col-md-3 studio-sidebar px-1 py-2 mt-0">
-        <h6 class="text-uppercase text-muted fw-bold fs-8 tracking-wider"><span>Component Library</span></h6>
+        <h6 class="text-uppercase text-muted fw-bold tracking-wider"><span>Component Library</span></h6>
         <div class="list-group list-group-flush mb-2" id="componentNavList">
           <button type="button" class="list-group-item list-group-item-action active rounded-2 mb-1"
             data-component="buttons">
@@ -108,9 +108,9 @@
           </button>
         </div>
 
-        <h6 class="text-uppercase text-muted fw-bold fs-8 tracking-wider"><span>Interactive Props</span></h6>
+        <h6 class="text-uppercase text-muted fw-bold tracking-wider"><span>Interactive Props</span></h6>
         <div class="mb-2">
-          <label class="form-label fs-7 fw-medium" for="variantPicker"><span>Variant</span></label>
+          <label class="form-label fw-medium" for="variantPicker"><span>Variant</span></label>
           <select class="form-select form-select-sm" id="variantPicker" name="variantPicker">
             <option value="primary"><span>primary</span></option>
             <option value="secondary"><span>secondary</span></option>
@@ -122,7 +122,7 @@
           </select>
         </div>
         <div class="mb-2">
-          <label class="form-label fs-7 fw-medium" for="sizePicker"><span>Size</span></label>
+          <label class="form-label fw-medium" for="sizePicker"><span>Size</span></label>
           <select class="form-select form-select-sm" id="sizePicker" name="sizePicker">
             <option value="sm"><span>sm (Small)</span></option>
             <option value="md" selected><span>md (Medium)</span></option>
@@ -131,7 +131,7 @@
         </div>
         <div class="form-check form-switch mb-3">
           <input class="form-check-input" type="checkbox" id="disabledSwitch" name="disabledSwitch">
-          <label class="form-check-label fs-7" for="disabledSwitch"><span>Disabled state</span></label>
+          <label class="form-check-label" for="disabledSwitch"><span>Disabled state</span></label>
         </div>
       </aside>
 
@@ -140,7 +140,7 @@
         <div class="d-flex align-items-center justify-content-between mb-2">
           <div>
             <h2 class="fw-bold" id="sectionTitle"><span>Buttons &amp; Badges</span></h2>
-            <p class="text-muted fs-7 mb-0" id="sectionDesc"><span>Modular button controls and count tags matching React
+            <p class="text-muted mb-0" id="sectionDesc"><span>Modular button controls and count tags matching React
                 &amp; CSS tokens.</span></p>
           </div>
           <button type="button" class="btn btn-outline-secondary btn-sm" id="btnCopyCode">
@@ -156,7 +156,7 @@
         </div>
 
         <!-- Live Code Inspector -->
-        <h6 class="text-uppercase text-muted fw-bold fs-8 tracking-wider"><span>JSX Code Representation</span></h6>
+        <h6 class="text-uppercase text-muted fw-bold tracking-wider"><span>JSX Code Representation</span></h6>
         <div class="code-preview-pane mb-2">
           <pre class="mb-0"><code id="codeSnippetPane">// JSX code will update here dynamically</code></pre>
         </div>
@@ -195,7 +195,7 @@
         let code = '';
 
         const sizeClass = currentSize === 'sm' ? ' btn-sm' : currentSize === 'lg' ? ' btn-lg' : '';
-        const badgeSizeClass = currentSize === 'sm' ? ' fs-8' : currentSize === 'lg' ? ' fs-6' : '';
+        const badgeSizeClass = currentSize === 'sm' ? '' : currentSize === 'lg' ? '' : '';
         const inputSizeClass = currentSize === 'sm' ? ' form-control-sm' : currentSize === 'lg' ? ' form-control-lg' : '';
         const tableSizeClass = currentSize === 'sm' ? ' table-sm' : '';
         const disabledAttr = isDisabled ? ' disabled' : '';
@@ -245,7 +245,7 @@
           if (safeVariant === 'danger') {
             feedbackHtml = '<p class="boodoo-field-error" id="studioEmailInput-error"><span>Please enter a valid work email address.</span></p>';
           } else if (safeVariant === 'success') {
-            feedbackHtml = '<p class="text-success fs-8 mt-1 mb-0" id="studioEmailInput-success"><span>Email address is available and valid!</span></p>';
+            feedbackHtml = '<p class="text-success mt-1 mb-0" id="studioEmailInput-success"><span>Email address is available and valid!</span></p>';
           } else {
             feedbackHtml = '<p class="boodoo-field-description" id="studioEmailInput-desc"><span>We will never share your personal email with anyone.</span></p>';
           }
@@ -272,25 +272,25 @@
                 <li class="combobox-item" data-value="descartes">
                   <div>
                     <span class="combobox-item-label">René Descartes</span>
-                    <span class="combobox-item-meta text-muted fs-8 d-block">France</span>
+                    <span class="combobox-item-meta text-muted d-block">France</span>
                   </div>
                 </li>
                 <li class="combobox-item" data-value="ada">
                   <div>
                     <span class="combobox-item-label">Ada Lovelace</span>
-                    <span class="combobox-item-meta text-muted fs-8 d-block">United Kingdom</span>
+                    <span class="combobox-item-meta text-muted d-block">United Kingdom</span>
                   </div>
                 </li>
                 <li class="combobox-item" data-value="turing">
                   <div>
                     <span class="combobox-item-label">Alan Turing</span>
-                    <span class="combobox-item-meta text-muted fs-8 d-block">United Kingdom</span>
+                    <span class="combobox-item-meta text-muted d-block">United Kingdom</span>
                   </div>
                 </li>
                 <li class="combobox-item" data-value="curie">
                   <div>
                     <span class="combobox-item-label">Marie Curie</span>
-                    <span class="combobox-item-meta text-muted fs-8 d-block">Poland / France</span>
+                    <span class="combobox-item-meta text-muted d-block">Poland / France</span>
                   </div>
                 </li>
                 <li class="combobox-empty"><span>No developers found</span></li>
