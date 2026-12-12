@@ -44,17 +44,17 @@ export function Chip({
     },
     React.createElement('span', { className: 'chip-label' }, children),
     onClose &&
-      !disabled &&
-      React.createElement(
-        'button',
-        {
-          type: 'button',
-          className: 'chip-close',
-          'aria-label': closeLabel,
-          onClick: onClose,
-        },
-        '×'
-      )
+    !disabled &&
+    React.createElement(
+      'button',
+      {
+        type: 'button',
+        className: 'chip-close',
+        'aria-label': closeLabel,
+        onClick: onClose,
+      },
+      '×'
+    )
   );
 }
 
@@ -69,10 +69,10 @@ export function Avatar({ src, alt = '', initials, size = 'md', status, className
       ? React.createElement('img', { src, alt, className: 'avatar-img' })
       : React.createElement('span', { className: 'avatar-initials' }, initials),
     status &&
-      React.createElement('span', {
-        className: ['avatar-indicator', `bg-${status}`].join(' '),
-        'aria-hidden': 'true',
-      })
+    React.createElement('span', {
+      className: ['avatar-indicator', `bg-${status}`].join(' '),
+      'aria-hidden': 'true',
+    })
   );
 }
 
@@ -84,14 +84,14 @@ export function EmptyState({ title, description, icon, action, className = '', .
       ...props,
     },
     icon &&
-      React.createElement('div', { className: 'empty-state-icon fs-1 mb-3 text-muted' }, icon),
+    React.createElement('div', { className: 'empty-state-icon mb-3 text-muted' }, icon),
     title && React.createElement('h4', { className: 'empty-state-title mb-2' }, title),
     description &&
-      React.createElement(
-        'p',
-        { className: 'empty-state-description text-muted mb-3' },
-        description
-      ),
+    React.createElement(
+      'p',
+      { className: 'empty-state-description text-muted mb-3' },
+      description
+    ),
     action && React.createElement('div', { className: 'empty-state-action' }, action)
   );
 }
@@ -119,12 +119,12 @@ export function TimelineItem({ title, time, badge, className = '', children, ...
       'div',
       { className: 'timeline-content' },
       (title || time) &&
-        React.createElement(
-          'div',
-          { className: 'timeline-header d-flex justify-content-between mb-1' },
-          title && React.createElement('h5', { className: 'timeline-title mb-0' }, title),
-          time && React.createElement('small', { className: 'timeline-time text-muted' }, time)
-        ),
+      React.createElement(
+        'div',
+        { className: 'timeline-header d-flex justify-content-between mb-1' },
+        title && React.createElement('h5', { className: 'timeline-title mb-0' }, title),
+        time && React.createElement('small', { className: 'timeline-time text-muted' }, time)
+      ),
       children
     )
   );
@@ -204,10 +204,10 @@ export function VirtualList({
           typeof children === 'function'
             ? children(item, startIndex + idx)
             : React.createElement(
-                'div',
-                { key: startIndex + idx, className: 'p-2 border-bottom' },
-                React.createElement('span', null, String(item))
-              )
+              'div',
+              { key: startIndex + idx, className: 'p-2 border-bottom' },
+              React.createElement('span', null, String(item))
+            )
         )
       )
     )
