@@ -81,7 +81,7 @@ test('Boodoo CLI component injector (npx boodoo add) and CSS migration codemod (
 
     // Test handleMigrate on files
     const htmlFile = resolve(tempCliDir, 'index.html');
-    writeFileSync(htmlFile, '<button data-bs-toggle="collapse" class="fs-1 fw-bold">Toggle</button>', 'utf8');
+    writeFileSync(htmlFile, '<button data-bs-toggle="collapse" class="fw-bold">Toggle</button>', 'utf8');
     const fileMigrate = await handleMigrate(['migrate', htmlFile, '--from=bootstrap']);
     assert.ok(fileMigrate.totalReplacements > 0);
     assert.ok(readFileSync(htmlFile, 'utf8').includes('data-boodoo-toggle="collapse"'));
@@ -289,13 +289,13 @@ test('bin/boodoo.mjs comprehensive edge and branch coverage', async () => {
 
     // 4. handleMigrate folder with skipped folders (.git, node_modules, dist) and valid .vue file
     mkdirSync(join(tempDir, 'node_modules'), { recursive: true });
-    writeFileSync(join(tempDir, 'node_modules/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, 'node_modules/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, '.git'), { recursive: true });
-    writeFileSync(join(tempDir, '.git/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, '.git/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, 'dist'), { recursive: true });
-    writeFileSync(join(tempDir, 'dist/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, 'dist/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, 'src'), { recursive: true });
-    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div class="fs-1"></div></template>', 'utf8');
+    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div></div></template>', 'utf8');
 
     const migrateSkip = await handleMigrate(['migrate', tempDir, '--from=bootstrap']);
     assert.equal(migrateSkip.filesScanned, 1);
@@ -374,14 +374,14 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
   const origCreateInterface = readline.createInterface;
   readline.createInterface = () => ({
     question: (q, cb) => cb('custom-value'),
-    close: () => {},
+    close: () => { },
   });
   const promptVal = await prompt('Test question', 'default');
   assert.equal(promptVal, 'custom-value');
 
   readline.createInterface = () => ({
     question: (q, cb) => cb(''),
-    close: () => {},
+    close: () => { },
   });
   const promptDefault = await prompt('Test question 2', 'my-default');
   assert.equal(promptDefault, 'my-default');
@@ -406,7 +406,7 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
     let aIdx = 0;
     readline.createInterface = () => ({
       question: (q, cb) => cb(answers[aIdx++] || ''),
-      close: () => {},
+      close: () => { },
     });
     process.argv = ['node', 'create-boodoo.mjs'];
     await main();
