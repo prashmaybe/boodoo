@@ -138,7 +138,7 @@ order: 27
   <div class="diff-viewer">
     <div class="diff-header">
       <span><span>src/components/button.js</span></span>
-      <span class="badge bg-soft-primary text-primary"><span>+1 / -1</span></span>
+      <span class="badge bg-primary-subtle text-primary"><span>+1 / -1</span></span>
     </div>
     <table class="diff-table">
       <tbody>
@@ -166,6 +166,30 @@ order: 27
     </table>
   </div>
 </div>
+<div class="highlight">
+  <pre><code class="language-html">&lt;div class="diff-viewer"&gt;
+  &lt;div class="diff-header"&gt;
+    &lt;span&gt;src/components/button.js&lt;/span&gt;
+    &lt;span class="badge bg-primary-subtle text-primary"&gt;+1 / -1&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;table class="diff-table"&gt;
+    &lt;tbody&gt;
+      &lt;tr class="diff-hunk"&gt;
+        &lt;td class="diff-line-num"&gt;...&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;@@ -24,5 +24,5 @@ class Button&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class="diff-del"&gt;
+        &lt;td class="diff-line-num"&gt;25&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;- this._element.disabled = false;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class="diff-add"&gt;
+        &lt;td class="diff-line-num"&gt;25&lt;/td&gt;
+        &lt;td class="diff-line-content"&gt;+ this._element.disabled = Boolean(state);&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
 
 <!-- 6. Sparkline & Mini Trendlines -->
 <h2 id="sparkline"><span>Sparklines &amp; Micro-Charts</span></h2>
@@ -176,11 +200,11 @@ order: 27
     <span class="text-muted fs-7 d-block"><span>Daily Signups</span></span>
     <span class="fs-4 fw-bold"><span>1,248</span></span>
     <div class="sparkline ms-2">
-      <span class="sparkline-bar sparkline-up demo-sparkline-h40"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h60"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h50"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h75"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h100"></span>
+      <span class="sparkline-bar sparkline-up h-40"></span>
+      <span class="sparkline-bar sparkline-up h-60"></span>
+      <span class="sparkline-bar sparkline-up h-50"></span>
+      <span class="sparkline-bar sparkline-up h-75"></span>
+      <span class="sparkline-bar sparkline-up h-100"></span>
     </div>
   </div>
 
@@ -188,13 +212,22 @@ order: 27
     <span class="text-muted fs-7 d-block"><span>Latency (ms)</span></span>
     <span class="fs-4 fw-bold"><span>24ms</span></span>
     <div class="sparkline ms-2">
-      <span class="sparkline-bar sparkline-down demo-sparkline-h80"></span>
-      <span class="sparkline-bar sparkline-down demo-sparkline-h60"></span>
-      <span class="sparkline-bar sparkline-down demo-sparkline-h40"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h25"></span>
-      <span class="sparkline-bar sparkline-up demo-sparkline-h20"></span>
+      <span class="sparkline-bar sparkline-down h-80"></span>
+      <span class="sparkline-bar sparkline-down h-60"></span>
+      <span class="sparkline-bar sparkline-down h-40"></span>
+      <span class="sparkline-bar sparkline-up h-25"></span>
+      <span class="sparkline-bar sparkline-up h-20"></span>
     </div>
   </div>
+</div>
+<div class="highlight">
+  <pre><code class="language-html">&lt;div class="sparkline"&gt;
+  &lt;span class="sparkline-bar sparkline-up" style="height: 40%"&gt;&lt;/span&gt;
+  &lt;span class="sparkline-bar sparkline-up" style="height: 60%"&gt;&lt;/span&gt;
+  &lt;span class="sparkline-bar sparkline-up" style="height: 50%"&gt;&lt;/span&gt;
+  &lt;span class="sparkline-bar sparkline-up" style="height: 75%"&gt;&lt;/span&gt;
+  &lt;span class="sparkline-bar sparkline-up" style="height: 100%"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
 </div>
 
 <!-- 7. Copy Snippet Box -->
@@ -207,4 +240,10 @@ order: 27
       onclick="navigator.clipboard.writeText('npm install boodoo@{{version}}'); this.innerText = 'Copied!'; setTimeout(() => this.innerText = 'Copy', 1500);"><span>Copy</span></button>
     <pre><code>npm install boodoo@{{version}}</code></pre>
   </div>
+</div>
+<div class="highlight">
+  <pre><code class="language-html">&lt;div class="code-copy-box"&gt;
+  &lt;button type="button" class="code-copy-btn"&gt;Copy&lt;/button&gt;
+  &lt;pre&gt;&lt;code&gt;npm install boodoo@{{version}}&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;</code></pre>
 </div>

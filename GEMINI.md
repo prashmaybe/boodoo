@@ -32,3 +32,6 @@ Instructions for Google Gemini coding assistants and Vertex AI code generation m
 
 Docs: https://boodooframework.com/ | GitHub: https://github.com/prashmaybe/boodoo
 
+
+- Use `bg-*-subtle` utilities (`bg-primary-subtle`, `bg-secondary-subtle`, `bg-success-subtle`, `bg-danger-subtle`, `bg-warning-subtle`, `bg-info-subtle`) instead of `bg-soft-*`.
+

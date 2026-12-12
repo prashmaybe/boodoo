@@ -56,3 +56,6 @@ This document guides Anthropic Claude (Claude Code, Claude Projects, Web, Deskto
 Documentation: https://boodooframework.com/
 Source: https://github.com/prashmaybe/boodoo
 
+
+- Use `bg-*-subtle` utilities (`bg-primary-subtle`, `bg-secondary-subtle`, `bg-success-subtle`, `bg-danger-subtle`, `bg-warning-subtle`, `bg-info-subtle`) instead of `bg-soft-*`.
+
