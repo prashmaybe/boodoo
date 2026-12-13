@@ -7,14 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.4.2] - 2026-12-11
+## [1.4.2] - 2026-12-12
 
 ### Added
-- **AI & LLM Framework-Clash Rules**: Documented Boodoo-specific conventions in `GEMINI.md`, `CLAUDE.md`, and `llms.txt` to prevent Bootstrap/Tailwind hallucinations:
+- **SaaS Components & HTML Auto-Init**: Added SaaS components, HTML `data-boodoo-*` auto-initialization, and accompanying documentation.
+- **React Data Display & Dropzone Form Template**: Added React data display components and a Dropzone form template.
+- **MCP Server Documentation**: Added `mcp/README.md` and a dedicated MCP server site index page.
+- **AI & LLM Framework-Clash Rules**: Documented Boodoo-specific conventions in `GEMINI.md`, `CLAUDE.md`, `llms.txt`, and `mcp/README.md` to prevent Bootstrap/Tailwind hallucinations:
   - Use Boodoo's native font-size utilities (`.fs-xs`–`.fs-5xl` or `.fs-fluid-1`–`.fs-fluid-6`), not Bootstrap `.fs-1`–`.fs-6` or Tailwind `text-sm`/`text-lg`.
   - Use `data-boodoo-*` attributes and `var(--boodoo-*)` tokens (never `data-bs-*` or `--bs-*`).
   - Avoid adding `h-100` (or forced equal-height utilities) to cards or grid items unless explicitly requested.
   - Note Boodoo's larger spacing scale (`0.5`=8px, `1`=20px, `2`=36px, `3`=52px, `4`=68px, `5`=84px) and prefer `p-1`/`gap-1` for compact spacing.
+- **CLI & Windows Scaffold Tests**: Added CLI version and Windows scaffolding tests in `tests/cli.test.mjs`.
+
+### Fixed
+- **CLI Version Derivation**: Fixed CLI version reporting to derive dynamically from `package.json`.
+- **Font-Size Utilities & Haticons Enforcement**: Updated `.fs-*` classes to Boodoo native utilities (`.fs-xs`–`.fs-5xl`) and enforced `haticons` (`<i class="hi-...">`) across templates and examples.
+
+### Changed
+- **Documentation & Snippets Sync**: Synced all HTML code snippets with demo examples, updated AI CDN docs, cleaned up the npm guide, and updated site examples and context-menu documentation.
 
 ## [1.4.1] - 2026-12-09
 
