@@ -42,10 +42,12 @@ export class ApiKeyField extends BaseComponent {
   toggleVisibility() {
     this._config.masked = !this._config.masked;
     this._sync();
-    this._element.dispatchEvent(new CustomEvent('boodoo:apikey:toggle', {
-      bubbles: true,
-      detail: { masked: this._config.masked },
-    }));
+    this._element.dispatchEvent(
+      new CustomEvent('boodoo:apikey:toggle', {
+        bubbles: true,
+        detail: { masked: this._config.masked },
+      })
+    );
   }
 
   async copy() {
@@ -53,10 +55,12 @@ export class ApiKeyField extends BaseComponent {
     if (navigator.clipboard && text) {
       await navigator.clipboard.writeText(text);
     }
-    this._element.dispatchEvent(new CustomEvent('boodoo:apikey:copy', {
-      bubbles: true,
-      detail: { copied: true },
-    }));
+    this._element.dispatchEvent(
+      new CustomEvent('boodoo:apikey:copy', {
+        bubbles: true,
+        detail: { copied: true },
+      })
+    );
   }
 
   dispose() {
