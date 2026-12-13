@@ -45,11 +45,17 @@ order: 8
     </div>
   </div>
 </div>
-<div class="highlight"><pre><code>&lt;div id="carouselExample" class="carousel slide" data-boodoo-ride="carousel"&gt;
-  &lt;div class="carousel-inner"&gt;
-    &lt;div class="carousel-item active"&gt;...&lt;/div&gt;
-    &lt;div class="carousel-item"&gt;...&lt;/div&gt;
-    &lt;div class="carousel-item"&gt;...&lt;/div&gt;
+<div class="highlight"><pre><code>&lt;div id="carouselExample" class="carousel slide" data-boodoo-ride="carousel" data-boodoo-interval="4000"&gt;
+  &lt;div class="carousel-inner rounded-3 overflow-hidden"&gt;
+    &lt;div class="carousel-item active"&gt;
+      &lt;svg class="d-block w-100" width="800" height="300" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect width="100%" height="100%" fill="#7c3aed"/&gt;&lt;text x="400" y="170" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="40"&gt;First slide&lt;/text&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="carousel-item"&gt;
+      &lt;svg class="d-block w-100" width="800" height="300" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect width="100%" height="100%" fill="#f43f5e"/&gt;&lt;text x="400" y="170" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="40"&gt;Second slide&lt;/text&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="carousel-item"&gt;
+      &lt;svg class="d-block w-100" width="800" height="300" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect width="100%" height="100%" fill="#0ea5e9"/&gt;&lt;text x="400" y="170" text-anchor="middle" fill="#16131f" font-family="sans-serif" font-size="40"&gt;Third slide&lt;/text&gt;&lt;/svg&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
   &lt;button class="carousel-control-prev" type="button" data-boodoo-slide="prev"&gt;
     &lt;span class="carousel-control-icon" aria-hidden="true"&gt;&lt;/span&gt;
@@ -60,8 +66,9 @@ order: 8
     &lt;span class="visually-hidden"&gt;Next&lt;/span&gt;
   &lt;/button&gt;
   &lt;div class="carousel-indicators"&gt;
-    &lt;button type="button" data-boodoo-slide-to="0" class="active"&gt;&lt;/button&gt;
-    &lt;button type="button" data-boodoo-slide-to="1"&gt;&lt;/button&gt;
+    &lt;button type="button" data-boodoo-target="#carouselExample" data-boodoo-slide-to="0" aria-label="Slide 1" class="active"&gt;&lt;/button&gt;
+    &lt;button type="button" data-boodoo-target="#carouselExample" data-boodoo-slide-to="1" aria-label="Slide 2"&gt;&lt;/button&gt;
+    &lt;button type="button" data-boodoo-target="#carouselExample" data-boodoo-slide-to="2" aria-label="Slide 3"&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
 

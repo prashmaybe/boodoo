@@ -35,14 +35,18 @@ order: 9
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;button class="btn btn-primary" type="button"
-        data-boodoo-toggle="collapse" data-boodoo-target="#collapseExample"
-        aria-expanded="false" aria-controls="collapseExample"&gt;
-  Button with target
-&lt;/button&gt;
-
+  <pre><code>&lt;p&gt;
+  &lt;a class="btn btn-primary" data-boodoo-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false"
+    aria-controls="collapseExample"&gt;Link with href&lt;/a&gt;
+  &lt;button class="btn btn-outline-primary" type="button" data-boodoo-toggle="collapse"
+    data-boodoo-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample"&gt;Button with
+    data-target&lt;/button&gt;
+&lt;/p&gt;
 &lt;div class="collapse" id="collapseExample"&gt;
-  &lt;div class="card card-body"&gt;...&lt;/div&gt;
+  &lt;div class="card card-body"&gt;
+    &lt;p class="mb-0"&gt;Some placeholder content for the collapse component. This panel is hidden by default but revealed
+      when the trigger is activated.&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -64,11 +68,15 @@ order: 9
 </div>
 <div class="highlight">
   <pre><code>&lt;p&gt;
-  &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-boodoo-toggle=&quot;collapse&quot; data-boodoo-target=&quot;#collapseWidthExample&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapseWidthExample&quot;&gt;Toggle width&lt;/button&gt;
+  &lt;button class="btn btn-primary" type="button" data-boodoo-toggle="collapse"
+    data-boodoo-target="#collapseWidthExample" aria-expanded="false" aria-controls="collapseWidthExample"&gt;Toggle
+    width&lt;/button&gt;
 &lt;/p&gt;
 &lt;div&gt;
-  &lt;div class=&quot;collapse collapse-horizontal&quot; id=&quot;collapseWidthExample&quot;&gt;
-    &lt;div class=&quot;card card-body demo-collapse-w&quot;&gt;&lt;p class=&quot;mb-0&quot;&gt;This is some placeholder width content.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="collapse collapse-horizontal" id="collapseWidthExample"&gt;
+    &lt;div class="card card-body demo-collapse-w"&gt;
+      &lt;p class="mb-0"&gt;This is some placeholder width content.&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>

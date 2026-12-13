@@ -34,7 +34,7 @@ const vList = new VirtualList('#demoVirtualList', {
   renderItem: (item, index) => {
     const el = document.createElement('div');
     el.className = 'p-3 border-bottom d-flex align-items-center justify-content-between';
-    el.innerHTML = `<span><strong>${item}</strong></span><span class="badge bg-soft-success">Verified</span>`;
+    el.innerHTML = `<span><strong>${item}</strong></span><span class="badge bg-success-subtle">Verified</span>`;
     return el;
   }
 });</code></pre>

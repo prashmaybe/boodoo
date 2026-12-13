@@ -1,0 +1,82 @@
+<div class="boodoo-page-header">
+  <h1 class="display-6 fw-bold mb-2">SaaS Components</h1>
+  <p class="lead text-body-secondary">Production-ready UI primitives for SaaS applications: PricingCard, UsageMeter, ApiKeyField, NotificationCenter, and AvatarGroup.</p>
+</div>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">Pricing Card</h2>
+  <p>Use <code>.pricing-card</code> and <code>.pricing-card--popular</code> to present subscription tiers.</p>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="pricing-card">
+        <div class="pricing-card__header">
+          <h3 class="h5 mb-1">Starter</h3>
+          <p class="text-body-secondary small mb-0">For small teams getting started</p>
+        </div>
+        <div class="pricing-card__price">
+          <span>$19</span><span class="pricing-card__period">/month</span>
+        </div>
+        <ul class="pricing-card__features">
+          <li><span>✓</span><span>Up to 5 team members</span></li>
+          <li><span>✓</span><span>10 GB storage</span></li>
+        </ul>
+        <button type="button" class="btn btn-outline-primary w-100">Choose Starter</button>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="pricing-card pricing-card--popular">
+        <span class="badge bg-primary pricing-card__badge">Popular</span>
+        <div class="pricing-card__header">
+          <h3 class="h5 mb-1">Pro</h3>
+          <p class="text-body-secondary small mb-0">For growing SaaS teams</p>
+        </div>
+        <div class="pricing-card__price">
+          <span>$49</span><span class="pricing-card__period">/month</span>
+        </div>
+        <ul class="pricing-card__features">
+          <li><span>✓</span><span>Unlimited team members</span></li>
+          <li><span>✓</span><span>100 GB storage</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary w-100">Upgrade to Pro</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">Usage Meter</h2>
+  <p>Add <code>data-boodoo="usage-meter"</code> with <code>data-boodoo-used</code> and <code>data-boodoo-limit</code> for automatic warning/danger thresholds.</p>
+  <div class="usage-meter mb-3" data-boodoo="usage-meter" data-boodoo-used="85" data-boodoo-limit="100">
+    <div class="usage-meter__header">
+      <span>API Requests</span>
+      <span>85,000 / 100,000</span>
+    </div>
+    <div class="usage-meter__bar">
+      <div class="usage-meter__fill"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">API Key Field</h2>
+  <p>Use <code>data-boodoo="api-key-field"</code> for masked secret inputs with visibility toggle and clipboard copy.</p>
+  <div class="api-key-field" data-boodoo="api-key-field" data-boodoo-value="bd_live_9f8e7d6c5b4a3210">
+    <label for="docs-api-key" class="visually-hidden">API Key</label>
+    <input id="docs-api-key" name="apiKey" type="password" class="api-key-field__input" readonly value="bd_live_9f8e7d6c5b4a3210">
+    <div class="api-key-field__actions">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-boodoo-toggle="visibility">Show</button>
+      <button type="button" class="btn btn-sm btn-primary" data-boodoo-copy>Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3">Avatar Group</h2>
+  <p>Stack user avatars with <code>.avatar-group</code> and an overflow counter.</p>
+  <div class="avatar-group">
+    <span class="avatar avatar-sm bg-primary text-white">AL</span>
+    <span class="avatar avatar-sm bg-success text-white">BK</span>
+    <span class="avatar avatar-sm bg-info text-white">CM</span>
+    <span class="avatar-group__more">+4</span>
+  </div>
+</section>

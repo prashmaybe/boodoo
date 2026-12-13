@@ -26,8 +26,8 @@ order: 0
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="container"&gt;
-  &lt;span&gt;Responsive container content&lt;/span&gt;
+  <pre><code>&lt;div class="container px-2 py-1 bg-primary-soft text-primary border border-primary rounded text-center"&gt;
+  &lt;span&gt;Responsive &lt;code&gt;.container&lt;/code&gt; centered with horizontal padding&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -41,8 +41,8 @@ order: 0
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="container-fluid"&gt;
-  &lt;span&gt;Full-width fluid content&lt;/span&gt;
+  <pre><code>&lt;div class="container-fluid px-2 py-1 bg-info-soft text-info border border-info rounded text-center"&gt;
+  &lt;span&gt;Full-width &lt;code&gt;.container-fluid&lt;/code&gt; spanning 100% of viewport&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </div>
 
@@ -165,21 +165,27 @@ order: 0
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;!-- Shell header with sticky positioning --&gt;
-&lt;header class=&quot;shell-header d-flex align-items-center justify-content-between p-3&quot;&gt;
-  &lt;span&gt;Enterprise Console&lt;/span&gt;
-&lt;/header&gt;
-
-&lt;!-- Shell layout with sidebar and responsive padding --&gt;
-&lt;div class=&quot;d-flex&quot;&gt;
-  &lt;aside class=&quot;shell-sidebar&quot;&gt;
-    &lt;!-- Sidebar nav --&gt;
-  &lt;/aside&gt;
-  &lt;main class=&quot;shell-pad flex-grow-1&quot;&gt;
-    &lt;div class=&quot;feature-card&quot;&gt;
-      &lt;h4&gt;&lt;span&gt;Card Title&lt;/span&gt;&lt;/h4&gt;
-      &lt;p&gt;&lt;span&gt;Card description.&lt;/span&gt;&lt;/p&gt;
+  <pre><code>&lt;div class="border rounded overflow-hidden"&gt;
+  &lt;div class="shell-header p-1 bg-light border-bottom d-flex align-items-center justify-content-between"&gt;
+    &lt;span class="fw-semibold"&gt;&lt;span&gt;App Shell Header (.shell-header)&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="badge badge-primary"&gt;&lt;span&gt;Sticky Nav&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="d-flex demo-min-h180"&gt;
+    &lt;div class="shell-sidebar p-1 border-end bg-light demo-w200"&gt;
+      &lt;p class="small text-muted mb-2"&gt;&lt;span&gt;.shell-sidebar&lt;/span&gt;&lt;/p&gt;
+      &lt;ul class="nav flex-column gap-1"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link nav-active-bar nav-active-bar-start active"
+            href="#!"&gt;&lt;span&gt;Dashboard&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#!"&gt;&lt;span&gt;Projects&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
     &lt;/div&gt;
-  &lt;/main&gt;
+    &lt;div class="shell-pad flex-grow-1 bg-white"&gt;
+      &lt;div class="feature-card"&gt;
+        &lt;h4 class="h6 fw-bold mb-1"&gt;&lt;span&gt;Interactive Feature Card (.feature-card)&lt;/span&gt;&lt;/h4&gt;
+        &lt;p class="small text-muted mb-0"&gt;&lt;span&gt;Includes elevation hover effects and responsive border
+            transitions.&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>

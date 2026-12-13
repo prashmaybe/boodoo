@@ -119,6 +119,7 @@
     { title: 'AI Prompt & Chat', category: 'Components', route: 'components/ai-prompt', desc: 'Modern conversational AI prompt bar with token badges, quick chips, and model switcher.', keywords: 'ai prompt chat llm bot textarea composer generate', icon: '🤖' },
     { title: 'Dock (App Shelf)', category: 'Components', route: 'components/dock', desc: 'macOS & iPadOS style interactive app icon shelf and floating launch dock with magnification.', keywords: 'dock app shelf launcher macos icons float bottom', icon: '🚢' },
     { title: 'KPI Stat Card', category: 'Components', route: 'components/kpi-card', desc: 'Executive dashboard KPI metric card with trends, delta indicators, and sparklines.', keywords: 'kpi stat metric card dashboard analytics trend delta sparkline', icon: '📈' },
+    { title: 'SaaS Components', category: 'Components', route: 'components/saas-components', desc: 'PricingCard, UsageMeter, ApiKeyField, NotificationCenter, and AvatarGroup for SaaS apps.', keywords: 'saas pricing card usage meter api key notification center avatar group', icon: '🚀' },
     { title: 'Advanced components', category: 'Components', route: 'components/advanced-components', desc: 'Eight advanced UI components introduced in boodoo v1.2.1, including Chat & AI Streaming containers, Filter Bar, Kanban Board, Bento Grid, Transfer List, Audio Player, Color Picker, and Back-to-Top button.', keywords: 'advanced kanban filter bar audio player transfer list back to top chat thread bento grid boodoo components', icon: '🚀' },
     { title: 'Chip Input', category: 'Components', route: 'components/chip-input', desc: 'Accessible multi-chip tag editor, autocomplete badge selector, and token input control.', keywords: 'chip input tags tokens badge selector multi-chip', icon: '🏷️' },
     { title: 'Clipboard', category: 'Components', route: 'components/clipboard', desc: 'Lightweight asynchronous clipboard copy utility with automatic focus restoration and feedback.', keywords: 'clipboard copy paste writeText async button', icon: '📋' },
@@ -216,10 +217,7 @@
       <div class="boodoo-search-modal">
         <div class="boodoo-search-header">
           <div class="boodoo-search-input-wrap">
-            <svg class="boodoo-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+            <i class="hi-search boodoo-search-icon" aria-hidden="true"></i>
             <input 
               type="text" 
               class="boodoo-search-input" 
@@ -232,10 +230,7 @@
               aria-controls="boodooSearchResults"
             >
             <button type="button" class="boodoo-search-clear d-none" id="boodooSearchClear" aria-label="Clear search query">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+              <i class="hi-x" aria-hidden="true"></i>
             </button>
           </div>
           <button type="button" class="boodoo-search-close-btn" id="boodooSearchClose" aria-label="Close search">
@@ -489,9 +484,7 @@
                   <p class="boodoo-search-item-desc">${highlightedDesc}</p>
                 </div>
                 <div class="boodoo-search-item-arrow">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
+                  <i class="hi-chevron-right" aria-hidden="true"></i>
                 </div>
               </a>
             </li>

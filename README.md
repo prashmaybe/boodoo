@@ -167,13 +167,13 @@ All distribution assets are tested, minified, and verified on every release buil
 
 | Asset | Minified | Gzip | Brotli | Description |
 | :--- | :---: | :---: | :---: | :--- |
-| `boodoo.min.css` | ~550 KB | ~76.6 KB | ~51.8 KB | Full framework (all 50+ components + utilities) |
-| `boodoo-utilities.min.css` | ~193 KB | ~22.2 KB | ~11.7 KB | 150+ responsive atomic utility classes only |
-| `boodoo-grid.min.css` | ~19 KB | ~2.4 KB | ~1.6 KB | Flexbox grid + CSS Grid containers only |
-| `boodoo-reboot.min.css` | ~12 KB | ~3.2 KB | ~2.8 KB | Modern CSS reset & base typography |
-| `boodoo-animations.min.css` | ~4 KB | ~1.1 KB | ~0.9 KB | Motion utilities & keyframes |
-| `boodoo.min.js` | ~139 KB | ~33.2 KB | ~28.4 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
-| `boodoo.js` | ~233 KB | ~43.0 KB | ~35.5 KB | Pure vanilla JS unminified bundle with source maps |
+| `boodoo.min.css` | 558.6 KB | 78.2 KB | 53.1 KB | Full framework (all 50+ components + utilities) |
+| `boodoo-utilities.min.css` | 197.6 KB | 23.2 KB | 12.6 KB | 150+ responsive atomic utility classes only |
+| `boodoo-grid.min.css` | 18.7 KB | 2.4 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
+| `boodoo-reboot.min.css` | 11.7 KB | 3.2 KB | 2.8 KB | Modern CSS reset & base typography |
+| `boodoo-animations.min.css` | 4.4 KB | 1.1 KB | 0.9 KB | Motion utilities & keyframes |
+| `boodoo.min.js` | 163.9 KB | 39.2 KB | 33.1 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
+| `boodoo.js` | 273.4 KB | 50.6 KB | 41.4 KB | Pure vanilla JS unminified bundle with source maps |
 
 #### 🔬 Reproducible Benchmark Instructions
 
@@ -220,20 +220,20 @@ When teams choose how to structure layout across web projects, different approac
 
 ```html
 <!-- jsDelivr (Primary CDN) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.1/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.1/dist/js/boodoo.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/js/boodoo.min.js" defer></script>
 
 <!-- unpkg (Alternative CDN) -->
-<link href="https://unpkg.com/boodoo@1.4.1/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://unpkg.com/boodoo@1.4.1/dist/js/boodoo.min.js" defer></script>
+<link href="https://unpkg.com/boodoo@1.4.2/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://unpkg.com/boodoo@1.4.2/dist/js/boodoo.min.js" defer></script>
 ```
 
 #### Lean Modular CDN Builds
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.1/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.4 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.1/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~22 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.1/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.4 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~23.2 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
 ```
 
 ### npm

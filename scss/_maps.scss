@@ -1152,7 +1152,7 @@ $boodoo-utilities: (
   "height": (
     property: height,
     class: h,
-    values: map.merge($boodoo-size-scale, $boodoo-viewport-scale),
+    values: $boodoo-size-scale,
     responsive: true,
   ),
   "max-height": (
@@ -1164,6 +1164,18 @@ $boodoo-utilities: (
     property: min-height,
     class: min-vh,
     values: $boodoo-viewport-scale,
+  ),
+  "viewport-height": (
+    property: height,
+    class: vh,
+    values: $boodoo-viewport-scale,
+    responsive: true,
+  ),
+  "viewport-width": (
+    property: width,
+    class: vw,
+    values: $boodoo-max-viewport-scale,
+    responsive: true,
   ),
   "overflow": (
     property: overflow,

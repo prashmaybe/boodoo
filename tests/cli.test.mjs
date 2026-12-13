@@ -41,7 +41,7 @@ test('Boodoo CLI component injector (npx boodoo add) and CSS migration codemod (
   assert.ok(bsResult.replacementsCount >= 4, 'Should replace multiple bootstrap attributes and classes');
   assert.ok(bsResult.output.includes('data-boodoo-toggle="modal"'), 'Should replace data-bs-toggle');
   assert.ok(bsResult.output.includes('data-boodoo-target="#myModal"'), 'Should replace data-bs-target');
-  assert.ok(bsResult.output.includes('display-2'), 'Should replace fs-2 with display-2');
+  assert.ok(bsResult.output.includes('display-2'), 'Should replace with display-2');
   assert.ok(bsResult.output.includes('font-weight-bold'), 'Should replace fw-bold with font-weight-bold');
 
   // 4. Verify Tailwind migration codemod
@@ -81,7 +81,7 @@ test('Boodoo CLI component injector (npx boodoo add) and CSS migration codemod (
 
     // Test handleMigrate on files
     const htmlFile = resolve(tempCliDir, 'index.html');
-    writeFileSync(htmlFile, '<button data-bs-toggle="collapse" class="fs-1 fw-bold">Toggle</button>', 'utf8');
+    writeFileSync(htmlFile, '<button data-bs-toggle="collapse" class="fw-bold">Toggle</button>', 'utf8');
     const fileMigrate = await handleMigrate(['migrate', htmlFile, '--from=bootstrap']);
     assert.ok(fileMigrate.totalReplacements > 0);
     assert.ok(readFileSync(htmlFile, 'utf8').includes('data-boodoo-toggle="collapse"'));
@@ -289,13 +289,13 @@ test('bin/boodoo.mjs comprehensive edge and branch coverage', async () => {
 
     // 4. handleMigrate folder with skipped folders (.git, node_modules, dist) and valid .vue file
     mkdirSync(join(tempDir, 'node_modules'), { recursive: true });
-    writeFileSync(join(tempDir, 'node_modules/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, 'node_modules/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, '.git'), { recursive: true });
-    writeFileSync(join(tempDir, '.git/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, '.git/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, 'dist'), { recursive: true });
-    writeFileSync(join(tempDir, 'dist/test.html'), '<div class="fs-1"></div>', 'utf8');
+    writeFileSync(join(tempDir, 'dist/test.html'), '<div></div>', 'utf8');
     mkdirSync(join(tempDir, 'src'), { recursive: true });
-    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div class="fs-1"></div></template>', 'utf8');
+    writeFileSync(join(tempDir, 'src/valid.vue'), '<template><div class="fw-bold"></div></template>', 'utf8');
 
     const migrateSkip = await handleMigrate(['migrate', tempDir, '--from=bootstrap']);
     assert.equal(migrateSkip.filesScanned, 1);
@@ -374,14 +374,14 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
   const origCreateInterface = readline.createInterface;
   readline.createInterface = () => ({
     question: (q, cb) => cb('custom-value'),
-    close: () => {},
+    close: () => { },
   });
   const promptVal = await prompt('Test question', 'default');
   assert.equal(promptVal, 'custom-value');
 
   readline.createInterface = () => ({
     question: (q, cb) => cb(''),
-    close: () => {},
+    close: () => { },
   });
   const promptDefault = await prompt('Test question 2', 'my-default');
   assert.equal(promptDefault, 'my-default');
@@ -406,7 +406,7 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
     let aIdx = 0;
     readline.createInterface = () => ({
       question: (q, cb) => cb(answers[aIdx++] || ''),
-      close: () => {},
+      close: () => { },
     });
     process.argv = ['node', 'create-boodoo.mjs'];
     await main();
@@ -425,6 +425,43 @@ test('bin/create-boodoo.mjs comprehensive edge, template, and interactive covera
     process.chdir(prevCwd);
     process.argv = origArgv;
     rmSync(tempMainDir, { recursive: true, force: true });
+  }
+});
+
+test('create-boodoo generated dependencies match package.json version and scaffoldUiTemplate works on Windows paths', async () => {
+  const { scaffoldProject, scaffoldUiTemplate } = await import(
+    pathToFileURL(resolve(rootDir, 'bin/create-boodoo.mjs')).href
+  );
+  const pkgVersion = JSON.parse(readFileSync(resolve(rootDir, 'package.json'), 'utf8')).version;
+
+  const tempVersionDir = resolve(rootDir, 'tests', 'temp_cli_version_test');
+  const tempUiDir = resolve(rootDir, 'tests', 'temp_ui_scaffold_test');
+  try {
+    scaffoldProject({
+      projectName: 'version-check-app',
+      template: '1',
+      isTs: false,
+      targetDir: tempVersionDir,
+    });
+    const generatedPkg = JSON.parse(readFileSync(join(tempVersionDir, 'package.json'), 'utf8'));
+    assert.equal(
+      generatedPkg.dependencies.boodoo,
+      `^${pkgVersion}`,
+      'Generated starter package.json must match current package.json version'
+    );
+
+    const uiResult = scaffoldUiTemplate({
+      templateId: 'login',
+      platform: 'html',
+      targetDir: tempUiDir,
+    });
+    assert.equal(uiResult.template.id, 'login');
+    assert.equal(uiResult.platform, 'html');
+    assert.ok(existsSync(join(tempUiDir, 'index.html')), 'Scaffolded UI template index.html must exist on disk');
+    assert.ok(existsSync(join(tempUiDir, 'template.json')), 'Scaffolded UI template template.json must exist on disk');
+  } finally {
+    rmSync(tempVersionDir, { recursive: true, force: true });
+    rmSync(tempUiDir, { recursive: true, force: true });
   }
 });
 

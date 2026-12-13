@@ -71,7 +71,7 @@ export function StatWidget({ title, value, change, trend = 'up', icon, className
             change
           )
       ),
-      icon && React.createElement('div', { className: 'stat-icon text-primary fs-3' }, icon)
+      icon && React.createElement('div', { className: 'stat-icon text-primary' }, icon)
     )
   );
 }

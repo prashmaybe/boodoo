@@ -2,7 +2,7 @@ export default function HomePage() {
   return (
     <div className="container py-5">
       <header className="pb-3 mb-4 border-bottom d-flex align-items-center justify-content-between">
-        <span className="fs-4 fw-bold text-dark">boodoo + Next.js</span>
+        <span className="fw-bold text-dark">boodoo + Next.js</span>
         <span className="badge bg-primary rounded-pill px-2 py-2">App Router</span>
       </header>
 

@@ -85,7 +85,7 @@
       <div class="container d-flex align-items-center justify-content-between">
         <a class="navbar-brand d-flex align-items-center gap-1" href="index.html">
           <img src="assets/brand/boodoo-icon.svg" alt="boodoo Framework" width="32" height="32" loading="lazy">
-          <span class="fw-bold fs-5 text-gradient">boodoo</span>
+          <span class="fw-bold text-gradient">boodoo</span>
         </a>
 
         <div class="d-flex align-items-center gap-1 nav-actions-wrap">
@@ -125,8 +125,10 @@
             <li class="nav-item"><a class="nav-link" href="#icons"><span>Icons</span></a></li>
             <li class="nav-item"><a class="nav-link" href="#mobile"><span>React Native</span></a></li>
             <li class="nav-item"><a class="nav-link" href="#installation"><span>Installation</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="docs/getting-started/introduction.html"><span>Docs</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="docs/getting-started/templates.html"><span>Templates</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="docs/getting-started/introduction.html"><span>Docs</span></a>
+            </li>
+            <li class="nav-item"><a class="nav-link"
+                href="docs/getting-started/templates.html"><span>Templates</span></a></li>
             </li>
             <li class="nav-item"><a class="nav-link" href="examples/"><span>Examples</span></a></li>
           </ul>
@@ -162,7 +164,7 @@
             </div>
             <a class="nav-link nav-github-link d-inline-flex align-items-center gap-1 text-muted"
               href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
-              <i class="hi-github fs-6" aria-hidden="true"></i>
+              <i class="hi-github" aria-hidden="true"></i>
               <span>GitHub</span>
             </a>
             <div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">
@@ -187,7 +189,7 @@
             title="Explore Boodoo MCP Server & AI Compliance">
             <span class="dot"></span>
             <span>100% AI-Compliant · Built-in MCP Server &amp; llms.txt · boodoo v{{version}}</span>
-            <i class="hi-arrow-right fs-8 ms-1 opacity-75" aria-hidden="true"></i>
+            <i class="hi-arrow-right ms-1 opacity-75" aria-hidden="true"></i>
           </a>
         </div>
         <h1 class="hero-title mb-3">
@@ -203,15 +205,10 @@
         <div class="hero-actions">
           <a class="btn btn-primary shadow-sm" href="docs/getting-started/introduction.html">
             <span>Get Started</span>
-            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-            </svg>
+            <i class="hi-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="btn btn-outline-primary" href="docs/getting-started/mcp.html">
-            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-            </svg>
+            <i class="hi-code" aria-hidden="true"></i>
             <span>MCP Server Guide</span>
           </a>
           <a class="btn btn-outline-primary" href="https://www.npmjs.com/package/boodoo" target="_blank" rel="noopener">
@@ -222,10 +219,7 @@
             <span>npm (v{{version}})</span>
           </a>
           <a class="btn btn-outline-dark" href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
+            <i class="hi-github" aria-hidden="true"></i>
             <span>GitHub (v{{version}})</span>
           </a>
         </div>
@@ -337,7 +331,7 @@
             <h2 class="fw-bold h2 mb-3">Scaffold in seconds with <code>create-boodoo</code></h2>
             <p class="text-muted mb-3">Skip manual setup. The official <code>create-boodoo</code> CLI scaffolds a
               production-ready project with Boodoo CSS, JS, tokens, and framework adapters pre-configured.</p>
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
               <li><span><strong>Templates:</strong> Vanilla HTML, React + Vite, Vue 3, Next.js, and React Native</span>
               </li>
               <li><span><strong>Zero Lock-In:</strong> Clean standard project structure with no proprietary build
@@ -414,7 +408,7 @@ npm run dev</code></pre>
           <div class="col-md-6 col-lg-3">
             <div class="card card-hover p-2 shadow-sm border-0 feature-card">
               <div class="card-body p-0 d-flex flex-column">
-                <div class="card-icon-avatar bg-soft-primary text-primary mb-2"><i class="hi-phone"
+                <div class="card-icon-avatar bg-primary-subtle text-primary mb-2"><i class="hi-phone"
                     aria-hidden="true"></i></div>
                 <h3 class="card-title fw-bold mb-1">Mobile first</h3>
                 <p class="card-text text-muted small mb-0 flex-grow-1">12-column flexbox grid from 320px to 1400px+,
@@ -425,7 +419,7 @@ npm run dev</code></pre>
           <div class="col-md-6 col-lg-3">
             <div class="card card-hover p-2 shadow-sm border-0 feature-card">
               <div class="card-body p-0 d-flex flex-column">
-                <div class="card-icon-avatar bg-soft-success text-success mb-2"><i class="hi-bolt"
+                <div class="card-icon-avatar bg-success-subtle text-success mb-2"><i class="hi-bolt"
                     aria-hidden="true"></i></div>
                 <h3 class="card-title fw-bold mb-1">Fast &amp; zero-deps</h3>
                 <p class="card-text text-muted small mb-0 flex-grow-1">Vanilla JS (~{{jsMinKb}}&nbsp;KB minified,
@@ -437,7 +431,7 @@ npm run dev</code></pre>
           <div class="col-md-6 col-lg-3">
             <div class="card card-hover p-2 shadow-sm border-0 feature-card">
               <div class="card-body p-0 d-flex flex-column">
-                <div class="card-icon-avatar bg-soft-danger text-danger mb-2"><i class="hi-shield-check"
+                <div class="card-icon-avatar bg-danger-subtle text-danger mb-2"><i class="hi-shield-check"
                     aria-hidden="true"></i></div>
                 <h3 class="card-title fw-bold mb-1">Accessible &amp; touch</h3>
                 <p class="card-text text-muted small mb-0 flex-grow-1">44px touch targets, focus-visible outlines, ARIA
@@ -448,7 +442,7 @@ npm run dev</code></pre>
           <div class="col-md-6 col-lg-3">
             <div class="card card-hover p-2 shadow-sm border-0 feature-card">
               <div class="card-body p-0 d-flex flex-column">
-                <div class="card-icon-avatar bg-soft-warning text-warning mb-2"><i class="hi-paintbox"
+                <div class="card-icon-avatar bg-warning-subtle text-warning mb-2"><i class="hi-paintbox"
                     aria-hidden="true"></i></div>
                 <h3 class="card-title fw-bold mb-1">Source-first tokens</h3>
                 <p class="card-text text-muted small mb-0 flex-grow-1">Every color, radius, and shadow is a token.
@@ -461,14 +455,14 @@ npm run dev</code></pre>
     </section>
 
     <!-- AI Compatibility Section -->
-    <section class="py-5 bg-soft-primary border-top border-bottom" id="ai-support">
+    <section class="py-5 bg-primary-subtle border-top border-bottom" id="ai-support">
       <div class="container">
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
             <span class="badge bg-primary text-white rounded-pill px-2 py-1 mb-2"><span>Lower AI Token Costs · Zero
                 Hallucinations</span></span>
             <h2 class="fw-bold"><span>Cut AI Usage Costs &amp; Local Dev Friction</span></h2>
-            <p class="text-muted lead fs-6 mb-3"><span>Stop burning tokens on AI retry loops and bloated context.
+            <p class="text-muted lead mb-3"><span>Stop burning tokens on AI retry loops and bloated context.
                 Boodoo's built-in Model Context Protocol (MCP) server, <code>llms.txt</code>, and
                 <code>component-index.json</code> let Claude, Cursor, Copilot, Gemini, Windsurf, and Cline fetch exact
                 classes, tokens, and a11y rules in one shot—cutting prompt retries and local debugging time.</span></p>
@@ -521,7 +515,7 @@ npm run dev</code></pre>
                   <span>Copy MCP Config</span>
                 </button>
               </div>
-              <pre class="bg-dark text-light py-2 px-2 rounded fs-8 mb-2"><code id="mcpConfigCode">{
+              <pre class="bg-dark text-light py-2 px-2 rounded mb-2"><code id="mcpConfigCode">{
   "mcpServers": {
     "boodoo": {
       "command": "npx",
@@ -530,8 +524,8 @@ npm run dev</code></pre>
   }
 }</code></pre>
               <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                <span class="text-muted fs-8"><span>8 Tools · Token Inspector · A11y Linter</span></span>
-                <a href="docs/getting-started/mcp.html" class="text-primary fw-medium fs-8 text-decoration-none">
+                <span class="text-muted"><span>8 Tools · Token Inspector · A11y Linter</span></span>
+                <a href="docs/getting-started/mcp.html" class="text-primary fw-medium text-decoration-none">
                   <span>Setup Instructions &rarr;</span>
                 </a>
               </div>
@@ -570,7 +564,7 @@ npm run dev</code></pre>
     <section class="py-5 border-bottom" id="subpaths">
       <div class="container">
         <div class="text-center mb-4">
-          <span class="badge bg-soft-primary text-primary rounded-pill px-2 py-1 mb-2"><span>Ship Only What You
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 mb-2"><span>Ship Only What You
               Need</span></span>
           <h2 class="fw-bold"><span>Modular Subpath Imports &amp; Multi-Platform Parity</span></h2>
           <p class="text-muted mx-auto" style="max-width: 640px;"><span>Import just the grid, utilities, or
@@ -579,52 +573,52 @@ npm run dev</code></pre>
         </div>
         <div class="row g-3">
           <div class="col-6 col-lg-3">
-            <label class="card border p-3 cursor-pointer" for="bundleGrid">
+            <label class="card border p-2 cursor-pointer" for="bundleGrid">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="fw-bold font-monospace small text-primary">boodoo/css/grid</span>
                 <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleGrid" name="bundleGrid"
                   data-kb="{{gridMinKb}}" checked>
               </div>
-              <div class="fs-5 fw-bold mb-1"><span>{{gridMinKb}} kB</span></div>
+              <div class="fw-bold mb-1"><span>{{gridMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>12-column mobile-first Flexbox &amp; CSS Grid</span></p>
             </label>
           </div>
           <div class="col-6 col-lg-3">
-            <label class="card border p-3 cursor-pointer" for="bundleUtils">
+            <label class="card border p-2 cursor-pointer" for="bundleUtils">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="fw-bold font-monospace small text-primary">boodoo/css/utilities</span>
                 <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleUtils" name="bundleUtils"
                   data-kb="{{utilsMinKb}}" checked>
               </div>
-              <div class="fs-5 fw-bold mb-1"><span>{{utilsMinKb}} kB</span></div>
+              <div class="fw-bold mb-1"><span>{{utilsMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>150+ responsive spacing, flex &amp; color utilities</span></p>
             </label>
           </div>
           <div class="col-6 col-lg-3">
-            <label class="card border p-3 cursor-pointer" for="bundleReboot">
+            <label class="card border p-2 cursor-pointer" for="bundleReboot">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="fw-bold font-monospace small text-primary">boodoo/css/reboot</span>
                 <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleReboot" name="bundleReboot"
                   data-kb="{{rebootMinKb}}">
               </div>
-              <div class="fs-5 fw-bold mb-1"><span>{{rebootMinKb}} kB</span></div>
+              <div class="fw-bold mb-1"><span>{{rebootMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>Cross-browser normalization &amp; typography</span></p>
             </label>
           </div>
           <div class="col-6 col-lg-3">
-            <label class="card border p-3 cursor-pointer" for="bundleAnim">
+            <label class="card border p-2 cursor-pointer" for="bundleAnim">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="fw-bold font-monospace small text-primary">boodoo/css/animations</span>
                 <input type="checkbox" class="form-check-input bundle-calc-cb" id="bundleAnim" name="bundleAnim"
                   data-kb="{{animMinKb}}">
               </div>
-              <div class="fs-5 fw-bold mb-1"><span>{{animMinKb}} kB</span></div>
+              <div class="fw-bold mb-1"><span>{{animMinKb}} kB</span></div>
               <p class="text-muted small mb-0"><span>Reduced-motion compliant keyframes</span></p>
             </label>
           </div>
         </div>
         <div class="text-center mt-3 mb-5">
-          <span class="badge bg-soft-primary text-primary px-3 py-2 rounded-pill fs-7">
+          <span class="badge bg-primary-subtle text-primary px-2 py-1 rounded-pill">
             <span>Selected Bundle Total: <strong id="bundleTotalKb">0</strong> kB minified (vs {{cssMinKb}} kB
               full)</span>
           </span>
@@ -647,7 +641,7 @@ npm run dev</code></pre>
                       Native</span></button>
                 </div>
               </div>
-              <pre class="bg-dark text-light p-1 rounded fs-8 mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
+              <pre class="bg-dark text-light p-1 rounded mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
   Open Modal
 &lt;/button&gt;</code></pre>
             </div>
@@ -655,13 +649,13 @@ npm run dev</code></pre>
           <div class="col-lg-5">
             <div class="card border p-3">
               <span
-                class="badge bg-soft-primary text-primary rounded-pill px-2 py-1 align-self-start mb-2"><span>1-Command
+                class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 align-self-start mb-2"><span>1-Command
                   Codemod</span></span>
               <h5 class="fw-bold mb-1"><span>Migrate from Bootstrap</span></h5>
               <p class="text-muted small mb-2"><span>Convert legacy Bootstrap classes to Boodoo automatically across
                   HTML, JSX, and Vue templates:</span></p>
               <pre
-                class="bg-dark text-light p-1 rounded fs-8 mb-2"><code>$ npx boodoo migrate ./src --from bootstrap</code></pre>
+                class="bg-dark text-light p-1 rounded mb-2"><code>$ npx boodoo migrate ./src --from bootstrap</code></pre>
               <div class="d-flex flex-wrap gap-2 mt-auto pt-2 border-top">
                 <a class="btn btn-sm btn-outline-primary rounded-pill" href="examples/"><span>Live Examples</span></a>
                 <a class="btn btn-sm btn-outline-secondary rounded-pill"
@@ -887,7 +881,7 @@ npm run dev</code></pre>
             <div class="d-flex flex-column gap-2">
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-primary text-primary flex-shrink-0"><i class="hi-phone"
+                  <div class="card-icon-avatar bg-primary-subtle text-primary flex-shrink-0"><i class="hi-phone"
                       aria-hidden="true"></i></div>
                   <div>
                     <h3 class="h6 fw-bold mb-1"><span>Native Mobile Components (`boodoo/react-native`)</span></h3>
@@ -899,7 +893,7 @@ npm run dev</code></pre>
 
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-info text-info flex-shrink-0"><i class="hi-refresh"
+                  <div class="card-icon-avatar bg-info-subtle text-info flex-shrink-0"><i class="hi-refresh"
                       aria-hidden="true"></i></div>
                   <div>
                     <h3 class="h6 fw-bold mb-1"><span>React Native Paper Theme Adapter (`boodoo/paper`)</span></h3>
@@ -911,7 +905,7 @@ npm run dev</code></pre>
 
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-success text-success flex-shrink-0"><i class="hi-paintbox"
+                  <div class="card-icon-avatar bg-success-subtle text-success flex-shrink-0"><i class="hi-paintbox"
                       aria-hidden="true"></i></div>
                   <div>
                     <h3 class="h6 fw-bold mb-1"><span>Universal Design Tokens (`boodoo/tokens`)</span></h3>
@@ -995,7 +989,7 @@ npm run dev</code></pre>
             <div class="d-flex flex-column gap-2">
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-primary text-primary flex-shrink-0">
+                  <div class="card-icon-avatar bg-primary-subtle text-primary flex-shrink-0">
                     <i class="hi-stack" aria-hidden="true"></i>
                   </div>
                   <div>
@@ -1008,7 +1002,7 @@ npm run dev</code></pre>
 
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-success text-success flex-shrink-0">
+                  <div class="card-icon-avatar bg-success-subtle text-success flex-shrink-0">
                     <i class="hi-bolt" aria-hidden="true"></i>
                   </div>
                   <div>
@@ -1022,7 +1016,7 @@ npm run dev</code></pre>
 
               <div class="card p-2 shadow-sm border-0">
                 <div class="d-flex align-items-start gap-2">
-                  <div class="card-icon-avatar bg-soft-info text-info flex-shrink-0">
+                  <div class="card-icon-avatar bg-info-subtle text-info flex-shrink-0">
                     <i class="hi-shield-check" aria-hidden="true"></i>
                   </div>
                   <div>
@@ -1039,91 +1033,91 @@ npm run dev</code></pre>
             <div class="card shadow-sm border-0 p-3 bg-white">
               <div class="d-flex align-items-center justify-content-between mb-2 border-bottom pb-2">
                 <span class="fw-semibold text-muted small"><span>Interactive Haticons Palette</span></span>
-                <span class="badge bg-soft-success text-success"><span>v1.0.1 CDN Ready</span></span>
+                <span class="badge bg-success-subtle text-success"><span>v1.0.1 CDN Ready</span></span>
               </div>
               <div class="row g-2 text-center">
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-primary d-block mx-auto mb-1"><i class="hi-haticons"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">haticons</small>
+                    <small class="d-block text-truncate text-muted">haticons</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-warning d-block mx-auto mb-1"><i class="hi-bolt"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">bolt</small>
+                    <small class="d-block text-truncate text-muted">bolt</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-success d-block mx-auto mb-1"><i class="hi-shield-check"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">shield-check</small>
+                    <small class="d-block text-truncate text-muted">shield-check</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-info d-block mx-auto mb-1"><i class="hi-cart"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">cart</small>
+                    <small class="d-block text-truncate text-muted">cart</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-danger d-block mx-auto mb-1"><i class="hi-heart-fill"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">heart-fill</small>
+                    <small class="d-block text-truncate text-muted">heart-fill</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-primary d-block mx-auto mb-1"><i class="hi-phone"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">phone</small>
+                    <small class="d-block text-truncate text-muted">phone</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-secondary d-block mx-auto mb-1"><i class="hi-calendar"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">calendar</small>
+                    <small class="d-block text-truncate text-muted">calendar</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-warning d-block mx-auto mb-1"><i class="hi-folder"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">folder</small>
+                    <small class="d-block text-truncate text-muted">folder</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-success d-block mx-auto mb-1"><i class="hi-chart"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">chart</small>
+                    <small class="d-block text-truncate text-muted">chart</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-info d-block mx-auto mb-1"><i class="hi-settings"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">settings</small>
+                    <small class="d-block text-truncate text-muted">settings</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-dark d-block mx-auto mb-1"><i class="hi-github"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">github</small>
+                    <small class="d-block text-truncate text-muted">github</small>
                   </div>
                 </div>
                 <div class="col-3 col-sm-2">
                   <div class="p-1 border rounded hover-lift">
                     <span class="icon icon-lg text-primary d-block mx-auto mb-1"><i class="hi-react"
                         aria-hidden="true"></i></span>
-                    <small class="d-block text-truncate text-muted fs-8">react</small>
+                    <small class="d-block text-truncate text-muted">react</small>
                   </div>
                 </div>
               </div>
@@ -1178,11 +1172,7 @@ npm run dev</code></pre>
                 </div>
               </div>
               <button class="copy-btn" id="copyInstallBtn" type="button" aria-label="Copy installation snippet">
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
-                  </path>
-                </svg>
+                <i class="hi-copy" aria-hidden="true"></i>
                 <span>Copy snippet</span>
               </button>
             </div>
@@ -1199,9 +1189,7 @@ npm run dev</code></pre>
             <a href="docs/getting-started/introduction.html"
               class="small fw-semibold text-primary d-inline-flex align-items-center gap-1 text-decoration-none">
               <span>Full installation guide</span>
-              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
+              <i class="hi-chevron-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -1222,7 +1210,7 @@ npm run dev</code></pre>
           <div class="col-md-4">
             <div class="card p-2 adoption-card adoption-card-primary shadow-sm">
               <div class="d-flex align-items-center gap-1 mb-1">
-                <div class="card-icon-avatar bg-soft-primary text-primary flex-shrink-0">
+                <div class="card-icon-avatar bg-primary-subtle text-primary flex-shrink-0">
                   <i class="hi-code" aria-hidden="true"></i>
                 </div>
                 <div>
@@ -1248,7 +1236,7 @@ npm run dev</code></pre>
           <div class="col-md-4">
             <div class="card p-2 adoption-card adoption-card-success shadow-sm">
               <div class="d-flex align-items-center gap-1 mb-1">
-                <div class="card-icon-avatar bg-soft-success text-success flex-shrink-0">
+                <div class="card-icon-avatar bg-success-subtle text-success flex-shrink-0">
                   <i class="hi-react" aria-hidden="true"></i>
                 </div>
                 <div>
@@ -1274,7 +1262,7 @@ npm run dev</code></pre>
           <div class="col-md-4">
             <div class="card p-2 adoption-card adoption-card-warning shadow-sm">
               <div class="d-flex align-items-center gap-1 mb-1">
-                <div class="card-icon-avatar bg-soft-warning text-warning flex-shrink-0">
+                <div class="card-icon-avatar bg-warning-subtle text-warning flex-shrink-0">
                   <i class="hi-stack" aria-hidden="true"></i>
                 </div>
                 <div>
@@ -1381,7 +1369,7 @@ npm run dev</code></pre>
             <a href="docs/tokens/index.html" class="text-decoration-none">
               <div class="card pillar-card bootstrap-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-primary text-primary mx-auto mb-2"><i class="hi-paintbox"
+                  <div class="card-icon-avatar bg-primary-subtle text-primary mx-auto mb-2"><i class="hi-paintbox"
                       aria-hidden="true"></i></div>
                   <h3 class="card-title fw-bold text-primary">Universal Tokens</h3>
                   <p class="card-text small text-muted mb-0">Shared design tokens in JSON, ESM, and CJS syncing
@@ -1394,7 +1382,7 @@ npm run dev</code></pre>
             <a href="docs/about/production-readiness.html" class="text-decoration-none">
               <div class="card pillar-card foundation-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-success text-success mx-auto mb-2"><i class="hi-lightning"
+                  <div class="card-icon-avatar bg-success-subtle text-success mx-auto mb-2"><i class="hi-lightning"
                       aria-hidden="true"></i></div>
                   <h3 class="card-title fw-bold text-success">Zero Dependencies</h3>
                   <p class="card-text small text-muted mb-0">Self-contained vanilla ES runtime and lightweight modular
@@ -1407,7 +1395,7 @@ npm run dev</code></pre>
             <a href="docs/getting-started/platforms.html" class="text-decoration-none">
               <div class="card pillar-card tailwind-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-info text-info mx-auto mb-2"><i class="hi-stack"
+                  <div class="card-icon-avatar bg-info-subtle text-info mx-auto mb-2"><i class="hi-stack"
                       aria-hidden="true"></i></div>
                   <h3 class="card-title fw-bold text-info">Multi-Platform Parity</h3>
                   <p class="card-text small text-muted mb-0">First-class support across Vanilla HTML, React DOM, Vue 3,
@@ -1420,7 +1408,7 @@ npm run dev</code></pre>
             <a href="docs/about/design-principles.html" class="text-decoration-none">
               <div class="card pillar-card material-pillar shadow-sm p-2">
                 <div class="card-body">
-                  <div class="card-icon-avatar bg-soft-warning text-warning mx-auto mb-2"><i class="hi-shield-check"
+                  <div class="card-icon-avatar bg-warning-subtle text-warning mx-auto mb-2"><i class="hi-shield-check"
                       aria-hidden="true"></i></div>
                   <h3 class="card-title fw-bold text-warning">Accessible &amp; Strict</h3>
                   <p class="card-text small text-muted mb-0">WCAG 2.2 AA target, automated focus management, roving
@@ -1461,9 +1449,7 @@ npm run dev</code></pre>
           <a class="btn btn-lg rounded-pill px-4 cta-btn-primary d-inline-flex align-items-center gap-1"
             href="docs/getting-started/introduction.html">
             <span>Get Started Now</span>
-            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-            </svg>
+            <i class="hi-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="btn btn-lg rounded-pill px-4 cta-btn-outline d-inline-flex align-items-center gap-2"
             href="docs/about/license.html">
@@ -1482,7 +1468,7 @@ npm run dev</code></pre>
         <img src="assets/brand/boodoo-icon.svg" alt="boodoo" height="24" width="24" loading="lazy">
         <span>© {{year}} Pebble Benders · MIT License</span>
       </div>
-      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-2 gap-sm-1">
+      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-0.5">
         <a class="text-muted text-decoration-none" href="docs/getting-started/introduction.html">Documentation</a>
         <span class="footer-dot">·</span>
         <a class="text-muted text-decoration-none" href="examples/">Examples</a>

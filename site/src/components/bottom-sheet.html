@@ -30,31 +30,18 @@ order: 4
   </div>
 
   <div class="highlight">
-    <pre><code class="language-html">&lt;!-- Trigger button --&gt;
-&lt;button type="button" class="btn btn-primary" data-boodoo-toggle="bottom-sheet" data-boodoo-target="#demoSheet"&gt;
-  &lt;span&gt;Open Bottom Sheet&lt;/span&gt;
-&lt;/button&gt;
-
-&lt;!-- Bottom Sheet structure --&gt;
-&lt;div class="bottom-sheet" id="demoSheet" tabindex="-1" role="dialog" aria-labelledby="sheetTitle" aria-modal="true"&gt;
-  &lt;div class="bottom-sheet-handle-wrap" aria-hidden="true"&gt;
-    &lt;div class="bottom-sheet-handle"&gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="bottom-sheet-header"&gt;
-    &lt;h5 class="bottom-sheet-title" id="sheetTitle"&gt;&lt;span&gt;Quick Actions&lt;/span&gt;&lt;/h5&gt;
-    &lt;button type="button" class="btn-close" data-boodoo-dismiss="bottom-sheet" aria-label="Close"&gt;&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div class="bottom-sheet-body"&gt;
-    &lt;p&gt;Sheet content with touch gestures and drag-to-dismiss.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;div class="bottom-sheet-footer"&gt;
-    &lt;button type="button" class="btn btn-secondary" data-boodoo-dismiss="bottom-sheet"&gt;
-      &lt;span&gt;Cancel&lt;/span&gt;
-    &lt;/button&gt;
-    &lt;button type="button" class="btn btn-primary" data-boodoo-dismiss="bottom-sheet"&gt;
-      &lt;span&gt;Confirm&lt;/span&gt;
-    &lt;/button&gt;
-  &lt;/div&gt;
+    <pre><code class="language-html">&lt;div class="d-flex flex-wrap gap-1"&gt;
+  &lt;button type="button" class="btn btn-primary" data-boodoo-toggle="bottom-sheet" data-boodoo-target="#demoSheet"&gt;
+    &lt;span&gt;Open Bottom Sheet&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-primary" data-boodoo-toggle="bottom-sheet"
+    data-boodoo-target="#demoSheetHalf"&gt;
+    &lt;span&gt;Half-Height Sheet&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-secondary" data-boodoo-toggle="bottom-sheet"
+    data-boodoo-target="#demoSheetFull"&gt;
+    &lt;span&gt;Full-Height Sheet&lt;/span&gt;
+  &lt;/button&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </section>

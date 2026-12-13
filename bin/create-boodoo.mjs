@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 
-const BOODOO_VERSION = '1.3.5';
+const pkgJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const BOODOO_VERSION = pkgJson.version;
 
 export function prompt(question, defaultVal = '') {
   const rl = readline.createInterface({
@@ -697,7 +698,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <header class="native-titlebar bg-white border-bottom">
       <div class="d-flex align-items-center gap-2">
         <span class="avatar avatar-xs bg-primary text-white"><span>B</span></span>
-        <span class="fw-semibold fs-7">${projectName}</span>
+        <span class="fw-semibold">${projectName}</span>
       </div>
       <div class="native-titlebar-controls" id="titlebar-controls">
         <button type="button" class="native-titlebar-btn" id="btn-win-min" title="Minimize">—</button>
@@ -753,19 +754,19 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="row g-3 mb-4">
             <div class="col-md-4">
               <div class="card p-3 shadow-sm">
-                <span class="text-muted fs-7">Active Engine</span>
+                <span class="text-muted">Active Engine</span>
                 <h5 class="fw-bold mt-1 mb-0">Electron + Chromium</h5>
               </div>
             </div>
             <div class="col-md-4">
               <div class="card p-3 shadow-sm">
-                <span class="text-muted fs-7">UI Framework</span>
+                <span class="text-muted">UI Framework</span>
                 <h5 class="fw-bold mt-1 mb-0">Boodoo v${BOODOO_VERSION}</h5>
               </div>
             </div>
             <div class="col-md-4">
               <div class="card p-3 shadow-sm">
-                <span class="text-muted fs-7">Language Stack</span>
+                <span class="text-muted">Language Stack</span>
                 <h5 class="fw-bold mt-1 mb-0">${isTs ? 'TypeScript ~5.4' : 'Modern JavaScript'}</h5>
               </div>
             </div>
@@ -2157,7 +2158,7 @@ export default function App(): React.JSX.Element {
                   );
                 }}
                 expandedRowRender={(row) => (
-                  <div className="p-3 bg-light rounded text-muted fs-7">
+                  <div className="p-3 bg-light rounded text-muted">
                     <strong>Service Diagnostic:</strong> {row.name} operates in category {row.role} with zero anomalies recorded.
                   </div>
                 )}
@@ -2333,7 +2334,7 @@ export default function App() {
                   );
                 }}
                 expandedRowRender={(row) => (
-                  <div className="p-3 bg-light rounded text-muted fs-7">
+                  <div className="p-3 bg-light rounded text-muted">
                     <strong>Service Diagnostic:</strong> {row.name} operates in category {row.role} with zero anomalies recorded.
                   </div>
                 )}
@@ -2577,7 +2578,7 @@ export default function App(): React.JSX.Element {
                   );
                 }}
                 expandedRowRender={(row) => (
-                  <div className="p-3 bg-light rounded text-muted fs-7">
+                  <div className="p-3 bg-light rounded text-muted">
                     <strong>Service Diagnostic:</strong> {row.name} operates in category {row.role} with zero anomalies recorded.
                   </div>
                 )}
@@ -2753,7 +2754,7 @@ export default function App() {
                   );
                 }}
                 expandedRowRender={(row) => (
-                  <div className="p-3 bg-light rounded text-muted fs-7">
+                  <div className="p-3 bg-light rounded text-muted">
                     <strong>Service Diagnostic:</strong> {row.name} operates in category {row.role} with zero anomalies recorded.
                   </div>
                 )}

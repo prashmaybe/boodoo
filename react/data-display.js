@@ -83,8 +83,7 @@ export function EmptyState({ title, description, icon, action, className = '', .
       className: ['empty-state', 'text-center', 'p-4', className].filter(Boolean).join(' '),
       ...props,
     },
-    icon &&
-      React.createElement('div', { className: 'empty-state-icon fs-1 mb-3 text-muted' }, icon),
+    icon && React.createElement('div', { className: 'empty-state-icon mb-3 text-muted' }, icon),
     title && React.createElement('h4', { className: 'empty-state-title mb-2' }, title),
     description &&
       React.createElement(
@@ -284,7 +283,7 @@ export function KpiCard({ label, value, trend, trendTone = 'success', className 
     React.createElement(
       'div',
       { className: 'd-flex align-items-baseline justify-content-between mt-1' },
-      React.createElement('strong', { className: 'fs-4' }, value),
+      React.createElement('strong', { className: '' }, value),
       trend != null && React.createElement('span', { className: `badge bg-${trendTone}` }, trend)
     )
   );

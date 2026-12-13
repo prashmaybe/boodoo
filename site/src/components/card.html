@@ -325,13 +325,16 @@ order: 7
   </div>
 </div>
 <div class="highlight">
-  <pre><code>&lt;div class="card-container"&gt;
+  <pre><code>&lt;div class="card-container demo-max-w600"&gt;
   &lt;div class="card card-responsive"&gt;
-    &lt;img src="..." class="card-img-top" alt="..."&gt;
+    &lt;img
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='200'%3E%3Crect width='384' height='200' fill='%23ece6fd'/%3E%3C/svg%3E"
+      class="card-img-top" alt="..."&gt;
     &lt;div class="card-body"&gt;
       &lt;h5 class="card-title"&gt;&lt;span&gt;Container-Responsive Card&lt;/span&gt;&lt;/h5&gt;
-      &lt;p class="card-text"&gt;&lt;span&gt;Adapts to its container size.&lt;/span&gt;&lt;/p&gt;
-      &lt;a href="#" class="btn btn-primary"&gt;&lt;span&gt;Action&lt;/span&gt;&lt;/a&gt;
+      &lt;p class="card-text"&gt;&lt;span&gt;When parent width exceeds 480px, this card automatically shifts to a horizontal
+          layout without viewport media queries.&lt;/span&gt;&lt;/p&gt;
+      &lt;div&gt;&lt;a href="#" class="btn btn-primary btn-sm"&gt;&lt;span&gt;Learn more&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>

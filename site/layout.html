@@ -94,7 +94,7 @@
         <a class="navbar-brand d-flex align-items-center gap-1" href="{{rootPrefix}}index.html">
           <img src="{{rootPrefix}}assets/brand/boodoo-icon.svg" alt="boodoo Framework" width="32" height="32"
             loading="lazy">
-          <span class="fw-bold fs-5 text-gradient">boodoo</span>
+          <span class="fw-bold text-gradient">boodoo</span>
         </a>
 
         <div class="d-flex align-items-center gap-1 nav-actions-wrap">
@@ -171,7 +171,7 @@
             </div>
             <a class="nav-link nav-github-link d-inline-flex align-items-center gap-1 text-muted"
               href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
-              <i class="hi-github fs-6" aria-hidden="true"></i>
+              <i class="hi-github" aria-hidden="true"></i>
               <span>GitHub</span>
             </a>
             <div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">
@@ -194,7 +194,7 @@
           type="button" data-boodoo-toggle="collapse" data-boodoo-target="#docsSidebarCollapse" aria-expanded="false"
           aria-controls="docsSidebarCollapse">
           <span class="d-flex align-items-center gap-2">
-            <i class="hi-menu fs-5" aria-hidden="true"></i>
+            <i class="hi-menu" aria-hidden="true"></i>
             <span>Documentation Navigation</span>
           </span>
           <i class="hi-chevron-down" aria-hidden="true"></i>
@@ -227,7 +227,7 @@
         <img src="{{rootPrefix}}assets/brand/boodoo-icon.svg" alt="boodoo" height="24" width="24" loading="lazy">
         <span>© {{year}} Pebble Benders · MIT License</span>
       </div>
-      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-2 gap-sm-1">
+      <div class="footer-links-wrap d-flex flex-wrap justify-content-center gap-0.5">
         <a class="text-muted text-decoration-none"
           href="{{rootPrefix}}docs/getting-started/introduction.html">Documentation</a>
         <span class="footer-dot">·</span>
@@ -477,8 +477,16 @@
         }
       });
 
-      actionsBar.appendChild(penBtn);
-      actionsBar.appendChild(replBtn);
+      var snippetText = (pre.innerText || '').trim();
+      var isInstallOrCdnOnly =
+        /^(npm\s+(install|i)|npx|yarn\s+add|pnpm\s+add|bun\s+add)\b/i.test(snippetText) ||
+        (/cdn\.jsdelivr\.net|unpkg\.com|cdn\.dihadiwala\.com/i.test(snippetText) &&
+          !/<(button|div|section|nav|form|table|ul|ol|h[1-6]|p|span|boodoo-)/i.test(snippetText));
+
+      if (!isInstallOrCdnOnly) {
+        actionsBar.appendChild(penBtn);
+        actionsBar.appendChild(replBtn);
+      }
       actionsBar.appendChild(copyBtn);
       container.appendChild(actionsBar);
     });

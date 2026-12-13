@@ -28,10 +28,19 @@ order: 22
   </div>
 
   <div class="highlight">
-    <pre><code class="language-html">&lt;div class="segmented-control" role="group" aria-label="View switch"&gt;
-  &lt;button type="button" class="segmented-item active" aria-selected="true"&gt;&lt;span&gt;Day&lt;/span&gt;&lt;/button&gt;
-  &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Week&lt;/span&gt;&lt;/button&gt;
-  &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Month&lt;/span&gt;&lt;/button&gt;
+    <pre><code class="language-html">&lt;div class="d-flex flex-column gap-2"&gt;
+  &lt;div class="segmented-control" role="group" aria-label="View switch"&gt;
+    &lt;button type="button" class="segmented-item active" aria-selected="true"&gt;&lt;span&gt;Day&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Week&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Month&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Year&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class="segmented-control segmented-control-block" role="group" aria-label="Block switch"&gt;
+    &lt;button type="button" class="segmented-item active" aria-selected="true"&gt;&lt;span&gt;Overview&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Analytics&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </section>

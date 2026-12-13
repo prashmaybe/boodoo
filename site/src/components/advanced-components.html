@@ -56,16 +56,33 @@ order: 28
   <pre><code class="language-html">&lt;div class="chat-thread"&gt;
   &lt;div class="chat-bubble incoming"&gt;
     &lt;div class="chat-bubble-header"&gt;
-      &lt;span class="chat-bubble-author"&gt;&lt;span&gt;AI Assistant&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="chat-bubble-author"&gt;&lt;span&gt;Boodoo Assistant&lt;/span&gt;&lt;/span&gt;
       &lt;span class="chat-bubble-time"&gt;&lt;span&gt;10:42 AM&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="chat-bubble-body"&gt;
-      &lt;p&gt;&lt;span&gt;Hello! How can I help you?&lt;/span&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;span&gt;Hello! How can I assist you with your design system or layouts today?&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
   &lt;div class="chat-bubble outgoing"&gt;
+    &lt;div class="chat-bubble-header"&gt;
+      &lt;span class="chat-bubble-author"&gt;&lt;span&gt;You&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="chat-bubble-time"&gt;&lt;span&gt;10:43 AM&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
     &lt;div class="chat-bubble-body"&gt;
-      &lt;p&gt;&lt;span&gt;Tell me more about Boodoo!&lt;/span&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;span&gt;Can you explain how to build a responsive Bento grid?&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="chat-bubble incoming"&gt;
+    &lt;div class="chat-bubble-header"&gt;
+      &lt;span class="chat-bubble-author"&gt;&lt;span&gt;Boodoo Assistant&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="chat-bubble-time"&gt;&lt;span&gt;Just now&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="chat-bubble-body"&gt;
+      &lt;div class="ai-stream"&gt;
+        &lt;p&gt;&lt;span&gt;Certainly! In Boodoo, you can apply &lt;code&gt;.bento-grid&lt;/code&gt; to your container and combine items with &lt;code&gt;.bento-col-span-2&lt;/code&gt; and &lt;code&gt;.bento-row-span-2&lt;/code&gt;.&lt;/span&gt;&lt;span class="ai-cursor"&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -95,13 +112,18 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="filter-bar" data-boodoo="filter-bar"&gt;
+  <pre><code class="language-html">&lt;div class="filter-bar" data-boodoo="filter-bar" id="demoFilterBar"&gt;
   &lt;div class="filter-search"&gt;
-    &lt;input type="text" id="searchField" name="searchField" class="form-control form-control-sm" placeholder="Search..."&gt;
+    &lt;input type="text" id="filterSearchInput" name="filterSearchInput" class="form-control form-control-sm" placeholder="Search resources..."&gt;
   &lt;/div&gt;
   &lt;div class="filter-pills"&gt;
     &lt;span class="filter-pill active" data-filter="all"&gt;&lt;span&gt;All&lt;/span&gt;&lt;/span&gt;
-    &lt;span class="filter-pill" data-filter="active"&gt;&lt;span&gt;Active&lt;/span&gt;&lt;button type="button" class="filter-pill-remove" aria-label="Remove"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+    &lt;span class="filter-pill" data-filter="draft"&gt;&lt;span&gt;Drafts&lt;/span&gt;&lt;button type="button" class="filter-pill-remove" aria-label="Remove Drafts filter"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+    &lt;span class="filter-pill" data-filter="published"&gt;&lt;span&gt;Published&lt;/span&gt;&lt;button type="button" class="filter-pill-remove" aria-label="Remove Published filter"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+    &lt;span class="filter-pill" data-filter="archived"&gt;&lt;span&gt;Archived&lt;/span&gt;&lt;button type="button" class="filter-pill-remove" aria-label="Remove Archived filter"&gt;&lt;span&gt;&amp;times;&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="filter-actions"&gt;
+    &lt;button type="button" class="btn btn-sm btn-outline-secondary filter-clear-btn"&gt;&lt;span&gt;Reset filters&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -176,11 +198,54 @@ order: 28
   &lt;div class="kanban-column"&gt;
     &lt;div class="kanban-column-header"&gt;
       &lt;span class="kanban-column-title"&gt;&lt;span&gt;To Do&lt;/span&gt;&lt;/span&gt;
-      &lt;span class="badge badge-secondary"&gt;&lt;span&gt;3&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="badge badge-secondary"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="kanban-column-body"&gt;
       &lt;div class="kanban-card"&gt;
-        &lt;div class="kanban-card-title"&gt;&lt;p&gt;&lt;span&gt;Task title&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="kanban-card-title"&gt;&lt;p&gt;&lt;span&gt;Add Dark Mode Tokens&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="kanban-card-meta"&gt;
+          &lt;span class="badge badge-primary"&gt;&lt;span&gt;v1.2&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="text-muted"&gt;&lt;small&gt;&lt;span&gt;High&lt;/span&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="kanban-card"&gt;
+        &lt;div class="kanban-card-title"&gt;&lt;p&gt;&lt;span&gt;Write API Documentation&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="kanban-card-meta"&gt;
+          &lt;span class="badge badge-secondary"&gt;&lt;span&gt;Docs&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="text-muted"&gt;&lt;small&gt;&lt;span&gt;Medium&lt;/span&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="kanban-column"&gt;
+    &lt;div class="kanban-column-header"&gt;
+      &lt;span class="kanban-column-title"&gt;&lt;span&gt;In Progress&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="badge badge-primary"&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="kanban-column-body"&gt;
+      &lt;div class="kanban-card"&gt;
+        &lt;div class="kanban-card-title"&gt;&lt;p&gt;&lt;span&gt;Release v1.2.1 Components&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="kanban-card-meta"&gt;
+          &lt;span class="badge badge-success"&gt;&lt;span&gt;Core&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="text-muted"&gt;&lt;small&gt;&lt;span&gt;Urgent&lt;/span&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="kanban-column"&gt;
+    &lt;div class="kanban-column-header"&gt;
+      &lt;span class="kanban-column-title"&gt;&lt;span&gt;Completed&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="badge badge-success"&gt;&lt;span&gt;1&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="kanban-column-body"&gt;
+      &lt;div class="kanban-card"&gt;
+        &lt;div class="kanban-card-title"&gt;&lt;p&gt;&lt;span&gt;CommonJS &amp;amp; Dual Dist Entry&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="kanban-card-meta"&gt;
+          &lt;span class="badge badge-outline-secondary"&gt;&lt;span&gt;Packaging&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="text-muted"&gt;&lt;small&gt;&lt;span&gt;Done&lt;/span&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -238,12 +303,41 @@ order: 28
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="bento-grid"&gt;
   &lt;div class="bento-item bento-col-span-2"&gt;
-    &lt;div class="bento-item-header"&gt;&lt;span class="bento-item-title"&gt;&lt;span&gt;Featured Tile&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="bento-item-body"&gt;&lt;p&gt;&lt;span&gt;Large span item&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="bento-item-header"&gt;
+      &lt;span class="bento-item-title"&gt;&lt;span&gt;Performance Analytics&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="bento-item-body"&gt;
+      &lt;p&gt;&lt;span&gt;Real-time throughput metrics across all operational regions with ultra-low latency monitoring.&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
+
   &lt;div class="bento-item"&gt;
-    &lt;div class="bento-item-header"&gt;&lt;span class="bento-item-title"&gt;&lt;span&gt;Compact Tile&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="bento-item-body"&gt;&lt;p&gt;&lt;span&gt;Regular item&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="bento-item-header"&gt;
+      &lt;span class="bento-item-title"&gt;&lt;span&gt;Active Users&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="bento-item-body"&gt;
+      &lt;p&gt;&lt;strong class="display-5"&gt;&lt;span&gt;18.4k&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class="text-success"&gt;&lt;small&gt;&lt;span&gt;+14.2% this week&lt;/span&gt;&lt;/small&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="bento-item"&gt;
+    &lt;div class="bento-item-header"&gt;
+      &lt;span class="bento-item-title"&gt;&lt;span&gt;Uptime&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="bento-item-body"&gt;
+      &lt;p&gt;&lt;strong class="display-5"&gt;&lt;span&gt;99.99%&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class="text-muted"&gt;&lt;small&gt;&lt;span&gt;Zero incidents&lt;/span&gt;&lt;/small&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="bento-item bento-col-span-2"&gt;
+    &lt;div class="bento-item-header"&gt;
+      &lt;span class="bento-item-title"&gt;&lt;span&gt;Cloud Infrastructure&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="bento-item-body"&gt;
+      &lt;p&gt;&lt;span&gt;Multi-cluster deployments orchestrated with automated failover and health detection.&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -296,23 +390,42 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="transfer-list" data-boodoo="transfer-list"&gt;
+  <pre><code class="language-html">&lt;div class="transfer-list" data-boodoo="transfer-list" id="demoTransferList"&gt;
   &lt;div class="transfer-panel"&gt;
-    &lt;div class="transfer-panel-header"&gt;&lt;span class="transfer-panel-title"&gt;&lt;span&gt;Available&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="transfer-panel-header"&gt;
+      &lt;span class="transfer-panel-title"&gt;&lt;span&gt;Available Skills&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
     &lt;div class="transfer-panel-body"&gt;
-      &lt;div class="transfer-item" data-value="item1"&gt;
-        &lt;input type="checkbox" id="item1" name="item1" class="form-check-input"&gt;
-        &lt;label for="item1"&gt;&lt;span&gt;Item 1&lt;/span&gt;&lt;/label&gt;
+      &lt;div class="transfer-item" data-value="react"&gt;
+        &lt;input type="checkbox" id="chkSkillReact" name="chkSkillReact" class="form-check-input"&gt;
+        &lt;label for="chkSkillReact"&gt;&lt;span&gt;React &amp;amp; Next.js&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class="transfer-item" data-value="vue"&gt;
+        &lt;input type="checkbox" id="chkSkillVue" name="chkSkillVue" class="form-check-input"&gt;
+        &lt;label for="chkSkillVue"&gt;&lt;span&gt;Vue.js &amp;amp; Nuxt&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class="transfer-item" data-value="svelte"&gt;
+        &lt;input type="checkbox" id="chkSkillSvelte" name="chkSkillSvelte" class="form-check-input"&gt;
+        &lt;label for="chkSkillSvelte"&gt;&lt;span&gt;SvelteKit&lt;/span&gt;&lt;/label&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
   &lt;div class="transfer-controls"&gt;
-    &lt;button type="button" class="btn btn-sm btn-outline-primary transfer-btn-right"&gt;&lt;span&gt;&amp;rarr;&lt;/span&gt;&lt;/button&gt;
-    &lt;button type="button" class="btn btn-sm btn-outline-secondary transfer-btn-left"&gt;&lt;span&gt;&amp;larr;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn btn-sm btn-outline-primary transfer-btn-right" aria-label="Move selected right"&gt;&lt;span&gt;&amp;rarr;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn btn-sm btn-outline-secondary transfer-btn-left" aria-label="Move selected left"&gt;&lt;span&gt;&amp;larr;&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
+
   &lt;div class="transfer-panel"&gt;
-    &lt;div class="transfer-panel-header"&gt;&lt;span class="transfer-panel-title"&gt;&lt;span&gt;Selected&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="transfer-panel-body"&gt;&lt;/div&gt;
+    &lt;div class="transfer-panel-header"&gt;
+      &lt;span class="transfer-panel-title"&gt;&lt;span&gt;Selected Stack&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="transfer-panel-body"&gt;
+      &lt;div class="transfer-item" data-value="boodoo"&gt;
+        &lt;input type="checkbox" id="chkSkillBoodoo" name="chkSkillBoodoo" class="form-check-input"&gt;
+        &lt;label for="chkSkillBoodoo"&gt;&lt;span&gt;Boodoo Framework&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -354,15 +467,27 @@ order: 28
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="audio-player"&gt;
   &lt;div class="audio-controls"&gt;
-    &lt;button type="button" class="btn btn-primary btn-sm rounded-circle" aria-label="Play"&gt;&lt;span&gt;▶&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn btn-primary btn-sm rounded-circle" aria-label="Play audio"&gt;
+      &lt;span&gt;▶&lt;/span&gt;
+    &lt;/button&gt;
     &lt;div class="audio-meta"&gt;
-      &lt;span class="audio-title"&gt;&lt;span&gt;Track title&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="audio-title"&gt;&lt;span&gt;Deep Focus Session #4&lt;/span&gt;&lt;/span&gt;
       &lt;span class="audio-time"&gt;&lt;span&gt;01:24 / 04:30&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="audio-waveform"&gt;
+    &lt;span class="audio-wave-bar played" style="height: 45%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar played" style="height: 70%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar played" style="height: 90%;"&gt;&lt;/span&gt;
     &lt;span class="audio-wave-bar played" style="height: 60%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar played" style="height: 35%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 80%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 50%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 65%;"&gt;&lt;/span&gt;
     &lt;span class="audio-wave-bar" style="height: 40%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 85%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 55%;"&gt;&lt;/span&gt;
+    &lt;span class="audio-wave-bar" style="height: 30%;"&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -393,14 +518,20 @@ order: 28
 </div>
 
 <div class="highlight">
-  <pre><code class="language-html">&lt;div class="color-picker" data-boodoo="color-picker"&gt;
+  <pre><code class="language-html">&lt;div class="color-picker" data-boodoo="color-picker" id="demoColorPicker"&gt;
   &lt;div class="color-swatch-grid"&gt;
-    &lt;button type="button" class="color-swatch selected" data-color="#7c3aed" style="background-color: #7c3aed;" aria-label="Purple"&gt;&lt;/button&gt;
-    &lt;button type="button" class="color-swatch" data-color="#3b82f6" style="background-color: #3b82f6;" aria-label="Blue"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch selected" data-color="#7c3aed" style="background-color: #7c3aed;" aria-label="Color purple"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#3b82f6" style="background-color: #3b82f6;" aria-label="Color blue"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#10b981" style="background-color: #10b981;" aria-label="Color emerald"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#f59e0b" style="background-color: #f59e0b;" aria-label="Color amber"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#ef4444" style="background-color: #ef4444;" aria-label="Color red"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#ec4899" style="background-color: #ec4899;" aria-label="Color pink"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#14b8a6" style="background-color: #14b8a6;" aria-label="Color teal"&gt;&lt;/button&gt;
+    &lt;button type="button" class="color-swatch" data-color="#64748b" style="background-color: #64748b;" aria-label="Color slate"&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="color-picker-input-group mt-2"&gt;
-    &lt;input type="text" id="colorHex" name="colorHex" class="form-control form-control-sm color-picker-hex" value="#7c3aed"&gt;
-    &lt;input type="color" id="colorNative" name="colorNative" class="color-picker-native" value="#7c3aed" aria-label="Color"&gt;
+    &lt;input type="text" id="hexColorVal" name="hexColorVal" class="form-control form-control-sm color-picker-hex" value="#7c3aed"&gt;
+    &lt;input type="color" id="nativeColorVal" name="nativeColorVal" class="color-picker-native" value="#7c3aed" aria-label="Pick custom color"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
