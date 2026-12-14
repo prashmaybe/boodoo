@@ -432,16 +432,20 @@ figure>img {
   }
 }
 
-// Touch-friendly tap target minimum for interactive elements
-@supports (min-height: 44px) {
+// Touch-friendly tap target minimum for interactive elements on mobile and tablet devices
+@media (max-width: 991.98px) {
+  @supports (min-height: 44px) {
 
-  button,
-  [role="button"],
-  input[type="submit"],
-  input[type="button"],
-  a.btn,
-  .btn {
-    min-height: 44px;
+    button,
+    [role="button"],
+    input[type="submit"],
+    input[type="button"],
+    a.btn,
+    .btn,
+    .btn.btn-sm,
+    .btn[data-size="sm"] {
+      min-height: 44px;
+    }
   }
 }
 
