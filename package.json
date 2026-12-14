@@ -148,8 +148,10 @@
     "README.md"
   ],
   "scripts": {
-    "test": "npm run build && npm run site && npm run test:unit && npm run test:smoke && npm run test:ai",
+    "test": "npm run build && npm run site && npm run test:unit && npm run test:cli && npm run test:dom && npm run test:smoke && npm run test:ai",
     "test:unit": "node --test tests/framework.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "test:dom": "node --test tests/dom-components.test.mjs",
     "test:smoke": "node --test tests/package-smoke.test.mjs",
     "test:ai": "node --test tests/ai-docs-validation.test.mjs tests/ai-benchmark.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"bin/boodoo.mjs\" --test-coverage-include=\"bin/create-boodoo.mjs\" --test-coverage-include=\"tokens/index.js\" --test-coverage-include=\"react-native/paper.js\" tests/framework.test.mjs",
