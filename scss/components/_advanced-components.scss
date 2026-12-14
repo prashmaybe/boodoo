@@ -294,6 +294,8 @@
       border: none;
       background: none;
       padding: 0;
+      min-height: 0;
+      min-width: 0;
       color: var(--boodoo-gray-500, #64748b);
       cursor: pointer;
       font-size: 0.875rem;

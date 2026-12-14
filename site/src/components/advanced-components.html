@@ -351,10 +351,10 @@ order: 28
 <div class="bd-example">
   <div class="transfer-list" data-boodoo="transfer-list" id="demoTransferList">
     <div class="transfer-panel">
-      <div class="transfer-panel-header">
+      <div class="transfer-header">
         <span class="transfer-panel-title"><span>Available Skills</span></span>
       </div>
-      <div class="transfer-panel-body">
+      <div class="transfer-items">
         <div class="transfer-item" data-value="react">
           <input type="checkbox" id="chkSkillReact" name="chkSkillReact" class="form-check-input">
           <label for="chkSkillReact"><span>React &amp; Next.js</span></label>
@@ -376,10 +376,10 @@ order: 28
     </div>
 
     <div class="transfer-panel">
-      <div class="transfer-panel-header">
+      <div class="transfer-header">
         <span class="transfer-panel-title"><span>Selected Stack</span></span>
       </div>
-      <div class="transfer-panel-body">
+      <div class="transfer-items">
         <div class="transfer-item" data-value="boodoo">
           <input type="checkbox" id="chkSkillBoodoo" name="chkSkillBoodoo" class="form-check-input">
           <label for="chkSkillBoodoo"><span>Boodoo Framework</span></label>
@@ -392,10 +392,10 @@ order: 28
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="transfer-list" data-boodoo="transfer-list" id="demoTransferList"&gt;
   &lt;div class="transfer-panel"&gt;
-    &lt;div class="transfer-panel-header"&gt;
+    &lt;div class="transfer-header"&gt;
       &lt;span class="transfer-panel-title"&gt;&lt;span&gt;Available Skills&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
-    &lt;div class="transfer-panel-body"&gt;
+    &lt;div class="transfer-items"&gt;
       &lt;div class="transfer-item" data-value="react"&gt;
         &lt;input type="checkbox" id="chkSkillReact" name="chkSkillReact" class="form-check-input"&gt;
         &lt;label for="chkSkillReact"&gt;&lt;span&gt;React &amp;amp; Next.js&lt;/span&gt;&lt;/label&gt;
@@ -417,10 +417,10 @@ order: 28
   &lt;/div&gt;
 
   &lt;div class="transfer-panel"&gt;
-    &lt;div class="transfer-panel-header"&gt;
+    &lt;div class="transfer-header"&gt;
       &lt;span class="transfer-panel-title"&gt;&lt;span&gt;Selected Stack&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
-    &lt;div class="transfer-panel-body"&gt;
+    &lt;div class="transfer-items"&gt;
       &lt;div class="transfer-item" data-value="boodoo"&gt;
         &lt;input type="checkbox" id="chkSkillBoodoo" name="chkSkillBoodoo" class="form-check-input"&gt;
         &lt;label for="chkSkillBoodoo"&gt;&lt;span&gt;Boodoo Framework&lt;/span&gt;&lt;/label&gt;
@@ -438,7 +438,7 @@ order: 28
 
 <div class="bd-example">
   <div class="audio-player">
-    <div class="audio-controls">
+    <div class="audio-controls d-flex align-items-center gap-0.5">
       <button type="button" class="btn btn-primary btn-sm rounded-circle" aria-label="Play audio">
         <span>▶</span>
       </button>
@@ -466,7 +466,7 @@ order: 28
 
 <div class="highlight">
   <pre><code class="language-html">&lt;div class="audio-player"&gt;
-  &lt;div class="audio-controls"&gt;
+  &lt;div class="audio-controls d-flex align-items-center gap-0.5"&gt;
     &lt;button type="button" class="btn btn-primary btn-sm rounded-circle" aria-label="Play audio"&gt;
       &lt;span&gt;▶&lt;/span&gt;
     &lt;/button&gt;
