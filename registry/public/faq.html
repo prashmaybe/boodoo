@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQs &amp; Queries — Boodoo Component Registry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons/dist/haticons.min.css" />
+  </head>
+  <body>
+    <header class="border-bottom bg-body">
+      <nav class="container d-flex align-items-center justify-content-between py-1" aria-label="Registry navigation">
+        <a href="/registry/" class="d-flex align-items-center gap-0.5 text-decoration-none fw-bold fs-lg">
+          <i class="hi-layers text-primary" aria-hidden="true"></i>
+          <span>Boodoo Registry</span>
+        </a>
+        <div class="d-flex align-items-center gap-1">
+          <a href="/registry/" class="nav-link">Components</a>
+          <a href="/registry/how-to.html" class="nav-link">How-To &amp; Publish</a>
+          <a href="/registry/faq.html" class="nav-link fw-semibold">FAQs</a>
+          <a href="https://boodooframework.com/" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">
+            <i class="hi-external-link me-0.5" aria-hidden="true"></i>
+            <span>Docs</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-2">
+      <section class="mb-2">
+        <h1 class="fs-3xl fw-bold mb-0.5">Frequently Asked Questions</h1>
+        <p class="text-muted fs-base">
+          Common queries about the Boodoo Component Registry, CLI authentication, and publishing workflow.
+        </p>
+      </section>
+
+      <section class="d-flex flex-column gap-1">
+        <details class="card" open>
+          <summary class="card-body p-1 fw-semibold">Why use a component registry instead of an npm package?</summary>
+          <div class="card-body pt-0 px-1 pb-1">
+            <p class="text-muted fs-sm mb-0">
+              A registry gives you full ownership of the copied source code with zero npm runtime bloat. You can edit Boodoo classes and markup directly without fighting rigid component props or build-step lock-in.
+            </p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary class="card-body p-1 fw-semibold">Which atomic design layers are supported?</summary>
+          <div class="card-body pt-0 px-1 pb-1">
+            <p class="text-muted fs-sm mb-0">
+              The registry supports <code>atom</code>, <code>molecule</code>, <code>organism</code>, <code>page-template</code>, <code>multi-page-template</code>, <code>email-template</code>, and <code>other</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary class="card-body p-1 fw-semibold">Why must every component be in a public GitHub repository?</summary>
+          <div class="card-body pt-0 px-1 pb-1">
+            <p class="text-muted fs-sm mb-0">
+              <code>create-boodoo add &lt;name&gt;</code> fetches the component's raw source files directly from GitHub using the <code>repository</code> URL and <code>files</code> array in <code>registry.json</code>. MongoDB only stores the searchable metadata index.
+            </p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary class="card-body p-1 fw-semibold">How does CLI authentication work?</summary>
+          <div class="card-body pt-0 px-1 pb-1">
+            <p class="text-muted fs-sm mb-0">
+              Just like <code>npm login</code>: run <code>npx create-boodoo register</code> or <code>npx create-boodoo login</code>. Your JWT token is saved in <code>~/.boodoorc</code> and sent automatically when you run <code>npx create-boodoo publish</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary class="card-body p-1 fw-semibold">Can I update or unpublish a component I published?</summary>
+          <div class="card-body pt-0 px-1 pb-1">
+            <p class="text-muted fs-sm mb-0">
+              Yes. Running <code>npx create-boodoo publish</code> again with a bumped <code>version</code> in <code>registry.json</code> updates your component if you are the owner. You can also unpublish via <code>DELETE /api/components/:name</code>.
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="border-top py-2 mt-3">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-1">
+        <p class="text-muted fs-sm mb-0">Boodoo Framework Component Registry</p>
+        <div class="d-flex gap-1 fs-sm">
+          <a href="/registry/">Components</a>
+          <a href="/registry/how-to.html">Publishing Guide</a>
+          <a href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

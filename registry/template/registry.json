@@ -1,0 +1,34 @@
+{
+  "$schema": "https://boodooframework.com/schemas/registry.json",
+  "name": "auth-login-card",
+  "version": "1.0.0",
+  "description": "Responsive login card with email/password inputs, validation states, and dark mode support.",
+  "layer": "organism",
+  "stacks": ["html", "react", "react-native"],
+  "repository": "https://github.com/your-username/boodoo-auth-login-card",
+  "boodooVersion": ">=3.0.0",
+  "license": "MIT",
+  "keywords": ["auth", "login", "form", "card"],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "html/auth-login-card.html",
+      "target": "components/auth-login-card.html",
+      "stack": "html"
+    },
+    {
+      "path": "react/AuthLoginCard.tsx",
+      "target": "src/components/AuthLoginCard.tsx",
+      "stack": "react"
+    },
+    {
+      "path": "react-native/AuthLoginCard.tsx",
+      "target": "src/components/AuthLoginCard.tsx",
+      "stack": "react-native"
+    }
+  ],
+  "author": {
+    "name": "Your Name",
+    "github": "your-username"
+  }
+}

@@ -77,7 +77,7 @@ jobs:
       - name: Verify package packaging (npm pack dry-run)
         run: npm pack --dry-run
 
-      - name: Clean project installation and import verification (Plain HTML, React, Vue, Paper)
+      - name: Clean project installation and import verification (Plain HTML, React, Vue, Svelte, Solid, Paper)
         run: |
           TARBALL=$(npm pack)
           mkdir -p /tmp/smoke-test
@@ -97,13 +97,19 @@ jobs:
             });
           "
           # Verify optional peer integration wrappers when peer libraries are present
-          npm install react react-dom vue typescript @types/react @types/react-dom
+          npm install react react-dom vue svelte solid-js typescript @types/react @types/react-dom
           node -e "
             import('boodoo/react').then(r => {
               console.log('React hooks export verified:', typeof r.useDisclosure === 'function');
             });
             import('boodoo/vue').then(v => {
               console.log('Vue composables export verified:', typeof v.useDisclosure === 'function');
+            });
+            import('boodoo/svelte').then(s => {
+              console.log('Svelte stores export verified:', typeof s.createDisclosure === 'function');
+            });
+            import('boodoo/solid').then(so => {
+              console.log('Solid primitives export verified:', typeof so.createDisclosure === 'function');
             });
           "
           # Verify consumer TypeScript compilation with installed definitions
@@ -112,7 +118,10 @@ jobs:
           import { colors, spacing } from 'boodoo/tokens';
           import { useDisclosure as useReactDisclosure } from 'boodoo/react';
           import { useDisclosure as useVueDisclosure } from 'boodoo/vue';
+          import { createDisclosure as createSvelteDisclosure } from 'boodoo/svelte';
+          import { createDisclosure as createSolidDisclosure } from 'boodoo/solid';
           import { boodooPaperLightTheme } from 'boodoo/paper';
+          import type { ButtonProps } from 'boodoo/react-native';
 
           const primaryColor: string = colors.primary;
           const openState: boolean = false;

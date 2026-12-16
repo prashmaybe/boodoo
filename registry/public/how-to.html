@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How-To &amp; Publishing Guide — Boodoo Component Registry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons/dist/haticons.min.css" />
+  </head>
+  <body>
+    <header class="border-bottom bg-body">
+      <nav class="container d-flex align-items-center justify-content-between py-1" aria-label="Registry navigation">
+        <a href="/registry/" class="d-flex align-items-center gap-0.5 text-decoration-none fw-bold fs-lg">
+          <i class="hi-layers text-primary" aria-hidden="true"></i>
+          <span>Boodoo Registry</span>
+        </a>
+        <div class="d-flex align-items-center gap-1">
+          <a href="/registry/" class="nav-link">Components</a>
+          <a href="/registry/how-to.html" class="nav-link fw-semibold">How-To &amp; Publish</a>
+          <a href="/registry/faq.html" class="nav-link">FAQs</a>
+          <a href="https://boodooframework.com/" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">
+            <i class="hi-external-link me-0.5" aria-hidden="true"></i>
+            <span>Docs</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-2">
+      <section class="mb-2">
+        <h1 class="fs-3xl fw-bold mb-0.5">How-To &amp; Publishing Guide</h1>
+        <p class="text-muted fs-base">
+          Install components with <code>create-boodoo</code> or publish your own public GitHub component repository.
+        </p>
+      </section>
+
+      <section class="row g-1 mb-2">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body p-2">
+              <h2 class="fs-xl fw-semibold mb-0.5">1. Installing a Component</h2>
+              <p class="text-muted fs-sm mb-1">
+                Fetch any registered component directly into your project without adding npm runtime dependencies.
+              </p>
+              <pre class="bg-light p-1 rounded fs-xs mb-1"><code>npx create-boodoo add auth-login-card
+npx create-boodoo add auth-login-card --stack react
+npx create-boodoo search navbar</code></pre>
+              <p class="text-muted fs-xs mb-0">
+                The CLI queries <code>/api/components/:name</code> and downloads the raw files from the component's public GitHub repository.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body p-2">
+              <h2 class="fs-xl fw-semibold mb-0.5">2. Publishing a Component</h2>
+              <p class="text-muted fs-sm mb-1">
+                Authenticate via CLI (similar to <code>npm login</code>) and publish from your public GitHub repo root.
+              </p>
+              <pre class="bg-light p-1 rounded fs-xs mb-1"><code>npx create-boodoo register
+npx create-boodoo login
+npx create-boodoo whoami
+npx create-boodoo publish</code></pre>
+              <p class="text-muted fs-xs mb-0">
+                Your token is stored locally in <code>~/.boodoorc</code> and sent as a Bearer token when publishing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-1 mb-2">
+        <div class="col-12 col-md-6">
+          <div class="card border-success">
+            <div class="card-body p-2">
+              <h2 class="fs-lg fw-semibold text-success mb-0.5">
+                <i class="hi-check-circle me-0.5" aria-hidden="true"></i>
+                <span>Do's</span>
+              </h2>
+              <ul class="fs-sm mb-0">
+                <li>Host the component in a <strong>public GitHub repository</strong> with a root <code>registry.json</code>.</li>
+                <li>Use Boodoo semantic classes and <code>var(--boodoo-*)</code> tokens for automatic dark mode.</li>
+                <li>Use <code>haticons</code> (<code>&lt;i class="hi-..." aria-hidden="true"&gt;&lt;/i&gt;</code>) for icons.</li>
+                <li>Include <code>id</code> and/or <code>name</code> on all form inputs, selects, and textareas.</li>
+                <li>Wrap all text nodes in semantic tags (<code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;label&gt;</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card border-danger">
+            <div class="card-body p-2">
+              <h2 class="fs-lg fw-semibold text-danger mb-0.5">
+                <i class="hi-x-circle me-0.5" aria-hidden="true"></i>
+                <span>Don'ts</span>
+              </h2>
+              <ul class="fs-sm mb-0">
+                <li>No inline <code>style="..."</code> attributes (Web) or <code>style={{ ... }}</code> (React Native).</li>
+                <li>No Bootstrap or Tailwind class soup (<code>data-bs-*</code>, <code>--bs-*</code>, <code>.fs-1</code>–<code>.fs-6</code>).</li>
+                <li>No inline <code>&lt;svg&gt;</code> icons.</li>
+                <li>No private GitHub repositories (CLI must fetch raw files publicly).</li>
+                <li>No unnecessary third-party runtime dependencies.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-2 mt-3">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-1">
+        <p class="text-muted fs-sm mb-0">Boodoo Framework Component Registry</p>
+        <div class="d-flex gap-1 fs-sm">
+          <a href="/registry/">Components</a>
+          <a href="/registry/faq.html">FAQs</a>
+          <a href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

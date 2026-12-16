@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
+import { handleRegistryCommand } from './registry-cli.mjs';
 
 const pkgJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const BOODOO_VERSION = pkgJson.version;
@@ -3367,11 +3368,23 @@ Visit [https://boodooframework.com](https://boodooframework.com) for components,
 }
 
 export async function main() {
+  const rawArgs = process.argv.slice(2);
+  const registryCmds = new Set(['register', 'login', 'whoami', 'publish', 'add', 'search']);
+  if (rawArgs[0] && registryCmds.has(rawArgs[0])) {
+    try {
+      await handleRegistryCommand(rawArgs[0], rawArgs.slice(1));
+    } catch (err) {
+      console.error(`\x1b[31mError: ${err.message}\x1b[0m`);
+      process.exit(1);
+    }
+    return;
+  }
+
   console.log(
     `\n\x1b[35m✨ create-boodoo v${BOODOO_VERSION}\x1b[0m — Instant Boodoo Project Scaffolder\n`
   );
 
-  const parsed = parseArgs(process.argv.slice(2));
+  const parsed = parseArgs(rawArgs);
 
   let projectName = parsed.projectName;
   if (!projectName) {
