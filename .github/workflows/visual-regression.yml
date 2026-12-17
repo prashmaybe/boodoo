@@ -3,8 +3,24 @@ name: Visual Regression (Web)
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'tokens/**'
+      - 'scss/**'
+      - 'less/**'
+      - 'js/**'
+      - 'site/**'
+      - 'tests/visual-regression.mjs'
+      - '.github/workflows/visual-regression.yml'
   push:
     branches: [main]
+    paths:
+      - 'tokens/**'
+      - 'scss/**'
+      - 'less/**'
+      - 'js/**'
+      - 'site/**'
+      - 'tests/visual-regression.mjs'
+      - '.github/workflows/visual-regression.yml'
 
 permissions:
   contents: read
