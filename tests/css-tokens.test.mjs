@@ -569,4 +569,47 @@ test('v1.3.7 16 modern CSS features parity across SCSS, utilities bundle, and LE
   }
 });
 
+test('WCAG 2.2 AA contrast-ratio assertions on canonical design tokens', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  const tokens = JSON.parse(
+    readFileSync(resolve('tokens', 'tokens.json'), 'utf8')
+  );
+
+  const hexToRgb = (hex) => {
+    const clean = hex.replace('#', '');
+    const full = clean.length === 3
+      ? clean.split('').map((c) => c + c).join('')
+      : clean;
+    const num = parseInt(full, 16);
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  };
+
+  const relLuminance = (hex) => {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+
+  const contrastRatio = (fg, bg) => {
+    const l1 = relLuminance(fg);
+    const l2 = relLuminance(bg);
+    const lighter = Math.max(l1, l2);
+    const darker = Math.min(l1, l2);
+    return (lighter + 0.05) / (darker + 0.05);
+  };
+
+  const colors = tokens.colors || tokens.color || {};
+  const primary = colors.primary?.value || colors.primary || '#7c3aed';
+  const secondary = colors.secondary?.value || colors.secondary || '#5b21e6';
+  const dark = colors.dark?.value || colors.dark || '#17135f';
+  const light = colors.light?.value || colors.light || '#f7f8fb';
+
+  assert.ok(contrastRatio(primary, '#ffffff') >= 4.5, 'primary on #ffffff must meet WCAG AA (4.5:1)');
+  assert.ok(contrastRatio(secondary, '#ffffff') >= 4.5, 'secondary on #ffffff must meet WCAG AA (4.5:1)');
+  assert.ok(contrastRatio(dark, light) >= 4.5, 'dark on light must meet WCAG AA (4.5:1)');
+});
+
 
