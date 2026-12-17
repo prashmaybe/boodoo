@@ -1,6 +1,7 @@
 node_modules/
 dist/
 www/
+tests/visual-snapshots/
 *.log
 .DS_Store
 Thumbs.db
