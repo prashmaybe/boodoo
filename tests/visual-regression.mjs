@@ -44,7 +44,17 @@ const pages = [
   { name: 'home-light', url: `${baseUrl}/index.html`, theme: 'light' },
   { name: 'home-dark', url: `${baseUrl}/index.html`, theme: 'dark' },
   { name: 'studio-light', url: `${baseUrl}/examples/studio/index.html`, theme: 'light' },
+  { name: 'studio-dark', url: `${baseUrl}/examples/studio/index.html`, theme: 'dark' },
 ];
+
+let AxeBuilder = null;
+try {
+  ({ default: AxeBuilder } = await import('@axe-core/playwright'));
+} catch {
+  // @axe-core/playwright is optional locally; CI installs it or skips axe checks gracefully
+}
+
+const a11yReport = [];
 
 for (const p of pages) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -53,11 +63,36 @@ for (const p of pages) {
   if (p.theme === 'dark') {
     await page.evaluate(() => document.documentElement.setAttribute('data-boodoo-theme', 'dark'));
   }
+
+  // Keyboard navigation & focus management check
+  await page.keyboard.press('Tab');
+  const activeTag = await page.evaluate(() => document.activeElement?.tagName || 'BODY');
+  if (activeTag === 'BODY') {
+    throw new Error(`Keyboard Tab focus failed on ${p.name}: activeElement remained BODY`);
+  }
+
+  // Optional axe-core WCAG 2.2 AA & contrast audit
+  let violations = [];
+  if (AxeBuilder) {
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    violations = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+    if (violations.length > 0) {
+      console.error(`A11y violations on ${p.name}:`, violations.map((v) => v.id));
+      process.exitCode = 1;
+    }
+  }
+
+  a11yReport.push({ page: p.name, theme: p.theme, activeTagAfterTab: activeTag, seriousOrCriticalViolations: violations.length });
+
   const outPath = path.join(outDir, `${p.name}.png`);
   await page.screenshot({ path: outPath, fullPage: false });
-  console.log(`Captured ${p.name}.png`);
+  console.log(`Captured ${p.name}.png (Tab -> ${activeTag}, a11y violations: ${violations.length})`);
   await context.close();
 }
+
+fs.writeFileSync(path.join(outDir, 'a11y-report.json'), JSON.stringify(a11yReport, null, 2));
 
 await browser.close();
 server.close();

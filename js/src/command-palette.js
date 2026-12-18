@@ -15,8 +15,13 @@ export class CommandPalette extends BaseComponent {
     this._config = this._getConfig(config, {
       hotkey: true,
       items: config.items || [],
+      source: typeof config.source === 'function' ? config.source : null,
+      maxRecent: Number.isFinite(config.maxRecent) ? config.maxRecent : 5,
+      recentKey: config.recentKey || null,
     });
     this._items = this._config.items || [];
+    this._recentItems = this._loadRecent();
+    this._abortController = null;
     this._isOpen = false;
     this._selectedIndex = 0;
     this._buildUI();
@@ -87,16 +92,72 @@ export class CommandPalette extends BaseComponent {
     this._input.addEventListener('keydown', this._onInputKeydown);
   }
 
-  _filter(query = '') {
+  _loadRecent() {
+    if (!this._config.recentKey) return [];
+    try {
+      const raw = window.localStorage?.getItem(this._config.recentKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  _recordRecent(item) {
+    if (!item || !item.title || this._config.maxRecent <= 0) return;
+    const next = [
+      { ...item, group: 'Recent' },
+      ...this._recentItems.filter((r) => r.title !== item.title),
+    ].slice(0, this._config.maxRecent);
+    this._recentItems = next;
+    if (this._config.recentKey) {
+      try {
+        window.localStorage?.setItem(
+          this._config.recentKey,
+          JSON.stringify(next.map(({ title, subtitle, href, shortcut, icon }) => ({ title, subtitle, href, shortcut, icon })))
+        );
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+  }
+
+  async _filter(query = '') {
     const q = query.toLowerCase().trim();
+
+    if (this._config.source) {
+      if (this._abortController) this._abortController.abort();
+      this._abortController = new AbortController();
+      const { signal } = this._abortController;
+      this._results.innerHTML = `<li class="command-palette-loading p-3 text-center text-secondary" role="status"><span>Searching…</span></li>`;
+      try {
+        const remote = await this._config.source(q, signal);
+        if (signal.aborted) return;
+        const list = Array.isArray(remote) ? remote : [];
+        this._renderResults(list);
+        this._selectedIndex = 0;
+        const items = Array.from(this._results.querySelectorAll('.command-palette-item'));
+        this._updateSelection(items);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
     const filtered = this._items.filter((item) => {
       return (
         item.title.toLowerCase().includes(q) ||
-        (item.subtitle && item.subtitle.toLowerCase().includes(q))
+        (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
+        (item.group && item.group.toLowerCase().includes(q))
       );
     });
 
-    this._renderResults(filtered);
+    const combined =
+      !q && this._recentItems.length
+        ? [...this._recentItems, ...filtered]
+        : filtered;
+
+    this._renderResults(combined);
     this._selectedIndex = 0;
     const items = Array.from(this._results.querySelectorAll('.command-palette-item'));
     this._updateSelection(items);
@@ -104,16 +165,23 @@ export class CommandPalette extends BaseComponent {
 
   _renderResults(items) {
     if (!items.length) {
-      this._results.innerHTML = `<li class="p-3 text-center text-secondary">No results found</li>`;
+      this._results.innerHTML = `<li class="p-3 text-center text-secondary"><span>No results found</span></li>`;
       return;
     }
 
-    this._results.innerHTML = items
-      .map((item, index) => {
-        const safeTitle = escapeHtml(item.title);
-        const safeShortcut = item.shortcut ? escapeHtml(item.shortcut) : '';
-        const iconHtml = item.icon ? `<span>${escapeHtml(item.icon)}</span>` : '';
-        return `
+    let lastGroup = null;
+    const htmlParts = [];
+    items.forEach((item, index) => {
+      if (item.group && item.group !== lastGroup) {
+        lastGroup = item.group;
+        htmlParts.push(
+          `<li class="command-palette-group px-3 py-1 fs-xs fw-semibold text-secondary text-uppercase" role="presentation"><span>${escapeHtml(item.group)}</span></li>`
+        );
+      }
+      const safeTitle = escapeHtml(item.title);
+      const safeShortcut = item.shortcut ? escapeHtml(item.shortcut) : '';
+      const iconHtml = item.icon ? `<span>${escapeHtml(item.icon)}</span>` : '';
+      htmlParts.push(`
       <li class="command-palette-item" data-index="${index}">
         <div class="command-palette-item-title">
           ${iconHtml}
@@ -121,13 +189,14 @@ export class CommandPalette extends BaseComponent {
         </div>
         ${safeShortcut ? `<span class="command-palette-item-shortcut"><kbd>${safeShortcut}</kbd></span>` : ''}
       </li>
-    `;
-      })
-      .join('');
+    `);
+    });
+    this._results.innerHTML = htmlParts.join('');
 
     this._results.querySelectorAll('.command-palette-item').forEach((el, index) => {
       el.addEventListener('click', () => {
         const item = items[index];
+        this._recordRecent(item);
         if (item && item.action) {
           item.action();
         } else if (item && item.href) {

@@ -71,6 +71,10 @@ declare class DataTable extends BaseComponent {
     rowHeight?: number;
     renderRow?: (index: number) => HTMLElement;
   }): void;
+  setColumnVisibility(colIndex: number, visible: boolean): void;
+  getHiddenColumns(): number[];
+  filter(query?: string): void;
+  setPage(page?: number, pageSize?: number): void;
   dispose(): void;
 }
 declare class DatePicker extends BaseComponent {
@@ -235,6 +239,19 @@ declare class Markdown {
   dispose(): void;
 }
 
+declare class MarkdownEditor {
+  constructor(element: HTMLElement | string, options?: {
+    value?: string;
+    placeholder?: string;
+    name?: string;
+    id?: string;
+  });
+  togglePreview(force?: boolean): void;
+  getValue(): string;
+  setValue(val?: string): void;
+  dispose(): void;
+}
+
 declare class Gestures {
   static attachSwipe(element: HTMLElement | string, options?: any): { dispose(): void } | null;
   static attachPullToRefresh(
@@ -301,6 +318,7 @@ export interface BoodooGlobal {
   BackToTop: typeof BackToTop;
   VirtualList: typeof VirtualList;
   Markdown: typeof Markdown;
+  MarkdownEditor: typeof MarkdownEditor;
   Gestures: typeof Gestures;
   Icon: typeof Icon;
   foldAccents: (str: string) => string;
@@ -400,6 +418,7 @@ export {
   foldAccents,
   VirtualList,
   Markdown,
+  MarkdownEditor,
   Gestures,
   Icon,
   TimePicker,

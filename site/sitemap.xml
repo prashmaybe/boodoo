@@ -433,6 +433,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://boodooframework.com/docs/components/markdown-editor.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://boodooframework.com/docs/components/mention-input.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
