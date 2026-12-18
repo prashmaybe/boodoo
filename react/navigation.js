@@ -178,10 +178,87 @@ export function StickyHeader({
         null,
         React.createElement('h1', { className: 'boodoo-header-title' }, title),
         description &&
-          React.createElement('p', { className: 'boodoo-header-description' }, description)
+        React.createElement('p', { className: 'boodoo-header-description' }, description)
       ),
       actions && React.createElement('div', { className: 'boodoo-header-actions' }, actions)
     ),
     children
+  );
+}
+
+export function Sidebar({
+  brand,
+  brandHref = '/',
+  onBrandClick,
+  badge,
+  items = [],
+  footerItems = [],
+  collapsed = false,
+  className = '',
+  children,
+  ...props
+}) {
+  const renderLink = (item, extraClass = '') =>
+    React.createElement(
+      'a',
+      {
+        key: item.key || item.href || item.label,
+        href: item.href || '#',
+        onClick: item.onClick,
+        className: [
+          'sidebar-link rounded px-1 py-0.5 d-flex align-items-center gap-1 text-decoration-none',
+          item.active ? 'active fw-semibold' : '',
+          extraClass,
+        ]
+          .filter(Boolean)
+          .join(' '),
+        title: typeof item.label === 'string' ? item.label : undefined,
+      },
+      item.icon
+        ? React.createElement('i', {
+          className: `${item.icon} sidebar-icon`,
+          'aria-hidden': 'true',
+        })
+        : null,
+      React.createElement('span', { className: 'sidebar-text sidebar__label' }, item.label)
+    );
+
+  return React.createElement(
+    'aside',
+    {
+      className: [
+        'sidebar border-end px-0.5 py-1 d-none d-lg-flex flex-column',
+        collapsed ? 'sidebar--collapsed' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      ...props,
+    },
+    brand
+      ? React.createElement(
+        'div',
+        { className: 'd-flex align-items-center justify-content-between mb-2 px-0.5' },
+        React.createElement(
+          'a',
+          {
+            href: brandHref,
+            onClick: onBrandClick,
+            className: 'sidebar-brand sidebar__brand-text fw-bold fs-xl text-decoration-none text-white',
+          },
+          brand
+        ),
+        badge
+          ? React.createElement('span', { className: 'badge bg-primary rounded-pill sidebar__badge' }, badge)
+          : null
+      )
+      : null,
+    React.createElement(
+      'nav',
+      { className: 'sidebar-nav d-flex flex-column gap-1 flex-grow-1', 'aria-label': 'App navigation' },
+      items.map((item) => renderLink(item)),
+      children,
+      footerItems.map((item, idx) => renderLink(item, idx === 0 ? 'mt-auto' : ''))
+    )
   );
 }

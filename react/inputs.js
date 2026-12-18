@@ -498,3 +498,77 @@ export function RatingInput({
     })
   );
 }
+
+export function ApiKeyField({
+  id: customId,
+  label,
+  value,
+  onCopy,
+  className = '',
+  ...props
+}) {
+  const generatedId = useId();
+  const id = customId || generatedId;
+  const [visible, setVisible] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+    if (onCopy) onCopy(value);
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['mb-3', className].filter(Boolean).join(' ') },
+    label
+      ? React.createElement(
+          'label',
+          { htmlFor: id, className: 'form-label small fw-semibold' },
+          label
+        )
+      : null,
+    React.createElement(
+      'div',
+      { className: 'input-group' },
+      React.createElement('input', {
+        id,
+        type: visible ? 'text' : 'password',
+        className: 'form-control api-key-field__input font-monospace small',
+        value,
+        readOnly: true,
+        ...props,
+      }),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'btn btn-outline-secondary',
+          onClick: () => setVisible((v) => !v),
+          'aria-label': visible ? 'Hide' : 'Show',
+          title: visible ? 'Hide' : 'Show',
+        },
+        React.createElement('i', {
+          className: visible ? 'hi-hide' : 'hi-eye',
+          'aria-hidden': 'true',
+        })
+      ),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'btn btn-outline-secondary',
+          onClick: handleCopy,
+          'aria-label': 'Copy API key',
+          title: 'Copy API key',
+        },
+        React.createElement('i', {
+          className: 'hi-copy',
+          'aria-hidden': 'true',
+        })
+      )
+    )
+  );
+}

@@ -631,3 +631,30 @@ export function KpiCard(props: {
   className?: string;
   [key: string]: any;
 }): any;
+
+export interface ApiKeyFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'onCopy'> {
+  label?: React.ReactNode;
+  value: string;
+  onCopy?: (value: string) => void;
+}
+export declare const ApiKeyField: React.FC<ApiKeyFieldProps>;
+
+export interface SidebarItem {
+  key?: string;
+  label: React.ReactNode;
+  href?: string;
+  icon?: string;
+  active?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
+  brand?: React.ReactNode;
+  brandHref?: string;
+  onBrandClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  badge?: React.ReactNode;
+  items?: SidebarItem[];
+  footerItems?: SidebarItem[];
+  collapsed?: boolean;
+}
+export declare const Sidebar: React.FC<SidebarProps>;
