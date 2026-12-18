@@ -75,6 +75,11 @@ export class Dropdown extends BaseComponent {
     DocumentDropdownOpener._unregister(this);
     triggerEvent(toggler, 'boodoo.hidden.dropdown');
   }
+
+  dispose() {
+    DocumentDropdownOpener._unregister(this);
+    super.dispose();
+  }
 }
 
 // Singleton opener handling document-level outside click & escape

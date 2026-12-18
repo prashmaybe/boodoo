@@ -87,6 +87,14 @@ export class Lightbox extends BaseComponent {
     }
   }
 
+  dispose() {
+    if (Lightbox.activeInstance === this) {
+      Lightbox.closeActive();
+    }
+    this._galleryItems = [];
+    super.dispose();
+  }
+
   _findGallery() {
     const galleryName =
       this._element.getAttribute('data-boodoo-gallery') ||
