@@ -1,24 +1,33 @@
 import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import { Component } from '../models/Component';
 import { ComponentVersion } from '../models/ComponentVersion';
 import { requireAuth, AuthRequest } from '../middleware/auth';
 import { runAutomatedChecks } from '../services/validator';
 
 export const registryRouter = Router();
+registryRouter.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
 
 // List, search, filter, sort live components
 registryRouter.get('/', async (req: Request, res: Response) => {
-  const { q, platform, category, sort = 'updated' } = req.query as Record<string, string>;
+  const { q, platform, category, sort = 'updated' } = req.query as Record<string, unknown>;
   const filter: Record<string, unknown> = { status: 'live' };
 
-  if (q && q.trim()) {
+  if (typeof q === 'string' && q.trim()) {
     filter.$text = { $search: q.trim() };
   }
-  if (platform) {
-    filter.platforms = platform;
+  if (typeof platform === 'string' && platform.trim()) {
+    filter.platforms = { $eq: platform.trim() };
   }
-  if (category) {
-    filter.category = category;
+  if (typeof category === 'string' && category.trim()) {
+    filter.category = { $eq: category.trim() };
   }
 
   let sortSpec: Record<string, 1 | -1> = { updatedAt: -1 };

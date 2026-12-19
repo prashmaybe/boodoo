@@ -1,9 +1,18 @@
 import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import { Creator } from '../models/Creator';
 import { Component } from '../models/Component';
 import { requireAuth, AuthRequest } from '../middleware/auth';
 
 export const creatorsRouter = Router();
+creatorsRouter.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
 
 creatorsRouter.get('/:handle', async (req: Request, res: Response) => {
   const creator = await Creator.findOne({ handle: String(req.params.handle).toLowerCase() });

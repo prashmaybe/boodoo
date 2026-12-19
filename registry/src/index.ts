@@ -8,7 +8,20 @@ import rateLimit from 'express-rate-limit';
 const app = express();
 const PORT = Number(process.env.PORT) || 4100;
 
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://cdn.jsdelivr.net', 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'https:'],
+        connectSrc: ["'self'", process.env.BOODOO_API_URL || 'https://api.boodooframework.com'],
+      },
+    },
+  })
+);
 
 app.use(
   rateLimit({

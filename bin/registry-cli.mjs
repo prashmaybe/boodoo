@@ -150,9 +150,15 @@ export async function handleRegistryCommand(cmd, args) {
       let rawBase = component.rawBaseUrl ? component.rawBaseUrl.replace(/\/+$/, '') : '';
       if (!rawBase) {
         const ghMatch = repoUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)$/);
+        let parsedRepoUrl = null;
+        try {
+          parsedRepoUrl = new URL(repoUrl);
+        } catch {
+          parsedRepoUrl = null;
+        }
         if (ghMatch) {
           rawBase = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/main`;
-        } else if (repoUrl.includes('gitlab.com/')) {
+        } else if (parsedRepoUrl && parsedRepoUrl.hostname === 'gitlab.com') {
           rawBase = `${repoUrl}/-/raw/main`;
         } else {
           rawBase = `${repoUrl}/raw/main`;

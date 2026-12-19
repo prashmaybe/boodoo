@@ -1,9 +1,18 @@
 import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import bcrypt from 'bcryptjs';
 import { Creator } from '../models/Creator';
 import { requireAuth, signToken, AuthRequest } from '../middleware/auth';
 
 export const authRouter = Router();
+authRouter.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
 
 authRouter.post('/register', async (req: Request, res: Response) => {
   try {

@@ -9,9 +9,12 @@ import { registryRouter } from './routes/registry';
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/boodoo_registry';
-const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
+const DEFAULT_CORS_ORIGINS = ['https://boodooframework.com', 'http://localhost:4100'];
+const CORS_ORIGINS = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
+  : DEFAULT_CORS_ORIGINS;
 
-app.use(cors({ origin: CORS_ORIGIN }));
+app.use(cors({ origin: CORS_ORIGINS }));
 app.use(express.json({ limit: '5mb' }));
 
 app.get('/health', (_req, res) => {

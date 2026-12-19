@@ -1,9 +1,18 @@
 import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import { Component } from '../models/Component.js';
 import { registryJsonSchema, ATOMIC_LAYERS, SUPPORTED_STACKS } from '../schemas/registry.schema.js';
 import { requireAuth, AuthenticatedRequest } from '../middleware/auth.js';
 
 const router = Router();
+router.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
 
 router.get('/', async (req: Request, res: Response): Promise<void> => {
   const { layer, stack, q, page = '1', limit = '20' } = req.query;

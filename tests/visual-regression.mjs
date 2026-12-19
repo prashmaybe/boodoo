@@ -20,10 +20,23 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  const reqPath = (req.url || '/').split('?')[0];
-  let filePath = path.join(rootDir, 'site', reqPath === '/' ? 'index.html' : reqPath);
+  const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  const safeRelative = path.normalize(reqPath === '/' ? 'index.html' : reqPath).replace(/^(\.\.(\/|\\|$))+/, '');
+  const siteRoot = path.resolve(rootDir, 'site');
+  const resolvedRoot = path.resolve(rootDir);
+  let filePath = path.resolve(siteRoot, safeRelative.replace(/^[/\\]+/, ''));
+  if (!filePath.startsWith(siteRoot + path.sep) && filePath !== siteRoot) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(rootDir, reqPath);
+    filePath = path.resolve(resolvedRoot, safeRelative.replace(/^[/\\]+/, ''));
+    if (!filePath.startsWith(resolvedRoot + path.sep) && filePath !== resolvedRoot) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
   }
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404);
