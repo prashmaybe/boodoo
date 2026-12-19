@@ -69,14 +69,72 @@ main {
 
 .reg-nav-toggle {
   display: none;
-  background: transparent;
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  background: var(--reg-surface-muted);
   border: 1px solid var(--reg-border);
   border-radius: 0.5rem;
-  padding: 0.4rem 0.65rem;
+  padding: 0;
   color: var(--reg-text);
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.reg-nav-toggle:hover {
+  border-color: var(--reg-primary);
+}
+
+.reg-nav-toggle:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.reg-hamburger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: background-color 0.15s ease;
+}
+
+.reg-hamburger::before,
+.reg-hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.reg-hamburger::before {
+  top: -6px;
+}
+
+.reg-hamburger::after {
+  top: 6px;
+}
+
+.reg-nav-toggle[aria-expanded='true'] .reg-hamburger {
+  background-color: transparent;
+}
+
+.reg-nav-toggle[aria-expanded='true'] .reg-hamburger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.reg-nav-toggle[aria-expanded='true'] .reg-hamburger::after {
+  top: 0;
+  transform: rotate(-45deg);
 }
 
 .reg-nav-links {
