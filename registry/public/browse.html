@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-boodoo-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Browse Components — Boodoo Component Registry</title>
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <link rel="icon" type="image/svg+xml" href="/registry/assets/brand/boodoo-icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/registry/assets/brand/boodoo-icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/registry/assets/brand/boodoo-icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/registry/assets/brand/boodoo-icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/registry/assets/brand/boodoo-icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css" />
     <link rel="stylesheet" href="/registry/styles.css" />
@@ -12,8 +25,9 @@
     <header class="reg-header">
       <nav class="container reg-nav" aria-label="Registry navigation">
         <a href="/registry/" class="reg-brand">
-          <i class="hi-layers text-primary" aria-hidden="true"></i>
-          <span>Boodoo Registry</span>
+          <img src="/registry/assets/brand/boodoo-icon.svg" alt="boodoo Framework" width="28" height="28" loading="lazy" />
+          <span class="fw-bold text-gradient">boodoo</span>
+          <span class="text-muted fw-medium fs-sm">Registry</span>
         </a>
         <div class="reg-nav-actions">
           <button

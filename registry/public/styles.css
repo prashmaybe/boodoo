@@ -1,32 +1,74 @@
-/* Boodoo Component Registry — Responsive & Theme-Aware Enhancements */
+/* Boodoo Component Registry — Matches boodooframework.com website theme */
 
 :root,
 [data-boodoo-theme='light'] {
-  --reg-surface: var(--boodoo-bg, #ffffff);
-  --reg-surface-muted: var(--boodoo-surface, #f8fafc);
-  --reg-border: var(--boodoo-border, #e2e8f0);
-  --reg-text: var(--boodoo-text, #0f172a);
-  --reg-muted: var(--boodoo-text-muted, #64748b);
-  --reg-primary: var(--boodoo-primary, #4f46e5);
-  --reg-radius: 0.75rem;
+  --boodoo-primary: #7c3aed;
+  --boodoo-primary-hover: #6d28d9;
+  --boodoo-primary-light: #8b5cf6;
+  --boodoo-gradient-primary: linear-gradient(135deg, #7c3aed 0%, #ec4899 50%, #f43f5e 100%);
+  --boodoo-gradient-subtle: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(244, 63, 94, 0.05) 100%);
+  --boodoo-gradient-glow: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22) 0%, rgba(236, 72, 153, 0.1) 40%, rgba(0, 0, 0, 0) 70%);
+  --boodoo-glass-bg: rgba(255, 255, 255, 0.85);
+  --boodoo-glass-border: rgba(124, 58, 237, 0.12);
+  --boodoo-card-bg: #ffffff;
+  --boodoo-navbar-bg: rgba(255, 255, 255, 0.88);
+  --boodoo-body-bg: #f8fafc;
+  --boodoo-body-alt-bg: #f1f5f9;
+  --boodoo-text-main: #0f172a;
+  --boodoo-text-sub: #475569;
+  --boodoo-border-subtle: #e2e8f0;
+  --boodoo-shadow-glow: 0 16px 36px -8px rgba(124, 58, 237, 0.22);
+
+  --reg-surface: var(--boodoo-body-bg);
+  --reg-surface-muted: var(--boodoo-body-alt-bg);
+  --reg-card-bg: var(--boodoo-card-bg);
+  --reg-border: var(--boodoo-border-subtle);
+  --reg-text: var(--boodoo-text-main);
+  --reg-muted: var(--boodoo-text-sub);
+  --reg-primary: var(--boodoo-primary);
+  --reg-radius: 1rem;
 }
 
 [data-boodoo-theme='dark'] {
-  --reg-surface: var(--boodoo-bg, #0f172a);
-  --reg-surface-muted: var(--boodoo-surface, #1e293b);
-  --reg-border: var(--boodoo-border, #334155);
-  --reg-text: var(--boodoo-text, #f8fafc);
-  --reg-muted: var(--boodoo-text-muted, #94a3b8);
+  --boodoo-glass-bg: rgba(15, 23, 42, 0.85);
+  --boodoo-glass-border: rgba(168, 85, 247, 0.2);
+  --boodoo-card-bg: #1e293b;
+  --boodoo-navbar-bg: rgba(15, 23, 42, 0.88);
+  --boodoo-body-bg: #090d16;
+  --boodoo-body-alt-bg: #0f172a;
+  --boodoo-text-main: #f8fafc;
+  --boodoo-text-sub: #94a3b8;
+  --boodoo-border-subtle: #1e293b;
+  --boodoo-shadow-glow: 0 16px 36px -8px rgba(168, 85, 247, 0.3);
+
+  --reg-surface: var(--boodoo-body-bg);
+  --reg-surface-muted: var(--boodoo-body-alt-bg);
+  --reg-card-bg: var(--boodoo-card-bg);
+  --reg-border: var(--boodoo-border-subtle);
+  --reg-text: var(--boodoo-text-main);
+  --reg-muted: var(--boodoo-text-sub);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-boodoo-theme='light']) {
-    --reg-surface: var(--boodoo-bg, #0f172a);
-    --reg-surface-muted: var(--boodoo-surface, #1e293b);
-    --reg-border: var(--boodoo-border, #334155);
-    --reg-text: var(--boodoo-text, #f8fafc);
-    --reg-muted: var(--boodoo-text-muted, #94a3b8);
+    --boodoo-glass-bg: rgba(15, 23, 42, 0.85);
+    --boodoo-glass-border: rgba(168, 85, 247, 0.2);
+    --boodoo-card-bg: #1e293b;
+    --boodoo-navbar-bg: rgba(15, 23, 42, 0.88);
+    --boodoo-body-bg: #090d16;
+    --boodoo-body-alt-bg: #0f172a;
+    --boodoo-text-main: #f8fafc;
+    --boodoo-text-sub: #94a3b8;
+    --boodoo-border-subtle: #1e293b;
+    --boodoo-shadow-glow: 0 16px 36px -8px rgba(168, 85, 247, 0.3);
+
+    --reg-surface: var(--boodoo-body-bg);
+    --reg-surface-muted: var(--boodoo-body-alt-bg);
+    --reg-card-bg: var(--boodoo-card-bg);
+    --reg-border: var(--boodoo-border-subtle);
+    --reg-text: var(--boodoo-text-main);
+    --reg-muted: var(--boodoo-text-sub);
     color-scheme: dark;
   }
 }
@@ -39,23 +81,40 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--reg-surface);
   color: var(--reg-text);
   overflow-x: hidden;
+}
+
+code,
+pre,
+kbd,
+.reg-code-block,
+.reg-cmd-box code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.text-gradient {
+  background: var(--boodoo-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 main {
   flex: 1 0 auto;
 }
 
-/* Sticky responsive navbar */
+/* Sticky glass responsive navbar */
 .reg-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--reg-surface);
-  border-bottom: 1px solid var(--reg-border);
-  backdrop-filter: blur(8px);
+  background-color: var(--boodoo-navbar-bg);
+  border-bottom: 1px solid var(--boodoo-glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .reg-nav {
@@ -107,7 +166,7 @@ main {
 
 .reg-theme-btn:focus-visible {
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
 }
 
 .reg-nav-toggle {
@@ -132,7 +191,7 @@ main {
 
 .reg-nav-toggle:focus-visible {
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
 }
 
 .reg-hamburger {
@@ -233,8 +292,8 @@ main {
 
 /* Hero */
 .reg-hero {
-  background: var(--reg-surface-muted);
-  border: 1px solid var(--reg-border);
+  background: var(--boodoo-gradient-glow), var(--boodoo-gradient-subtle), var(--reg-card-bg);
+  border: 1px solid var(--boodoo-glass-border);
   border-radius: var(--reg-radius);
   padding: 1.75rem 1.5rem;
 }
@@ -281,18 +340,24 @@ main {
 }
 
 .reg-pill.is-active {
-  background: var(--reg-primary);
+  background: var(--boodoo-gradient-primary);
   color: #ffffff;
-  border-color: var(--reg-primary);
+  border-color: transparent;
 }
 
 /* Stats strip */
 .reg-stat-card {
-  background: var(--reg-surface);
+  background: var(--reg-card-bg);
   border: 1px solid var(--reg-border);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   padding: 0.9rem 1rem;
   height: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reg-stat-card:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: var(--boodoo-shadow-glow);
 }
 
 /* Code & pre blocks */
@@ -379,19 +444,21 @@ main {
 .reg-card {
   border: 1px solid var(--reg-border);
   border-radius: var(--reg-radius);
-  background: var(--reg-surface);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  background: var(--reg-card-bg);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reg-card:hover {
-  border-color: var(--reg-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--boodoo-shadow-glow);
+  border-color: rgba(124, 58, 237, 0.35);
 }
 
 /* Details / FAQ */
 .reg-faq-item {
   border: 1px solid var(--reg-border);
-  border-radius: 0.625rem;
-  background: var(--reg-surface);
+  border-radius: 0.75rem;
+  background: var(--reg-card-bg);
   overflow: hidden;
 }
 
@@ -492,4 +559,58 @@ main {
   gap: 0.75rem;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
+}
+
+/* Primary button, badge, and link overrides to match boodoo website palette */
+.btn-primary {
+  background-color: var(--boodoo-primary);
+  border-color: var(--boodoo-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--boodoo-primary-hover);
+  border-color: var(--boodoo-primary-hover);
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  color: var(--boodoo-primary);
+  border-color: var(--boodoo-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+  background-color: var(--boodoo-primary);
+  border-color: var(--boodoo-primary);
+  color: #ffffff;
+}
+
+.text-primary {
+  color: var(--boodoo-primary) !important;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+[data-boodoo-theme='dark'] .bg-primary-subtle {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+}
+
+[data-boodoo-theme='dark'] .text-primary {
+  color: #c084fc !important;
+}
+
+[data-boodoo-theme='dark'] .btn-outline-primary {
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+[data-boodoo-theme='dark'] .btn-outline-primary:hover,
+[data-boodoo-theme='dark'] .btn-outline-primary:focus-visible {
+  background-color: var(--boodoo-primary);
+  border-color: var(--boodoo-primary);
+  color: #ffffff;
 }
