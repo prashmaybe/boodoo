@@ -56,7 +56,7 @@ order: 7
     <div class="stat-item p-1">
       <div class="stat-icon"><i class="hi-stack" aria-hidden="true"></i></div>
       <div>
-        <div class="stat-value"><span>36 Milestones</span></div>
+        <div class="stat-value"><span>37 Milestones</span></div>
         <div class="stat-label"><span>Published Releases</span></div>
       </div>
     </div>
@@ -64,6 +64,71 @@ order: 7
 </div>
 
 <ul class="timeline changelog-timeline mt-4">
+
+  <!-- Version 1.4.3 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-3">
+            <span>v1.4.3</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 19, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.3"
+            target="_blank" rel="noopener">
+            <span>v1.4.3</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+          <span>Version 1.4.3 Release &mdash; Component Registry, 1:1 React Parity &amp; CLI Presets</span>
+        </h3>
+        <p><span>boodoo <strong>v1.4.3</strong> introduces the community Component Registry and API, achieves 1:1
+            HTML/JS and React component parity across all 77 components, expands <code>create-boodoo</code> presets,
+            and strengthens accessibility, visual regression, and CI coverage.</span></p>
+        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
+        <ul class="mb-2">
+          <li><span><strong>Component Registry &amp; API</strong>: Added <code>registry-api/</code>
+              (Node/TS/MongoDB) and the frontend-only <code>registry/</code> site with detail pages, theme toggle,
+              carousels, starter seed script (18 repos), documentation, homepage index, and aligned Boodoo branding.</span></li>
+          <li><span><strong>1:1 HTML/JS &amp; React Parity</strong>: Added <code>ApiKeyField</code> and
+              <code>Sidebar</code> React components and updated <code>docs-nav.json</code> to include all 77
+              components.</span></li>
+          <li><span><strong>Component Enhancements</strong>: Enhanced <code>DataTable</code>, <code>DatePicker</code>,
+              <code>CommandPalette</code>, and <code>MarkdownEditor</code> with docs and visual regression coverage.</span></li>
+          <li><span><strong>CLI Presets &amp; AI Rules</strong>: Added <code>astro</code>, <code>sveltekit</code>,
+              <code>tauri</code>, <code>capacitor</code>, and <code>chrome-extension</code> presets, shipped AI/IDE
+              rules in the package, and added <code>boodoo rules</code>.</span></li>
+          <li><span><strong>A11y, Testing &amp; CI</strong>: Added <code>BottomSheet</code> focus trap, WCAG AA
+              contrast token tests, Playwright visual snapshots, Svelte/Solid/RN adapter checks, Node 24 CI, and
+              <code>test:cli</code>/<code>test:dom</code> wiring.</span></li>
+          <li><span><strong>SEO &amp; Metadata</strong>: Added extended Open Graph, Twitter Card, and
+              <code>CollectionPage</code> JSON-LD tags and v1.4.3 <code>archives.json</code> metadata.</span></li>
+        </ul>
+        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>Changed</span></h4>
+        <ul class="mb-2">
+          <li><span><strong>Haticons Upgrade</strong>: Upgraded <code>haticons</code> dependency version.</span></li>
+          <li><span><strong>Docs, Archives &amp; Sitemap</strong>: Updated dropdown, lightbox, empty-state, and
+              component docs, styles, archives, and sitemap.</span></li>
+        </ul>
+        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
+        <ul class="mb-0">
+          <li><span><strong>Switch Off-State Nozzle</strong>: Made off-state nozzle visible in SCSS and LESS.</span></li>
+          <li><span><strong>Bento Grid &amp; Tap Target</strong>: Balanced bento grid docs and scoped the 44px tap
+              target to mobile/tablet breakpoints.</span></li>
+          <li><span><strong>Mobile Navigation</strong>: Fixed mobile nav hamburger icon and placement on docs and
+              registry sites.</span></li>
+        </ul>
+      </div>
+    </div>
+  </li>
 
   <!-- Version 1.4.2 -->
   <li class="timeline-item">
@@ -74,7 +139,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-2">
             <span>v1.4.2</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
