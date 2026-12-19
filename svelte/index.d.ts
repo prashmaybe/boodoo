@@ -58,6 +58,7 @@ export interface SvelteDisclosureStore extends Readable<boolean> {
 export declare function createDisclosureStore(
   options?: SvelteDisclosureOptions
 ): SvelteDisclosureStore;
+export declare const createDisclosure: typeof createDisclosureStore;
 
 export interface SvelteComboboxItem {
   id?: string;
