@@ -1,0 +1,55 @@
+<!--
+title: Registry Component Detail
+description: npm-style package detail page showing install command, compatibility, creator profile, automated checks, and version history.
+section: registry
+order: 2
+-->
+
+<section class="docs-section">
+  <div class="row g-2">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center justify-content-between mb-1">
+        <h2 class="mb-0"><span id="pkg-title">Component Name</span></h2>
+        <span class="badge bg-success-subtle text-success"><span id="pkg-status">All Checks Passed</span></span>
+      </div>
+      <p class="lead text-muted"><span id="pkg-desc">Component description loaded from the Boodoo Registry API.</span></p>
+
+      <div class="card p-1 mb-2">
+        <h6 class="mb-0.5"><span>Version History</span></h6>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th scope="col"><span>Version</span></th>
+                <th scope="col"><span>Boodoo Support</span></th>
+                <th scope="col"><span>Published</span></th>
+                <th scope="col"><span>Checks</span></th>
+              </tr>
+            </thead>
+            <tbody id="pkg-versions">
+              <tr>
+                <td><code>1.0.0</code></td>
+                <td><span>1.4.0 – 1.9.9</span></td>
+                <td><span>—</span></td>
+                <td><span class="badge bg-success-subtle text-success"><span>Passed</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card p-1 mb-1">
+        <h6 class="mb-0.5"><span>Install</span></h6>
+        <pre class="mb-0.5"><code>create-boodoo add &lt;slug&gt;</code></pre>
+        <small class="text-muted"><span>Pin version: <code>create-boodoo add &lt;slug&gt;@&lt;version&gt;</code></span></small>
+      </div>
+      <div class="card p-1">
+        <h6 class="mb-0.5"><span>Creator</span></h6>
+        <p class="mb-0"><strong id="pkg-creator">@handle</strong></p>
+        <small class="text-muted"><span>Published on Boodoo Community Registry</span></small>
+      </div>
+    </div>
+  </div>
+</section>

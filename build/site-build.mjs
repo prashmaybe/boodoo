@@ -428,3 +428,22 @@ if (fs.existsSync(searchJsFile)) {
     }
   }
 }
+
+// Validate component registry completeness
+const registryFile = path.join(root, 'registry', 'components.json');
+if (fs.existsSync(registryFile)) {
+  const registry = JSON.parse(fs.readFileSync(registryFile, 'utf8'));
+  const registeredDocs = new Set((registry.components || []).map((c) => c.docs));
+  const componentPages = files.filter((f) => f.route.startsWith('components/'));
+  const missingFromRegistry = componentPages.filter((f) => !registeredDocs.has(f.route));
+  if (missingFromRegistry.length) {
+    console.warn(
+      `⚠️ Warning: ${missingFromRegistry.length} component pages missing from registry/components.json:`,
+      missingFromRegistry.map((f) => f.route).join(', ')
+    );
+  } else {
+    console.log(
+      `✅ Verified component registry contains all ${registeredDocs.size} component pages`
+    );
+  }
+}

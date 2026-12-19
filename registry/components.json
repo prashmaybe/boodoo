@@ -1,0 +1,1208 @@
+{
+  "version": "1.4.3",
+  "count": 77,
+  "components": [
+    {
+      "id": "accordion",
+      "title": "Accordion",
+      "description": "Build vertically collapsing accordions in combination with the Collapse plugin.",
+      "docs": "components/accordion",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/accordion.html",
+          "js": "js/src/accordion.js"
+        },
+        "react": {
+          "export": "Accordion",
+          "module": "react/lists.js"
+        }
+      }
+    },
+    {
+      "id": "advanced-components",
+      "title": "Advanced components",
+      "description": "Eight advanced UI components introduced in boodoo v1.2.1, including Chat & AI Streaming containers, Filter Bar, Kanban Board, Bento Grid, Transfer List, Audio Player, Color Picker, and Back-to-Top button.",
+      "docs": "components/advanced-components",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/advanced-components.html",
+          "js": "js/src/advanced-components.js"
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "ai-prompt",
+      "title": "AI Prompt & Chat",
+      "description": "Next-generation AI prompt input bar, model actions, and chat bubbles.",
+      "docs": "components/ai-prompt",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/ai-prompt.html",
+          "js": null
+        },
+        "react": {
+          "export": "AiPrompt",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "alerts",
+      "title": "Alerts",
+      "description": "Provide contextual feedback messages for typical user actions with a handful of available and flexible alert messages.",
+      "docs": "components/alerts",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/alerts.html",
+          "js": "js/src/alert.js"
+        },
+        "react": {
+          "export": "Alert",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "api-key-field",
+      "title": "API Key Field",
+      "description": "Masked API key input with reveal and copy actions matching the React ApiKeyField component.",
+      "docs": "components/api-key-field",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/api-key-field.html",
+          "js": null
+        },
+        "react": {
+          "export": "ApiKeyField",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "avatar",
+      "title": "Avatar",
+      "description": "Profile images, initials, and status indicators — a modern addition to the boodoo toolkit.",
+      "docs": "components/avatar",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/avatar.html",
+          "js": null
+        },
+        "react": {
+          "export": "Avatar",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "description": "Small count and labeling components, with a soft and pill variants.",
+      "docs": "components/badge",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/badge.html",
+          "js": null
+        },
+        "react": {
+          "export": "Badge",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "banner",
+      "title": "Banners & Announcement Bars",
+      "description": "Sticky and floating notification banner components for top-level announcements.",
+      "docs": "components/banner",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/banner.html",
+          "js": "js/src/banner.js"
+        },
+        "react": {
+          "export": "Banner",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "bento-grid",
+      "title": "Bento Grid",
+      "description": "Asymmetric bento-style dashboard grid layout matching the React BentoGrid and BentoItem components.",
+      "docs": "components/bento-grid",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/bento-grid.html",
+          "js": null
+        },
+        "react": {
+          "export": "BentoGrid",
+          "module": "react/surfaces.js"
+        }
+      }
+    },
+    {
+      "id": "bottom-sheet",
+      "title": "Bottom Sheet",
+      "description": "A mobile-friendly drawer sheet that slides up from the bottom with drag gesture support, snap heights, accessibility, and multi-framework integration.",
+      "docs": "components/bottom-sheet",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/bottom-sheet.html",
+          "js": "js/src/bottom-sheet.js"
+        },
+        "react": {
+          "export": "BottomSheet",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "box",
+      "title": "Box & Stacks",
+      "description": "Core layout primitives matching React Box, HStack/XStack, VStack/YStack, Center, and Grid components.",
+      "docs": "components/box",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/box.html",
+          "js": null
+        },
+        "react": {
+          "export": "Box",
+          "module": "react/layout.js"
+        }
+      }
+    },
+    {
+      "id": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Indicate the current page's location within a navigational hierarchy.",
+      "docs": "components/breadcrumb",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/breadcrumb.html",
+          "js": null
+        },
+        "react": {
+          "export": "Breadcrumb",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "button-group",
+      "title": "Button group",
+      "description": "Group a series of buttons together on a single line or stack them.",
+      "docs": "components/button-group",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/button-group.html",
+          "js": null
+        },
+        "react": {
+          "export": "ButtonGroup",
+          "module": "react/buttons.js"
+        }
+      }
+    },
+    {
+      "id": "buttons",
+      "title": "Buttons",
+      "description": "Use boodoo's custom button styles for actions in forms, dialogs, and more.",
+      "docs": "components/buttons",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/buttons.html",
+          "js": "js/src/button.js"
+        },
+        "react": {
+          "export": "Button",
+          "module": "react/buttons.js"
+        }
+      }
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "description": "boodoo's cards provide a flexible and extensible content container.",
+      "docs": "components/card",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/card.html",
+          "js": null
+        },
+        "react": {
+          "export": "Card",
+          "module": "react/surfaces.js"
+        }
+      }
+    },
+    {
+      "id": "carousel",
+      "title": "Carousel",
+      "description": "A slideshow component for cycling through elements—images or slides of text—like a carousel.",
+      "docs": "components/carousel",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/carousel.html",
+          "js": "js/src/carousel.js"
+        },
+        "react": {
+          "export": "Carousel",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "chart",
+      "title": "Chart",
+      "description": "Zero-dependency responsive data charts including bar, line, area, donut, pie, polar area, and radar charts powered by HTML5 Canvas and CSS design tokens.",
+      "docs": "components/chart",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/chart.html",
+          "js": "js/src/chart.js"
+        },
+        "react": {
+          "export": "Chart",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "chip-input",
+      "title": "Chip Input",
+      "description": "Accessible, keyboard-navigable multi-chip tag editor and badge selector for forms.",
+      "docs": "components/chip-input",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/chip-input.html",
+          "js": "js/src/chip-input.js"
+        },
+        "react": {
+          "export": "ChipInput",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "chip",
+      "title": "Chips & Tag Input",
+      "description": "Compact interactive elements for tags, multi-select filters, and removable pill inputs.",
+      "docs": "components/chip",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/chip.html",
+          "js": null
+        },
+        "react": {
+          "export": "Chip",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "clipboard",
+      "title": "Clipboard",
+      "description": "Accessible, zero-dependency async clipboard copy helper with tooltip feedback.",
+      "docs": "components/clipboard",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/clipboard.html",
+          "js": "js/src/clipboard.js"
+        },
+        "react": {
+          "export": "Clipboard",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "collapse",
+      "title": "Collapse",
+      "description": "Toggle the visibility of content across your project with the collapse component.",
+      "docs": "components/collapse",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/collapse.html",
+          "js": "js/src/collapse.js"
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "color-swatch-picker",
+      "title": "Color Swatch Picker",
+      "description": "Interactive palette swatch selector matching the React ColorSwatchPicker component.",
+      "docs": "components/color-swatch-picker",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/color-swatch-picker.html",
+          "js": null
+        },
+        "react": {
+          "export": "ColorSwatchPicker",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "combobox",
+      "title": "Combobox",
+      "description": "Accessible, searchable autocomplete select component with keyboard navigation.",
+      "docs": "components/combobox",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/combobox.html",
+          "js": "js/src/combobox.js"
+        },
+        "react": {
+          "export": "Combobox",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "command-palette",
+      "title": "Command Palette",
+      "description": "Keyboard-driven search modal and spotlight command runner for boodoo.",
+      "docs": "components/command-palette",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/command-palette.html",
+          "js": "js/src/command-palette.js"
+        },
+        "react": {
+          "export": "CommandPalette",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "confirm-dialog",
+      "title": "Confirm Dialog",
+      "description": "Confirmation modal dialog matching the React ConfirmDialog component.",
+      "docs": "components/confirm-dialog",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/confirm-dialog.html",
+          "js": null
+        },
+        "react": {
+          "export": "ConfirmDialog",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "context-menu",
+      "title": "Context Menu",
+      "description": "Floating contextual menus triggered on right-click or custom triggers with viewport boundary collision protection.",
+      "docs": "components/context-menu",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/context-menu.html",
+          "js": "js/src/context-menu.js"
+        },
+        "react": {
+          "export": "ContextMenu",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "data-table",
+      "title": "Data Table",
+      "description": "Advanced data grids with sortable columns, row selection checkboxes, sticky headers, expandable detail rows, and dense sizing.",
+      "docs": "components/data-table",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/data-table.html",
+          "js": "js/src/data-table.js"
+        },
+        "react": {
+          "export": "DataTable",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "dialog-fullscreen",
+      "title": "Fullscreen Dialog",
+      "description": "Immersive fullscreen modal dialog for rich workflows, editors, and checkout sheets.",
+      "docs": "components/dialog-fullscreen",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/dialog-fullscreen.html",
+          "js": "js/src/dialog-fullscreen.js"
+        },
+        "react": {
+          "export": "DialogFullscreen",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "divider",
+      "title": "Divider",
+      "description": "Horizontal and vertical content separator matching the React Divider and Separator components.",
+      "docs": "components/divider",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/divider.html",
+          "js": null
+        },
+        "react": {
+          "export": "Divider",
+          "module": "react/surfaces.js"
+        }
+      }
+    },
+    {
+      "id": "dock",
+      "title": "Dock",
+      "description": "Floating application shelf and launcher bar with magnification effects.",
+      "docs": "components/dock",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/dock.html",
+          "js": null
+        },
+        "react": {
+          "export": "Dock",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "dropdowns",
+      "title": "Dropdowns",
+      "description": "Toggle contextual overlays for displaying lists of links and more.",
+      "docs": "components/dropdowns",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/dropdowns.html",
+          "js": "js/src/dropdown.js"
+        },
+        "react": {
+          "export": "Dropdown",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "empty-state",
+      "title": "Empty State",
+      "description": "Visual placeholders for empty lists, search misses, 404 views, and zero-data screens.",
+      "docs": "components/empty-state",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/empty-state.html",
+          "js": null
+        },
+        "react": {
+          "export": "EmptyState",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "extended-components",
+      "title": "Extended components",
+      "description": "Extended UI components including Stat Widget, Activity Feed & Notification Center, Mega Menu, Breadcrumb Dropdown, FAB Dock, Fullscreen Dialog, and Guided Tour.",
+      "docs": "components/extended-components",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/extended-components.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "field",
+      "title": "Form Field",
+      "description": "Label, control, helper text, and validation message wrapper matching the React Field component.",
+      "docs": "components/field",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/field.html",
+          "js": null
+        },
+        "react": {
+          "export": "Field",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "floating-bar",
+      "title": "Floating Bar",
+      "description": "Contextual floating action toolbar for mass actions, bulk selections, and sticky triggers.",
+      "docs": "components/floating-bar",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/floating-bar.html",
+          "js": "js/src/floating-bar.js"
+        },
+        "react": {
+          "export": "FloatingBar",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "form-validator",
+      "title": "Form Validator",
+      "description": "Zero-dependency form validation tied to .is-valid/.is-invalid classes and ARIA attributes.",
+      "docs": "components/form-validator",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/form-validator.html",
+          "js": "js/src/form-validator.js"
+        },
+        "react": {
+          "export": "FormValidator",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "icon-button",
+      "title": "Icon Button",
+      "description": "Compact icon-only action button matching the React IconButton component.",
+      "docs": "components/icon-button",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/icon-button.html",
+          "js": null
+        },
+        "react": {
+          "export": "IconButton",
+          "module": "react/buttons.js"
+        }
+      }
+    },
+    {
+      "id": "image-compare",
+      "title": "Image Compare",
+      "description": "Interactive before-and-after image slider comparison component with keyboard and touch support.",
+      "docs": "components/image-compare",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/image-compare.html",
+          "js": "js/src/image-compare.js"
+        },
+        "react": {
+          "export": "ImageCompare",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "kbd",
+      "title": "Kbd (Keyboard Shortcuts)",
+      "description": "Tactile keyboard keycap styles for shortcut badges, key combinations, and command palette hints.",
+      "docs": "components/kbd",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/kbd.html",
+          "js": null
+        },
+        "react": {
+          "export": "Kbd",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "kpi-card",
+      "title": "KPI Stat Card",
+      "description": "Metric display cards with trend indicators, icons, and comparison values.",
+      "docs": "components/kpi-card",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/kpi-card.html",
+          "js": null
+        },
+        "react": {
+          "export": "KpiCard",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "lightbox",
+      "title": "Lightbox",
+      "description": "Zero-dependency fullscreen media and image zoom viewer with gallery cycling.",
+      "docs": "components/lightbox",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/lightbox.html",
+          "js": "js/src/lightbox.js"
+        },
+        "react": {
+          "export": "Lightbox",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "list-group",
+      "title": "List group",
+      "description": "Flexible and powerful component for displaying a series of content.",
+      "docs": "components/list-group",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/list-group.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "markdown-editor",
+      "title": "MarkdownEditor",
+      "description": "",
+      "docs": "components/markdown-editor",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/markdown-editor.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "mention-input",
+      "title": "Mention Input",
+      "description": "Zero-dependency @mention and /command autocomplete for inputs and textareas.",
+      "docs": "components/mention-input",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/mention-input.html",
+          "js": "js/src/mention-input.js"
+        },
+        "react": {
+          "export": "MentionInput",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "modal",
+      "title": "Modal",
+      "description": "Use boodoo's JavaScript modal plugin to add dialogs to your site.",
+      "docs": "components/modal",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/modal.html",
+          "js": "js/src/modal.js"
+        },
+        "react": {
+          "export": "Modal",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "modern-components",
+      "title": "Modern components",
+      "description": "Next-generation UI components including Tag Input, Floating Bulk Action Bar, Image Comparison Slider, Password Strength Meter, Diff Viewer, Sparklines, and Copy Snippet Box.",
+      "docs": "components/modern-components",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/modern-components.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "native",
+      "title": "Native components",
+      "description": "Native platform-specific UI styles for Windows, macOS, iOS, iPadOS, Android, and Linux desktop/hybrid apps.",
+      "docs": "components/native",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/native.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar",
+      "description": "Response navigation header with support for branding, navigation, and more.",
+      "docs": "components/navbar",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/navbar.html",
+          "js": null
+        },
+        "react": {
+          "export": "Navbar",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "navs",
+      "title": "Navs & tabs",
+      "description": "Documentation and examples for how to use boodoo's included navigation components.",
+      "docs": "components/navs",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/navs.html",
+          "js": null
+        },
+        "react": {
+          "export": "Nav",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "offcanvas",
+      "title": "Offcanvas",
+      "description": "Build hidden, slide-in sidebars into your project with the offcanvas component.",
+      "docs": "components/offcanvas",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/offcanvas.html",
+          "js": "js/src/offcanvas.js"
+        },
+        "react": {
+          "export": "Offcanvas",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination",
+      "description": "Documentation and examples for showing pagination to indicate a series of related content exists across multiple pages.",
+      "docs": "components/pagination",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/pagination.html",
+          "js": null
+        },
+        "react": {
+          "export": "Pagination",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "placeholder",
+      "title": "Placeholders",
+      "description": "Loading placeholders / skeletons for cards and other content.",
+      "docs": "components/placeholder",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/placeholder.html",
+          "js": null
+        },
+        "react": {
+          "export": "Placeholder",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "popovers",
+      "title": "Popovers",
+      "description": "Documentation and examples for adding Bootstrap-like popovers with boodoo.",
+      "docs": "components/popovers",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/popovers.html",
+          "js": null
+        },
+        "react": {
+          "export": "Popover",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "progress",
+      "title": "Progress",
+      "description": "Documentation and examples for using boodoo's progress bars.",
+      "docs": "components/progress",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/progress.html",
+          "js": null
+        },
+        "react": {
+          "export": "Progress",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "rating",
+      "title": "Rating",
+      "description": "Star rating input and read-only preview components for boodoo.",
+      "docs": "components/rating",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/rating.html",
+          "js": "js/src/rating.js"
+        },
+        "react": {
+          "export": "Rating",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "ripple",
+      "title": "Ripple effect",
+      "description": "A Material Design ink-ripple effect applied to interactive surfaces.",
+      "docs": "components/ripple",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/ripple.html",
+          "js": "js/src/ripple.js"
+        },
+        "react": {
+          "export": "Ripple",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "saas-components",
+      "title": "SaasComponents",
+      "description": "",
+      "docs": "components/saas-components",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/saas-components.html",
+          "js": "js/src/saas-components.js"
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "scrollspy",
+      "title": "Scrollspy",
+      "description": "Automatically update nav links based on scroll position.",
+      "docs": "components/scrollspy",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/scrollspy.html",
+          "js": "js/src/scrollspy.js"
+        },
+        "react": {
+          "export": "Scrollspy",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "segmented-control",
+      "title": "Segmented Control",
+      "description": "Apple and macOS styled pill switcher for selecting between multiple views or filter states.",
+      "docs": "components/segmented-control",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/segmented-control.html",
+          "js": null
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "sidebar",
+      "title": "Sidebar",
+      "description": "Persistent and collapsible desktop sidebar navigation with multi-level nested menus and dark themes.",
+      "docs": "components/sidebar",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/sidebar.html",
+          "js": "js/src/sidebar.js"
+        },
+        "react": {
+          "export": "Sidebar",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "skeleton",
+      "title": "Skeleton Loaders",
+      "description": "Shimmer and pulse loading placeholders for boodoo.",
+      "docs": "components/skeleton",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/skeleton.html",
+          "js": null
+        },
+        "react": {
+          "export": "Skeleton",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "sortable",
+      "title": "Sortable",
+      "description": "Zero-dependency drag-and-drop and keyboard-accessible list reordering.",
+      "docs": "components/sortable",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/sortable.html",
+          "js": "js/src/sortable.js"
+        },
+        "react": {
+          "export": "Sortable",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "speed-dial",
+      "title": "Speed Dial",
+      "description": "Floating Action Button menu that expands to reveal secondary actions.",
+      "docs": "components/speed-dial",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/speed-dial.html",
+          "js": "js/src/speed-dial.js"
+        },
+        "react": {
+          "export": "SpeedDial",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "spinners",
+      "title": "Spinners",
+      "description": "Indicate the loading state of a component or page with boodoo spinners.",
+      "docs": "components/spinners",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/spinners.html",
+          "js": null
+        },
+        "react": {
+          "export": "Spinner",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "splitter",
+      "title": "Splitter",
+      "description": "Resizable dual panes and draggable splitter divider for responsive layouts.",
+      "docs": "components/splitter",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/splitter.html",
+          "js": "js/src/splitter.js"
+        },
+        "react": {
+          "export": "Splitter",
+          "module": "react/layout.js"
+        }
+      }
+    },
+    {
+      "id": "stat-widget",
+      "title": "Stat Widget",
+      "description": "Compact numeric stat widget matching the React StatWidget component.",
+      "docs": "components/stat-widget",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/stat-widget.html",
+          "js": null
+        },
+        "react": {
+          "export": "StatWidget",
+          "module": "react/surfaces.js"
+        }
+      }
+    },
+    {
+      "id": "stepper",
+      "title": "Stepper & Wizard",
+      "description": "Step indicator and multi-step workflow components for boodoo.",
+      "docs": "components/stepper",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/stepper.html",
+          "js": "js/src/stepper.js"
+        },
+        "react": null
+      }
+    },
+    {
+      "id": "sticky-header",
+      "title": "Sticky Header",
+      "description": "Fixed top sticky navigation header matching the React StickyHeader component.",
+      "docs": "components/sticky-header",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/sticky-header.html",
+          "js": null
+        },
+        "react": {
+          "export": "StickyHeader",
+          "module": "react/navigation.js"
+        }
+      }
+    },
+    {
+      "id": "surface",
+      "title": "Surface",
+      "description": "Elevated or bordered container surface matching the React Surface component.",
+      "docs": "components/surface",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/surface.html",
+          "js": null
+        },
+        "react": {
+          "export": "Surface",
+          "module": "react/surfaces.js"
+        }
+      }
+    },
+    {
+      "id": "time-picker",
+      "title": "Time Picker",
+      "description": "Accessible, zero-dependency time selector with 12h/24h support and keyboard navigation.",
+      "docs": "components/time-picker",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/time-picker.html",
+          "js": "js/src/time-picker.js"
+        },
+        "react": {
+          "export": "TimePickerInput",
+          "module": "react/inputs.js"
+        }
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "description": "Activity streams and chronological timeline components for boodoo.",
+      "docs": "components/timeline",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/timeline.html",
+          "js": null
+        },
+        "react": {
+          "export": "Timeline",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "toasts",
+      "title": "Toasts",
+      "description": "Push notifications to your visitors with the toast component and JavaScript plugin.",
+      "docs": "components/toasts",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/toasts.html",
+          "js": "js/src/toast.js"
+        },
+        "react": {
+          "export": "Toast",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "tooltips",
+      "title": "Tooltips",
+      "description": "Documentation and examples for adding Bootstrap-like tooltips with boodoo.",
+      "docs": "components/tooltips",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/tooltips.html",
+          "js": "js/src/tooltip.js"
+        },
+        "react": {
+          "export": "Tooltip",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "tour",
+      "title": "Tour",
+      "description": "Step-by-step product walkthrough and interactive onboarding tour guide component.",
+      "docs": "components/tour",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/tour.html",
+          "js": "js/src/tour.js"
+        },
+        "react": {
+          "export": "Tour",
+          "module": "react/overlays.js"
+        }
+      }
+    },
+    {
+      "id": "tree-view",
+      "title": "Tree View",
+      "description": "Hierarchical nested list and folder explorer component for boodoo.",
+      "docs": "components/tree-view",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/tree-view.html",
+          "js": "js/src/tree-view.js"
+        },
+        "react": {
+          "export": "TreeView",
+          "module": "react/data-display.js"
+        }
+      }
+    },
+    {
+      "id": "view-transition",
+      "title": "View Transitions",
+      "description": "Progressive-enhancement wrapper around document.startViewTransition with prefers-reduced-motion support.",
+      "docs": "components/view-transition",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/view-transition.html",
+          "js": "js/src/view-transition.js"
+        },
+        "react": {
+          "export": "ViewTransition",
+          "module": "react/feedback.js"
+        }
+      }
+    },
+    {
+      "id": "virtual-list",
+      "title": "Virtual List",
+      "description": "High-performance DOM list and windowing container capable of rendering 10,000+ items smoothly.",
+      "docs": "components/virtual-list",
+      "platforms": {
+        "html": {
+          "docs": "site/src/components/virtual-list.html",
+          "js": "js/src/virtual-list.js"
+        },
+        "react": {
+          "export": "VirtualList",
+          "module": "react/data-display.js"
+        }
+      }
+    }
+  ]
+}
