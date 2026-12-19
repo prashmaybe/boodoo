@@ -35,7 +35,7 @@ registryRouter.get('/', async (req: Request, res: Response) => {
 
 // Component detail page + version history
 registryRouter.get('/:slug', async (req: Request, res: Response) => {
-  const component = await Component.findOne({ slug: req.params.slug.toLowerCase(), status: 'live' }).populate(
+  const component = await Component.findOne({ slug: String(req.params.slug).toLowerCase(), status: 'live' }).populate(
     'creatorId',
     'handle displayName bio avatarUrl githubUrl website'
   );
@@ -51,7 +51,7 @@ registryRouter.get('/:slug', async (req: Request, res: Response) => {
 
 // Install endpoint for create-boodoo CLI
 registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
-  const slug = req.params.slug.toLowerCase();
+  const slug = String(req.params.slug).toLowerCase();
   const requestedVersion = req.query.version as string | undefined;
 
   const component = await Component.findOne({ slug, status: 'live' });
@@ -138,7 +138,7 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
 
 // Publish a new version of an existing component
 registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res: Response) => {
-  const slug = req.params.slug.toLowerCase();
+  const slug = String(req.params.slug).toLowerCase();
   const component = await Component.findOne({ slug, creatorId: req.creatorId, status: 'live' });
   if (!component) {
     res.status(404).json({ error: 'Component not found or not owned by you' });
@@ -191,7 +191,7 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
 // Remove/unpublish own component
 registryRouter.delete('/:slug', requireAuth, async (req: AuthRequest, res: Response) => {
   const component = await Component.findOneAndUpdate(
-    { slug: req.params.slug.toLowerCase(), creatorId: req.creatorId },
+    { slug: String(req.params.slug).toLowerCase(), creatorId: req.creatorId },
     { status: 'removed' },
     { new: true }
   );

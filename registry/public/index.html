@@ -4,21 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Boodoo Component Registry</title>
+    <meta
+      name="description"
+      content="Open, zero-bloat component and template index for the Boodoo Framework across Web and React Native."
+    />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons/dist/haticons.min.css" />
+    <link rel="stylesheet" href="/registry/styles.css" />
   </head>
   <body>
-    <header class="border-bottom bg-body">
-      <nav class="container d-flex align-items-center justify-content-between py-1" aria-label="Registry navigation">
-        <a href="/registry/" class="d-flex align-items-center gap-0.5 text-decoration-none fw-bold fs-lg">
+    <header class="reg-header">
+      <nav class="container reg-nav" aria-label="Registry navigation">
+        <a href="/registry/" class="reg-brand">
           <i class="hi-layers text-primary" aria-hidden="true"></i>
           <span>Boodoo Registry</span>
         </a>
-        <div class="d-flex align-items-center gap-1">
-          <a href="/registry/" class="nav-link fw-semibold">Components</a>
+        <button
+          id="nav-toggle"
+          class="reg-nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Toggle navigation menu"
+        >
+          <i class="hi-menu" aria-hidden="true"></i>
+        </button>
+        <div id="nav-links" class="reg-nav-links">
+          <a href="/registry/" class="nav-link active" aria-current="page">Components</a>
           <a href="/registry/how-to.html" class="nav-link">How-To &amp; Publish</a>
           <a href="/registry/faq.html" class="nav-link">FAQs</a>
-          <a href="https://boodooframework.com/" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">
+          <a
+            href="https://boodooframework.com/"
+            class="btn btn-sm btn-outline-primary"
+            target="_blank"
+            rel="noopener"
+          >
             <i class="hi-external-link me-0.5" aria-hidden="true"></i>
             <span>Docs</span>
           </a>
@@ -27,13 +47,100 @@
     </header>
 
     <main class="container py-2">
-      <section class="mb-2">
-        <h1 class="fs-3xl fw-bold mb-0.5">Component Registry</h1>
-        <p class="text-muted fs-base mb-1">
-          Zero-bloat, copy-pasteable components across every atomic design layer for Web and React Native.
-        </p>
+      <!-- Hero -->
+      <section class="reg-hero mb-2">
+        <div class="row g-1 align-items-center">
+          <div class="col-12 col-lg-8">
+            <span class="badge bg-primary-subtle text-primary mb-0.5">Open Component Index</span>
+            <h1 class="fs-3xl fw-bold mb-0.5">Boodoo Component Registry</h1>
+            <p class="text-muted fs-base mb-1">
+              Zero-bloat, copy-pasteable UI components and templates across every atomic design layer for Web and React Native. Own the source code — no rigid npm runtime dependencies.
+            </p>
+            <div class="reg-hero-actions">
+              <a href="#catalog" class="btn btn-primary">
+                <i class="hi-search me-0.5" aria-hidden="true"></i>
+                <span>Browse Components</span>
+              </a>
+              <a href="/registry/how-to.html" class="btn btn-outline-primary">
+                <i class="hi-upload me-0.5" aria-hidden="true"></i>
+                <span>Publish a Component</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="reg-card p-1">
+              <p class="fs-xs fw-semibold text-muted mb-0.5">Install via CLI</p>
+              <div class="reg-cmd-box mb-0.5">
+                <code>npx create-boodoo add &lt;name&gt;</code>
+                <button
+                  type="button"
+                  class="reg-copy-btn"
+                  data-copy="npx create-boodoo add <name>"
+                  aria-label="Copy install command"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="text-muted fs-xs mb-0">
+                Fetches raw files directly from each component's public GitHub repository.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <form id="filter-form" class="row g-1 align-items-end">
+      <!-- Stats strip -->
+      <section class="row g-1 mb-2" aria-label="Registry statistics">
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Indexed Components</p>
+            <p id="stat-total" class="fs-xl fw-bold mb-0">—</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Atomic Layers</p>
+            <p class="fs-xl fw-bold mb-0">7</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Supported Stacks</p>
+            <p class="fs-xl fw-bold mb-0">8</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Registry API</p>
+            <p id="stat-status" class="fs-xl fw-bold mb-0">Checking...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Search & Filters -->
+      <section id="catalog" class="mb-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-1 mb-1">
+          <div>
+            <h2 class="fs-2xl fw-bold mb-0">Browse Catalog</h2>
+            <p id="result-count" class="text-muted fs-sm mb-0">Loading components...</p>
+          </div>
+          <button id="clear-filters" type="button" class="btn btn-sm btn-outline-secondary">
+            Reset filters
+          </button>
+        </div>
+
+        <div class="reg-pill-row mb-1" role="group" aria-label="Quick filter by atomic layer">
+          <button type="button" class="reg-pill is-active" data-layer="" aria-pressed="true">All</button>
+          <button type="button" class="reg-pill" data-layer="atom" aria-pressed="false">Atom</button>
+          <button type="button" class="reg-pill" data-layer="molecule" aria-pressed="false">Molecule</button>
+          <button type="button" class="reg-pill" data-layer="organism" aria-pressed="false">Organism</button>
+          <button type="button" class="reg-pill" data-layer="page-template" aria-pressed="false">Page Template</button>
+          <button type="button" class="reg-pill" data-layer="multi-page-template" aria-pressed="false">Multi-Page</button>
+          <button type="button" class="reg-pill" data-layer="email-template" aria-pressed="false">Email</button>
+          <button type="button" class="reg-pill" data-layer="other" aria-pressed="false">Other</button>
+        </div>
+
+        <form id="filter-form" class="row g-1 align-items-end mb-1">
           <div class="col-12 col-md-5">
             <label for="search-input" class="form-label fs-sm">Search components</label>
             <input
@@ -78,115 +185,121 @@
             </button>
           </div>
         </form>
+
+        <div aria-live="polite">
+          <div id="results-grid" class="row g-1">
+            <div class="col-12">
+              <p class="text-muted">Loading components...</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-live="polite">
-        <div id="results-grid" class="row g-1">
-          <div class="col-12">
-            <p class="text-muted">Loading components...</p>
+      <!-- How It Works -->
+      <section class="mb-2">
+        <h2 class="fs-2xl fw-bold mb-1">How It Works</h2>
+        <div class="row g-1">
+          <div class="col-12 col-md-4">
+            <div class="reg-card p-1 h-100">
+              <span class="badge bg-primary-subtle text-primary mb-0.5">Step 1</span>
+              <h3 class="fs-lg fw-semibold mb-0.5">Discover</h3>
+              <p class="text-muted fs-sm mb-0">
+                Search by keyword, atomic design layer, or stack (`html`, `react`, `vue`, `svelte`, `solid`, `react-native`, `wordpress`, `php`).
+              </p>
+            </div>
           </div>
+          <div class="col-12 col-md-4">
+            <div class="reg-card p-1 h-100">
+              <span class="badge bg-primary-subtle text-primary mb-0.5">Step 2</span>
+              <h3 class="fs-lg fw-semibold mb-0.5">Install</h3>
+              <p class="text-muted fs-sm mb-0">
+                Run <code>npx create-boodoo add &lt;name&gt;</code> to copy the raw source files straight from the component's public GitHub repo.
+              </p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="reg-card p-1 h-100">
+              <span class="badge bg-primary-subtle text-primary mb-0.5">Step 3</span>
+              <h3 class="fs-lg fw-semibold mb-0.5">Customize &amp; Ship</h3>
+              <p class="text-muted fs-sm mb-0">
+                Edit Boodoo semantic classes and <code>var(--boodoo-*)</code> tokens directly — dark mode works out of the box with zero lock-in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Atomic Design Layers Reference -->
+      <section class="mb-2">
+        <h2 class="fs-2xl fw-bold mb-0.5">Atomic Design Layers</h2>
+        <p class="text-muted fs-sm mb-1">
+          Every component declares its <code>layer</code> in <code>registry.json</code> so teams can find the exact granularity they need.
+        </p>
+        <div class="reg-table-wrap">
+          <table class="reg-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Description</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>atom</code></td>
+                <td>Smallest indivisible UI primitives</td>
+                <td>Custom badge, avatar, status dot</td>
+              </tr>
+              <tr>
+                <td><code>molecule</code></td>
+                <td>Simple groups of UI elements</td>
+                <td>Search bar, input group, stat pill</td>
+              </tr>
+              <tr>
+                <td><code>organism</code></td>
+                <td>Complex multi-part UI sections</td>
+                <td>Auth login card, responsive navbar, pricing table</td>
+              </tr>
+              <tr>
+                <td><code>page-template</code></td>
+                <td>Single-page layout</td>
+                <td>SaaS landing page, 404 page, changelog</td>
+              </tr>
+              <tr>
+                <td><code>multi-page-template</code></td>
+                <td>Full multi-page web starter</td>
+                <td>Docs site, SaaS marketing site, admin portal</td>
+              </tr>
+              <tr>
+                <td><code>email-template</code></td>
+                <td>Single-page responsive HTML email</td>
+                <td>Welcome email, password reset, receipt</td>
+              </tr>
+              <tr>
+                <td><code>other</code></td>
+                <td>Utilities, hooks, or custom blocks</td>
+                <td>Theme switcher, toast manager</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </main>
 
-    <footer class="border-top py-2 mt-3">
-      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-1">
+    <footer class="reg-footer mt-auto">
+      <div class="container reg-footer-inner">
         <p class="text-muted fs-sm mb-0">Boodoo Framework Component Registry</p>
-        <div class="d-flex gap-1 fs-sm">
+        <div class="d-flex flex-wrap gap-1 fs-sm">
+          <a href="/registry/">Components</a>
           <a href="/registry/how-to.html">Publishing Guide</a>
           <a href="/registry/faq.html">FAQs</a>
+          <a href="/health" target="_blank" rel="noopener">API Health</a>
+          <a href="https://boodooframework.com/" target="_blank" rel="noopener">Docs</a>
           <a href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </footer>
 
-    <script>
-      const form = document.getElementById('filter-form');
-      const grid = document.getElementById('results-grid');
-
-      function createEl(tag, className, text) {
-        const el = document.createElement(tag);
-        if (className) el.className = className;
-        if (text !== undefined) el.textContent = text;
-        return el;
-      }
-
-      function renderEmpty(message) {
-        grid.textContent = '';
-        const col = createEl('div', 'col-12');
-        const card = createEl('div', 'card');
-        const body = createEl('div', 'card-body p-2 text-center');
-        body.appendChild(createEl('p', 'text-muted mb-1', message));
-        const link = createEl('a', 'btn btn-outline-primary btn-sm', 'Read Publishing Guide');
-        link.href = '/how-to.html';
-        body.appendChild(link);
-        card.appendChild(body);
-        col.appendChild(card);
-        grid.appendChild(col);
-      }
-
-      function renderComponents(items) {
-        if (!items || items.length === 0) {
-          renderEmpty('No components found matching your query. Be the first to publish one!');
-          return;
-        }
-        grid.textContent = '';
-        for (const item of items) {
-          const col = createEl('div', 'col-12 col-md-6 col-lg-4');
-          const card = createEl('div', 'card shadow-sm');
-          const body = createEl('div', 'card-body p-1 d-flex flex-column gap-0.5');
-
-          const header = createEl('div', 'd-flex justify-content-between align-items-start gap-0.5');
-          header.appendChild(createEl('h2', 'fs-lg fw-semibold mb-0', item.name));
-          header.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
-          body.appendChild(header);
-
-          body.appendChild(createEl('p', 'text-muted fs-sm mb-0', item.description));
-
-          const stacksRow = createEl('div', 'd-flex flex-wrap gap-0.5');
-          for (const s of item.stacks || []) {
-            stacksRow.appendChild(createEl('span', 'badge bg-secondary-subtle', s));
-          }
-          body.appendChild(stacksRow);
-
-          const cmdBox = createEl('code', 'd-block p-0.5 bg-light rounded fs-xs', `npx create-boodoo add ${item.name}`);
-          body.appendChild(cmdBox);
-
-          const footer = createEl('div', 'd-flex justify-content-between align-items-center pt-0.5');
-          footer.appendChild(createEl('span', 'text-muted fs-xs', `v${item.version} · ${item.downloads || 0} installs`));
-          const repoLink = createEl('a', 'fs-xs', 'GitHub Repo');
-          repoLink.href = item.repository;
-          repoLink.target = '_blank';
-          repoLink.rel = 'noopener';
-          footer.appendChild(repoLink);
-          body.appendChild(footer);
-
-          card.appendChild(body);
-          col.appendChild(card);
-          grid.appendChild(col);
-        }
-      }
-
-      async function loadComponents() {
-        const params = new URLSearchParams(new FormData(form));
-        for (const [k, v] of [...params.entries()]) {
-          if (!v) params.delete(k);
-        }
-        try {
-          const res = await fetch(`/api/components?${params.toString()}`);
-          const data = await res.json();
-          renderComponents(data.items || []);
-        } catch {
-          renderEmpty('Unable to load components. Ensure the registry API and MongoDB are running.');
-        }
-      }
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        loadComponents();
-      });
-
-      loadComponents();
-    </script>
+    <script src="/registry/app.js"></script>
   </body>
 </html>

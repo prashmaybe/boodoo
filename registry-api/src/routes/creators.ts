@@ -6,7 +6,7 @@ import { requireAuth, AuthRequest } from '../middleware/auth';
 export const creatorsRouter = Router();
 
 creatorsRouter.get('/:handle', async (req: Request, res: Response) => {
-  const creator = await Creator.findOne({ handle: req.params.handle.toLowerCase() });
+  const creator = await Creator.findOne({ handle: String(req.params.handle).toLowerCase() });
   if (!creator) {
     res.status(404).json({ error: 'Creator not found' });
     return;
