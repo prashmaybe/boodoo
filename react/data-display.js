@@ -288,3 +288,273 @@ export function KpiCard({ label, value, trend, trendTone = 'success', className 
     )
   );
 }
+
+// =====================================================================
+// Additional Data Display & Utility Components (1:1 HTML/JS Parity)
+// =====================================================================
+
+export function DataTable({
+  columns = [],
+  data = [],
+  searchable = false,
+  id = 'boodoo-datatable-search',
+  emptyText = 'No matching records found.',
+  className = '',
+  ...props
+}) {
+  const [query, setQuery] = React.useState('');
+  const [sortKey, setSortKey] = React.useState(null);
+  const [sortDir, setSortDir] = React.useState('asc');
+
+  const q = query.trim().toLowerCase();
+  let rows = q
+    ? data.filter((row) => columns.some((c) => String(row[c.key] ?? '').toLowerCase().includes(q)))
+    : [...data];
+
+  if (sortKey) {
+    rows.sort((a, b) => {
+      const av = a[sortKey] ?? '';
+      const bv = b[sortKey] ?? '';
+      const cmp = String(av).localeCompare(String(bv), undefined, { numeric: true });
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+  }
+
+  const toggleSort = (key) => {
+    if (sortKey === key) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['data-table', className].filter(Boolean).join(' '), ...props },
+    searchable &&
+      React.createElement('input', {
+        id,
+        name: id,
+        type: 'search',
+        className: 'form-control mb-1',
+        placeholder: 'Search table...',
+        value: query,
+        onChange: (e) => setQuery(e.target.value),
+      }),
+    React.createElement(
+      'div',
+      { className: 'table-responsive' },
+      React.createElement(
+        'table',
+        { className: 'table table-hover' },
+        React.createElement(
+          'thead',
+          null,
+          React.createElement(
+            'tr',
+            null,
+            columns.map((col) =>
+              React.createElement(
+                'th',
+                {
+                  key: col.key,
+                  scope: 'col',
+                  className: col.sortable ? 'cursor-pointer' : undefined,
+                  onClick: col.sortable ? () => toggleSort(col.key) : undefined,
+                },
+                React.createElement('span', null, col.label),
+                col.sortable && sortKey === col.key && React.createElement('i', { className: sortDir === 'asc' ? 'hi-chevron-up ms-0.5' : 'hi-chevron-down ms-0.5', 'aria-hidden': 'true' })
+              )
+            )
+          )
+        ),
+        React.createElement(
+          'tbody',
+          null,
+          rows.length === 0
+            ? React.createElement(
+                'tr',
+                null,
+                React.createElement('td', { colSpan: Math.max(1, columns.length), className: 'text-center text-muted' }, emptyText)
+              )
+            : rows.map((row, idx) =>
+                React.createElement(
+                  'tr',
+                  { key: row.id ?? row.key ?? idx },
+                  columns.map((col) =>
+                    React.createElement('td', { key: col.key }, col.render ? col.render(row[col.key], row) : row[col.key])
+                  )
+                )
+              )
+        )
+      )
+    )
+  );
+}
+
+export function Chart({
+  type = 'bar',
+  data = [],
+  label = 'Chart',
+  className = '',
+  ...props
+}) {
+  const max = Math.max(1, ...data.map((d) => Number(d.value) || 0));
+  return React.createElement(
+    'div',
+    { className: ['boodoo-chart', `boodoo-chart-${type}`, className].filter(Boolean).join(' '), role: 'img', 'aria-label': label, ...props },
+    React.createElement(
+      'div',
+      { className: 'd-flex align-items-end gap-0.5' },
+      data.map((d, idx) =>
+        React.createElement(
+          'div',
+          { key: d.label ?? idx, className: 'd-flex flex-column align-items-center flex-grow-1' },
+          React.createElement('span', { className: 'fs-xs text-muted' }, d.value),
+          React.createElement('div', {
+            className: 'boodoo-chart-bar bg-primary w-100 rounded-top',
+            style: { height: `${Math.max(4, Math.round(((Number(d.value) || 0) / max) * 120))}px` },
+          }),
+          React.createElement('span', { className: 'fs-xs text-muted mt-0.5' }, d.label)
+        )
+      )
+    )
+  );
+}
+
+export function TreeView({
+  nodes = [],
+  onSelect,
+  className = '',
+  ...props
+}) {
+  const renderNode = (node, idx) => {
+    const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+    return React.createElement(
+      'li',
+      { key: node.id ?? node.key ?? idx, className: 'tree-item', role: 'treeitem' },
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'tree-node btn btn-link text-decoration-none p-0',
+          onClick: () => onSelect?.(node),
+        },
+        node.icon && React.createElement('i', { className: `${node.icon} me-0.5`, 'aria-hidden': 'true' }),
+        React.createElement('span', null, node.label)
+      ),
+      hasChildren &&
+        React.createElement('ul', { className: 'tree-children', role: 'group' }, node.children.map(renderNode))
+    );
+  };
+
+  return React.createElement(
+    'ul',
+    { className: ['tree-view', className].filter(Boolean).join(' '), role: 'tree', ...props },
+    nodes.map(renderNode)
+  );
+}
+
+export function ImageCompare({
+  beforeSrc,
+  afterSrc,
+  beforeAlt = 'Before',
+  afterAlt = 'After',
+  value: controlledValue,
+  onChange,
+  id = 'boodoo-image-compare',
+  className = '',
+  ...props
+}) {
+  const [internalValue, setInternalValue] = React.useState(50);
+  const pos = controlledValue !== undefined ? controlledValue : internalValue;
+  const setPos = (v) => {
+    if (controlledValue === undefined) setInternalValue(v);
+    onChange?.(v);
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['image-compare', 'position-relative', className].filter(Boolean).join(' '), ...props },
+    afterSrc && React.createElement('img', { src: afterSrc, alt: afterAlt, className: 'image-compare-after w-100' }),
+    beforeSrc &&
+      React.createElement(
+        'div',
+        { className: 'image-compare-before', style: { width: `${pos}%` } },
+        React.createElement('img', { src: beforeSrc, alt: beforeAlt })
+      ),
+    React.createElement('input', {
+      id,
+      name: id,
+      type: 'range',
+      min: 0,
+      max: 100,
+      value: pos,
+      'aria-label': 'Compare images slider',
+      className: 'image-compare-slider form-range',
+      onChange: (e) => setPos(Number(e.target.value)),
+    })
+  );
+}
+
+export function Sortable({
+  items = [],
+  renderItem,
+  className = '',
+  ...props
+}) {
+  return React.createElement(
+    'ul',
+    { className: ['sortable-list', 'list-group', className].filter(Boolean).join(' '), ...props },
+    items.map((item, idx) =>
+      React.createElement(
+        'li',
+        { key: item.id ?? item.key ?? idx, className: 'list-group-item sortable-item d-flex align-items-center gap-0.5', draggable: true },
+        React.createElement('i', { className: 'hi-grip-vertical text-muted', 'aria-hidden': 'true' }),
+        renderItem ? renderItem(item, idx) : React.createElement('span', null, item.label ?? String(item))
+      )
+    )
+  );
+}
+
+export function ClipboardButton({
+  text = '',
+  label = 'Copy',
+  copiedLabel = 'Copied!',
+  className = '',
+  onCopied,
+  ...props
+}) {
+  const [copied, setCopied] = React.useState(false);
+
+  const handleCopy = async () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+      setCopied(true);
+      onCopied?.(text);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard failures in restricted contexts
+    }
+  };
+
+  return React.createElement(
+    'button',
+    {
+      type: 'button',
+      className: ['btn', 'btn-outline-secondary', 'btn-sm', 'clipboard-btn', className].filter(Boolean).join(' '),
+      onClick: handleCopy,
+      ...props,
+    },
+    React.createElement('i', { className: copied ? 'hi-check me-0.5' : 'hi-copy me-0.5', 'aria-hidden': 'true' }),
+    React.createElement('span', null, copied ? copiedLabel : label)
+  );
+}
+
+export const Clipboard = ClipboardButton;
+
+export function Kbd({ className = '', children, ...props }) {
+  return React.createElement('kbd', { className: ['kbd', className].filter(Boolean).join(' '), ...props }, children);
+}

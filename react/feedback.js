@@ -189,3 +189,107 @@ export function ProgressBar({
 }
 
 export const Progress = ProgressBar;
+
+// =====================================================================
+// Additional Feedback & Utility Components (1:1 HTML/JS Parity)
+// =====================================================================
+
+export function Skeleton({
+  variant = 'text',
+  animation = 'glow',
+  className = '',
+  ...props
+}) {
+  return React.createElement('span', {
+    className: ['skeleton', `skeleton-${variant}`, animation ? `placeholder-${animation}` : '', className]
+      .filter(Boolean)
+      .join(' '),
+    'aria-hidden': 'true',
+    ...props,
+  });
+}
+
+export function Placeholder({
+  col,
+  size,
+  animation = 'glow',
+  className = '',
+  ...props
+}) {
+  return React.createElement('span', {
+    className: [
+      'placeholder',
+      col ? `col-${col}` : '',
+      size ? `placeholder-${size}` : '',
+      animation ? `placeholder-${animation}` : '',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    'aria-hidden': 'true',
+    ...props,
+  });
+}
+
+export function Ripple({
+  className = '',
+  children,
+  ...props
+}) {
+  return React.createElement(
+    'span',
+    { className: ['ripple-surface', className].filter(Boolean).join(' '), ...props },
+    children
+  );
+}
+
+export function ViewTransition({
+  className = '',
+  children,
+  ...props
+}) {
+  return React.createElement(
+    'div',
+    { className: ['view-transition', className].filter(Boolean).join(' '), ...props },
+    children
+  );
+}
+
+export function AiPrompt({
+  id = 'boodoo-ai-prompt',
+  name,
+  value = '',
+  onChange,
+  onSubmit,
+  placeholder = 'Ask anything...',
+  loading = false,
+  className = '',
+  ...props
+}) {
+  return React.createElement(
+    'form',
+    {
+      className: ['ai-prompt', 'd-flex', 'align-items-center', 'gap-0.5', className].filter(Boolean).join(' '),
+      onSubmit: (e) => {
+        e.preventDefault();
+        if (!loading && value.trim()) onSubmit?.(value);
+      },
+      ...props,
+    },
+    React.createElement('input', {
+      id,
+      name: name || id,
+      type: 'text',
+      className: 'form-control flex-grow-1',
+      value,
+      placeholder,
+      disabled: loading,
+      onChange,
+    }),
+    React.createElement(
+      'button',
+      { type: 'submit', className: 'btn btn-primary', disabled: loading || !value.trim(), 'aria-label': 'Send prompt' },
+      React.createElement('i', { className: loading ? 'hi-loader' : 'hi-send', 'aria-hidden': 'true' })
+    )
+  );
+}

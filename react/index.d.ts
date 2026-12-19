@@ -658,3 +658,46 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   collapsed?: boolean;
 }
 export declare const Sidebar: React.FC<SidebarProps>;
+
+// =====================================================================
+// Additional 1:1 HTML/JS Parity Component Declarations
+// =====================================================================
+
+export declare const CommandPalette: React.FC<Record<string, any>>;
+export declare const BottomSheet: React.FC<Record<string, any>>;
+export declare const ContextMenu: React.FC<Record<string, any>>;
+export declare const DialogFullscreen: React.FC<Record<string, any>>;
+export declare const Popover: React.FC<Record<string, any>>;
+export declare const Lightbox: React.FC<Record<string, any>>;
+export declare const FloatingBar: React.FC<Record<string, any>>;
+export declare const SpeedDial: React.FC<Record<string, any>>;
+export declare const Tour: React.FC<Record<string, any>>;
+
+export declare const ChipInput: React.FC<Record<string, any>>;
+export declare const MentionInput: React.FC<Record<string, any>>;
+export declare const Dropzone: React.FC<Record<string, any>>;
+export declare const OtpInput: React.FC<Record<string, any>>;
+export declare const PasswordMeter: React.FC<Record<string, any>>;
+export declare const DatePicker: React.FC<Record<string, any>>;
+export declare const ColorPicker: React.FC<Record<string, any>>;
+export declare const FormValidator: React.FC<Record<string, any>>;
+
+export declare const Tabs: React.FC<Record<string, any>>;
+export declare const Scrollspy: React.FC<Record<string, any>>;
+export declare const Dock: React.FC<Record<string, any>>;
+export declare const Carousel: React.FC<Record<string, any>>;
+
+export declare const DataTable: React.FC<Record<string, any>>;
+export declare const Chart: React.FC<Record<string, any>>;
+export declare const TreeView: React.FC<Record<string, any>>;
+export declare const ImageCompare: React.FC<Record<string, any>>;
+export declare const Sortable: React.FC<Record<string, any>>;
+export declare const ClipboardButton: React.FC<Record<string, any>>;
+export declare const Clipboard: React.FC<Record<string, any>>;
+export declare const Kbd: React.FC<Record<string, any>>;
+
+export declare const Skeleton: React.FC<Record<string, any>>;
+export declare const Placeholder: React.FC<Record<string, any>>;
+export declare const Ripple: React.FC<Record<string, any>>;
+export declare const ViewTransition: React.FC<Record<string, any>>;
+export declare const AiPrompt: React.FC<Record<string, any>>;

@@ -550,3 +550,527 @@ export function Tooltip({ content, children, placement = 'top', className = '', 
       )
   );
 }
+
+// =====================================================================
+// Additional Overlay & Interactive Components (1:1 HTML/JS Parity)
+// =====================================================================
+
+export function CommandPalette({
+  open = false,
+  onClose,
+  items = [],
+  onSelect,
+  placeholder = 'Type a command or search...',
+  id = 'boodoo-command-palette-input',
+  className = '',
+  emptyText = 'No results found.',
+  portal = true,
+  ...props
+}) {
+  const [query, setQuery] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) {
+      setQuery('');
+      return;
+    }
+    const timer = setTimeout(() => inputRef.current?.focus?.(), 20);
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    if (typeof document !== 'undefined') document.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      if (typeof document !== 'undefined') document.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const q = query.trim().toLowerCase();
+  const filtered = q
+    ? items.filter((it) => `${it.label || ''} ${it.group || ''} ${it.keywords || ''}`.toLowerCase().includes(q))
+    : items;
+
+  const node = React.createElement(
+    'div',
+    {
+      className: ['command-palette-backdrop', 'show', className].filter(Boolean).join(' '),
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': 'Command palette',
+      onClick: (e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      },
+      ...props,
+    },
+    React.createElement(
+      'div',
+      { className: 'command-palette' },
+      React.createElement(
+        'div',
+        { className: 'command-palette-header d-flex align-items-center gap-0.5' },
+        React.createElement('i', { className: 'hi-search text-muted', 'aria-hidden': 'true' }),
+        React.createElement('input', {
+          ref: inputRef,
+          id,
+          name: id,
+          type: 'search',
+          className: 'command-palette-input form-control border-0',
+          placeholder,
+          value: query,
+          onChange: (e) => setQuery(e.target.value),
+        }),
+        React.createElement(
+          'button',
+          { type: 'button', className: 'btn-close', 'aria-label': 'Close command palette', onClick: onClose }
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'command-palette-body', role: 'listbox' },
+        filtered.length === 0
+          ? React.createElement('p', { className: 'command-palette-empty text-muted text-center p-1 mb-0' }, emptyText)
+          : filtered.map((item, idx) =>
+              React.createElement(
+                'button',
+                {
+                  key: item.id ?? item.key ?? idx,
+                  type: 'button',
+                  role: 'option',
+                  className: 'command-palette-item w-100 text-start d-flex align-items-center justify-content-between',
+                  onClick: () => {
+                    onSelect?.(item);
+                    onClose?.();
+                  },
+                },
+                React.createElement(
+                  'span',
+                  { className: 'd-flex align-items-center gap-0.5' },
+                  item.icon && React.createElement('i', { className: item.icon, 'aria-hidden': 'true' }),
+                  React.createElement('span', null, item.label)
+                ),
+                item.shortcut && React.createElement('kbd', { className: 'kbd' }, item.shortcut)
+              )
+            )
+      )
+    )
+  );
+
+  return portal ? React.createElement(Portal, null, node) : node;
+}
+
+export function BottomSheet({
+  open = false,
+  onClose,
+  title,
+  children,
+  footer,
+  className = '',
+  portal = true,
+  ...props
+}) {
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const node = React.createElement(
+    'div',
+    {
+      className: ['bottom-sheet-backdrop', 'show'].join(' '),
+      onClick: (e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      },
+    },
+    React.createElement(
+      'div',
+      {
+        className: ['bottom-sheet', 'show', className].filter(Boolean).join(' '),
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': typeof title === 'string' ? title : 'Bottom sheet',
+        ...props,
+      },
+      React.createElement('div', { className: 'bottom-sheet-handle', 'aria-hidden': 'true' }),
+      title &&
+        React.createElement(
+          'div',
+          { className: 'bottom-sheet-header d-flex align-items-center justify-content-between' },
+          React.createElement('h5', { className: 'bottom-sheet-title mb-0' }, title),
+          React.createElement('button', { type: 'button', className: 'btn-close', 'aria-label': 'Close', onClick: onClose })
+        ),
+      React.createElement('div', { className: 'bottom-sheet-body' }, children),
+      footer && React.createElement('div', { className: 'bottom-sheet-footer' }, footer)
+    )
+  );
+
+  return portal ? React.createElement(Portal, null, node) : node;
+}
+
+export function ContextMenu({
+  items = [],
+  onSelect,
+  className = '',
+  children,
+  ...props
+}) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return;
+    const close = () => setOpen(false);
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return React.createElement(
+    'div',
+    {
+      className: ['context-menu-wrapper', 'position-relative', className].filter(Boolean).join(' '),
+      onContextMenu: (e) => {
+        e.preventDefault();
+        setOpen(true);
+      },
+      ...props,
+    },
+    children,
+    open &&
+      React.createElement(
+        'ul',
+        { className: 'context-menu dropdown-menu show', role: 'menu' },
+        items.map((item, idx) =>
+          item.divider
+            ? React.createElement('li', { key: idx }, React.createElement('hr', { className: 'dropdown-divider' }))
+            : React.createElement(
+                'li',
+                { key: item.id ?? item.key ?? idx, role: 'none' },
+                React.createElement(
+                  'button',
+                  {
+                    type: 'button',
+                    role: 'menuitem',
+                    disabled: item.disabled,
+                    className: ['dropdown-item', item.danger ? 'text-danger' : ''].filter(Boolean).join(' '),
+                    onClick: () => {
+                      setOpen(false);
+                      onSelect?.(item);
+                    },
+                  },
+                  item.icon && React.createElement('i', { className: `${item.icon} me-0.5`, 'aria-hidden': 'true' }),
+                  React.createElement('span', null, item.label)
+                )
+              )
+        )
+      )
+  );
+}
+
+export function DialogFullscreen({
+  open = false,
+  onClose,
+  title,
+  children,
+  footer,
+  className = '',
+  portal = true,
+  ...props
+}) {
+  if (!open) return null;
+  const node = React.createElement(
+    Dialog,
+    {
+      open,
+      onClose,
+      title,
+      footer,
+      portal: false,
+      className: ['modal-fullscreen', 'dialog-fullscreen', className].filter(Boolean).join(' '),
+      ...props,
+    },
+    children
+  );
+  return portal ? React.createElement(Portal, null, node) : node;
+}
+
+export function Popover({
+  title,
+  content,
+  placement = 'top',
+  trigger = 'click',
+  open: controlledOpen,
+  onOpenChange,
+  className = '',
+  children,
+  ...props
+}) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const isOpen = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
+  const setOpen = (next) => {
+    if (controlledOpen === undefined) setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  };
+
+  return React.createElement(
+    'span',
+    {
+      className: ['popover-wrapper', 'position-relative', 'd-inline-block', className].filter(Boolean).join(' '),
+      onMouseEnter: trigger === 'hover' ? () => setOpen(true) : undefined,
+      onMouseLeave: trigger === 'hover' ? () => setOpen(false) : undefined,
+      ...props,
+    },
+    React.createElement(
+      'span',
+      {
+        onClick: trigger === 'click' ? () => setOpen(!isOpen) : undefined,
+      },
+      children
+    ),
+    isOpen &&
+      React.createElement(
+        'div',
+        {
+          className: ['popover', `bs-popover-${placement}`, 'show'].join(' '),
+          role: 'tooltip',
+        },
+        title && React.createElement('h3', { className: 'popover-header' }, title),
+        React.createElement('div', { className: 'popover-body' }, content)
+      )
+  );
+}
+
+export function Lightbox({
+  open = false,
+  onClose,
+  src,
+  alt = '',
+  caption,
+  items = [],
+  activeIndex = 0,
+  onIndexChange,
+  className = '',
+  portal = true,
+  ...props
+}) {
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.();
+      if (items.length > 1 && e.key === 'ArrowRight') onIndexChange?.((activeIndex + 1) % items.length);
+      if (items.length > 1 && e.key === 'ArrowLeft') onIndexChange?.((activeIndex - 1 + items.length) % items.length);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose, items.length, activeIndex, onIndexChange]);
+
+  if (!open) return null;
+  const current = items.length > 0 ? items[activeIndex] || {} : { src, alt, caption };
+
+  const node = React.createElement(
+    'div',
+    {
+      className: ['lightbox', 'show', className].filter(Boolean).join(' '),
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': current.alt || 'Image lightbox',
+      onClick: (e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      },
+      ...props,
+    },
+    React.createElement(
+      'button',
+      { type: 'button', className: 'lightbox-close btn-close btn-close-white', 'aria-label': 'Close lightbox', onClick: onClose }
+    ),
+    items.length > 1 &&
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'lightbox-prev btn btn-icon',
+          'aria-label': 'Previous image',
+          onClick: () => onIndexChange?.((activeIndex - 1 + items.length) % items.length),
+        },
+        React.createElement('i', { className: 'hi-chevron-left', 'aria-hidden': 'true' })
+      ),
+    React.createElement(
+      'figure',
+      { className: 'lightbox-figure mb-0' },
+      current.src && React.createElement('img', { src: current.src, alt: current.alt || '', className: 'lightbox-img' }),
+      current.caption && React.createElement('figcaption', { className: 'lightbox-caption' }, current.caption)
+    ),
+    items.length > 1 &&
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'lightbox-next btn btn-icon',
+          'aria-label': 'Next image',
+          onClick: () => onIndexChange?.((activeIndex + 1) % items.length),
+        },
+        React.createElement('i', { className: 'hi-chevron-right', 'aria-hidden': 'true' })
+      )
+  );
+
+  return portal ? React.createElement(Portal, null, node) : node;
+}
+
+export function FloatingBar({
+  open = true,
+  position = 'bottom',
+  className = '',
+  children,
+  ...props
+}) {
+  if (!open) return null;
+  return React.createElement(
+    'div',
+    {
+      className: ['floating-bar', `floating-bar-${position}`, 'show', className].filter(Boolean).join(' '),
+      role: 'region',
+      'aria-label': 'Floating action bar',
+      ...props,
+    },
+    children
+  );
+}
+
+export function SpeedDial({
+  actions = [],
+  icon = 'hi-plus',
+  label = 'Quick actions',
+  open: controlledOpen,
+  onOpenChange,
+  className = '',
+  ...props
+}) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const isOpen = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
+  const setOpen = (next) => {
+    if (controlledOpen === undefined) setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['speed-dial', isOpen ? 'show' : '', className].filter(Boolean).join(' '), ...props },
+    isOpen &&
+      React.createElement(
+        'div',
+        { className: 'speed-dial-actions', role: 'menu' },
+        actions.map((action, idx) =>
+          React.createElement(
+            'button',
+            {
+              key: action.id ?? action.key ?? idx,
+              type: 'button',
+              role: 'menuitem',
+              className: 'speed-dial-action btn btn-light btn-sm',
+              'aria-label': action.label,
+              title: action.label,
+              onClick: () => {
+                setOpen(false);
+                action.onClick?.();
+              },
+            },
+            action.icon && React.createElement('i', { className: action.icon, 'aria-hidden': 'true' }),
+            React.createElement('span', { className: 'speed-dial-label' }, action.label)
+          )
+        )
+      ),
+    React.createElement(
+      'button',
+      {
+        type: 'button',
+        className: 'speed-dial-trigger btn btn-primary fab',
+        'aria-expanded': isOpen,
+        'aria-label': label,
+        onClick: () => setOpen(!isOpen),
+      },
+      React.createElement('i', { className: icon, 'aria-hidden': 'true' })
+    )
+  );
+}
+
+export function Tour({
+  open = false,
+  steps = [],
+  currentStep = 0,
+  onStepChange,
+  onClose,
+  onFinish,
+  className = '',
+  ...props
+}) {
+  if (!open || steps.length === 0) return null;
+  const step = steps[currentStep] || steps[0];
+  const isFirst = currentStep === 0;
+  const isLast = currentStep >= steps.length - 1;
+
+  return React.createElement(
+    'div',
+    {
+      className: ['tour-popover', 'card', 'shadow-lg', className].filter(Boolean).join(' '),
+      role: 'dialog',
+      'aria-modal': 'false',
+      'aria-label': step.title || 'Guided tour',
+      ...props,
+    },
+    React.createElement(
+      'div',
+      { className: 'card-body' },
+      React.createElement(
+        'div',
+        { className: 'd-flex align-items-center justify-content-between mb-0.5' },
+        React.createElement('h6', { className: 'tour-title mb-0' }, step.title),
+        React.createElement('button', { type: 'button', className: 'btn-close', 'aria-label': 'Close tour', onClick: onClose })
+      ),
+      step.content && React.createElement('p', { className: 'tour-content text-muted mb-1' }, step.content),
+      React.createElement(
+        'div',
+        { className: 'd-flex align-items-center justify-content-between gap-0.5' },
+        React.createElement('span', { className: 'fs-xs text-muted' }, `${currentStep + 1} / ${steps.length}`),
+        React.createElement(
+          'div',
+          { className: 'd-flex gap-0.5' },
+          !isFirst &&
+            React.createElement(
+              Button,
+              { variant: 'outline-secondary', size: 'sm', onClick: () => onStepChange?.(currentStep - 1) },
+              'Back'
+            ),
+          React.createElement(
+            Button,
+            {
+              variant: 'primary',
+              size: 'sm',
+              onClick: () => {
+                if (isLast) {
+                  onFinish?.();
+                  onClose?.();
+                } else {
+                  onStepChange?.(currentStep + 1);
+                }
+              },
+            },
+            isLast ? 'Done' : 'Next'
+          )
+        )
+      )
+    )
+  );
+}
