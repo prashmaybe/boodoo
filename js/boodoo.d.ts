@@ -421,7 +421,6 @@ export {
   foldAccents,
   VirtualList,
   Markdown,
-  MarkdownEditor,
   Gestures,
   Icon,
   TimePicker,
