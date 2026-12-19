@@ -483,6 +483,94 @@ export class DataTable extends BaseComponent {
     container.addEventListener('scroll', this._onScroll, { passive: true });
     render();
   }
+
+  /**
+   * Show or hide a table column by zero-based index across thead and tbody.
+   * @param {number} colIndex
+   * @param {boolean} visible
+   */
+  setColumnVisibility(colIndex, visible) {
+    if (!this._table || colIndex < 0) return;
+    const rows = this._table.querySelectorAll('tr');
+    rows.forEach((tr) => {
+      const cell = tr.children[colIndex];
+      if (cell) {
+        cell.hidden = !visible;
+        cell.classList.toggle('d-none', !visible);
+      }
+    });
+    if (!this._hiddenColumns) this._hiddenColumns = new Set();
+    if (visible) {
+      this._hiddenColumns.delete(colIndex);
+    } else {
+      this._hiddenColumns.add(colIndex);
+    }
+    triggerEvent(this._element, 'boodoo.datatable.columnVisibility', {
+      colIndex,
+      visible: Boolean(visible),
+      hiddenColumns: Array.from(this._hiddenColumns),
+    });
+  }
+
+  /**
+   * Return array of currently hidden column indices.
+   * @returns {number[]}
+   */
+  getHiddenColumns() {
+    return this._hiddenColumns ? Array.from(this._hiddenColumns) : [];
+  }
+
+  /**
+   * Filter non-virtualized table rows by text query.
+   * @param {string} query
+   */
+  filter(query = '') {
+    if (!this._table) return;
+    const q = String(query).trim().toLowerCase();
+    const tbody = this._table.querySelector('tbody');
+    if (!tbody) return;
+    const rows = Array.from(
+      tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)')
+    );
+    let visibleCount = 0;
+    rows.forEach((tr) => {
+      const match = !q || tr.textContent.toLowerCase().includes(q);
+      tr.hidden = !match;
+      tr.classList.toggle('d-none', !match);
+      if (match) visibleCount++;
+    });
+    triggerEvent(this._element, 'boodoo.datatable.filter', { query: q, visibleCount });
+  }
+
+  /**
+   * Paginate non-virtualized table rows (1-based page).
+   * @param {number} page
+   * @param {number} pageSize
+   */
+  setPage(page = 1, pageSize = 10) {
+    if (!this._table) return;
+    const tbody = this._table.querySelector('tbody');
+    if (!tbody) return;
+    const rows = Array.from(
+      tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)')
+    );
+    const safeSize = Math.max(1, Number(pageSize) || 10);
+    const totalPages = Math.max(1, Math.ceil(rows.length / safeSize));
+    const safePage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+    const start = (safePage - 1) * safeSize;
+    const end = start + safeSize;
+    rows.forEach((tr, idx) => {
+      const inPage = idx >= start && idx < end;
+      tr.hidden = !inPage;
+      tr.classList.toggle('d-none', !inPage);
+    });
+    triggerEvent(this._element, 'boodoo.datatable.page', {
+      page: safePage,
+      pageSize: safeSize,
+      totalPages,
+      totalRows: rows.length,
+    });
+  }
 }
 
 initDataApi(DataTable, '.data-table-wrapper, table.data-table, [data-boodoo="datatable"]');

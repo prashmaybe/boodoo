@@ -1,0 +1,223 @@
+import { Router, Request, Response } from 'express';
+import rateLimit from 'express-rate-limit';
+import { Component } from '../models/Component';
+import { ComponentVersion } from '../models/ComponentVersion';
+import { requireAuth, AuthRequest } from '../middleware/auth';
+import { runAutomatedChecks } from '../services/validator';
+
+export const registryRouter = Router();
+registryRouter.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
+
+// List, search, filter, sort live components
+registryRouter.get('/', async (req: Request, res: Response) => {
+  const { q, platform, category, sort = 'updated' } = req.query as Record<string, unknown>;
+  const filter: Record<string, unknown> = { status: 'live' };
+
+  if (typeof q === 'string' && q.trim()) {
+    filter.$text = { $search: q.trim() };
+  }
+  if (typeof platform === 'string' && platform.trim()) {
+    filter.platforms = { $eq: platform.trim() };
+  }
+  if (typeof category === 'string' && category.trim()) {
+    filter.category = { $eq: category.trim() };
+  }
+
+  let sortSpec: Record<string, 1 | -1> = { updatedAt: -1 };
+  if (sort === 'newest') sortSpec = { publishedAt: -1 };
+  if (sort === 'versions') sortSpec = { versionCount: -1 };
+
+  const components = await Component.find(filter)
+    .populate('creatorId', 'handle displayName avatarUrl')
+    .sort(sortSpec)
+    .limit(100);
+
+  res.json({ count: components.length, components });
+});
+
+// Component detail page + version history
+registryRouter.get('/:slug', async (req: Request, res: Response) => {
+  const component = await Component.findOne({
+    slug: String(req.params.slug).toLowerCase(),
+    status: 'live',
+  }).populate('creatorId', 'handle displayName bio avatarUrl githubUrl website');
+  if (!component) {
+    res.status(404).json({ error: 'Component not found' });
+    return;
+  }
+  const versions = await ComponentVersion.find({
+    componentId: component._id,
+    checkStatus: 'passed',
+  }).sort({
+    publishedAt: -1,
+  });
+  res.json({ component, versions });
+});
+
+// Install endpoint for create-boodoo CLI
+registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
+  const slug = String(req.params.slug).toLowerCase();
+  const requestedVersion = req.query.version as string | undefined;
+
+  const component = await Component.findOne({ slug, status: 'live' });
+  if (!component) {
+    res.status(404).json({ error: 'Component not found' });
+    return;
+  }
+  const targetVersion =
+    typeof req.query.version === 'string' && req.query.version.trim()
+      ? req.query.version.trim()
+      : component.latestVersion;
+  const versionDoc = await ComponentVersion.findOne({
+    componentId: component._id,
+    version: { $eq: String(targetVersion) },
+    checkStatus: 'passed',
+  });
+  if (!versionDoc) {
+    res.status(404).json({ error: `Version ${targetVersion} not found for ${slug}` });
+    return;
+  }
+  res.json({
+    slug: component.slug,
+    version: versionDoc.version,
+    repoUrl: component.repoUrl,
+    minBoodooVersion: versionDoc.minBoodooVersion,
+    maxBoodooVersion: versionDoc.maxBoodooVersion,
+    platforms: versionDoc.platforms,
+    schemaJson: versionDoc.schemaJson,
+    files: versionDoc.files,
+  });
+});
+
+// Publish a new component (runs automated checks before going live)
+registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) => {
+  const payload = req.body || {};
+  const check = runAutomatedChecks(payload);
+  if (!check.passed) {
+    res.status(422).json({
+      published: false,
+      message: 'Automated checks failed. Fix issues and reapply.',
+      checkReport: check.report,
+    });
+    return;
+  }
+
+  const slug = String(payload.slug).toLowerCase();
+  const existing = await Component.findOne({ slug });
+  if (existing) {
+    res
+      .status(409)
+      .json({ error: `Slug "${slug}" already exists. Publish a new version instead.` });
+    return;
+  }
+
+  const component = await Component.create({
+    slug,
+    creatorId: req.creatorId,
+    title: payload.title || slug,
+    description: payload.description || '',
+    category: payload.category || 'general',
+    keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
+    repoUrl: payload.repoUrl,
+    platforms: payload.platforms,
+    latestVersion: payload.version,
+    versionCount: 1,
+    status: 'live',
+  });
+
+  const versionDoc = await ComponentVersion.create({
+    componentId: component._id,
+    slug,
+    version: payload.version,
+    minBoodooVersion: payload.minBoodooVersion,
+    maxBoodooVersion: payload.maxBoodooVersion,
+    platforms: payload.platforms,
+    schemaJson: payload.schemaJson || payload,
+    files: payload.files || {},
+    checkStatus: 'passed',
+    checkReport: check.report,
+  });
+
+  res.status(201).json({
+    published: true,
+    component,
+    version: versionDoc,
+    checkReport: check.report,
+  });
+});
+
+// Publish a new version of an existing component
+registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res: Response) => {
+  const slug = String(req.params.slug).toLowerCase();
+  const component = await Component.findOne({ slug, creatorId: req.creatorId, status: 'live' });
+  if (!component) {
+    res.status(404).json({ error: 'Component not found or not owned by you' });
+    return;
+  }
+
+  const payload = { ...req.body, slug, repoUrl: req.body?.repoUrl || component.repoUrl };
+  const check = runAutomatedChecks(payload);
+  if (!check.passed) {
+    res.status(422).json({
+      published: false,
+      message: 'Automated checks failed. Fix issues and reapply.',
+      checkReport: check.report,
+    });
+    return;
+  }
+
+  const duplicate = await ComponentVersion.findOne({
+    componentId: component._id,
+    version: { $eq: String(payload.version) },
+  });
+  if (duplicate) {
+    res.status(409).json({ error: `Version ${payload.version} already published` });
+    return;
+  }
+
+  const versionDoc = await ComponentVersion.create({
+    componentId: component._id,
+    slug,
+    version: payload.version,
+    minBoodooVersion: payload.minBoodooVersion,
+    maxBoodooVersion: payload.maxBoodooVersion,
+    platforms: payload.platforms,
+    schemaJson: payload.schemaJson || payload,
+    files: payload.files || {},
+    checkStatus: 'passed',
+    checkReport: check.report,
+  });
+
+  component.latestVersion = payload.version;
+  component.versionCount += 1;
+  component.platforms = payload.platforms;
+  await component.save();
+
+  res.status(201).json({
+    published: true,
+    component,
+    version: versionDoc,
+    checkReport: check.report,
+  });
+});
+
+// Remove/unpublish own component
+registryRouter.delete('/:slug', requireAuth, async (req: AuthRequest, res: Response) => {
+  const component = await Component.findOneAndUpdate(
+    { slug: String(req.params.slug).toLowerCase(), creatorId: req.creatorId },
+    { status: 'removed' },
+    { new: true }
+  );
+  if (!component) {
+    res.status(404).json({ error: 'Component not found or not owned by you' });
+    return;
+  }
+  res.json({ removed: true, slug: component.slug });
+});

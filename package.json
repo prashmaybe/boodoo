@@ -1,6 +1,6 @@
 {
   "name": "boodoo",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "boodoo — a modular, mobile-first, responsive CSS design framework inspired by Bootstrap, Foundation, Tailwind CSS and Material Design. Ships as a Sass/LESS source, compiled CSS, vanilla JS, and an npm package with a CDN-ready build.",
   "repository": {
     "type": "git",
@@ -103,9 +103,9 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "react-native": ">=0.71.0",
-    "vue": ">=3.3.0",
+    "solid-js": ">=1.8.0",
     "svelte": ">=4.0.0",
-    "solid-js": ">=1.8.0"
+    "vue": ">=3.3.0"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -141,6 +141,10 @@
     "bin/",
     "templates/",
     "docs/ai/",
+    ".cursor/rules/boodoo.mdc",
+    ".clinerules",
+    ".windsurfrules",
+    "AGENTS.md",
     "llms.txt",
     "llms-full.txt",
     "CHANGELOG.md",
@@ -148,8 +152,10 @@
     "README.md"
   ],
   "scripts": {
-    "test": "npm run build && npm run site && npm run test:unit && npm run test:smoke && npm run test:ai",
+    "test": "npm run build && npm run site && npm run test:unit && npm run test:cli && npm run test:dom && npm run test:smoke && npm run test:ai",
     "test:unit": "node --test tests/framework.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "test:dom": "node --test tests/dom-components.test.mjs",
     "test:smoke": "node --test tests/package-smoke.test.mjs",
     "test:ai": "node --test tests/ai-docs-validation.test.mjs tests/ai-benchmark.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"bin/boodoo.mjs\" --test-coverage-include=\"bin/create-boodoo.mjs\" --test-coverage-include=\"tokens/index.js\" --test-coverage-include=\"react-native/paper.js\" tests/framework.test.mjs",
@@ -213,6 +219,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.14.0",
     "happy-dom": "^21.0.4",
+    "jsdom": "^29.1.1",
     "less": "^4.9.0",
     "prettier": "^3.8.1",
     "sass": "^1.77.0"

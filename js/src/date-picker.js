@@ -53,6 +53,11 @@ export class DatePicker extends BaseComponent {
     );
     this._minDate = this._config.min ? parseLocalDate(this._config.min) : null;
     this._maxDate = this._config.max ? parseLocalDate(this._config.max) : null;
+    this._locale =
+      this._config.locale ||
+      (typeof this._element.getAttribute === 'function' &&
+        this._element.getAttribute('data-boodoo-locale')) ||
+      'en-US';
 
     // Internal state
     this._isOpen = false;
@@ -240,21 +245,14 @@ export class DatePicker extends BaseComponent {
 
     const year = this._viewDate.getFullYear();
     const month = this._viewDate.getMonth();
-    const monthNames = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    const monthNames = Array.from({ length: 12 }, (_, m) =>
+      new Intl.DateTimeFormat(this._locale, { month: 'long' }).format(new Date(year, m, 1))
+    );
+    const weekdays = Array.from({ length: 7 }, (_, d) =>
+      new Intl.DateTimeFormat(this._locale, { weekday: 'short' })
+        .format(new Date(2023, 0, 1 + d))
+        .slice(0, 2)
+    );
 
     const firstDayIndex = new Date(year, month, 1).getDay();
     const lastDayOfMonth = new Date(year, month + 1, 0).getDate();

@@ -20,7 +20,7 @@ A modern, high-performance UI framework engineered for scalable web, mobile, and
   <a href="https://github.com/prashmaybe/boodoo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-7c3aed.svg" alt="License: MIT"></a>
 </p>
 
-[**Explore Documentation**](https://boodooframework.com) · [**Live Examples**](https://boodooframework.com/examples/) · [**Getting Started**](https://boodooframework.com/docs/getting-started/introduction.html) · [**Changelog**](https://boodooframework.com/docs/about/changelog.html) · [**Report Issue**](https://github.com/prashmaybe/boodoo/issues)
+[**Explore Documentation**](https://boodooframework.com) · [**Component Registry**](https://boodooframework.com/registry/) · [**Live Examples**](https://boodooframework.com/examples/) · [**Getting Started**](https://boodooframework.com/docs/getting-started/introduction.html) · [**Changelog**](https://boodooframework.com/docs/about/changelog.html) · [**Report Issue**](https://github.com/prashmaybe/boodoo/issues)
 
 </div>
 
@@ -104,6 +104,19 @@ npx create-boodoo my-mobile-app -t expo
 
 ---
 
+## 🧩 Boodoo Component Registry
+
+Browse, search, and install community and official Boodoo components from the [**Component Registry**](https://boodooframework.com/registry/):
+
+```bash
+npx create-boodoo add <component-name>
+```
+
+- **Frontend (`registry/`)**: Static HTML/CSS/JS catalog that fetches data from the API via `window.__ENV__.BOODOO_API_URL`.
+- **Backend API (`registry-api/`)**: Standalone Node.js + Express + MongoDB API serving component metadata, versions, and creator authentication.
+
+---
+
 ## 🌟 Why boodoo is the Best Framework for AI Development (Zero Hallucinations)
 
 Most legacy UI frameworks were built long before AI coding assistants existed. Dumping thousands of lines of Bootstrap or Tailwind classes into LLMs causes severe context bloat, expensive token bills, and frequent hallucinations (inventing non-existent utility combinations or third-party runtime dependencies like Popper.js).
@@ -167,13 +180,13 @@ All distribution assets are tested, minified, and verified on every release buil
 
 | Asset | Minified | Gzip | Brotli | Description |
 | :--- | :---: | :---: | :---: | :--- |
-| `boodoo.min.css` | 558.6 KB | 78.2 KB | 53.1 KB | Full framework (all 50+ components + utilities) |
-| `boodoo-utilities.min.css` | 197.6 KB | 23.2 KB | 12.6 KB | 150+ responsive atomic utility classes only |
-| `boodoo-grid.min.css` | 18.7 KB | 2.4 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
+| `boodoo.min.css` | 559.6 KB | 77.8 KB | 53.2 KB | Full framework (all 50+ components + utilities) |
+| `boodoo-utilities.min.css` | 197.6 KB | 22.9 KB | 12.6 KB | 150+ responsive atomic utility classes only |
+| `boodoo-grid.min.css` | 18.7 KB | 2.3 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
 | `boodoo-reboot.min.css` | 11.7 KB | 3.2 KB | 2.8 KB | Modern CSS reset & base typography |
-| `boodoo-animations.min.css` | 4.4 KB | 1.1 KB | 0.9 KB | Motion utilities & keyframes |
-| `boodoo.min.js` | 163.9 KB | 39.2 KB | 33.1 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
-| `boodoo.js` | 273.4 KB | 50.6 KB | 41.4 KB | Pure vanilla JS unminified bundle with source maps |
+| `boodoo-animations.min.css` | 4.4 KB | 1.0 KB | 0.9 KB | Motion utilities & keyframes |
+| `boodoo.min.js` | 167.6 KB | 39.9 KB | 33.9 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
+| `boodoo.js` | 279.8 KB | 51.6 KB | 42.6 KB | Pure vanilla JS unminified bundle with source maps |
 
 #### 🔬 Reproducible Benchmark Instructions
 
@@ -200,13 +213,13 @@ import('node:fs').then(fs => {
 When teams choose how to structure layout across web projects, different approaches carry distinct trade-offs:
 
 1. **Elimination of Utility Class Sprawl**: Unlike bloated markup with endless utility chains on every single element, boodoo gives you elegant, dedicated structural primitives (`.container`, `.row`, `.col-*`) and 2D CSS Grid classes that keep templates clean, maintainable, and readable.
-2. **Tiny Modular Footprint (`boodoo-grid.min.css` is ~2.4 KB gzip)**: When your application only requires structural layout and responsive alignment, importing `boodoo-grid.min.css` delivers a full 12-column mobile-first flexbox system alongside CSS Grid helpers at just **~2.4 KB gzipped / 1.6 KB brotli** without hauling unused utility rules.
+2. **Tiny Modular Footprint (`boodoo-grid.min.css` is ~2.3 KB gzip)**: When your application only requires structural layout and responsive alignment, importing `boodoo-grid.min.css` delivers a full 12-column mobile-first flexbox system alongside CSS Grid helpers at just **~2.3 KB gzipped / 1.6 KB brotli** without hauling unused utility rules.
 3. **Pure CSS Layout**: Layout and responsive alignment in Boodoo operate purely through standard CSS layout engines (Flexbox & CSS Grid), with zero JavaScript execution required for structural responsiveness.
 4. **Superior Caching & Zero Build Lock-In**: Traditional build-time purged CSS setups constantly invalidate client stylesheet caches whenever new utility classes are added. Boodoo's modular stylesheets are cache-stable across all pages, applications, and subdomains with zero build lock-in.
 
 | Architectural Metric | Complex Build-Step Utility Setup | boodoo Modular Architecture |
 | :--- | :--- | :--- |
-| **Grid & Layout Delivery** | Bundler-compiled atomic classes scattered across JSX | **~2.4 KB gzipped** standalone stylesheet (`boodoo-grid.min.css`) |
+| **Grid & Layout Delivery** | Bundler-compiled atomic classes scattered across JSX | **~2.3 KB gzipped** standalone stylesheet (`boodoo-grid.min.css`) |
 | **Layout Engine Overhead** | Atomic utility parser / build dependency | **0 KB JS** (Pure native Flexbox & CSS Grid stylesheet) |
 | **DOM / Markup Footprint** | Bloated inline class strings on every layout node | Semantic structural containers (`.container`, `.row`, `.col`) |
 | **Build Pipeline Dependency** | Mandatory (Node.js, PostCSS / Tailwind CLI, bundler) | **Zero build required** (Direct CDN or modular Sass/Less) |
@@ -220,20 +233,20 @@ When teams choose how to structure layout across web projects, different approac
 
 ```html
 <!-- jsDelivr (Primary CDN) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/js/boodoo.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/js/boodoo.min.js" defer></script>
 
 <!-- unpkg (Alternative CDN) -->
-<link href="https://unpkg.com/boodoo@1.4.2/dist/css/boodoo.min.css" rel="stylesheet">
-<script src="https://unpkg.com/boodoo@1.4.2/dist/js/boodoo.min.js" defer></script>
+<link href="https://unpkg.com/boodoo@1.4.3/dist/css/boodoo.min.css" rel="stylesheet">
+<script src="https://unpkg.com/boodoo@1.4.3/dist/js/boodoo.min.js" defer></script>
 ```
 
 #### Lean Modular CDN Builds
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.4 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~23.2 KB gzip) -->
-<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.2/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-grid.min.css" rel="stylesheet"> <!-- grid only (~2.3 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-utilities.min.css" rel="stylesheet"> <!-- utilities only (~22.9 KB gzip) -->
+<link href="https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-reboot.min.css" rel="stylesheet"> <!-- reset only (~3.2 KB gzip) -->
 ```
 
 ### npm
@@ -390,7 +403,7 @@ Boodoo officially pairs with and supports **[Haticons](https://haticons.com/)** 
 ### Quick Start with Haticons
 ```html
 <!-- Load Haticons via CDN alongside Boodoo -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css">
 
 <!-- Use icons in buttons, badges, links, and alerts -->
 <button class="btn btn-primary d-inline-flex align-items-center gap-2">

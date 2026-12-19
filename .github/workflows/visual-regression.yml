@@ -1,0 +1,55 @@
+name: Visual Regression (Web)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tokens/**'
+      - 'scss/**'
+      - 'less/**'
+      - 'js/**'
+      - 'site/**'
+      - 'tests/visual-regression.mjs'
+      - '.github/workflows/visual-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tokens/**'
+      - 'scss/**'
+      - 'less/**'
+      - 'js/**'
+      - 'site/**'
+      - 'tests/visual-regression.mjs'
+      - '.github/workflows/visual-regression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  visual-snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture web snapshots (not committed to git)
+        run: node tests/visual-regression.mjs
+
+      - name: Upload screenshots as GitHub Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: boodoo-visual-snapshots-${{ github.sha }}
+          path: tests/visual-snapshots/*.png
+          retention-days: 14

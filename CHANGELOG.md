@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.3] - 2026-12-19
+
+### Added
+- **Component Registry & API (`registry/`, `registry-api/`)**:
+  - Added the community Component Registry API (`registry-api/`) with Node.js/TypeScript/MongoDB, schema definitions, CLI support, and creator authentication.
+  - Added the standalone frontend-only Component Registry site (`registry/`) calling `registry-api` via `window.__ENV__.BOODOO_API_URL`.
+  - Added registry detail pages, theme toggle, carousels, separate documentation/browse pages, footer copyright, responsive layouts, and aligned branding/theme (logos, icons, fonts, colors) with the main Boodoo website.
+  - Added seed script for 18 Boodoo starter repositories.
+  - Added Component Registry documentation, homepage index page, and `archives.json` distribution metadata for v1.4.3.
+- **1:1 HTML/JS & React Component Parity**:
+  - Achieved 1:1 HTML/JS and React component parity with docs and search entries.
+  - Added `ApiKeyField` and `Sidebar` React components.
+  - Updated `docs-nav.json` to include all 77 components.
+- **Component Enhancements**:
+  - Enhanced `DataTable`, `DatePicker`, `CommandPalette`, and `MarkdownEditor` along with updated documentation and visual regression coverage.
+- **CLI Presets & AI Rules Command**:
+  - Added `astro`, `sveltekit`, `tauri`, `capacitor`, and `chrome-extension` presets to `create-boodoo`.
+  - Shipped AI/IDE rules in the npm package and added the `boodoo rules` CLI command.
+- **Accessibility & Visual Regression CI**:
+  - Added `BottomSheet` focus trap and WCAG AA contrast token tests.
+  - Added Playwright web visual snapshots with GitHub Artifacts, scoped to UI and token paths.
+  - Added Svelte, Solid, and React Native adapter checks in CI.
+  - Wired `test:cli` and `test:dom` into `npm test` and added Node 24 CI testing.
+  - Added jsdom component tests, SCSS/LESS CI checks, and modern SCSS emphasis rules.
+- **SEO & Metadata**:
+  - Added extended Open Graph, Twitter Card, and `CollectionPage` JSON-LD tags.
+
+### Changed
+- **Haticons Upgrade**: Upgraded `haticons` dependency version.
+- **Documentation, Archives & Sitemap**: Updated dropdown, lightbox, empty-state, and component docs, styles, archives, and sitemap.
+- **Release Bump**: Bumped package version to `1.4.3`.
+
+### Fixed
+- **Switch Off-State Nozzle**: Made the switch off-state nozzle visible in both SCSS and LESS.
+- **Bento Grid & Tap Target**: Balanced bento grid documentation and scoped the 44px minimum tap target to mobile/tablet breakpoints.
+- **Mobile Navigation**: Fixed mobile nav hamburger icon and placement on both the docs and registry sites.
+
 ## [1.4.2] - 2026-12-12
 
 ### Added
@@ -488,7 +525,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Official Haticons Suite Adoption (`site/`, `scss/_helpers.scss`, `less/_helpers.less`, `README.md`)**:
   - Adopted Haticons as the official icon toolkit companion for Boodoo, providing 569+ pixel-crafted, high-fidelity vector icons with zero external runtime dependencies.
-  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
+  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
   - Enhanced SCSS (`scss/_helpers.scss`) and LESS (`less/_helpers.less`) with automatic styling support for `hi-*` font icon classes (`line-height: 1`, `font-style: normal`) via `.icon` prefix and child selectors.
   - Added `.alert-icon` flex layout and vertical centering parity in LESS (`less/components/_alerts.less`) mirroring SCSS.
 - **Dedicated Icons Documentation & Interactive Explorer (`site/src/content/icons.html`, `site/docs/content/icons.html`)**:

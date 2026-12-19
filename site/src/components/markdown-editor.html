@@ -1,0 +1,38 @@
+<!-- title: Markdown Editor -->
+<section class="mb-4">
+  <h1><span>Markdown Editor</span></h1>
+  <p class="lead text-secondary">
+    <span>Zero-dependency accessible Markdown editor with toolbar formatting, keyboard shortcuts, and live sanitized preview.</span>
+  </p>
+</section>
+
+<section class="mb-4">
+  <h2><span>Interactive Demo</span></h2>
+  <div id="demoMarkdownEditor" data-value="## Hello Boodoo&#10;&#10;Write **bold**, _italic_, or `inline code` and toggle preview."></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.boodoo && window.boodoo.MarkdownEditor) {
+        new window.boodoo.MarkdownEditor('#demoMarkdownEditor', {
+          id: 'demoMarkdownTextarea',
+          name: 'demoMarkdownTextarea'
+        });
+      }
+    });
+  </script>
+</section>
+
+<section class="mb-4">
+  <h2><span>Usage</span></h2>
+  <pre><code>import { MarkdownEditor } from 'boodoo';
+
+const editor = new MarkdownEditor('#editor', {
+  id: 'postBody',
+  name: 'postBody',
+  value: '## Hello World',
+  placeholder: 'Write markdown...'
+});
+
+editor.togglePreview();
+const markdown = editor.getValue();
+editor.dispose();</code></pre>
+</section>

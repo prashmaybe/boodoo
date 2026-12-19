@@ -271,9 +271,9 @@ order: 28
 <p><span>The <code>.fab-dock</code> component provides a fixed multi-action button with popup action links, keyboard ESC dismissal, and click-outside tracking.</span></p>
 
 <div class="bd-example text-center">
-  <button type="button" class="btn btn-primary" onclick="const dock = boodoo.FABDock.getOrCreateInstance(document.getElementById('demoFabDock')); dock.toggle();"><span>Toggle Action Dock</span></button>
+  <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); const dock = boodoo.FABDock.getOrCreateInstance(document.getElementById('demoFabDock')); dock.toggle();"><span>Toggle Action Dock</span></button>
 
-  <div class="fab-dock" id="demoFabDock" class="fab-dock demo-fab-dock-static">
+  <div class="fab-dock demo-fab-dock-static" id="demoFabDock">
     <button type="button" class="fab-dock-trigger" aria-label="Quick Actions">
       <span class="fab-icon-open"><span>+</span></span>
       <span class="fab-icon-close"><span>&times;</span></span>

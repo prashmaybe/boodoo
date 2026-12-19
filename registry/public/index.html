@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-boodoo-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boodoo Component Registry</title>
+    <meta
+      name="description"
+      content="Open, zero-bloat component and template index for the Boodoo Framework across Web and React Native."
+    />
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <link rel="icon" type="image/svg+xml" href="/registry/assets/brand/boodoo-icon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/registry/assets/brand/boodoo-icon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/registry/assets/brand/boodoo-icon-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/registry/assets/brand/boodoo-icon-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/registry/assets/brand/boodoo-icon-180.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css"
+    />
+    <link rel="stylesheet" href="/registry/styles.css" />
+  </head>
+  <body>
+    <header class="reg-header">
+      <nav class="container reg-nav" aria-label="Registry navigation">
+        <a href="/registry/" class="reg-brand">
+          <img
+            src="/registry/assets/brand/boodoo-icon.svg"
+            alt="boodoo Framework"
+            width="28"
+            height="28"
+            loading="lazy"
+          />
+          <span class="fw-bold text-gradient">boodoo</span>
+          <span class="text-muted fw-medium fs-sm">Registry</span>
+        </a>
+        <div class="reg-nav-actions">
+          <button
+            id="theme-toggle"
+            class="reg-theme-btn"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Dark mode"
+          >
+            <i class="hi-moon" aria-hidden="true"></i>
+          </button>
+          <button
+            id="nav-toggle"
+            class="reg-nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="reg-hamburger" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="nav-links" class="reg-nav-links">
+          <a href="/registry/" class="nav-link active" aria-current="page">Home</a>
+          <a href="/registry/browse.html" class="nav-link">Browse</a>
+          <a href="/registry/how-it-works.html" class="nav-link">How It Works</a>
+          <a href="/registry/layers.html" class="nav-link">Layers</a>
+          <a href="/registry/how-to.html" class="nav-link">Publish</a>
+          <a href="/registry/faq.html" class="nav-link">FAQs</a>
+          <a
+            href="https://boodooframework.com/"
+            class="btn btn-sm btn-outline-primary"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="hi-external-link me-0.5" aria-hidden="true"></i>
+            <span>Docs</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-2">
+      <!-- Hero -->
+      <section class="reg-hero mb-2">
+        <div class="row g-1 align-items-center">
+          <div class="col-12 col-lg-8">
+            <span class="badge bg-primary-subtle text-primary mb-0.5">Open Component Index</span>
+            <h1 class="fs-3xl fw-bold mb-0.5">Boodoo Component Registry</h1>
+            <p class="text-muted fs-base mb-1">
+              Zero-bloat, copy-pasteable UI components and templates across every atomic design
+              layer for Web and React Native. Own the source code — no rigid npm runtime
+              dependencies.
+            </p>
+            <div class="reg-hero-actions">
+              <a href="/registry/browse.html" class="btn btn-primary">
+                <i class="hi-search me-0.5" aria-hidden="true"></i>
+                <span>Browse All Components</span>
+              </a>
+              <a href="/registry/how-to.html" class="btn btn-outline-primary">
+                <i class="hi-upload me-0.5" aria-hidden="true"></i>
+                <span>Publish a Component</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="reg-card p-1">
+              <p class="fs-xs fw-semibold text-muted mb-0.5">Install via CLI</p>
+              <div class="reg-cmd-box mb-0.5">
+                <code>npx create-boodoo add &lt;name&gt;</code>
+                <button
+                  type="button"
+                  class="reg-copy-btn"
+                  data-copy="npx create-boodoo add <name>"
+                  aria-label="Copy install command"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="text-muted fs-xs mb-0">
+                Fetches raw files directly from each component's public GitHub repository.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats strip -->
+      <section class="row g-1 mb-2" aria-label="Registry statistics">
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Indexed Components</p>
+            <p id="stat-total" class="fs-xl fw-bold mb-0">—</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Atomic Layers</p>
+            <p class="fs-xl fw-bold mb-0">7</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Supported Stacks</p>
+            <p class="fs-xl fw-bold mb-0">8</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Registry API</p>
+            <p id="stat-status" class="fs-xl fw-bold mb-0">Checking...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Components Carousel -->
+      <section class="mb-2" aria-labelledby="popular-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-0.5 mb-1">
+          <div>
+            <h2 id="popular-heading" class="fs-2xl fw-bold mb-0">Popular Components</h2>
+            <p class="text-muted fs-sm mb-0">Most installed components across the registry.</p>
+          </div>
+          <div class="d-flex align-items-center gap-0.5">
+            <a href="/registry/browse.html" class="fs-sm fw-semibold me-0.5">View all</a>
+            <button
+              type="button"
+              class="reg-carousel-btn"
+              data-carousel-prev="popular-carousel"
+              aria-label="Scroll popular components left"
+            >
+              <i class="hi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="reg-carousel-btn"
+              data-carousel-next="popular-carousel"
+              aria-label="Scroll popular components right"
+            >
+              <i class="hi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div id="popular-carousel" class="reg-carousel" aria-live="polite">
+          <p class="text-muted fs-sm">Loading popular components...</p>
+        </div>
+      </section>
+
+      <!-- New Components Carousel -->
+      <section class="mb-2" aria-labelledby="new-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-0.5 mb-1">
+          <div>
+            <h2 id="new-heading" class="fs-2xl fw-bold mb-0">New Components</h2>
+            <p class="text-muted fs-sm mb-0">Recently added and updated registry entries.</p>
+          </div>
+          <div class="d-flex align-items-center gap-0.5">
+            <a href="/registry/browse.html" class="fs-sm fw-semibold me-0.5">View all</a>
+            <button
+              type="button"
+              class="reg-carousel-btn"
+              data-carousel-prev="new-carousel"
+              aria-label="Scroll new components left"
+            >
+              <i class="hi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="reg-carousel-btn"
+              data-carousel-next="new-carousel"
+              aria-label="Scroll new components right"
+            >
+              <i class="hi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div id="new-carousel" class="reg-carousel" aria-live="polite">
+          <p class="text-muted fs-sm">Loading new components...</p>
+        </div>
+      </section>
+
+      <!-- Explore Registry Pages -->
+      <section class="row g-1" aria-label="Explore registry sections">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/registry/browse.html" class="reg-card p-1 d-block text-decoration-none h-100">
+            <h3 class="fs-lg fw-semibold mb-0.25">Browse Catalog</h3>
+            <p class="text-muted fs-sm mb-0">Search and filter by atomic layer or stack.</p>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a
+            href="/registry/how-it-works.html"
+            class="reg-card p-1 d-block text-decoration-none h-100"
+          >
+            <h3 class="fs-lg fw-semibold mb-0.25">How It Works</h3>
+            <p class="text-muted fs-sm mb-0">Discover, install, and customize in 3 steps.</p>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/registry/layers.html" class="reg-card p-1 d-block text-decoration-none h-100">
+            <h3 class="fs-lg fw-semibold mb-0.25">Atomic Layers</h3>
+            <p class="text-muted fs-sm mb-0">Reference guide for all 7 component layers.</p>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/registry/how-to.html" class="reg-card p-1 d-block text-decoration-none h-100">
+            <h3 class="fs-lg fw-semibold mb-0.25">Publishing Guide</h3>
+            <p class="text-muted fs-sm mb-0">Publish your own repo and use the REST API.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="reg-footer mt-auto">
+      <div class="container reg-footer-inner">
+        <p class="text-muted fs-sm mb-0">
+          &copy; 2026 Boodoo Framework Component Registry. All rights reserved.
+        </p>
+        <div class="d-flex flex-wrap gap-1 fs-sm">
+          <a href="/registry/">Home</a>
+          <a href="/registry/browse.html">Browse</a>
+          <a href="/registry/how-it-works.html">How It Works</a>
+          <a href="/registry/layers.html">Layers</a>
+          <a href="/registry/how-to.html">Publishing Guide</a>
+          <a href="/registry/faq.html">FAQs</a>
+          <a href="/health" target="_blank" rel="noopener">API Health</a>
+          <a href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/registry/app.js"></script>
+  </body>
+</html>

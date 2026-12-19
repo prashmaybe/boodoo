@@ -1,6 +1,7 @@
 node_modules/
 dist/
 www/
+tests/visual-snapshots/
 *.log
 .DS_Store
 Thumbs.db
@@ -10,3 +11,4 @@ site/docs/
 scratch/
 *.css.map
 test-out*
+registry/.env

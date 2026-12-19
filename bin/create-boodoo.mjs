@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
+import { handleRegistryCommand } from './registry-cli.mjs';
 
 const pkgJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const BOODOO_VERSION = pkgJson.version;
@@ -108,6 +109,17 @@ export function parseArgs(rawArgs = []) {
     solid: '15',
     solidjs: '15',
     'vite-solid': '15',
+    16: '16',
+    astro: '16',
+    17: '17',
+    sveltekit: '17',
+    18: '18',
+    tauri: '18',
+    19: '19',
+    capacitor: '19',
+    20: '20',
+    'chrome-extension': '20',
+    extension: '20',
   };
 
   const normalizedTemplate = template ? tMap[template.toLowerCase()] || template : '';
@@ -689,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <title>${projectName}</title>
   <!-- Boodoo CSS -->
   <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.1/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css">
 </head>
 <body class="bg-light">
 
@@ -3073,6 +3085,142 @@ export default function App() {
       path.join(targetDir, 'src', `App.${ext}`),
       `import { createDisclosure } from 'boodoo/solid';\n\nexport default function App() {\n  const { isOpen, toggle } = createDisclosure(false);\n\n  return (\n    <main class="container py-5">\n      <div class="d-flex align-items-center gap-2 mb-3">\n        <h1 class="h2 mb-0">${projectName}</h1>\n        <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n      </div>\n      <div class="card p-4">\n        <p class="text-muted mb-3">Vite + SolidJS starter powered by Boodoo Solid primitives.</p>\n        <button type="button" class="btn btn-primary" onClick={toggle}>\n          {isOpen() ? 'Hide Details' : 'Show Details'}\n        </button>\n        {isOpen() && (\n          <p class="mt-3 mb-0">Fine-grained signal state managed by <code>createDisclosure()</code>.</p>\n        )}\n      </div>\n    </main>\n  );\n}\n`
     );
+  } else if (choice === '16') {
+    // 16) Astro
+    templateName = 'Astro';
+    startCmd = 'npm run dev';
+    fs.writeFileSync(
+      path.join(targetDir, 'package.json'),
+      JSON.stringify(
+        {
+          name: projectName,
+          version: '0.0.0',
+          private: true,
+          scripts: { dev: 'astro dev', build: 'astro build', preview: 'astro preview' },
+          dependencies: { astro: '^5.0.0', boodoo: `^${BOODOO_VERSION}` },
+        },
+        null,
+        2
+      )
+    );
+    fs.mkdirSync(path.join(targetDir, 'src', 'pages'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'pages', 'index.astro'),
+      `---\nimport 'boodoo/css';\n---\n<!doctype html>\n<html lang="en">\n<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${projectName}</title></head>\n<body><main class="container py-3"><div class="card p-2"><h1 class="fs-2xl mb-1"><span>${projectName}</span></h1><p class="text-muted"><span>Astro + Boodoo v${BOODOO_VERSION}</span></p></div></main></body>\n</html>\n`
+    );
+  } else if (choice === '17') {
+    // 17) SvelteKit
+    templateName = 'SvelteKit';
+    startCmd = 'npm run dev';
+    fs.writeFileSync(
+      path.join(targetDir, 'package.json'),
+      JSON.stringify(
+        {
+          name: projectName,
+          version: '0.0.0',
+          private: true,
+          type: 'module',
+          scripts: { dev: 'vite dev', build: 'vite build', preview: 'vite preview' },
+          dependencies: { boodoo: `^${BOODOO_VERSION}` },
+          devDependencies: {
+            '@sveltejs/adapter-auto': '^3.0.0',
+            '@sveltejs/kit': '^2.0.0',
+            '@sveltejs/vite-plugin-svelte': '^4.0.0',
+            svelte: '^5.0.0',
+            vite: '^6.0.0',
+          },
+        },
+        null,
+        2
+      )
+    );
+    fs.mkdirSync(path.join(targetDir, 'src', 'routes'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'routes', '+page.svelte'),
+      `<script>\n  import 'boodoo/css';\n</script>\n<main class="container py-3"><div class="card p-2"><h1 class="fs-2xl mb-1"><span>${projectName}</span></h1><p class="text-muted"><span>SvelteKit + Boodoo v${BOODOO_VERSION}</span></p></div></main>\n`
+    );
+  } else if (choice === '18') {
+    // 18) Tauri Desktop
+    templateName = 'Tauri Desktop';
+    startCmd = 'npm run tauri dev';
+    fs.writeFileSync(
+      path.join(targetDir, 'package.json'),
+      JSON.stringify(
+        {
+          name: projectName,
+          version: '0.0.0',
+          private: true,
+          type: 'module',
+          scripts: { dev: 'vite', build: 'vite build', tauri: 'tauri' },
+          dependencies: { boodoo: `^${BOODOO_VERSION}` },
+          devDependencies: { '@tauri-apps/cli': '^2.0.0', vite: '^6.0.0' },
+        },
+        null,
+        2
+      )
+    );
+    fs.writeFileSync(
+      path.join(targetDir, 'index.html'),
+      `<!doctype html>\n<html lang="en">\n<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${projectName}</title><link rel="stylesheet" href="/node_modules/boodoo/dist/css/boodoo.min.css" /></head>\n<body><main class="container py-3"><div class="card p-2"><h1 class="fs-2xl mb-1"><span>${projectName}</span></h1><p class="text-muted"><span>Tauri + Boodoo v${BOODOO_VERSION}</span></p></div></main></body>\n</html>\n`
+    );
+  } else if (choice === '19') {
+    // 19) Capacitor Mobile
+    templateName = 'Capacitor Mobile';
+    startCmd = 'npx cap sync';
+    fs.writeFileSync(
+      path.join(targetDir, 'package.json'),
+      JSON.stringify(
+        {
+          name: projectName,
+          version: '0.0.0',
+          private: true,
+          scripts: { build: 'echo "Static assets ready in www/"', sync: 'npx cap sync' },
+          dependencies: { '@capacitor/core': '^6.0.0', boodoo: `^${BOODOO_VERSION}` },
+          devDependencies: { '@capacitor/cli': '^6.0.0' },
+        },
+        null,
+        2
+      )
+    );
+    fs.mkdirSync(path.join(targetDir, 'www'), { recursive: true });
+    fs.writeFileSync(
+      path.join(targetDir, 'www', 'index.html'),
+      `<!doctype html>\n<html lang="en">\n<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><title>${projectName}</title><link rel="stylesheet" href="../node_modules/boodoo/dist/css/boodoo.min.css" /></head>\n<body><main class="container py-2"><div class="card p-2"><h1 class="fs-xl mb-1"><span>${projectName}</span></h1><p class="text-muted"><span>Capacitor + Boodoo v${BOODOO_VERSION}</span></p></div></main></body>\n</html>\n`
+    );
+  } else if (choice === '20') {
+    // 20) Chrome Extension (MV3)
+    templateName = 'Chrome Extension (MV3)';
+    startCmd = 'npm install';
+    fs.writeFileSync(
+      path.join(targetDir, 'package.json'),
+      JSON.stringify(
+        {
+          name: projectName,
+          version: '0.0.0',
+          private: true,
+          dependencies: { boodoo: `^${BOODOO_VERSION}` },
+        },
+        null,
+        2
+      )
+    );
+    fs.writeFileSync(
+      path.join(targetDir, 'manifest.json'),
+      JSON.stringify(
+        {
+          manifest_version: 3,
+          name: projectName,
+          version: '1.0.0',
+          action: { default_popup: 'popup.html' },
+        },
+        null,
+        2
+      )
+    );
+    fs.writeFileSync(
+      path.join(targetDir, 'popup.html'),
+      `<!doctype html>\n<html lang="en">\n<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${projectName}</title><link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css" /></head>\n<body><main class="p-1"><div class="card p-1"><h1 class="fs-lg mb-0.5"><span>${projectName}</span></h1><p class="fs-sm text-muted"><span>Chrome Extension + Boodoo v${BOODOO_VERSION}</span></p></div></main></body>\n</html>\n`
+    );
   } else {
     // 1) HTML5 + Sass Starter / Default
     templateName = 'HTML5 + Sass Starter';
@@ -3235,11 +3383,23 @@ Visit [https://boodooframework.com](https://boodooframework.com) for components,
 }
 
 export async function main() {
+  const rawArgs = process.argv.slice(2);
+  const registryCmds = new Set(['register', 'login', 'whoami', 'publish', 'add', 'search']);
+  if (rawArgs[0] && registryCmds.has(rawArgs[0])) {
+    try {
+      await handleRegistryCommand(rawArgs[0], rawArgs.slice(1));
+    } catch (err) {
+      console.error(`\x1b[31mError: ${err.message}\x1b[0m`);
+      process.exit(1);
+    }
+    return;
+  }
+
   console.log(
     `\n\x1b[35m✨ create-boodoo v${BOODOO_VERSION}\x1b[0m — Instant Boodoo Project Scaffolder\n`
   );
 
-  const parsed = parseArgs(process.argv.slice(2));
+  const parsed = parseArgs(rawArgs);
 
   let projectName = parsed.projectName;
   if (!projectName) {
@@ -3347,8 +3507,33 @@ export async function main() {
         BOODOO_VERSION +
         ')\x1b[0m'
     );
+    console.log(
+      ' 16) Astro                       \x1b[90m(Astro ^5.0.0, Zero-JS CSS, Boodoo v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 17) SvelteKit                   \x1b[90m(SvelteKit ^2.0.0, Svelte ^5.0.0, Boodoo Svelte v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 18) Tauri Desktop               \x1b[90m(Tauri ^2.0.0, Vite ^6.0.0, Boodoo v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 19) Capacitor Mobile            \x1b[90m(Capacitor ^6.0.0, Hybrid Mobile, Boodoo v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
+    console.log(
+      ' 20) Chrome Extension (MV3)      \x1b[90m(Manifest V3, CSP-Safe CSS, Boodoo v' +
+        BOODOO_VERSION +
+        ')\x1b[0m'
+    );
 
-    choice = await prompt('Choose template [1-15]', '1');
+    choice = await prompt('Choose template [1-20]', '1');
   }
 
   let isTs = parsed.isTs;

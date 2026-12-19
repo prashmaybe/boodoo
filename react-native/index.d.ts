@@ -5,8 +5,8 @@ import type {
   BoodooRadiiScale,
   BoodooTypographyTokens,
   BoodooShadowTokens,
-} from '../tokens';
-import type { BoodooPaperTheme } from './paper';
+} from '../tokens/index.js';
+import type { BoodooPaperTheme } from './paper.js';
 
 export interface BoodooComponentSpacing {
   baseSpacer?: number;

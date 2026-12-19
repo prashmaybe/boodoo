@@ -417,6 +417,106 @@
       {
         "route": "components/advanced-components",
         "title": "Advanced components"
+      },
+      {
+        "route": "components/api-key-field",
+        "title": "API Key Field"
+      },
+      {
+        "route": "components/bento-grid",
+        "title": "Bento Grid"
+      },
+      {
+        "route": "components/box",
+        "title": "Box & Stacks"
+      },
+      {
+        "route": "components/chip-input",
+        "title": "Chip Input"
+      },
+      {
+        "route": "components/clipboard",
+        "title": "Clipboard"
+      },
+      {
+        "route": "components/color-swatch-picker",
+        "title": "Color Swatch Picker"
+      },
+      {
+        "route": "components/confirm-dialog",
+        "title": "Confirm Dialog"
+      },
+      {
+        "route": "components/dialog-fullscreen",
+        "title": "Fullscreen Dialog"
+      },
+      {
+        "route": "components/divider",
+        "title": "Divider"
+      },
+      {
+        "route": "components/field",
+        "title": "Form Field"
+      },
+      {
+        "route": "components/floating-bar",
+        "title": "Floating Bar"
+      },
+      {
+        "route": "components/form-validator",
+        "title": "Form Validator"
+      },
+      {
+        "route": "components/icon-button",
+        "title": "Icon Button"
+      },
+      {
+        "route": "components/image-compare",
+        "title": "Image Compare"
+      },
+      {
+        "route": "components/markdown-editor",
+        "title": "markdown-editor"
+      },
+      {
+        "route": "components/mention-input",
+        "title": "Mention Input"
+      },
+      {
+        "route": "components/saas-components",
+        "title": "saas-components"
+      },
+      {
+        "route": "components/sortable",
+        "title": "Sortable"
+      },
+      {
+        "route": "components/stat-widget",
+        "title": "Stat Widget"
+      },
+      {
+        "route": "components/sticky-header",
+        "title": "Sticky Header"
+      },
+      {
+        "route": "components/surface",
+        "title": "Surface"
+      },
+      {
+        "route": "components/time-picker",
+        "title": "Time Picker"
+      },
+      {
+        "route": "components/tour",
+        "title": "Tour"
+      },
+      {
+        "route": "components/view-transition",
+        "title": "View Transitions"
+      },
+      {
+        "route": "components/virtual-list",
+        "title": "Virtual List"
       }
     ]
   },
@@ -605,6 +705,19 @@
       {
         "route": "about/terms",
         "title": "Terms and conditions"
+      }
+    ]
+  },
+  {
+    "title": "Registry",
+    "pages": [
+      {
+        "route": "registry/index",
+        "title": "Component Registry"
+      },
+      {
+        "route": "registry/detail",
+        "title": "Component Detail"
       }
     ]
   }

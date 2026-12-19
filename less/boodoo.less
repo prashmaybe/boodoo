@@ -351,3 +351,49 @@
     font-weight: 600;
   }
 }
+
+// Markdown Editor
+.boodoo-md-editor {
+  border: 1px solid var(--boodoo-border-color);
+  border-radius: var(--boodoo-border-radius, 0.5rem);
+  background-color: var(--boodoo-body-bg);
+  overflow: hidden;
+}
+
+.boodoo-md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--boodoo-border-color);
+  background-color: var(--boodoo-tertiary-bg, var(--boodoo-gray-100));
+}
+
+.boodoo-md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--boodoo-border-radius-sm, 0.375rem);
+  background: transparent;
+  color: var(--boodoo-body-color);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed="true"] {
+    background-color: var(--boodoo-primary-subtle, var(--boodoo-gray-200));
+    color: var(--boodoo-primary);
+  }
+}
+
+.boodoo-md-textarea,
+.boodoo-md-preview {
+  min-height: 10rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--boodoo-body-bg);
+  color: var(--boodoo-body-color);
+}

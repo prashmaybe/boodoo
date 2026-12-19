@@ -3,6 +3,7 @@
 
 import { BaseComponent } from './base-component.js';
 import { getElementFromSelector, triggerEvent, reflow } from './util.js';
+import { createFocusTrap } from './a11y.js';
 
 export class BottomSheet extends BaseComponent {
   static get NAME() {
@@ -42,8 +43,13 @@ export class BottomSheet extends BaseComponent {
     this._isShown = true;
     this._createBackdrop();
     void reflow(this._element);
+    this._element.setAttribute('role', 'dialog');
+    this._element.setAttribute('aria-modal', 'true');
     this._element.classList.add('show');
     document.body.style.overflow = 'hidden';
+
+    this._focusTrap = createFocusTrap(this._element);
+    this._focusTrap.activate();
 
     this._onKeydown = (e) => {
       if (e.key === 'Escape') this.hide();
@@ -58,7 +64,12 @@ export class BottomSheet extends BaseComponent {
 
     this._isShown = false;
     this._element.classList.remove('show');
+    this._element.removeAttribute('aria-modal');
     this._element.style.transform = '';
+    if (this._focusTrap) {
+      this._focusTrap.deactivate();
+      this._focusTrap = null;
+    }
 
     if (this._backdrop) {
       this._backdrop.classList.remove('show');
@@ -170,6 +181,10 @@ export class BottomSheet extends BaseComponent {
   dispose() {
     if (this._isShown) {
       this.hide();
+    }
+    if (this._focusTrap) {
+      this._focusTrap.deactivate();
+      this._focusTrap = null;
     }
     if (this._onKeydown) {
       document.removeEventListener('keydown', this._onKeydown);

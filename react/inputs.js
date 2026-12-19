@@ -498,3 +498,448 @@ export function RatingInput({
     })
   );
 }
+
+export function ApiKeyField({ id: customId, label, value, onCopy, className = '', ...props }) {
+  const generatedId = useId();
+  const id = customId || generatedId;
+  const [visible, setVisible] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+    if (onCopy) onCopy(value);
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['mb-3', className].filter(Boolean).join(' ') },
+    label
+      ? React.createElement(
+          'label',
+          { htmlFor: id, className: 'form-label small fw-semibold' },
+          label
+        )
+      : null,
+    React.createElement(
+      'div',
+      { className: 'input-group' },
+      React.createElement('input', {
+        id,
+        type: visible ? 'text' : 'password',
+        className: 'form-control api-key-field__input font-monospace small',
+        value,
+        readOnly: true,
+        ...props,
+      }),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'btn btn-outline-secondary',
+          onClick: () => setVisible((v) => !v),
+          'aria-label': visible ? 'Hide' : 'Show',
+          title: visible ? 'Hide' : 'Show',
+        },
+        React.createElement('i', {
+          className: visible ? 'hi-hide' : 'hi-eye',
+          'aria-hidden': 'true',
+        })
+      ),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: 'btn btn-outline-secondary',
+          onClick: handleCopy,
+          'aria-label': 'Copy API key',
+          title: 'Copy API key',
+        },
+        React.createElement('i', {
+          className: 'hi-copy',
+          'aria-hidden': 'true',
+        })
+      )
+    )
+  );
+}
+
+// =====================================================================
+// Additional Input & Form Components (1:1 HTML/JS Parity)
+// =====================================================================
+
+export function ChipInput({
+  id = 'boodoo-chip-input',
+  name,
+  value = [],
+  onChange,
+  placeholder = 'Add tag and press Enter...',
+  disabled = false,
+  className = '',
+  ...props
+}) {
+  const [draft, setDraft] = useState('');
+
+  const addChip = (raw) => {
+    const label = raw.trim();
+    if (!label || value.includes(label)) return;
+    onChange?.([...value, label]);
+    setDraft('');
+  };
+
+  const removeChip = (idx) => {
+    onChange?.(value.filter((_, i) => i !== idx));
+  };
+
+  return React.createElement(
+    'div',
+    {
+      className: [
+        'chip-input',
+        'form-control',
+        'd-flex',
+        'flex-wrap',
+        'align-items-center',
+        'gap-0.5',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      ...props,
+    },
+    value.map((chip, idx) =>
+      React.createElement(
+        'span',
+        {
+          key: `${chip}-${idx}`,
+          className: 'chip chip-light d-inline-flex align-items-center gap-0.5',
+        },
+        React.createElement('span', null, chip),
+        !disabled &&
+          React.createElement(
+            'button',
+            {
+              type: 'button',
+              className: 'chip-close',
+              'aria-label': `Remove ${chip}`,
+              onClick: () => removeChip(idx),
+            },
+            '×'
+          )
+      )
+    ),
+    React.createElement('input', {
+      id,
+      name: name || id,
+      type: 'text',
+      className: 'chip-input-field border-0 flex-grow-1',
+      value: draft,
+      placeholder,
+      disabled,
+      onChange: (e) => setDraft(e.target.value),
+      onKeyDown: (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          addChip(draft);
+        } else if (e.key === 'Backspace' && !draft && value.length > 0) {
+          removeChip(value.length - 1);
+        }
+      },
+    })
+  );
+}
+
+export function MentionInput({
+  id = 'boodoo-mention-input',
+  name,
+  value = '',
+  onChange,
+  mentions = [],
+  trigger = '@',
+  placeholder = 'Type @ to mention...',
+  rows = 3,
+  className = '',
+  ...props
+}) {
+  const [showList, setShowList] = useState(false);
+  const [filter, setFilter] = useState('');
+
+  const filtered = mentions.filter((m) =>
+    `${m.label || m.name || m}`.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  const handleChange = (e) => {
+    const val = e.target.value;
+    onChange?.(e);
+    const idx = val.lastIndexOf(trigger);
+    if (idx !== -1 && (idx === 0 || /\s/.test(val[idx - 1]))) {
+      const q = val.slice(idx + 1);
+      if (!/\s/.test(q)) {
+        setFilter(q);
+        setShowList(true);
+        return;
+      }
+    }
+    setShowList(false);
+  };
+
+  const insertMention = (item) => {
+    const label = item.label || item.name || String(item);
+    const idx = value.lastIndexOf(trigger);
+    const next =
+      idx !== -1 ? `${value.slice(0, idx)}${trigger}${label} ` : `${value}${trigger}${label} `;
+    onChange?.({ target: { value: next, name: name || id } });
+    setShowList(false);
+  };
+
+  return React.createElement(
+    'div',
+    { className: ['mention-input', 'position-relative', className].filter(Boolean).join(' ') },
+    React.createElement('textarea', {
+      id,
+      name: name || id,
+      rows,
+      className: 'form-control',
+      value,
+      placeholder,
+      onChange: handleChange,
+      ...props,
+    }),
+    showList &&
+      filtered.length > 0 &&
+      React.createElement(
+        'ul',
+        { className: 'mention-dropdown dropdown-menu show w-100', role: 'listbox' },
+        filtered.map((item, idx) =>
+          React.createElement(
+            'li',
+            { key: item.id ?? idx, role: 'none' },
+            React.createElement(
+              'button',
+              {
+                type: 'button',
+                role: 'option',
+                className: 'dropdown-item',
+                onClick: () => insertMention(item),
+              },
+              React.createElement('span', null, item.label || item.name || String(item))
+            )
+          )
+        )
+      )
+  );
+}
+
+export function Dropzone({
+  id = 'boodoo-dropzone-input',
+  name,
+  accept,
+  multiple = false,
+  disabled = false,
+  onFiles,
+  label = 'Drop files here or click to browse',
+  hint,
+  className = '',
+  ...props
+}) {
+  const [dragging, setDragging] = useState(false);
+
+  return React.createElement(
+    'label',
+    {
+      htmlFor: id,
+      className: ['dropzone', dragging ? 'drag-over' : '', disabled ? 'disabled' : '', className]
+        .filter(Boolean)
+        .join(' '),
+      onDragOver: (e) => {
+        e.preventDefault();
+        if (!disabled) setDragging(true);
+      },
+      onDragLeave: () => setDragging(false),
+      onDrop: (e) => {
+        e.preventDefault();
+        setDragging(false);
+        if (!disabled && e.dataTransfer?.files?.length) onFiles?.(Array.from(e.dataTransfer.files));
+      },
+      ...props,
+    },
+    React.createElement('input', {
+      id,
+      name: name || id,
+      type: 'file',
+      className: 'visually-hidden',
+      accept,
+      multiple,
+      disabled,
+      onChange: (e) => {
+        if (e.target.files?.length) onFiles?.(Array.from(e.target.files));
+      },
+    }),
+    React.createElement('i', {
+      className: 'hi-upload fs-2xl text-muted mb-0.5',
+      'aria-hidden': 'true',
+    }),
+    React.createElement('p', { className: 'mb-0 fw-medium' }, label),
+    hint && React.createElement('small', { className: 'text-muted' }, hint)
+  );
+}
+
+export function OtpInput({
+  id = 'boodoo-otp',
+  name,
+  length = 6,
+  value = '',
+  onChange,
+  disabled = false,
+  className = '',
+  ...props
+}) {
+  const chars = Array.from({ length }, (_, i) => value[i] || '');
+
+  const handleDigit = (idx, raw) => {
+    const digit = raw.replace(/\D/g, '').slice(-1);
+    const next = [...chars];
+    next[idx] = digit;
+    onChange?.(next.join(''));
+  };
+
+  return React.createElement(
+    'div',
+    {
+      className: ['otp-input', 'd-flex', 'gap-0.5', className].filter(Boolean).join(' '),
+      role: 'group',
+      'aria-label': 'One-time password',
+      ...props,
+    },
+    chars.map((ch, idx) =>
+      React.createElement('input', {
+        key: idx,
+        id: `${id}-${idx}`,
+        name: `${name || id}-${idx}`,
+        type: 'text',
+        inputMode: 'numeric',
+        maxLength: 1,
+        disabled,
+        value: ch,
+        'aria-label': `Digit ${idx + 1}`,
+        className: 'form-control text-center otp-digit',
+        onChange: (e) => handleDigit(idx, e.target.value),
+      })
+    )
+  );
+}
+
+export function PasswordMeter({ value = '', className = '', ...props }) {
+  let score = 0;
+  if (value.length >= 8) score++;
+  if (/[A-Z]/.test(value)) score++;
+  if (/[0-9]/.test(value)) score++;
+  if (/[^A-Za-z0-9]/.test(value)) score++;
+
+  const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'];
+  const variants = ['danger', 'danger', 'warning', 'info', 'success'];
+  const pct = (score / 4) * 100;
+
+  return React.createElement(
+    'div',
+    { className: ['password-meter', className].filter(Boolean).join(' '), ...props },
+    React.createElement(
+      'div',
+      {
+        className: 'progress',
+        role: 'progressbar',
+        'aria-valuenow': score,
+        'aria-valuemin': 0,
+        'aria-valuemax': 4,
+      },
+      React.createElement('div', {
+        className: `progress-bar bg-${variants[score]}`,
+        style: { width: `${pct}%` },
+      })
+    ),
+    React.createElement(
+      'small',
+      { className: `text-${variants[score]} mt-0.5 d-block` },
+      value ? labels[score] : 'Enter a password'
+    )
+  );
+}
+
+export function DatePicker({
+  id = 'boodoo-date-picker',
+  name,
+  value,
+  onChange,
+  min,
+  max,
+  disabled = false,
+  className = '',
+  ...props
+}) {
+  return React.createElement('input', {
+    id,
+    name: name || id,
+    type: 'date',
+    className: ['form-control', 'date-picker', className].filter(Boolean).join(' '),
+    value,
+    min,
+    max,
+    disabled,
+    onChange,
+    ...props,
+  });
+}
+
+export function ColorPicker({
+  id = 'boodoo-color-picker',
+  name,
+  value = '#6366f1',
+  onChange,
+  disabled = false,
+  className = '',
+  ...props
+}) {
+  return React.createElement(
+    'div',
+    {
+      className: ['color-picker', 'd-inline-flex', 'align-items-center', 'gap-0.5', className]
+        .filter(Boolean)
+        .join(' '),
+    },
+    React.createElement('input', {
+      id,
+      name: name || id,
+      type: 'color',
+      className: 'form-control form-control-color',
+      value,
+      disabled,
+      onChange,
+      ...props,
+    }),
+    React.createElement('span', { className: 'fs-sm text-muted font-monospace' }, value)
+  );
+}
+
+export function FormValidator({
+  onSubmit,
+  noValidate = true,
+  className = '',
+  validated = false,
+  children,
+  ...props
+}) {
+  return React.createElement(
+    'form',
+    {
+      noValidate,
+      className: ['form-validator', validated ? 'was-validated' : '', className]
+        .filter(Boolean)
+        .join(' '),
+      onSubmit,
+      ...props,
+    },
+    children
+  );
+}

@@ -324,3 +324,5 @@ export function getKpiCardProps(trendTone = 'success') {
     badgeClass: `badge bg-${trendTone}`,
   };
 }
+
+export const createDisclosure = createDisclosureStore;

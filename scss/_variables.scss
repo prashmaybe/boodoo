@@ -72,12 +72,12 @@ $boodoo-grays: (
   ) !default;
 
 // Brick / contextual colors (Foundation-style)
-$boodoo-primary-text-emphasis: mix(#000, $boodoo-primary, 30%) !default;
-$boodoo-secondary-text-emphasis: mix(#000, $boodoo-secondary, 30%) !default;
-$boodoo-success-text-emphasis: mix(#000, $boodoo-success, 30%) !default;
-$boodoo-info-text-emphasis: mix(#000, $boodoo-info, 40%) !default;
-$boodoo-warning-text-emphasis: mix(#000, $boodoo-warning, 40%) !default;
-$boodoo-danger-text-emphasis: mix(#000, $boodoo-danger, 30%) !default;
+$boodoo-primary-text-emphasis: shade-color($boodoo-primary, 30%) !default;
+$boodoo-secondary-text-emphasis: shade-color($boodoo-secondary, 30%) !default;
+$boodoo-success-text-emphasis: shade-color($boodoo-success, 30%) !default;
+$boodoo-info-text-emphasis: shade-color($boodoo-info, 40%) !default;
+$boodoo-warning-text-emphasis: shade-color($boodoo-warning, 40%) !default;
+$boodoo-danger-text-emphasis: shade-color($boodoo-danger, 30%) !default;
 $boodoo-light-text-emphasis: $boodoo-gray-700 !default;
 $boodoo-dark-text-emphasis: $boodoo-gray-700 !default;
 

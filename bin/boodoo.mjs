@@ -438,6 +438,43 @@ export async function handleMigrate(cmdArgs = args) {
   return { filesScanned: filesToScan.length, totalReplacements, modifiedFiles };
 }
 
+export function handleRules(cmdArgs = []) {
+  const targetDir = path.resolve(
+    cmdArgs[1] && !cmdArgs[1].startsWith('-') ? cmdArgs[1] : process.cwd()
+  );
+  const ruleFiles = [
+    { src: '.cursor/rules/boodoo.mdc', dest: '.cursor/rules/boodoo.mdc' },
+    { src: '.clinerules', dest: '.clinerules' },
+    { src: '.windsurfrules', dest: '.windsurfrules' },
+  ];
+
+  for (const { src, dest } of ruleFiles) {
+    const srcPath = path.join(root, src);
+    const destPath = path.join(targetDir, dest);
+    if (!fs.existsSync(srcPath)) continue;
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    fs.copyFileSync(srcPath, destPath);
+  }
+
+  const srcAgents = path.join(root, 'AGENTS.md');
+  const destAgents = path.join(targetDir, 'AGENTS.md');
+  const haticonsLine =
+    '- **Icons**: Always use `haticons` (`<i class="hi-..." aria-hidden="true"></i>`, https://www.npmjs.com/package/haticons) instead of inline `<svg>` or other icon libraries.';
+  if (fs.existsSync(srcAgents)) {
+    if (!fs.existsSync(destAgents)) {
+      fs.copyFileSync(srcAgents, destAgents);
+    } else {
+      const existing = fs.readFileSync(destAgents, 'utf8');
+      if (!existing.includes('haticons')) {
+        fs.writeFileSync(destAgents, `${existing.trimEnd()}\n${haticonsLine}\n`, 'utf8');
+      }
+    }
+  }
+
+  console.log(`\x1b[32m✔ Synced boodoo AI/IDE rules to ${targetDir}\x1b[0m`);
+  return true;
+}
+
 export function printHelp() {
   console.log(`
 \x1b[35m✨ Boodoo Developer CLI\x1b[0m
@@ -450,6 +487,7 @@ export function printHelp() {
   \x1b[33madd <component>\x1b[0m                        Directly inject component source into your project (shadcn-style)
   \x1b[33mmigrate --from=bootstrap|tailwind [dir]\x1b[0m Codemod existing HTML/JSX templates to Boodoo classes and data attributes
   \x1b[33mlist [--json]\x1b[0m                          List all copy-pasteable components available in Boodoo
+  \x1b[33mrules [dir]\x1b[0m                            Sync boodoo AI/IDE rules (.cursor, .clinerules, .windsurfrules, AGENTS.md)
   \x1b[33mhelp\x1b[0m                                   Show this help message
 
 \x1b[36mExamples:\x1b[0m
@@ -466,6 +504,8 @@ export async function runCli(cmd = command, cmdArgs = args) {
       return await handleAdd(cmdArgs);
     case 'migrate':
       return await handleMigrate(cmdArgs);
+    case 'rules':
+      return handleRules(cmdArgs);
     case 'list': {
       const isJson = cmdArgs.includes('--json');
       const list = listAvailableComponents();
