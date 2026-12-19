@@ -20,7 +20,7 @@ A modern, high-performance UI framework engineered for scalable web, mobile, and
   <a href="https://github.com/prashmaybe/boodoo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-7c3aed.svg" alt="License: MIT"></a>
 </p>
 
-[**Explore Documentation**](https://boodooframework.com) · [**Live Examples**](https://boodooframework.com/examples/) · [**Getting Started**](https://boodooframework.com/docs/getting-started/introduction.html) · [**Changelog**](https://boodooframework.com/docs/about/changelog.html) · [**Report Issue**](https://github.com/prashmaybe/boodoo/issues)
+[**Explore Documentation**](https://boodooframework.com) · [**Component Registry**](https://boodooframework.com/registry/) · [**Live Examples**](https://boodooframework.com/examples/) · [**Getting Started**](https://boodooframework.com/docs/getting-started/introduction.html) · [**Changelog**](https://boodooframework.com/docs/about/changelog.html) · [**Report Issue**](https://github.com/prashmaybe/boodoo/issues)
 
 </div>
 
@@ -101,6 +101,19 @@ npx create-boodoo my-next-app --template next --ts --ai
 # Scaffold an Expo React Native mobile app
 npx create-boodoo my-mobile-app -t expo
 ```
+
+---
+
+## 🧩 Boodoo Component Registry
+
+Browse, search, and install community and official Boodoo components from the [**Component Registry**](https://boodooframework.com/registry/):
+
+```bash
+npx create-boodoo add <component-name>
+```
+
+- **Frontend (`registry/`)**: Static HTML/CSS/JS catalog that fetches data from the API via `window.__ENV__.BOODOO_API_URL`.
+- **Backend API (`registry-api/`)**: Standalone Node.js + Express + MongoDB API serving component metadata, versions, and creator authentication.
 
 ---
 
