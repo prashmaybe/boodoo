@@ -665,7 +665,7 @@
     {
       "id": "markdown-editor",
       "title": "MarkdownEditor",
-      "description": "",
+      "description": "Zero-dependency Markdown editor component with live preview and formatting toolbar for boodoo.",
       "docs": "components/markdown-editor",
       "platforms": {
         "html": {
@@ -880,7 +880,7 @@
     {
       "id": "saas-components",
       "title": "SaasComponents",
-      "description": "",
+      "description": "Collection of SaaS UI components and patterns for dashboards, billing, and user workflows in boodoo.",
       "docs": "components/saas-components",
       "platforms": {
         "html": {
