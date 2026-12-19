@@ -80,7 +80,11 @@ const layerSelect = document.getElementById('layer-select');
 const clearBtn = document.getElementById('clear-filters');
 const pillButtons = document.querySelectorAll('.reg-pill[data-layer]');
 
-const API_BASE = (window.__ENV__?.BOODOO_API_URL || window.BOODOO_API_URL || '').replace(/\/+$/, '');
+const API_BASE = (
+  window.__ENV__?.BOODOO_API_URL ||
+  window.BOODOO_API_URL ||
+  'https://api.boodooframework.com'
+).replace(/\/+$/, '');
 
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
@@ -210,7 +214,7 @@ async function loadComponents() {
     renderComponents(data.items || []);
   } catch {
     if (statTotal) statTotal.textContent = '—';
-    renderEmpty('Unable to load components. Ensure the registry API and MongoDB are running.');
+    renderEmpty('Unable to load components. Please check that https://api.boodooframework.com is reachable.');
   }
 }
 
