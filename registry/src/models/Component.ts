@@ -1,5 +1,10 @@
 import mongoose, { Schema, Document, Types } from 'mongoose';
-import { ATOMIC_LAYERS, SUPPORTED_STACKS, AtomicLayer, SupportedStack } from '../schemas/registry.schema.js';
+import {
+  ATOMIC_LAYERS,
+  SUPPORTED_STACKS,
+  AtomicLayer,
+  SupportedStack,
+} from '../schemas/registry.schema.js';
 
 export interface IComponentFile {
   path: string;

@@ -499,14 +499,7 @@ export function RatingInput({
   );
 }
 
-export function ApiKeyField({
-  id: customId,
-  label,
-  value,
-  onCopy,
-  className = '',
-  ...props
-}) {
+export function ApiKeyField({ id: customId, label, value, onCopy, className = '', ...props }) {
   const generatedId = useId();
   const id = customId || generatedId;
   const [visible, setVisible] = useState(false);
@@ -602,16 +595,37 @@ export function ChipInput({
 
   return React.createElement(
     'div',
-    { className: ['chip-input', 'form-control', 'd-flex', 'flex-wrap', 'align-items-center', 'gap-0.5', className].filter(Boolean).join(' '), ...props },
+    {
+      className: [
+        'chip-input',
+        'form-control',
+        'd-flex',
+        'flex-wrap',
+        'align-items-center',
+        'gap-0.5',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      ...props,
+    },
     value.map((chip, idx) =>
       React.createElement(
         'span',
-        { key: `${chip}-${idx}`, className: 'chip chip-light d-inline-flex align-items-center gap-0.5' },
+        {
+          key: `${chip}-${idx}`,
+          className: 'chip chip-light d-inline-flex align-items-center gap-0.5',
+        },
         React.createElement('span', null, chip),
         !disabled &&
           React.createElement(
             'button',
-            { type: 'button', className: 'chip-close', 'aria-label': `Remove ${chip}`, onClick: () => removeChip(idx) },
+            {
+              type: 'button',
+              className: 'chip-close',
+              'aria-label': `Remove ${chip}`,
+              onClick: () => removeChip(idx),
+            },
             '×'
           )
       )
@@ -674,7 +688,8 @@ export function MentionInput({
   const insertMention = (item) => {
     const label = item.label || item.name || String(item);
     const idx = value.lastIndexOf(trigger);
-    const next = idx !== -1 ? `${value.slice(0, idx)}${trigger}${label} ` : `${value}${trigger}${label} `;
+    const next =
+      idx !== -1 ? `${value.slice(0, idx)}${trigger}${label} ` : `${value}${trigger}${label} `;
     onChange?.({ target: { value: next, name: name || id } });
     setShowList(false);
   };
@@ -703,7 +718,12 @@ export function MentionInput({
             { key: item.id ?? idx, role: 'none' },
             React.createElement(
               'button',
-              { type: 'button', role: 'option', className: 'dropdown-item', onClick: () => insertMention(item) },
+              {
+                type: 'button',
+                role: 'option',
+                className: 'dropdown-item',
+                onClick: () => insertMention(item),
+              },
               React.createElement('span', null, item.label || item.name || String(item))
             )
           )
@@ -730,7 +750,9 @@ export function Dropzone({
     'label',
     {
       htmlFor: id,
-      className: ['dropzone', dragging ? 'drag-over' : '', disabled ? 'disabled' : '', className].filter(Boolean).join(' '),
+      className: ['dropzone', dragging ? 'drag-over' : '', disabled ? 'disabled' : '', className]
+        .filter(Boolean)
+        .join(' '),
       onDragOver: (e) => {
         e.preventDefault();
         if (!disabled) setDragging(true);
@@ -755,7 +777,10 @@ export function Dropzone({
         if (e.target.files?.length) onFiles?.(Array.from(e.target.files));
       },
     }),
-    React.createElement('i', { className: 'hi-upload fs-2xl text-muted mb-0.5', 'aria-hidden': 'true' }),
+    React.createElement('i', {
+      className: 'hi-upload fs-2xl text-muted mb-0.5',
+      'aria-hidden': 'true',
+    }),
     React.createElement('p', { className: 'mb-0 fw-medium' }, label),
     hint && React.createElement('small', { className: 'text-muted' }, hint)
   );
@@ -782,7 +807,12 @@ export function OtpInput({
 
   return React.createElement(
     'div',
-    { className: ['otp-input', 'd-flex', 'gap-0.5', className].filter(Boolean).join(' '), role: 'group', 'aria-label': 'One-time password', ...props },
+    {
+      className: ['otp-input', 'd-flex', 'gap-0.5', className].filter(Boolean).join(' '),
+      role: 'group',
+      'aria-label': 'One-time password',
+      ...props,
+    },
     chars.map((ch, idx) =>
       React.createElement('input', {
         key: idx,
@@ -801,11 +831,7 @@ export function OtpInput({
   );
 }
 
-export function PasswordMeter({
-  value = '',
-  className = '',
-  ...props
-}) {
+export function PasswordMeter({ value = '', className = '', ...props }) {
   let score = 0;
   if (value.length >= 8) score++;
   if (/[A-Z]/.test(value)) score++;
@@ -821,13 +847,23 @@ export function PasswordMeter({
     { className: ['password-meter', className].filter(Boolean).join(' '), ...props },
     React.createElement(
       'div',
-      { className: 'progress', role: 'progressbar', 'aria-valuenow': score, 'aria-valuemin': 0, 'aria-valuemax': 4 },
+      {
+        className: 'progress',
+        role: 'progressbar',
+        'aria-valuenow': score,
+        'aria-valuemin': 0,
+        'aria-valuemax': 4,
+      },
       React.createElement('div', {
         className: `progress-bar bg-${variants[score]}`,
         style: { width: `${pct}%` },
       })
     ),
-    React.createElement('small', { className: `text-${variants[score]} mt-0.5 d-block` }, value ? labels[score] : 'Enter a password')
+    React.createElement(
+      'small',
+      { className: `text-${variants[score]} mt-0.5 d-block` },
+      value ? labels[score] : 'Enter a password'
+    )
   );
 }
 
@@ -867,7 +903,11 @@ export function ColorPicker({
 }) {
   return React.createElement(
     'div',
-    { className: ['color-picker', 'd-inline-flex', 'align-items-center', 'gap-0.5', className].filter(Boolean).join(' ') },
+    {
+      className: ['color-picker', 'd-inline-flex', 'align-items-center', 'gap-0.5', className]
+        .filter(Boolean)
+        .join(' '),
+    },
     React.createElement('input', {
       id,
       name: name || id,
@@ -894,7 +934,9 @@ export function FormValidator({
     'form',
     {
       noValidate,
-      className: ['form-validator', validated ? 'was-validated' : '', className].filter(Boolean).join(' '),
+      className: ['form-validator', validated ? 'was-validated' : '', className]
+        .filter(Boolean)
+        .join(' '),
       onSubmit,
       ...props,
     },

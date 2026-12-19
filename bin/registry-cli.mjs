@@ -3,7 +3,10 @@ import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 
-const REGISTRY_URL = (process.env.BOODOO_REGISTRY_URL || 'https://api.boodooframework.com').replace(/\/+$/, '');
+const REGISTRY_URL = (process.env.BOODOO_REGISTRY_URL || 'https://api.boodooframework.com').replace(
+  /\/+$/,
+  ''
+);
 const RC_PATH = path.join(os.homedir(), '.boodoorc');
 
 function ask(question, hidden = false) {
@@ -104,7 +107,9 @@ export async function handleRegistryCommand(cmd, args) {
       const data = await apiRequest('/api/auth/whoami', {
         headers: { Authorization: `Bearer ${token}` },
       });
-      console.log(`${data.user.username} (${data.user.email}) — github: @${data.user.githubHandle}`);
+      console.log(
+        `${data.user.username} (${data.user.email}) — github: @${data.user.githubHandle}`
+      );
       return;
     }
 
@@ -130,7 +135,9 @@ export async function handleRegistryCommand(cmd, args) {
     case 'add': {
       const rawTarget = args[0];
       if (!rawTarget) {
-        throw new Error('Usage: npx create-boodoo add <component-name>[@version] [--stack <stack>]');
+        throw new Error(
+          'Usage: npx create-boodoo add <component-name>[@version] [--stack <stack>]'
+        );
       }
       const [name, requestedVersion] = rawTarget.split('@');
       const stackIdx = args.indexOf('--stack');
@@ -157,7 +164,9 @@ export async function handleRegistryCommand(cmd, args) {
         : component.files;
 
       if (files.length === 0) {
-        throw new Error(`No files found for stack "${requestedStack}" in ${component.name}@${component.version}.`);
+        throw new Error(
+          `No files found for stack "${requestedStack}" in ${component.name}@${component.version}.`
+        );
       }
 
       for (const file of files) {
@@ -170,7 +179,9 @@ export async function handleRegistryCommand(cmd, args) {
         const dest = path.resolve(process.cwd(), file.target || file.path);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, content, 'utf8');
-        console.log(`\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`);
+        console.log(
+          `\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
+        );
       }
       return;
     }
@@ -184,7 +195,9 @@ export async function handleRegistryCommand(cmd, args) {
         return;
       }
       for (const item of data.items) {
-        console.log(`- ${item.name}@${item.version} [${item.layer}] (${item.stacks.join(', ')}) — ${item.description}`);
+        console.log(
+          `- ${item.name}@${item.version} [${item.layer}] (${item.stacks.join(', ')}) — ${item.description}`
+        );
       }
       return;
     }

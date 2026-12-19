@@ -308,7 +308,13 @@ export function DataTable({
 
   const q = query.trim().toLowerCase();
   let rows = q
-    ? data.filter((row) => columns.some((c) => String(row[c.key] ?? '').toLowerCase().includes(q)))
+    ? data.filter((row) =>
+        columns.some((c) =>
+          String(row[c.key] ?? '')
+            .toLowerCase()
+            .includes(q)
+        )
+      )
     : [...data];
 
   if (sortKey) {
@@ -363,7 +369,13 @@ export function DataTable({
                   onClick: col.sortable ? () => toggleSort(col.key) : undefined,
                 },
                 React.createElement('span', null, col.label),
-                col.sortable && sortKey === col.key && React.createElement('i', { className: sortDir === 'asc' ? 'hi-chevron-up ms-0.5' : 'hi-chevron-down ms-0.5', 'aria-hidden': 'true' })
+                col.sortable &&
+                  sortKey === col.key &&
+                  React.createElement('i', {
+                    className:
+                      sortDir === 'asc' ? 'hi-chevron-up ms-0.5' : 'hi-chevron-down ms-0.5',
+                    'aria-hidden': 'true',
+                  })
               )
             )
           )
@@ -375,14 +387,22 @@ export function DataTable({
             ? React.createElement(
                 'tr',
                 null,
-                React.createElement('td', { colSpan: Math.max(1, columns.length), className: 'text-center text-muted' }, emptyText)
+                React.createElement(
+                  'td',
+                  { colSpan: Math.max(1, columns.length), className: 'text-center text-muted' },
+                  emptyText
+                )
               )
             : rows.map((row, idx) =>
                 React.createElement(
                   'tr',
                   { key: row.id ?? row.key ?? idx },
                   columns.map((col) =>
-                    React.createElement('td', { key: col.key }, col.render ? col.render(row[col.key], row) : row[col.key])
+                    React.createElement(
+                      'td',
+                      { key: col.key },
+                      col.render ? col.render(row[col.key], row) : row[col.key]
+                    )
                   )
                 )
               )
@@ -392,17 +412,16 @@ export function DataTable({
   );
 }
 
-export function Chart({
-  type = 'bar',
-  data = [],
-  label = 'Chart',
-  className = '',
-  ...props
-}) {
+export function Chart({ type = 'bar', data = [], label = 'Chart', className = '', ...props }) {
   const max = Math.max(1, ...data.map((d) => Number(d.value) || 0));
   return React.createElement(
     'div',
-    { className: ['boodoo-chart', `boodoo-chart-${type}`, className].filter(Boolean).join(' '), role: 'img', 'aria-label': label, ...props },
+    {
+      className: ['boodoo-chart', `boodoo-chart-${type}`, className].filter(Boolean).join(' '),
+      role: 'img',
+      'aria-label': label,
+      ...props,
+    },
     React.createElement(
       'div',
       { className: 'd-flex align-items-end gap-0.5' },
@@ -422,12 +441,7 @@ export function Chart({
   );
 }
 
-export function TreeView({
-  nodes = [],
-  onSelect,
-  className = '',
-  ...props
-}) {
+export function TreeView({ nodes = [], onSelect, className = '', ...props }) {
   const renderNode = (node, idx) => {
     const hasChildren = Array.isArray(node.children) && node.children.length > 0;
     return React.createElement(
@@ -440,11 +454,16 @@ export function TreeView({
           className: 'tree-node btn btn-link text-decoration-none p-0',
           onClick: () => onSelect?.(node),
         },
-        node.icon && React.createElement('i', { className: `${node.icon} me-0.5`, 'aria-hidden': 'true' }),
+        node.icon &&
+          React.createElement('i', { className: `${node.icon} me-0.5`, 'aria-hidden': 'true' }),
         React.createElement('span', null, node.label)
       ),
       hasChildren &&
-        React.createElement('ul', { className: 'tree-children', role: 'group' }, node.children.map(renderNode))
+        React.createElement(
+          'ul',
+          { className: 'tree-children', role: 'group' },
+          node.children.map(renderNode)
+        )
     );
   };
 
@@ -475,8 +494,16 @@ export function ImageCompare({
 
   return React.createElement(
     'div',
-    { className: ['image-compare', 'position-relative', className].filter(Boolean).join(' '), ...props },
-    afterSrc && React.createElement('img', { src: afterSrc, alt: afterAlt, className: 'image-compare-after w-100' }),
+    {
+      className: ['image-compare', 'position-relative', className].filter(Boolean).join(' '),
+      ...props,
+    },
+    afterSrc &&
+      React.createElement('img', {
+        src: afterSrc,
+        alt: afterAlt,
+        className: 'image-compare-after w-100',
+      }),
     beforeSrc &&
       React.createElement(
         'div',
@@ -497,21 +524,25 @@ export function ImageCompare({
   );
 }
 
-export function Sortable({
-  items = [],
-  renderItem,
-  className = '',
-  ...props
-}) {
+export function Sortable({ items = [], renderItem, className = '', ...props }) {
   return React.createElement(
     'ul',
     { className: ['sortable-list', 'list-group', className].filter(Boolean).join(' '), ...props },
     items.map((item, idx) =>
       React.createElement(
         'li',
-        { key: item.id ?? item.key ?? idx, className: 'list-group-item sortable-item d-flex align-items-center gap-0.5', draggable: true },
-        React.createElement('i', { className: 'hi-grip-vertical text-muted', 'aria-hidden': 'true' }),
-        renderItem ? renderItem(item, idx) : React.createElement('span', null, item.label ?? String(item))
+        {
+          key: item.id ?? item.key ?? idx,
+          className: 'list-group-item sortable-item d-flex align-items-center gap-0.5',
+          draggable: true,
+        },
+        React.createElement('i', {
+          className: 'hi-grip-vertical text-muted',
+          'aria-hidden': 'true',
+        }),
+        renderItem
+          ? renderItem(item, idx)
+          : React.createElement('span', null, item.label ?? String(item))
       )
     )
   );
@@ -544,11 +575,16 @@ export function ClipboardButton({
     'button',
     {
       type: 'button',
-      className: ['btn', 'btn-outline-secondary', 'btn-sm', 'clipboard-btn', className].filter(Boolean).join(' '),
+      className: ['btn', 'btn-outline-secondary', 'btn-sm', 'clipboard-btn', className]
+        .filter(Boolean)
+        .join(' '),
       onClick: handleCopy,
       ...props,
     },
-    React.createElement('i', { className: copied ? 'hi-check me-0.5' : 'hi-copy me-0.5', 'aria-hidden': 'true' }),
+    React.createElement('i', {
+      className: copied ? 'hi-check me-0.5' : 'hi-copy me-0.5',
+      'aria-hidden': 'true',
+    }),
     React.createElement('span', null, copied ? copiedLabel : label)
   );
 }
@@ -556,5 +592,9 @@ export function ClipboardButton({
 export const Clipboard = ClipboardButton;
 
 export function Kbd({ className = '', children, ...props }) {
-  return React.createElement('kbd', { className: ['kbd', className].filter(Boolean).join(' '), ...props }, children);
+  return React.createElement(
+    'kbd',
+    { className: ['kbd', className].filter(Boolean).join(' '), ...props },
+    children
+  );
 }

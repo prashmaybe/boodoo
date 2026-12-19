@@ -590,7 +590,9 @@ export function CommandPalette({
 
   const q = query.trim().toLowerCase();
   const filtered = q
-    ? items.filter((it) => `${it.label || ''} ${it.group || ''} ${it.keywords || ''}`.toLowerCase().includes(q))
+    ? items.filter((it) =>
+        `${it.label || ''} ${it.group || ''} ${it.keywords || ''}`.toLowerCase().includes(q)
+      )
     : items;
 
   const node = React.createElement(
@@ -622,16 +624,22 @@ export function CommandPalette({
           value: query,
           onChange: (e) => setQuery(e.target.value),
         }),
-        React.createElement(
-          'button',
-          { type: 'button', className: 'btn-close', 'aria-label': 'Close command palette', onClick: onClose }
-        )
+        React.createElement('button', {
+          type: 'button',
+          className: 'btn-close',
+          'aria-label': 'Close command palette',
+          onClick: onClose,
+        })
       ),
       React.createElement(
         'div',
         { className: 'command-palette-body', role: 'listbox' },
         filtered.length === 0
-          ? React.createElement('p', { className: 'command-palette-empty text-muted text-center p-1 mb-0' }, emptyText)
+          ? React.createElement(
+              'p',
+              { className: 'command-palette-empty text-muted text-center p-1 mb-0' },
+              emptyText
+            )
           : filtered.map((item, idx) =>
               React.createElement(
                 'button',
@@ -639,7 +647,8 @@ export function CommandPalette({
                   key: item.id ?? item.key ?? idx,
                   type: 'button',
                   role: 'option',
-                  className: 'command-palette-item w-100 text-start d-flex align-items-center justify-content-between',
+                  className:
+                    'command-palette-item w-100 text-start d-flex align-items-center justify-content-between',
                   onClick: () => {
                     onSelect?.(item);
                     onClose?.();
@@ -648,7 +657,8 @@ export function CommandPalette({
                 React.createElement(
                   'span',
                   { className: 'd-flex align-items-center gap-0.5' },
-                  item.icon && React.createElement('i', { className: item.icon, 'aria-hidden': 'true' }),
+                  item.icon &&
+                    React.createElement('i', { className: item.icon, 'aria-hidden': 'true' }),
                   React.createElement('span', null, item.label)
                 ),
                 item.shortcut && React.createElement('kbd', { className: 'kbd' }, item.shortcut)
@@ -705,7 +715,12 @@ export function BottomSheet({
           'div',
           { className: 'bottom-sheet-header d-flex align-items-center justify-content-between' },
           React.createElement('h5', { className: 'bottom-sheet-title mb-0' }, title),
-          React.createElement('button', { type: 'button', className: 'btn-close', 'aria-label': 'Close', onClick: onClose })
+          React.createElement('button', {
+            type: 'button',
+            className: 'btn-close',
+            'aria-label': 'Close',
+            onClick: onClose,
+          })
         ),
       React.createElement('div', { className: 'bottom-sheet-body' }, children),
       footer && React.createElement('div', { className: 'bottom-sheet-footer' }, footer)
@@ -715,13 +730,7 @@ export function BottomSheet({
   return portal ? React.createElement(Portal, null, node) : node;
 }
 
-export function ContextMenu({
-  items = [],
-  onSelect,
-  className = '',
-  children,
-  ...props
-}) {
+export function ContextMenu({ items = [], onSelect, className = '', children, ...props }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -755,7 +764,11 @@ export function ContextMenu({
         { className: 'context-menu dropdown-menu show', role: 'menu' },
         items.map((item, idx) =>
           item.divider
-            ? React.createElement('li', { key: idx }, React.createElement('hr', { className: 'dropdown-divider' }))
+            ? React.createElement(
+                'li',
+                { key: idx },
+                React.createElement('hr', { className: 'dropdown-divider' })
+              )
             : React.createElement(
                 'li',
                 { key: item.id ?? item.key ?? idx, role: 'none' },
@@ -765,13 +778,19 @@ export function ContextMenu({
                     type: 'button',
                     role: 'menuitem',
                     disabled: item.disabled,
-                    className: ['dropdown-item', item.danger ? 'text-danger' : ''].filter(Boolean).join(' '),
+                    className: ['dropdown-item', item.danger ? 'text-danger' : '']
+                      .filter(Boolean)
+                      .join(' '),
                     onClick: () => {
                       setOpen(false);
                       onSelect?.(item);
                     },
                   },
-                  item.icon && React.createElement('i', { className: `${item.icon} me-0.5`, 'aria-hidden': 'true' }),
+                  item.icon &&
+                    React.createElement('i', {
+                      className: `${item.icon} me-0.5`,
+                      'aria-hidden': 'true',
+                    }),
                   React.createElement('span', null, item.label)
                 )
               )
@@ -828,7 +847,9 @@ export function Popover({
   return React.createElement(
     'span',
     {
-      className: ['popover-wrapper', 'position-relative', 'd-inline-block', className].filter(Boolean).join(' '),
+      className: ['popover-wrapper', 'position-relative', 'd-inline-block', className]
+        .filter(Boolean)
+        .join(' '),
       onMouseEnter: trigger === 'hover' ? () => setOpen(true) : undefined,
       onMouseLeave: trigger === 'hover' ? () => setOpen(false) : undefined,
       ...props,
@@ -870,8 +891,10 @@ export function Lightbox({
     if (!open || typeof document === 'undefined') return;
     const onKey = (e) => {
       if (e.key === 'Escape') onClose?.();
-      if (items.length > 1 && e.key === 'ArrowRight') onIndexChange?.((activeIndex + 1) % items.length);
-      if (items.length > 1 && e.key === 'ArrowLeft') onIndexChange?.((activeIndex - 1 + items.length) % items.length);
+      if (items.length > 1 && e.key === 'ArrowRight')
+        onIndexChange?.((activeIndex + 1) % items.length);
+      if (items.length > 1 && e.key === 'ArrowLeft')
+        onIndexChange?.((activeIndex - 1 + items.length) % items.length);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -892,10 +915,12 @@ export function Lightbox({
       },
       ...props,
     },
-    React.createElement(
-      'button',
-      { type: 'button', className: 'lightbox-close btn-close btn-close-white', 'aria-label': 'Close lightbox', onClick: onClose }
-    ),
+    React.createElement('button', {
+      type: 'button',
+      className: 'lightbox-close btn-close btn-close-white',
+      'aria-label': 'Close lightbox',
+      onClick: onClose,
+    }),
     items.length > 1 &&
       React.createElement(
         'button',
@@ -910,8 +935,14 @@ export function Lightbox({
     React.createElement(
       'figure',
       { className: 'lightbox-figure mb-0' },
-      current.src && React.createElement('img', { src: current.src, alt: current.alt || '', className: 'lightbox-img' }),
-      current.caption && React.createElement('figcaption', { className: 'lightbox-caption' }, current.caption)
+      current.src &&
+        React.createElement('img', {
+          src: current.src,
+          alt: current.alt || '',
+          className: 'lightbox-img',
+        }),
+      current.caption &&
+        React.createElement('figcaption', { className: 'lightbox-caption' }, current.caption)
     ),
     items.length > 1 &&
       React.createElement(
@@ -940,7 +971,9 @@ export function FloatingBar({
   return React.createElement(
     'div',
     {
-      className: ['floating-bar', `floating-bar-${position}`, 'show', className].filter(Boolean).join(' '),
+      className: ['floating-bar', `floating-bar-${position}`, 'show', className]
+        .filter(Boolean)
+        .join(' '),
       role: 'region',
       'aria-label': 'Floating action bar',
       ...props,
@@ -967,7 +1000,10 @@ export function SpeedDial({
 
   return React.createElement(
     'div',
-    { className: ['speed-dial', isOpen ? 'show' : '', className].filter(Boolean).join(' '), ...props },
+    {
+      className: ['speed-dial', isOpen ? 'show' : '', className].filter(Boolean).join(' '),
+      ...props,
+    },
     isOpen &&
       React.createElement(
         'div',
@@ -987,7 +1023,8 @@ export function SpeedDial({
                 action.onClick?.();
               },
             },
-            action.icon && React.createElement('i', { className: action.icon, 'aria-hidden': 'true' }),
+            action.icon &&
+              React.createElement('i', { className: action.icon, 'aria-hidden': 'true' }),
             React.createElement('span', { className: 'speed-dial-label' }, action.label)
           )
         )
@@ -1037,20 +1074,34 @@ export function Tour({
         'div',
         { className: 'd-flex align-items-center justify-content-between mb-0.5' },
         React.createElement('h6', { className: 'tour-title mb-0' }, step.title),
-        React.createElement('button', { type: 'button', className: 'btn-close', 'aria-label': 'Close tour', onClick: onClose })
+        React.createElement('button', {
+          type: 'button',
+          className: 'btn-close',
+          'aria-label': 'Close tour',
+          onClick: onClose,
+        })
       ),
-      step.content && React.createElement('p', { className: 'tour-content text-muted mb-1' }, step.content),
+      step.content &&
+        React.createElement('p', { className: 'tour-content text-muted mb-1' }, step.content),
       React.createElement(
         'div',
         { className: 'd-flex align-items-center justify-content-between gap-0.5' },
-        React.createElement('span', { className: 'fs-xs text-muted' }, `${currentStep + 1} / ${steps.length}`),
+        React.createElement(
+          'span',
+          { className: 'fs-xs text-muted' },
+          `${currentStep + 1} / ${steps.length}`
+        ),
         React.createElement(
           'div',
           { className: 'd-flex gap-0.5' },
           !isFirst &&
             React.createElement(
               Button,
-              { variant: 'outline-secondary', size: 'sm', onClick: () => onStepChange?.(currentStep - 1) },
+              {
+                variant: 'outline-secondary',
+                size: 'sm',
+                onClick: () => onStepChange?.(currentStep - 1),
+              },
               'Back'
             ),
           React.createElement(

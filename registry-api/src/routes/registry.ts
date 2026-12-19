@@ -35,15 +35,18 @@ registryRouter.get('/', async (req: Request, res: Response) => {
 
 // Component detail page + version history
 registryRouter.get('/:slug', async (req: Request, res: Response) => {
-  const component = await Component.findOne({ slug: String(req.params.slug).toLowerCase(), status: 'live' }).populate(
-    'creatorId',
-    'handle displayName bio avatarUrl githubUrl website'
-  );
+  const component = await Component.findOne({
+    slug: String(req.params.slug).toLowerCase(),
+    status: 'live',
+  }).populate('creatorId', 'handle displayName bio avatarUrl githubUrl website');
   if (!component) {
     res.status(404).json({ error: 'Component not found' });
     return;
   }
-  const versions = await ComponentVersion.find({ componentId: component._id, checkStatus: 'passed' }).sort({
+  const versions = await ComponentVersion.find({
+    componentId: component._id,
+    checkStatus: 'passed',
+  }).sort({
     publishedAt: -1,
   });
   res.json({ component, versions });
@@ -97,7 +100,9 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
   const slug = String(payload.slug).toLowerCase();
   const existing = await Component.findOne({ slug });
   if (existing) {
-    res.status(409).json({ error: `Slug "${slug}" already exists. Publish a new version instead.` });
+    res
+      .status(409)
+      .json({ error: `Slug "${slug}" already exists. Publish a new version instead.` });
     return;
   }
 
@@ -156,7 +161,10 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
     return;
   }
 
-  const duplicate = await ComponentVersion.findOne({ componentId: component._id, version: payload.version });
+  const duplicate = await ComponentVersion.findOne({
+    componentId: component._id,
+    version: payload.version,
+  });
   if (duplicate) {
     res.status(409).json({ error: `Version ${payload.version} already published` });
     return;

@@ -632,7 +632,10 @@ export function KpiCard(props: {
   [key: string]: any;
 }): any;
 
-export interface ApiKeyFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'onCopy'> {
+export interface ApiKeyFieldProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'value' | 'onCopy'
+> {
   label?: React.ReactNode;
   value: string;
   onCopy?: (value: string) => void;

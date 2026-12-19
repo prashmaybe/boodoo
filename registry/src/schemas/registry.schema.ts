@@ -46,7 +46,10 @@ export const registryJsonSchema = z.object({
   repository: z
     .string()
     .url()
-    .regex(/^https:\/\/.+/, 'Repository must be a public HTTPS URL (GitHub, GitLab, Bitbucket, Codeberg, etc.)'),
+    .regex(
+      /^https:\/\/.+/,
+      'Repository must be a public HTTPS URL (GitHub, GitLab, Bitbucket, Codeberg, etc.)'
+    ),
   rawBaseUrl: z.string().url().optional(),
   boodooVersion: z.string().default('>=3.0.0'),
   license: z.string().default('MIT'),

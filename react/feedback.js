@@ -194,14 +194,14 @@ export const Progress = ProgressBar;
 // Additional Feedback & Utility Components (1:1 HTML/JS Parity)
 // =====================================================================
 
-export function Skeleton({
-  variant = 'text',
-  animation = 'glow',
-  className = '',
-  ...props
-}) {
+export function Skeleton({ variant = 'text', animation = 'glow', className = '', ...props }) {
   return React.createElement('span', {
-    className: ['skeleton', `skeleton-${variant}`, animation ? `placeholder-${animation}` : '', className]
+    className: [
+      'skeleton',
+      `skeleton-${variant}`,
+      animation ? `placeholder-${animation}` : '',
+      className,
+    ]
       .filter(Boolean)
       .join(' '),
     'aria-hidden': 'true',
@@ -209,13 +209,7 @@ export function Skeleton({
   });
 }
 
-export function Placeholder({
-  col,
-  size,
-  animation = 'glow',
-  className = '',
-  ...props
-}) {
+export function Placeholder({ col, size, animation = 'glow', className = '', ...props }) {
   return React.createElement('span', {
     className: [
       'placeholder',
@@ -231,11 +225,7 @@ export function Placeholder({
   });
 }
 
-export function Ripple({
-  className = '',
-  children,
-  ...props
-}) {
+export function Ripple({ className = '', children, ...props }) {
   return React.createElement(
     'span',
     { className: ['ripple-surface', className].filter(Boolean).join(' '), ...props },
@@ -243,11 +233,7 @@ export function Ripple({
   );
 }
 
-export function ViewTransition({
-  className = '',
-  children,
-  ...props
-}) {
+export function ViewTransition({ className = '', children, ...props }) {
   return React.createElement(
     'div',
     { className: ['view-transition', className].filter(Boolean).join(' '), ...props },
@@ -269,7 +255,9 @@ export function AiPrompt({
   return React.createElement(
     'form',
     {
-      className: ['ai-prompt', 'd-flex', 'align-items-center', 'gap-0.5', className].filter(Boolean).join(' '),
+      className: ['ai-prompt', 'd-flex', 'align-items-center', 'gap-0.5', className]
+        .filter(Boolean)
+        .join(' '),
       onSubmit: (e) => {
         e.preventDefault();
         if (!loading && value.trim()) onSubmit?.(value);
@@ -288,8 +276,16 @@ export function AiPrompt({
     }),
     React.createElement(
       'button',
-      { type: 'submit', className: 'btn btn-primary', disabled: loading || !value.trim(), 'aria-label': 'Send prompt' },
-      React.createElement('i', { className: loading ? 'hi-loader' : 'hi-send', 'aria-hidden': 'true' })
+      {
+        type: 'submit',
+        className: 'btn btn-primary',
+        disabled: loading || !value.trim(),
+        'aria-label': 'Send prompt',
+      },
+      React.createElement('i', {
+        className: loading ? 'hi-loader' : 'hi-send',
+        'aria-hidden': 'true',
+      })
     )
   );
 }

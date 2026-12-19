@@ -13,7 +13,9 @@ export interface AuthenticatedRequest extends Request {
 export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'Authentication required. Run `npx create-boodoo login` first.' });
+    res
+      .status(401)
+      .json({ error: 'Authentication required. Run `npx create-boodoo login` first.' });
     return;
   }
 

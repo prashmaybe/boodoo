@@ -529,7 +529,9 @@ export class DataTable extends BaseComponent {
     const q = String(query).trim().toLowerCase();
     const tbody = this._table.querySelector('tbody');
     if (!tbody) return;
-    const rows = Array.from(tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)'));
+    const rows = Array.from(
+      tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)')
+    );
     let visibleCount = 0;
     rows.forEach((tr) => {
       const match = !q || tr.textContent.toLowerCase().includes(q);
@@ -549,7 +551,9 @@ export class DataTable extends BaseComponent {
     if (!this._table) return;
     const tbody = this._table.querySelector('tbody');
     if (!tbody) return;
-    const rows = Array.from(tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)'));
+    const rows = Array.from(
+      tbody.querySelectorAll('tr:not(.data-table-detail-row):not(.data-table-virtual-spacer)')
+    );
     const safeSize = Math.max(1, Number(pageSize) || 10);
     const totalPages = Math.max(1, Math.ceil(rows.length / safeSize));
     const safePage = Math.min(Math.max(1, Number(page) || 1), totalPages);

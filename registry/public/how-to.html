@@ -7,10 +7,29 @@
     <meta name="theme-color" content="#7c3aed" />
     <meta name="msapplication-TileColor" content="#7c3aed" />
     <link rel="icon" type="image/svg+xml" href="/registry/assets/brand/boodoo-icon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/registry/assets/brand/boodoo-icon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/registry/assets/brand/boodoo-icon-192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/registry/assets/brand/boodoo-icon-512.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/registry/assets/brand/boodoo-icon-180.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/registry/assets/brand/boodoo-icon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/registry/assets/brand/boodoo-icon-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/registry/assets/brand/boodoo-icon-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/registry/assets/brand/boodoo-icon-180.png"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,14 +37,23 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css"
+    />
     <link rel="stylesheet" href="/registry/styles.css" />
   </head>
   <body>
     <header class="reg-header">
       <nav class="container reg-nav" aria-label="Registry navigation">
         <a href="/registry/" class="reg-brand">
-          <img src="/registry/assets/brand/boodoo-icon.svg" alt="boodoo Framework" width="28" height="28" loading="lazy" />
+          <img
+            src="/registry/assets/brand/boodoo-icon.svg"
+            alt="boodoo Framework"
+            width="28"
+            height="28"
+            loading="lazy"
+          />
           <span class="fw-bold text-gradient">boodoo</span>
           <span class="text-muted fw-medium fs-sm">Registry</span>
         </a>
@@ -52,7 +80,9 @@
         </div>
         <div id="nav-links" class="reg-nav-links">
           <a href="/registry/" class="nav-link">Components</a>
-          <a href="/registry/how-to.html" class="nav-link active" aria-current="page">How-To &amp; Publish</a>
+          <a href="/registry/how-to.html" class="nav-link active" aria-current="page"
+            >How-To &amp; Publish</a
+          >
           <a href="/registry/faq.html" class="nav-link">FAQs</a>
           <a
             href="https://boodooframework.com/"
@@ -71,7 +101,8 @@
       <section class="mb-2">
         <h1 class="fs-3xl fw-bold mb-0.5">How-To &amp; Publishing Guide</h1>
         <p class="text-muted fs-base mb-0">
-          Install components with <code>create-boodoo</code>, publish your own public GitHub component repository, or self-host the registry API.
+          Install components with <code>create-boodoo</code>, publish your own public GitHub
+          component repository, or self-host the registry API.
         </p>
       </section>
 
@@ -82,13 +113,15 @@
             <div class="card-body p-2">
               <h2 class="fs-xl fw-semibold mb-0.5">1. Installing a Component</h2>
               <p class="text-muted fs-sm mb-1">
-                Fetch any registered component directly into your project without adding npm runtime dependencies.
+                Fetch any registered component directly into your project without adding npm runtime
+                dependencies.
               </p>
               <pre class="reg-code-block mb-1"><code>npx create-boodoo add auth-login-card
 npx create-boodoo add auth-login-card --stack react
 npx create-boodoo search navbar</code></pre>
               <p class="text-muted fs-xs mb-0">
-                The CLI queries <code>/api/components/:name</code> and downloads the raw files from the component's public GitHub repository.
+                The CLI queries <code>/api/components/:name</code> and downloads the raw files from
+                the component's public GitHub repository.
               </p>
             </div>
           </div>
@@ -99,14 +132,16 @@ npx create-boodoo search navbar</code></pre>
             <div class="card-body p-2">
               <h2 class="fs-xl fw-semibold mb-0.5">2. Publishing a Component</h2>
               <p class="text-muted fs-sm mb-1">
-                Authenticate via CLI (similar to <code>npm login</code>) and publish from your public GitHub repo root.
+                Authenticate via CLI (similar to <code>npm login</code>) and publish from your
+                public GitHub repo root.
               </p>
               <pre class="reg-code-block mb-1"><code>npx create-boodoo register
 npx create-boodoo login
 npx create-boodoo whoami
 npx create-boodoo publish</code></pre>
               <p class="text-muted fs-xs mb-0">
-                Your token is stored locally in <code>~/.boodoorc</code> and sent as a Bearer token when publishing.
+                Your token is stored locally in <code>~/.boodoorc</code> and sent as a Bearer token
+                when publishing.
               </p>
             </div>
           </div>
@@ -120,7 +155,8 @@ npx create-boodoo publish</code></pre>
             <div class="card-body p-2">
               <h2 class="fs-xl fw-semibold mb-0.5">3. Repository Structure</h2>
               <p class="text-muted fs-sm mb-1">
-                Every published component must live in a public GitHub repo with a root <code>registry.json</code> manifest.
+                Every published component must live in a public GitHub repo with a root
+                <code>registry.json</code> manifest.
               </p>
               <pre class="reg-code-block"><code>boodoo-auth-login-card/
 ├── registry.json
@@ -140,7 +176,9 @@ npx create-boodoo publish</code></pre>
             <div class="card-body p-2">
               <h2 class="fs-xl fw-semibold mb-0.5">4. Sample <code>registry.json</code></h2>
               <p class="text-muted fs-sm mb-1">
-                Required fields include kebab-case <code>name</code>, semver <code>version</code>, <code>layer</code>, <code>stacks</code>, <code>repository</code>, and <code>files</code>.
+                Required fields include kebab-case <code>name</code>, semver <code>version</code>,
+                <code>layer</code>, <code>stacks</code>, <code>repository</code>, and
+                <code>files</code>.
               </p>
               <pre class="reg-code-block"><code>{
   "name": "auth-login-card",
@@ -170,11 +208,27 @@ npx create-boodoo publish</code></pre>
                 <span>Do's</span>
               </h2>
               <ul class="fs-sm mb-0">
-                <li>Host the component in a <strong>public GitHub repository</strong> with a root <code>registry.json</code>.</li>
-                <li>Use Boodoo semantic classes and <code>var(--boodoo-*)</code> tokens for automatic dark mode.</li>
-                <li>Use <code>haticons</code> (<code>&lt;i class="hi-..." aria-hidden="true"&gt;&lt;/i&gt;</code>) for icons.</li>
-                <li>Include <code>id</code> and/or <code>name</code> on all form inputs, selects, and textareas.</li>
-                <li>Wrap all text nodes in semantic tags (<code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;label&gt;</code>).</li>
+                <li>
+                  Host the component in a <strong>public GitHub repository</strong> with a root
+                  <code>registry.json</code>.
+                </li>
+                <li>
+                  Use Boodoo semantic classes and <code>var(--boodoo-*)</code> tokens for automatic
+                  dark mode.
+                </li>
+                <li>
+                  Use <code>haticons</code> (<code
+                    >&lt;i class="hi-..." aria-hidden="true"&gt;&lt;/i&gt;</code
+                  >) for icons.
+                </li>
+                <li>
+                  Include <code>id</code> and/or <code>name</code> on all form inputs, selects, and
+                  textareas.
+                </li>
+                <li>
+                  Wrap all text nodes in semantic tags (<code>&lt;p&gt;</code>,
+                  <code>&lt;span&gt;</code>, <code>&lt;label&gt;</code>).
+                </li>
                 <li>Keep external runtime dependencies to a minimum (ideally zero).</li>
               </ul>
             </div>
@@ -189,11 +243,21 @@ npx create-boodoo publish</code></pre>
                 <span>Don'ts</span>
               </h2>
               <ul class="fs-sm mb-0">
-                <li>No inline <code>style="..."</code> attributes (Web) or <code>style={{ ... }}</code> (React Native).</li>
-                <li>No Bootstrap or Tailwind class soup (<code>data-bs-*</code>, <code>--bs-*</code>, <code>.fs-1</code>–<code>.fs-6</code>).</li>
-                <li>No inline <code>&lt;svg&gt;</code> icons — use <code>haticons</code> instead.</li>
+                <li>
+                  No inline <code>style="..."</code> attributes (Web) or
+                  <code>style={{ ... }}</code> (React Native).
+                </li>
+                <li>
+                  No Bootstrap or Tailwind class soup (<code>data-bs-*</code>, <code>--bs-*</code>,
+                  <code>.fs-1</code>–<code>.fs-6</code>).
+                </li>
+                <li>
+                  No inline <code>&lt;svg&gt;</code> icons — use <code>haticons</code> instead.
+                </li>
                 <li>No private GitHub repositories (CLI must fetch raw files publicly).</li>
-                <li>No forced <code>h-100</code> equal-height on cards/grid items unless required.</li>
+                <li>
+                  No forced <code>h-100</code> equal-height on cards/grid items unless required.
+                </li>
                 <li>No unnecessary third-party runtime dependencies.</li>
               </ul>
             </div>
@@ -240,12 +304,17 @@ npx create-boodoo publish</code></pre>
               <tr>
                 <td><code>GET /api/components</code></td>
                 <td>Public</td>
-                <td>Search/filter components (<code>?layer=</code>, <code>?stack=</code>, <code>?q=</code>, <code>?page=</code>, <code>?limit=</code>)</td>
+                <td>
+                  Search/filter components (<code>?layer=</code>, <code>?stack=</code>,
+                  <code>?q=</code>, <code>?page=</code>, <code>?limit=</code>)
+                </td>
               </tr>
               <tr>
                 <td><code>GET /api/components/:name</code></td>
                 <td>Public</td>
-                <td>Fetch component metadata (used by <code>create-boodoo add &lt;name&gt;</code>)</td>
+                <td>
+                  Fetch component metadata (used by <code>create-boodoo add &lt;name&gt;</code>)
+                </td>
               </tr>
               <tr>
                 <td><code>POST /api/components/publish</code></td>
@@ -266,7 +335,8 @@ npx create-boodoo publish</code></pre>
       <section class="mb-2">
         <h2 class="fs-2xl fw-bold mb-0.5">Self-Hosting Configuration</h2>
         <p class="text-muted fs-sm mb-1">
-          Configure these environment variables in <code>.env</code> when running the registry API yourself.
+          Configure these environment variables in <code>.env</code> when running the registry API
+          yourself.
         </p>
         <div class="reg-table-wrap">
           <table class="reg-table">
@@ -311,7 +381,9 @@ npx create-boodoo publish</code></pre>
 
     <footer class="reg-footer mt-auto">
       <div class="container reg-footer-inner">
-        <p class="text-muted fs-sm mb-0">&copy; 2026 Boodoo Framework Component Registry. All rights reserved.</p>
+        <p class="text-muted fs-sm mb-0">
+          &copy; 2026 Boodoo Framework Component Registry. All rights reserved.
+        </p>
         <div class="d-flex flex-wrap gap-1 fs-sm">
           <a href="/registry/">Components</a>
           <a href="/registry/how-to.html">Publishing Guide</a>

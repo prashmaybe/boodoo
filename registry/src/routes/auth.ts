@@ -12,7 +12,10 @@ const registerSchema = z.object({
     .string()
     .min(3)
     .max(32)
-    .regex(/^[a-z0-9_-]+$/i, 'Username can only contain letters, numbers, hyphens, and underscores'),
+    .regex(
+      /^[a-z0-9_-]+$/i,
+      'Username can only contain letters, numbers, hyphens, and underscores'
+    ),
   email: z.string().email(),
   password: z.string().min(8, 'Password must be at least 8 characters'),
   githubHandle: z.string().min(1),
@@ -137,9 +140,14 @@ router.get('/github/callback', async (req: Request, res: Response): Promise<void
   });
   const ghUser = (await userRes.json()) as { id: number; login: string; email?: string };
   const email = (ghUser.email || `${ghUser.login}@users.noreply.github.com`).toLowerCase();
-  const username = ghUser.login.toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 32);
+  const username = ghUser.login
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, '-')
+    .slice(0, 32);
 
-  let user = await User.findOne({ $or: [{ provider: 'github', providerId: String(ghUser.id) }, { email }] });
+  let user = await User.findOne({
+    $or: [{ provider: 'github', providerId: String(ghUser.id) }, { email }],
+  });
   if (!user) {
     user = await User.create({
       username,
@@ -151,7 +159,11 @@ router.get('/github/callback', async (req: Request, res: Response): Promise<void
   }
 
   const token = signToken(String(user._id), user.username);
-  res.json({ message: 'Authenticated with GitHub.', token, user: { username: user.username, email: user.email, githubHandle: user.githubHandle } });
+  res.json({
+    message: 'Authenticated with GitHub.',
+    token,
+    user: { username: user.username, email: user.email, githubHandle: user.githubHandle },
+  });
 });
 
 router.get('/google', (_req: Request, res: Response): void => {
@@ -198,7 +210,11 @@ router.get('/google/callback', async (req: Request, res: Response): Promise<void
   });
   const gUser = (await userRes.json()) as { id: string; email: string; name?: string };
   const email = gUser.email.toLowerCase();
-  const baseUsername = email.split('@')[0].replace(/[^a-z0-9_-]/g, '-').slice(0, 28) || 'user';
+  const baseUsername =
+    email
+      .split('@')[0]
+      .replace(/[^a-z0-9_-]/g, '-')
+      .slice(0, 28) || 'user';
 
   let user = await User.findOne({ $or: [{ provider: 'google', providerId: gUser.id }, { email }] });
   if (!user) {
@@ -211,16 +227,26 @@ router.get('/google/callback', async (req: Request, res: Response): Promise<void
   }
 
   const token = signToken(String(user._id), user.username);
-  res.json({ message: 'Authenticated with Google.', token, user: { username: user.username, email: user.email } });
+  res.json({
+    message: 'Authenticated with Google.',
+    token,
+    user: { username: user.username, email: user.email },
+  });
 });
 
-router.get('/whoami', requireAuth, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
-  const user = await User.findById(req.user?.userId).select('username email githubHandle createdAt');
-  if (!user) {
-    res.status(404).json({ error: 'User not found.' });
-    return;
+router.get(
+  '/whoami',
+  requireAuth,
+  async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+    const user = await User.findById(req.user?.userId).select(
+      'username email githubHandle createdAt'
+    );
+    if (!user) {
+      res.status(404).json({ error: 'User not found.' });
+      return;
+    }
+    res.json({ user });
   }
-  res.json({ user });
-});
+);
 
 export default router;

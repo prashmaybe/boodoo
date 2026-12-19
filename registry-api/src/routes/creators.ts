@@ -11,7 +11,9 @@ creatorsRouter.get('/:handle', async (req: Request, res: Response) => {
     res.status(404).json({ error: 'Creator not found' });
     return;
   }
-  const components = await Component.find({ creatorId: creator._id, status: 'live' }).sort({ updatedAt: -1 });
+  const components = await Component.find({ creatorId: creator._id, status: 'live' }).sort({
+    updatedAt: -1,
+  });
   res.json({ creator, components });
 });
 

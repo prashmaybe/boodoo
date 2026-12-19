@@ -114,7 +114,15 @@ export class CommandPalette extends BaseComponent {
       try {
         window.localStorage?.setItem(
           this._config.recentKey,
-          JSON.stringify(next.map(({ title, subtitle, href, shortcut, icon }) => ({ title, subtitle, href, shortcut, icon })))
+          JSON.stringify(
+            next.map(({ title, subtitle, href, shortcut, icon }) => ({
+              title,
+              subtitle,
+              href,
+              shortcut,
+              icon,
+            }))
+          )
         );
       } catch {
         // Ignore storage quota / privacy mode errors
@@ -153,9 +161,7 @@ export class CommandPalette extends BaseComponent {
     });
 
     const combined =
-      !q && this._recentItems.length
-        ? [...this._recentItems, ...filtered]
-        : filtered;
+      !q && this._recentItems.length ? [...this._recentItems, ...filtered] : filtered;
 
     this._renderResults(combined);
     this._selectedIndex = 0;

@@ -25,8 +25,7 @@ export function runAutomatedChecks(payload: PublishPayload): {
 } {
   const report: ICheckItem[] = [];
   const files = payload.files || {};
-  const allCode = Object.entries(files)
-    .map(([p, c]) => ({ path: p, content: String(c || '') }));
+  const allCode = Object.entries(files).map(([p, c]) => ({ path: p, content: String(c || '') }));
 
   // 1. Schema & slug check
   const slugValid = SLUG_RE.test(payload.slug || '');
@@ -78,8 +77,10 @@ export function runAutomatedChecks(payload: PublishPayload): {
   const ruleViolations: string[] = [];
   for (const f of allCode) {
     if (/<svg[\s>]/i.test(f.content)) ruleViolations.push(`${f.path}: inline <svg> (use haticons)`);
-    if (/\sstyle\s*=\s*["']/i.test(f.content)) ruleViolations.push(`${f.path}: inline style attribute`);
-    if (/bg-soft-/i.test(f.content)) ruleViolations.push(`${f.path}: use bg-*-subtle instead of bg-soft-*`);
+    if (/\sstyle\s*=\s*["']/i.test(f.content))
+      ruleViolations.push(`${f.path}: inline style attribute`);
+    if (/bg-soft-/i.test(f.content))
+      ruleViolations.push(`${f.path}: use bg-*-subtle instead of bg-soft-*`);
   }
   report.push({
     name: 'boodoo-rules',

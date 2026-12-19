@@ -25,21 +25,24 @@ const STARTERS: StarterSpec[] = [
   },
   {
     name: 'boodoo-starter-angular',
-    description: 'Angular starter template integrated with the Boodoo Framework design tokens and components.',
+    description:
+      'Angular starter template integrated with the Boodoo Framework design tokens and components.',
     stacks: ['html'],
     entryFile: 'package.json',
     keywords: ['starter', 'angular', 'template'],
   },
   {
     name: 'boodoo-starter-astro',
-    description: 'Astro starter template styled with the Boodoo Framework for fast content-driven sites.',
+    description:
+      'Astro starter template styled with the Boodoo Framework for fast content-driven sites.',
     stacks: ['html'],
     entryFile: 'package.json',
     keywords: ['starter', 'astro', 'template'],
   },
   {
     name: 'boodoo-starter-capacitor',
-    description: 'Capacitor cross-platform mobile starter template powered by the Boodoo Framework.',
+    description:
+      'Capacitor cross-platform mobile starter template powered by the Boodoo Framework.',
     stacks: ['html', 'react'],
     entryFile: 'package.json',
     keywords: ['starter', 'capacitor', 'mobile', 'template'],
@@ -95,7 +98,8 @@ const STARTERS: StarterSpec[] = [
   },
   {
     name: 'boodoo-starter-react-native',
-    description: 'React Native starter template built with Boodoo Framework mobile tokens and components.',
+    description:
+      'React Native starter template built with Boodoo Framework mobile tokens and components.',
     stacks: ['react-native'],
     entryFile: 'package.json',
     keywords: ['starter', 'react-native', 'mobile', 'template'],

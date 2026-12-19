@@ -346,13 +346,13 @@ document.getElementById('btn-demo')?.addEventListener('click', () => {
       },
       ...(isTs
         ? {
-          devDependencies: {
-            typescript: '^5.4.2',
-            '@types/node': '^20.0.0',
-            '@types/react': '^18.3.0',
-            '@types/react-dom': '^18.3.0',
-          },
-        }
+            devDependencies: {
+              typescript: '^5.4.2',
+              '@types/node': '^20.0.0',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            },
+          }
         : {}),
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
@@ -475,15 +475,15 @@ export default function RootLayout({ children }) {
       main: isTs ? 'dist/main.js' : 'main.js',
       scripts: isTs
         ? {
-          build: 'tsc',
-          start: 'tsc && electron .',
-          dev: 'tsc && electron .',
-          watch: 'tsc -w',
-        }
+            build: 'tsc',
+            start: 'tsc && electron .',
+            dev: 'tsc && electron .',
+            watch: 'tsc -w',
+          }
         : {
-          start: 'electron .',
-          dev: 'electron .',
-        },
+            start: 'electron .',
+            dev: 'electron .',
+          },
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
@@ -491,9 +491,9 @@ export default function RootLayout({ children }) {
         electron: '^32.0.0',
         ...(isTs
           ? {
-            typescript: '^5.4.2',
-            '@types/node': '^20.0.0',
-          }
+              typescript: '^5.4.2',
+              '@types/node': '^20.0.0',
+            }
           : {}),
       },
     };
@@ -1008,16 +1008,16 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
       main: 'index.js',
       scripts: isTs
         ? {
-          build: 'tsc',
-          start: 'tsc && npx serve www',
-          'build:android': 'tsc && cordova build android',
-          'build:ios': 'tsc && cordova build ios',
-        }
+            build: 'tsc',
+            start: 'tsc && npx serve www',
+            'build:android': 'tsc && cordova build android',
+            'build:ios': 'tsc && cordova build ios',
+          }
         : {
-          start: 'npx serve www',
-          'build:android': 'cordova build android',
-          'build:ios': 'cordova build ios',
-        },
+            start: 'npx serve www',
+            'build:android': 'cordova build android',
+            'build:ios': 'cordova build ios',
+          },
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
@@ -1160,11 +1160,11 @@ function onDeviceReady() {
       },
       ...(isTs
         ? {
-          devDependencies: {
-            typescript: '^5.4.2',
-            '@types/meteor': '^2.9.0',
-          },
-        }
+            devDependencies: {
+              typescript: '^5.4.2',
+              '@types/meteor': '^2.9.0',
+            },
+          }
         : {}),
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
@@ -1257,14 +1257,14 @@ Meteor.startup(() => {
       main: isTs ? 'dist/main.js' : 'main.js',
       scripts: isTs
         ? {
-          build: 'tsc',
-          start: 'tsc && electron .',
-          dev: 'tsc && electron .',
-        }
+            build: 'tsc',
+            start: 'tsc && electron .',
+            dev: 'tsc && electron .',
+          }
         : {
-          start: 'electron .',
-          dev: 'electron .',
-        },
+            start: 'electron .',
+            dev: 'electron .',
+          },
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
@@ -1272,9 +1272,9 @@ Meteor.startup(() => {
         electron: '^32.0.0',
         ...(isTs
           ? {
-            typescript: '^5.4.2',
-            '@types/node': '^20.0.0',
-          }
+              typescript: '^5.4.2',
+              '@types/node': '^20.0.0',
+            }
           : {}),
       },
     };
@@ -1449,10 +1449,10 @@ app.on('window-all-closed', () => {
         vite: '^5.0.0',
         ...(isTs
           ? {
-            typescript: '^5.4.2',
-            '@types/react': '^18.3.0',
-            '@types/react-dom': '^18.3.0',
-          }
+              typescript: '^5.4.2',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            }
           : {}),
       },
     };
@@ -1678,9 +1678,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         '@babel/core': '^7.20.0',
         ...(isTs
           ? {
-            typescript: '^5.3.0',
-            '@types/react': '~18.2.79',
-          }
+              typescript: '^5.3.0',
+              '@types/react': '~18.2.79',
+            }
           : {}),
       },
       private: true,
@@ -1978,10 +1978,10 @@ const styles = StyleSheet.create({
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.4.0',
-            '@types/react': '^18.3.0',
-            '@types/react-dom': '^18.3.0',
-          }
+              typescript: '^5.4.0',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            }
           : {}),
       },
     };
@@ -2398,10 +2398,10 @@ export default function App() {
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.4.0',
-            '@types/react': '^18.3.0',
-            '@types/react-dom': '^18.3.0',
-          }
+              typescript: '^5.4.0',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            }
           : {}),
       },
     };
@@ -2818,10 +2818,10 @@ export default function App() {
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.5.0',
-            '@types/react': '^18.3.0',
-            '@types/react-dom': '^18.3.0',
-          }
+              typescript: '^5.5.0',
+              '@types/react': '^18.3.0',
+              '@types/react-dom': '^18.3.0',
+            }
           : {}),
       },
     };
@@ -2899,9 +2899,9 @@ export default function App() {
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.5.0',
-            'vue-tsc': '^2.0.0',
-          }
+              typescript: '^5.5.0',
+              'vue-tsc': '^2.0.0',
+            }
           : {}),
       },
     };
@@ -2979,9 +2979,9 @@ export default function App() {
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.5.0',
-            'svelte-check': '^4.0.0',
-          }
+              typescript: '^5.5.0',
+              'svelte-check': '^4.0.0',
+            }
           : {}),
       },
     };
@@ -3032,8 +3032,8 @@ export default function App() {
         vite: '^5.4.0',
         ...(isTs
           ? {
-            typescript: '^5.5.0',
-          }
+              typescript: '^5.5.0',
+            }
           : {}),
       },
     };
@@ -3122,7 +3122,13 @@ export default function App() {
           type: 'module',
           scripts: { dev: 'vite dev', build: 'vite build', preview: 'vite preview' },
           dependencies: { boodoo: `^${BOODOO_VERSION}` },
-          devDependencies: { '@sveltejs/adapter-auto': '^3.0.0', '@sveltejs/kit': '^2.0.0', '@sveltejs/vite-plugin-svelte': '^4.0.0', svelte: '^5.0.0', vite: '^6.0.0' },
+          devDependencies: {
+            '@sveltejs/adapter-auto': '^3.0.0',
+            '@sveltejs/kit': '^2.0.0',
+            '@sveltejs/vite-plugin-svelte': '^4.0.0',
+            svelte: '^5.0.0',
+            vite: '^6.0.0',
+          },
         },
         null,
         2
@@ -3200,7 +3206,16 @@ export default function App() {
     );
     fs.writeFileSync(
       path.join(targetDir, 'manifest.json'),
-      JSON.stringify({ manifest_version: 3, name: projectName, version: '1.0.0', action: { default_popup: 'popup.html' } }, null, 2)
+      JSON.stringify(
+        {
+          manifest_version: 3,
+          name: projectName,
+          version: '1.0.0',
+          action: { default_popup: 'popup.html' },
+        },
+        null,
+        2
+      )
     );
     fs.writeFileSync(
       path.join(targetDir, 'popup.html'),
@@ -3216,13 +3231,13 @@ export default function App() {
       version: '1.0.0',
       scripts: isTs
         ? {
-          build: 'tsc',
-          start: 'tsc && npx serve .',
-          dev: 'tsc --watch',
-        }
+            build: 'tsc',
+            start: 'tsc && npx serve .',
+            dev: 'tsc --watch',
+          }
         : {
-          start: 'npx serve .',
-        },
+            start: 'npx serve .',
+          },
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
@@ -3419,103 +3434,103 @@ export async function main() {
     console.log('\nSelect a template:');
     console.log(
       '  1) HTML5 + Sass Starter        \x1b[90m(HTML5, Sass ^1.77.0, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  2) Vite + Vanilla              \x1b[90m(Vite ^5.0.0, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  3) Next.js / React             \x1b[90m(Next.js ^14.2.0, React ^18.3.0, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  4) Electron Desktop App        \x1b[90m(Electron ^32.0.0, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  5) Angular Starter             \x1b[90m(Angular ^18.0.0, TS / JS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  6) Cordova & PhoneGap Mobile   \x1b[90m(Cordova Hybrid, Mobile WebView, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  7) Meteor.js Full-Stack App    \x1b[90m(Meteor.js ^2.0.0, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  8) Photon Desktop UI           \x1b[90m(Electron ^32.0.0, Photon UI CSS, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       '  9) React Native Web            \x1b[90m(React ^18.3.0, RN Web ^0.19.0, Vite ^5.0.0, JS / TS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 10) React Native Mobile (Expo)  \x1b[90m(Expo SDK ^51.0.0, React Native ^0.74.0, JS / TS, Boodoo Native v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 11) React Admin Dashboard       \x1b[90m(Vite ^5.4.0, React ^18.3.0, JS / TS, Boodoo DOM Kit v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 12) Vite + React                \x1b[90m(Vite ^5.4.0, React ^18.3.0, JS / TS, Boodoo React v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 13) Vite + Vue 3                \x1b[90m(Vite ^5.4.0, Vue ^3.4.0, JS / TS, Boodoo Vue v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 14) Vite + Svelte               \x1b[90m(Vite ^5.4.0, Svelte ^5.0.0, JS / TS, Boodoo Svelte v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 15) Vite + SolidJS              \x1b[90m(Vite ^5.4.0, SolidJS ^1.8.0, JS / TS, Boodoo Solid v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 16) Astro                       \x1b[90m(Astro ^5.0.0, Zero-JS CSS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 17) SvelteKit                   \x1b[90m(SvelteKit ^2.0.0, Svelte ^5.0.0, Boodoo Svelte v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 18) Tauri Desktop               \x1b[90m(Tauri ^2.0.0, Vite ^6.0.0, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 19) Capacitor Mobile            \x1b[90m(Capacitor ^6.0.0, Hybrid Mobile, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
     console.log(
       ' 20) Chrome Extension (MV3)      \x1b[90m(Manifest V3, CSP-Safe CSS, Boodoo v' +
-      BOODOO_VERSION +
-      ')\x1b[0m'
+        BOODOO_VERSION +
+        ')\x1b[0m'
     );
 
     choice = await prompt('Choose template [1-20]', '1');

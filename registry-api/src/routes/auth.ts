@@ -12,7 +12,9 @@ authRouter.post('/register', async (req: Request, res: Response) => {
       res.status(400).json({ error: 'handle, displayName, email, and password are required' });
       return;
     }
-    const existing = await Creator.findOne({ $or: [{ email: email.toLowerCase() }, { handle: handle.toLowerCase() }] });
+    const existing = await Creator.findOne({
+      $or: [{ email: email.toLowerCase() }, { handle: handle.toLowerCase() }],
+    });
     if (existing) {
       res.status(409).json({ error: 'Email or handle is already registered' });
       return;
@@ -49,7 +51,9 @@ authRouter.post('/login', async (req: Request, res: Response) => {
       res.status(400).json({ error: 'email and password are required' });
       return;
     }
-    const creator = await Creator.findOne({ email: String(email).toLowerCase() }).select('+passwordHash');
+    const creator = await Creator.findOne({ email: String(email).toLowerCase() }).select(
+      '+passwordHash'
+    );
     if (!creator || !creator.passwordHash) {
       res.status(401).json({ error: 'Invalid credentials' });
       return;
@@ -90,7 +94,9 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
   try {
     let creator = await Creator.findOne({ email: String(email).toLowerCase() });
     if (!creator) {
-      const baseHandle = String(handle || String(email).split('@')[0]).toLowerCase().replace(/[^a-z0-9-]/g, '');
+      const baseHandle = String(handle || String(email).split('@')[0])
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, '');
       creator = await Creator.create({
         handle: baseHandle || `creator-${Date.now()}`,
         displayName: String(displayName || baseHandle),

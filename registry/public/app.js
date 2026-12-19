@@ -128,7 +128,9 @@ function buildComponentCard(item) {
   header.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
   body.appendChild(header);
 
-  body.appendChild(createEl('p', 'text-muted fs-sm mb-0', item.description || 'No description provided.'));
+  body.appendChild(
+    createEl('p', 'text-muted fs-sm mb-0', item.description || 'No description provided.')
+  );
 
   const stacksRow = createEl('div', 'd-flex flex-wrap gap-0.5 mt-0.5');
   for (const s of item.stacks || []) {
@@ -146,8 +148,13 @@ function buildComponentCard(item) {
   cmdBox.appendChild(copyBtn);
   body.appendChild(cmdBox);
 
-  const footer = createEl('div', 'd-flex justify-content-between align-items-center pt-0.5 gap-0.5');
-  footer.appendChild(createEl('span', 'text-muted fs-xs', `v${item.version} · ${item.downloads || 0} installs`));
+  const footer = createEl(
+    'div',
+    'd-flex justify-content-between align-items-center pt-0.5 gap-0.5'
+  );
+  footer.appendChild(
+    createEl('span', 'text-muted fs-xs', `v${item.version} · ${item.downloads || 0} installs`)
+  );
   const footerLinks = createEl('div', 'd-flex align-items-center gap-0.5');
   const detailsLink = createEl('a', 'fs-xs fw-semibold', 'Details');
   detailsLink.href = `/registry/component.html?name=${encodeURIComponent(item.name)}`;
@@ -214,7 +221,9 @@ async function loadComponents() {
     renderComponents(data.items || []);
   } catch {
     if (statTotal) statTotal.textContent = '—';
-    renderEmpty('Unable to load components. Please check that https://api.boodooframework.com is reachable.');
+    renderEmpty(
+      'Unable to load components. Please check that https://api.boodooframework.com is reachable.'
+    );
   }
 }
 
@@ -265,7 +274,10 @@ function renderDetail(item) {
   detailRoot.textContent = '';
 
   const hero = createEl('div', 'reg-hero mb-2');
-  const topRow = createEl('div', 'd-flex flex-wrap justify-content-between align-items-start gap-1 mb-0.5');
+  const topRow = createEl(
+    'div',
+    'd-flex flex-wrap justify-content-between align-items-start gap-1 mb-0.5'
+  );
   const titleWrap = createEl('div');
   const badges = createEl('div', 'd-flex flex-wrap gap-0.5 mb-0.5');
   badges.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
@@ -295,7 +307,9 @@ function renderDetail(item) {
   topRow.appendChild(actions);
   hero.appendChild(topRow);
 
-  hero.appendChild(createEl('p', 'text-muted fs-base mb-1', item.description || 'No description provided.'));
+  hero.appendChild(
+    createEl('p', 'text-muted fs-base mb-1', item.description || 'No description provided.')
+  );
 
   const installCmd = `npx create-boodoo add ${item.name}`;
   const cmdBox = createEl('div', 'reg-cmd-box');
@@ -392,7 +406,9 @@ function renderDetail(item) {
     for (const v of item.versions) {
       const link = createEl(
         'a',
-        v === item.version ? 'badge bg-primary text-decoration-none' : 'badge bg-secondary-subtle text-decoration-none',
+        v === item.version
+          ? 'badge bg-primary text-decoration-none'
+          : 'badge bg-secondary-subtle text-decoration-none',
         `v${v}`
       );
       link.href = `/registry/component.html?name=${encodeURIComponent(item.name)}&version=${encodeURIComponent(v)}`;
@@ -475,12 +491,13 @@ async function loadHomeCarousels() {
       statTotal.textContent = String(data.pagination?.total ?? items.length);
     }
 
-    const popular = [...items]
-      .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
-      .slice(0, 12);
+    const popular = [...items].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 12);
 
     const newest = [...items]
-      .sort((a, b) => new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0))
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0)
+      )
       .slice(0, 12);
 
     renderCarousel(popularCarousel, popular, 'No popular components yet.');

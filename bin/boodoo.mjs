@@ -439,7 +439,9 @@ export async function handleMigrate(cmdArgs = args) {
 }
 
 export function handleRules(cmdArgs = []) {
-  const targetDir = path.resolve(cmdArgs[1] && !cmdArgs[1].startsWith('-') ? cmdArgs[1] : process.cwd());
+  const targetDir = path.resolve(
+    cmdArgs[1] && !cmdArgs[1].startsWith('-') ? cmdArgs[1] : process.cwd()
+  );
   const ruleFiles = [
     { src: '.cursor/rules/boodoo.mdc', dest: '.cursor/rules/boodoo.mdc' },
     { src: '.clinerules', dest: '.clinerules' },

@@ -240,12 +240,15 @@ declare class Markdown {
 }
 
 declare class MarkdownEditor {
-  constructor(element: HTMLElement | string, options?: {
-    value?: string;
-    placeholder?: string;
-    name?: string;
-    id?: string;
-  });
+  constructor(
+    element: HTMLElement | string,
+    options?: {
+      value?: string;
+      placeholder?: string;
+      name?: string;
+      id?: string;
+    }
+  );
   togglePreview(force?: boolean): void;
   getValue(): string;
   setValue(val?: string): void;

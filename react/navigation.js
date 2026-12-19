@@ -178,7 +178,7 @@ export function StickyHeader({
         null,
         React.createElement('h1', { className: 'boodoo-header-title' }, title),
         description &&
-        React.createElement('p', { className: 'boodoo-header-description' }, description)
+          React.createElement('p', { className: 'boodoo-header-description' }, description)
       ),
       actions && React.createElement('div', { className: 'boodoo-header-actions' }, actions)
     ),
@@ -216,9 +216,9 @@ export function Sidebar({
       },
       item.icon
         ? React.createElement('i', {
-          className: `${item.icon} sidebar-icon`,
-          'aria-hidden': 'true',
-        })
+            className: `${item.icon} sidebar-icon`,
+            'aria-hidden': 'true',
+          })
         : null,
       React.createElement('span', { className: 'sidebar-text sidebar__label' }, item.label)
     );
@@ -237,25 +237,33 @@ export function Sidebar({
     },
     brand
       ? React.createElement(
-        'div',
-        { className: 'd-flex align-items-center justify-content-between mb-2 px-0.5' },
-        React.createElement(
-          'a',
-          {
-            href: brandHref,
-            onClick: onBrandClick,
-            className: 'sidebar-brand sidebar__brand-text fw-bold fs-xl text-decoration-none text-white',
-          },
-          brand
-        ),
-        badge
-          ? React.createElement('span', { className: 'badge bg-primary rounded-pill sidebar__badge' }, badge)
-          : null
-      )
+          'div',
+          { className: 'd-flex align-items-center justify-content-between mb-2 px-0.5' },
+          React.createElement(
+            'a',
+            {
+              href: brandHref,
+              onClick: onBrandClick,
+              className:
+                'sidebar-brand sidebar__brand-text fw-bold fs-xl text-decoration-none text-white',
+            },
+            brand
+          ),
+          badge
+            ? React.createElement(
+                'span',
+                { className: 'badge bg-primary rounded-pill sidebar__badge' },
+                badge
+              )
+            : null
+        )
       : null,
     React.createElement(
       'nav',
-      { className: 'sidebar-nav d-flex flex-column gap-1 flex-grow-1', 'aria-label': 'App navigation' },
+      {
+        className: 'sidebar-nav d-flex flex-column gap-1 flex-grow-1',
+        'aria-label': 'App navigation',
+      },
       items.map((item) => renderLink(item)),
       children,
       footerItems.map((item, idx) => renderLink(item, idx === 0 ? 'mt-auto' : ''))
@@ -267,14 +275,7 @@ export function Sidebar({
 // Additional Navigation & Layout Components (1:1 HTML/JS Parity)
 // =====================================================================
 
-export function Tabs({
-  items = [],
-  activeKey,
-  onSelect,
-  pills = false,
-  className = '',
-  ...props
-}) {
+export function Tabs({ items = [], activeKey, onSelect, pills = false, className = '', ...props }) {
   const [internalKey, setInternalKey] = React.useState(items[0]?.key);
   const currentKey = activeKey !== undefined ? activeKey : internalKey;
   const select = (key) => {
@@ -301,7 +302,9 @@ export function Tabs({
               role: 'tab',
               'aria-selected': isActive,
               disabled: item.disabled,
-              className: ['nav-link', isActive ? 'active' : '', item.disabled ? 'disabled' : ''].filter(Boolean).join(' '),
+              className: ['nav-link', isActive ? 'active' : '', item.disabled ? 'disabled' : '']
+                .filter(Boolean)
+                .join(' '),
               onClick: () => select(item.key),
             },
             item.label
@@ -314,21 +317,23 @@ export function Tabs({
       React.createElement(
         'div',
         { className: 'tab-content pt-1' },
-        React.createElement('div', { className: 'tab-pane fade show active', role: 'tabpanel' }, activeItem.content)
+        React.createElement(
+          'div',
+          { className: 'tab-pane fade show active', role: 'tabpanel' },
+          activeItem.content
+        )
       )
   );
 }
 
-export function Scrollspy({
-  items = [],
-  activeId,
-  className = '',
-  children,
-  ...props
-}) {
+export function Scrollspy({ items = [], activeId, className = '', children, ...props }) {
   return React.createElement(
     'nav',
-    { className: ['scrollspy', 'nav', 'flex-column', className].filter(Boolean).join(' '), 'aria-label': 'On this page', ...props },
+    {
+      className: ['scrollspy', 'nav', 'flex-column', className].filter(Boolean).join(' '),
+      'aria-label': 'On this page',
+      ...props,
+    },
     items.map((item) =>
       React.createElement(
         'a',
@@ -344,14 +349,14 @@ export function Scrollspy({
   );
 }
 
-export function Dock({
-  items = [],
-  className = '',
-  ...props
-}) {
+export function Dock({ items = [], className = '', ...props }) {
   return React.createElement(
     'nav',
-    { className: ['fab-dock', 'dock', className].filter(Boolean).join(' '), 'aria-label': 'Dock navigation', ...props },
+    {
+      className: ['fab-dock', 'dock', className].filter(Boolean).join(' '),
+      'aria-label': 'Dock navigation',
+      ...props,
+    },
     items.map((item, idx) =>
       React.createElement(
         'button',
@@ -389,7 +394,12 @@ export function Carousel({
 
   return React.createElement(
     'div',
-    { className: ['carousel', 'slide', className].filter(Boolean).join(' '), role: 'region', 'aria-roledescription': 'carousel', ...props },
+    {
+      className: ['carousel', 'slide', className].filter(Boolean).join(' '),
+      role: 'region',
+      'aria-roledescription': 'carousel',
+      ...props,
+    },
     showIndicators &&
       items.length > 1 &&
       React.createElement(
@@ -412,7 +422,10 @@ export function Carousel({
       items.map((item, i) =>
         React.createElement(
           'div',
-          { key: item.id ?? item.key ?? i, className: ['carousel-item', i === index ? 'active' : ''].filter(Boolean).join(' ') },
+          {
+            key: item.id ?? item.key ?? i,
+            className: ['carousel-item', i === index ? 'active' : ''].filter(Boolean).join(' '),
+          },
           item.content || item
         )
       )
@@ -424,12 +437,22 @@ export function Carousel({
         null,
         React.createElement(
           'button',
-          { type: 'button', className: 'carousel-control-prev', 'aria-label': 'Previous slide', onClick: () => setIndex(index - 1) },
+          {
+            type: 'button',
+            className: 'carousel-control-prev',
+            'aria-label': 'Previous slide',
+            onClick: () => setIndex(index - 1),
+          },
           React.createElement('i', { className: 'hi-chevron-left', 'aria-hidden': 'true' })
         ),
         React.createElement(
           'button',
-          { type: 'button', className: 'carousel-control-next', 'aria-label': 'Next slide', onClick: () => setIndex(index + 1) },
+          {
+            type: 'button',
+            className: 'carousel-control-next',
+            'aria-label': 'Next slide',
+            onClick: () => setIndex(index + 1),
+          },
           React.createElement('i', { className: 'hi-chevron-right', 'aria-hidden': 'true' })
         )
       )
