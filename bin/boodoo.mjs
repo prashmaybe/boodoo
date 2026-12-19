@@ -475,7 +475,7 @@ export function handleRules(cmdArgs = []) {
   return true;
 }
 
-function printHelp() {
+export function printHelp() {
   console.log(`
 \x1b[35m✨ Boodoo Developer CLI\x1b[0m
 
