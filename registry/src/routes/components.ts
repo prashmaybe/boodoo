@@ -96,7 +96,9 @@ router.post(
     const data = parsed.data;
     const userId = req.user!.userId;
 
-    const existingAny = await Component.findOne({ name: data.name }).select('owner');
+    const existingAny = await Component.findOne({ name: { $eq: String(data.name) } }).select(
+      'owner'
+    );
     if (existingAny && String(existingAny.owner) !== userId) {
       res.status(403).json({
         error: `Component "${data.name}" is owned by another publisher.`,
@@ -104,7 +106,10 @@ router.post(
       return;
     }
 
-    const duplicateVersion = await Component.findOne({ name: data.name, version: data.version });
+    const duplicateVersion = await Component.findOne({
+      name: { $eq: String(data.name) },
+      version: { $eq: String(data.version) },
+    });
     if (duplicateVersion) {
       res.status(409).json({
         error: `Version ${data.name}@${data.version} is already published. Bump the version in registry.json to publish a new release.`,
@@ -112,7 +117,10 @@ router.post(
       return;
     }
 
-    await Component.updateMany({ name: data.name, isLatest: true }, { $set: { isLatest: false } });
+    await Component.updateMany(
+      { name: { $eq: String(data.name) }, isLatest: true },
+      { $set: { isLatest: false } }
+    );
 
     const created = await Component.create({
       ...data,

@@ -71,10 +71,13 @@ registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
     res.status(404).json({ error: 'Component not found' });
     return;
   }
-  const targetVersion = requestedVersion || component.latestVersion;
+  const targetVersion =
+    typeof req.query.version === 'string' && req.query.version.trim()
+      ? req.query.version.trim()
+      : component.latestVersion;
   const versionDoc = await ComponentVersion.findOne({
     componentId: component._id,
-    version: targetVersion,
+    version: { $eq: String(targetVersion) },
     checkStatus: 'passed',
   });
   if (!versionDoc) {
@@ -172,7 +175,7 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
 
   const duplicate = await ComponentVersion.findOne({
     componentId: component._id,
-    version: payload.version,
+    version: { $eq: String(payload.version) },
   });
   if (duplicate) {
     res.status(409).json({ error: `Version ${payload.version} already published` });
