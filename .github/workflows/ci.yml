@@ -34,11 +34,7 @@ jobs:
         run: npm run css:less
 
       - name: Verify SCSS and LESS output parity
-        run: |
-          test -s dist/css/boodoo.css
-          test -s dist/css/boodoo.less.css
-          grep -q "\.form-switch" dist/css/boodoo.css
-          grep -q "\.form-switch" dist/css/boodoo.less.css
+        run: node --test tests/scss-less-parity.test.mjs
 
   build-and-test:
     name: Build & Test (Node ${{ matrix.node-version }})
