@@ -1,15 +1,15 @@
 {
-  "version": "1.4.3",
-  "generatedAt": "2026-12-20T03:27:31.232Z",
+  "version": "1.4.4",
+  "generatedAt": "2026-12-20T03:32:22.626Z",
   "cdnBase": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives",
-  "frameworkZip": "boodoo-v1.4.3.zip",
-  "frameworkZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-v1.4.3.zip",
+  "frameworkZip": "boodoo-v1.4.4.zip",
+  "frameworkZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-v1.4.4.zip",
   "frameworkZipSizeKb": 1254,
-  "frameworkZipBytes": 1284510,
+  "frameworkZipBytes": 1284513,
   "latestZip": "boodoo-latest.zip",
   "latestZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-latest.zip",
-  "examplesZip": "boodoo-examples-v1.4.3.zip",
-  "examplesZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-examples-v1.4.3.zip",
+  "examplesZip": "boodoo-examples-v1.4.4.zip",
+  "examplesZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-examples-v1.4.4.zip",
   "examplesZipSizeKb": 51,
   "starters": [
     {
