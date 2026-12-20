@@ -119,7 +119,11 @@ test('XSS sanitization regression tests across Toast, ChipInput, and CommandPale
   const container = new MockChipContainer();
   // Ensure ChipInput.prototype.addChip does not inject raw HTML
   const addChipSrc = ChipInput.prototype.addChip.toString();
-  assert.ok(addChipSrc.includes('labelSpan.textContent = text'), 'addChip must assign text via textContent');
+  assert.ok(
+    addChipSrc.includes('labelSpan.textContent = text') ||
+      addChipSrc.includes('labelSpan.textContent = cleanText'),
+    'addChip must assign text via textContent'
+  );
   assert.ok(!addChipSrc.includes('innerHTML = `<span>${text}</span>'), 'addChip must not interpolate raw user text into innerHTML');
 
   // 3. TypeScript definition files existence

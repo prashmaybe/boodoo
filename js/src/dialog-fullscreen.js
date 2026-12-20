@@ -23,6 +23,7 @@ export class DialogFullscreen extends BaseComponent {
 
     if (
       this._showCloseButton &&
+      typeof document !== 'undefined' &&
       !this._element.querySelector('[data-boodoo-dismiss="dialog-fullscreen"], .btn-close')
     ) {
       const btn = document.createElement('button');
