@@ -421,6 +421,7 @@ export {
   foldAccents,
   VirtualList,
   Markdown,
+  MarkdownEditor,
   Gestures,
   Icon,
   TimePicker,
@@ -450,5 +451,12 @@ export class NotificationCenter {
 export class UsageMeter {
   constructor(element: Element, config?: { used?: number; limit?: number });
   update(used: number, limit: number): void;
+  dispose(): void;
+}
+
+export class MarkdownEditor {
+  constructor(element: Element, config?: Record<string, any>);
+  getValue(): string;
+  setValue(value: string): void;
   dispose(): void;
 }
