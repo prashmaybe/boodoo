@@ -16,7 +16,9 @@ export class DialogFullscreen extends BaseComponent {
     this._isOpen = this._element.classList.contains('show');
     const closeAttr = this._element.getAttribute('data-boodoo-close-button');
     this._showCloseButton =
-      this._config.closeButton !== undefined ? Boolean(this._config.closeButton) : closeAttr !== 'false';
+      this._config.closeButton !== undefined
+        ? Boolean(this._config.closeButton)
+        : closeAttr !== 'false';
     this._injectedCloseBtn = null;
 
     if (

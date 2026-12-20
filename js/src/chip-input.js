@@ -112,7 +112,10 @@ export class ChipInput extends BaseComponent {
     if (currentTags.length >= this._config.maxChips) {
       return false;
     }
-    if (!this._config.allowDuplicates && currentTags.some((t) => t.toLowerCase() === cleanText.toLowerCase())) {
+    if (
+      !this._config.allowDuplicates &&
+      currentTags.some((t) => t.toLowerCase() === cleanText.toLowerCase())
+    ) {
       return false;
     }
 

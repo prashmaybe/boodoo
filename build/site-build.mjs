@@ -329,9 +329,7 @@ for (const fileDef of walk(srcDir)) {
     data.meta.title;
 }
 
-const siteNav = fs.existsSync(siteNavFile)
-  ? JSON.parse(fs.readFileSync(siteNavFile, 'utf8'))
-  : [];
+const siteNav = fs.existsSync(siteNavFile) ? JSON.parse(fs.readFileSync(siteNavFile, 'utf8')) : [];
 
 const headerNav = fs.existsSync(headerNavFile)
   ? JSON.parse(fs.readFileSync(headerNavFile, 'utf8'))
@@ -450,7 +448,10 @@ function buildPage(sectionDef, { route, full }) {
     archiveUrls,
   });
 
-  const topNav = renderTopNav(route === 'getting-started/templates' ? 'templates' : 'docs', rootPrefix);
+  const topNav = renderTopNav(
+    route === 'getting-started/templates' ? 'templates' : 'docs',
+    rootPrefix
+  );
   const headerActions = renderHeaderActions(rootPrefix);
   const headerActionsMobile = renderHeaderActionsMobile(rootPrefix);
   const versionSwitcher = renderVersionSwitcher(rootPrefix, VERSION);
@@ -493,12 +494,18 @@ console.log(`Built ${count} docs pages → site/docs/`);
 function syncStaticSiteNav() {
   const targets = [
     { file: path.join(root, 'site', 'index.html'), activeKey: 'home', rootPrefix: '' },
-    { file: path.join(root, 'site', 'examples', 'index.html'), activeKey: 'examples', rootPrefix: '../' },
+    {
+      file: path.join(root, 'site', 'examples', 'index.html'),
+      activeKey: 'examples',
+      rootPrefix: '../',
+    },
     { file: path.join(root, 'site', '404.html'), activeKey: '', rootPrefix: '/' },
   ];
   const navUlRe = /<ul class="navbar-nav me-auto mb-0 fw-medium">[\s\S]*?<\/ul>/;
-  const headerActionsRe = /(<button class="theme-toggle-btn"[\s\S]*?<\/button>)([\s\S]*?)(<button class="navbar-toggler)/;
-  const mobileActionsRe = /<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">[\s\S]*?<\/div>/;
+  const headerActionsRe =
+    /(<button class="theme-toggle-btn"[\s\S]*?<\/button>)([\s\S]*?)(<button class="navbar-toggler)/;
+  const mobileActionsRe =
+    /<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">[\s\S]*?<\/div>/;
   for (const t of targets) {
     if (!fs.existsSync(t.file)) continue;
     let html = fs.readFileSync(t.file, 'utf8');

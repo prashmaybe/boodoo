@@ -225,13 +225,7 @@ export function ListItem({
   );
 }
 
-export function Collapse({
-  open = false,
-  horizontal = false,
-  className = '',
-  children,
-  ...props
-}) {
+export function Collapse({ open = false, horizontal = false, className = '', children, ...props }) {
   return React.createElement(
     'div',
     {

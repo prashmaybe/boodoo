@@ -957,13 +957,7 @@ export function InputGroup({ size, className = '', children, ...props }) {
   );
 }
 
-export function FloatingLabel({
-  controlId,
-  label,
-  className = '',
-  children,
-  ...props
-}) {
+export function FloatingLabel({ controlId, label, className = '', children, ...props }) {
   return React.createElement(
     'div',
     {
@@ -971,9 +965,7 @@ export function FloatingLabel({
       ...props,
     },
     children,
-    label
-      ? React.createElement('label', { htmlFor: controlId }, label)
-      : null
+    label ? React.createElement('label', { htmlFor: controlId }, label) : null
   );
 }
 
