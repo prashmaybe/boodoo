@@ -182,5 +182,5 @@ export class TimePicker extends BaseComponent {
   }
 }
 
-initDataApi(TimePicker, 'time-picker');
+initDataApi(TimePicker, '[data-boodoo="time-picker"]');
 export default TimePicker;

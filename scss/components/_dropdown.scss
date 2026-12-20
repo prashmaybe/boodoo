@@ -354,3 +354,11 @@
     margin-top: var(--boodoo-dropdown-spacer, 0.125rem);
   }
 }
+
+// TimePicker scrollable menu
+.time-picker-menu {
+  max-height: 16rem;
+  overflow-y: auto;
+  width: 100%;
+  min-width: 10rem;
+}

@@ -1,46 +1,47 @@
----
+<!--
 title: Clipboard
 description: Accessible, zero-dependency async clipboard copy helper with tooltip feedback.
----
+section: components
+-->
 
-<div class="docs-section">
-  <div class="docs-header mb-4">
-    <h1 class="display-5 fw-bold"><span>Clipboard</span></h1>
-    <p class="lead"><span>Lightweight asynchronous clipboard copy utility with automatic focus restoration, accessible
-        screen reader live feedback, and tooltip state updates.</span></p>
+<section class="docs-section">
+  <h2><span>Interactive Demo</span></h2>
+  <p>Lightweight asynchronous clipboard copy utility with automatic focus restoration, accessible screen reader live
+    feedback, and tooltip state updates.</p>
+
+  <div class="bd-example">
+    <div class="input-group mb-3">
+      <input type="text" id="clipSource" name="clipSource" class="form-control" value="npm install boodoo" readonly>
+      <button class="btn btn-primary" type="button" id="copyBtn">
+        <span>Copy Command</span>
+      </button>
+    </div>
+    <p id="copyStatus" class="text-success small d-none" role="status"><span>Copied to clipboard successfully!</span>
+    </p>
   </div>
 
-  <div class="card mb-4">
-    <div class="card-header bg-body-tertiary">
-      <h5 class="card-title mb-0"><span>Interactive Demo</span></h5>
-    </div>
-    <div class="card-body">
-      <div class="input-group mb-3">
-        <input type="text" id="clipSource" name="clipSource" class="form-control" value="npm install boodoo" readonly>
-        <button class="btn btn-primary" type="button" id="copyBtn">
-          <span>Copy Command</span>
-        </button>
-      </div>
-      <p id="copyStatus" class="text-success small d-none" role="status"><span>Copied to clipboard successfully!</span>
-      </p>
-    </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="input-group mb-3"&gt;
+  &lt;input type="text" id="clipSource" name="clipSource" class="form-control" value="npm install boodoo" readonly&gt;
+  &lt;button class="btn btn-primary" type="button" id="copyBtn"&gt;
+    &lt;span&gt;Copy Command&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;p id="copyStatus" class="text-success small d-none" role="status"&gt;&lt;span&gt;Copied to clipboard successfully!&lt;/span&gt;&lt;/p&gt;</code></pre>
   </div>
+</section>
 
-  <div class="docs-section mb-4">
-    <h3 class="fw-bold"><span>JavaScript Usage</span></h3>
-    <pre class="boodoo-code-block"><code class="language-javascript">import { clipboard } from 'boodoo';
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { clipboard } from 'boodoo';
 
 // Direct string copy
-await clipboard.writeText('npm install boodoo');
-
-// Or bind directly to button triggers
-clipboard.bind('#copyBtn', {
-  target: '#clipSource',
-  successText: 'Copied!',
-  timeout: 2000
-});</code></pre>
+await clipboard.copy('npm install boodoo');
+// Alias also supported:
+await clipboard.writeText('npm install boodoo');</code></pre>
   </div>
-</div>
+</section>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
@@ -50,9 +51,9 @@ clipboard.bind('#copyBtn', {
     if (btn && input) {
       btn.addEventListener('click', async () => {
         if (window.boodoo && window.boodoo.clipboard) {
-          await window.boodoo.clipboard.writeText(input.value);
-        } else {
-          navigator.clipboard.writeText(input.value);
+          await window.boodoo.clipboard.copy(input.value);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(input.value);
         }
         status.classList.remove('d-none');
         setTimeout(() => status.classList.add('d-none'), 2500);

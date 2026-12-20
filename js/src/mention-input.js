@@ -164,5 +164,5 @@ export class MentionInput extends BaseComponent {
   }
 }
 
-initDataApi(MentionInput, 'mention-input');
+initDataApi(MentionInput, '[data-boodoo="mention-input"]');
 export default MentionInput;

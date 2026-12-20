@@ -14,6 +14,25 @@ export class DialogFullscreen extends BaseComponent {
   constructor(element, config = {}) {
     super(element, config);
     this._isOpen = this._element.classList.contains('show');
+    const closeAttr = this._element.getAttribute('data-boodoo-close-button');
+    this._showCloseButton =
+      this._config.closeButton !== undefined ? Boolean(this._config.closeButton) : closeAttr !== 'false';
+    this._injectedCloseBtn = null;
+
+    if (
+      this._showCloseButton &&
+      !this._element.querySelector('[data-boodoo-dismiss="dialog-fullscreen"], .btn-close')
+    ) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-close dialog-fullscreen-close';
+      btn.setAttribute('data-boodoo-dismiss', 'dialog-fullscreen');
+      btn.setAttribute('aria-label', 'Close');
+      const header = this._element.querySelector('.dialog-fullscreen-header');
+      (header || this._element).appendChild(btn);
+      this._injectedCloseBtn = btn;
+    }
+
     this._closeButtons = this._element.querySelectorAll(
       '[data-boodoo-dismiss="dialog-fullscreen"], .btn-close'
     );
@@ -45,6 +64,7 @@ export class DialogFullscreen extends BaseComponent {
   show() {
     if (this._isOpen) return;
     this._isOpen = true;
+    this._element.style.display = 'flex';
     this._element.classList.add('show');
     this._element.setAttribute('aria-hidden', 'false');
     if (typeof document !== 'undefined' && document.body) {
@@ -57,6 +77,7 @@ export class DialogFullscreen extends BaseComponent {
     if (!this._isOpen) return;
     this._isOpen = false;
     this._element.classList.remove('show');
+    this._element.style.display = 'none';
     this._element.setAttribute('aria-hidden', 'true');
     if (typeof document !== 'undefined' && document.body) {
       document.body.style.overflow = '';
@@ -79,6 +100,25 @@ export class DialogFullscreen extends BaseComponent {
         document.body.style.overflow = '';
       }
     }
+    if (this._injectedCloseBtn && this._injectedCloseBtn.parentNode) {
+      this._injectedCloseBtn.parentNode.removeChild(this._injectedCloseBtn);
+      this._injectedCloseBtn = null;
+    }
     super.dispose();
   }
 }
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-boodoo-toggle="dialog-fullscreen"]');
+    if (!trigger) return;
+    const selector = trigger.getAttribute('data-boodoo-target') || trigger.getAttribute('href');
+    if (!selector || selector === '#') return;
+    const target = document.querySelector(selector);
+    if (!target) return;
+    e.preventDefault();
+    DialogFullscreen.getOrCreateInstance(target).toggle();
+  });
+}
+
+export default DialogFullscreen;

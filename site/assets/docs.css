@@ -736,7 +736,7 @@ body {
   color: #8b949e;
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem;
   border-radius: 0.375rem;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -2341,7 +2341,6 @@ svg {
   padding: 0.6rem 1.15rem;
   background-color: var(--boodoo-body-alt-bg);
   border-bottom: 1px solid var(--boodoo-border-subtle);
-  overflow-x: auto;
   white-space: nowrap;
 }
 

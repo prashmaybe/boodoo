@@ -13,8 +13,32 @@ export class ChipInput extends BaseComponent {
 
   constructor(element, config = {}) {
     super(element, config);
+    this._config = this._getConfig(config, {
+      initialChips: [],
+      maxChips: Infinity,
+      allowDuplicates: false,
+      separators: [',', 'Enter'],
+      onChange: null,
+    });
     this._input = this._element.querySelector('.chip-input-field');
+    if (!this._input) {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'chip-input-field';
+      const baseId = this._element.id || 'chip-input';
+      input.id = `${baseId}-field`;
+      input.name = `${baseId}-field`;
+      const placeholder = this._element.getAttribute('data-placeholder');
+      if (placeholder) input.placeholder = placeholder;
+      this._element.appendChild(input);
+      this._input = input;
+    }
     this._bindEvents();
+    if (Array.isArray(this._config.initialChips) && this._config.initialChips.length > 0) {
+      for (const chipText of this._config.initialChips) {
+        this.addChip(chipText);
+      }
+    }
   }
 
   _bindEvents() {
@@ -30,6 +54,9 @@ export class ChipInput extends BaseComponent {
             : chip.innerText;
           chip.remove();
           triggerEvent(this._element, 'boodoo.chip.remove', { text, chip });
+          if (typeof this._config.onChange === 'function') {
+            this._config.onChange(this.getTags());
+          }
         }
       } else if (this._input && e.target === this._element) {
         this._input.focus();
@@ -37,15 +64,16 @@ export class ChipInput extends BaseComponent {
     };
     this._element.addEventListener('click', this._onClick);
 
-    // 2. Add chip on Enter or comma
+    // 2. Add chip on configured separators (default: Enter or comma)
     if (this._input) {
       this._onKeydown = (e) => {
-        if (e.key === 'Enter' || e.key === ',') {
+        if (this._config.separators.includes(e.key)) {
           e.preventDefault();
           const val = this._input.value.trim().replace(/^,+|,+$/g, '');
           if (val) {
-            this.addChip(val);
-            this._input.value = '';
+            if (this.addChip(val)) {
+              this._input.value = '';
+            }
           }
         } else if (e.key === 'Backspace' && !this._input.value) {
           const chips = this._element.querySelectorAll('.chip, .tag-item');
@@ -53,6 +81,9 @@ export class ChipInput extends BaseComponent {
             const lastChip = chips[chips.length - 1];
             lastChip.remove();
             triggerEvent(this._element, 'boodoo.chip.remove', { chip: lastChip });
+            if (typeof this._config.onChange === 'function') {
+              this._config.onChange(this.getTags());
+            }
           }
         }
       };
@@ -74,18 +105,29 @@ export class ChipInput extends BaseComponent {
   }
 
   addChip(text, variant = '') {
+    const cleanText = String(text ?? '').trim();
+    if (!cleanText) return false;
+
+    const currentTags = this.getTags();
+    if (currentTags.length >= this._config.maxChips) {
+      return false;
+    }
+    if (!this._config.allowDuplicates && currentTags.some((t) => t.toLowerCase() === cleanText.toLowerCase())) {
+      return false;
+    }
+
     const isTagInput = this._element.classList.contains('tag-input');
     const chip = document.createElement('span');
     chip.className = isTagInput ? `tag-item ${variant}`.trim() : `chip ${variant}`.trim();
 
     const labelSpan = document.createElement('span');
-    labelSpan.textContent = text;
+    labelSpan.textContent = cleanText;
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
     removeBtn.className = isTagInput ? 'tag-remove' : 'chip-remove';
-    removeBtn.setAttribute('aria-label', `Remove ${text}`);
-    removeBtn.innerHTML = '&times;';
+    removeBtn.setAttribute('aria-label', `Remove ${cleanText}`);
+    removeBtn.textContent = '\u00d7';
 
     chip.appendChild(labelSpan);
     chip.appendChild(removeBtn);
@@ -96,7 +138,11 @@ export class ChipInput extends BaseComponent {
       this._element.appendChild(chip);
     }
 
-    triggerEvent(this._element, 'boodoo.chip.add', { text, chip });
+    triggerEvent(this._element, 'boodoo.chip.add', { text: cleanText, chip });
+    if (typeof this._config.onChange === 'function') {
+      this._config.onChange(this.getTags());
+    }
+    return true;
   }
 
   getTags() {

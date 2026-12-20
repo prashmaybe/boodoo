@@ -47,7 +47,7 @@ import { Tour } from './src/tour.js';
 import { Chart } from './src/chart.js';
 import { FilterBar, TransferList, ColorPicker, BackToTop } from './src/advanced-components.js';
 import { VirtualList } from './src/virtual-list.js';
-import { Markdown } from './src/markdown.js';
+import { Markdown, MarkdownEditor } from './src/markdown.js';
 import { Gestures } from './src/gestures.js';
 import { Icon } from './src/icon.js';
 
@@ -138,6 +138,7 @@ const boodoo = {
   BackToTop,
   VirtualList,
   Markdown,
+  MarkdownEditor,
   Gestures,
   Icon,
   TimePicker,
@@ -333,6 +334,7 @@ export {
   foldAccents,
   VirtualList,
   Markdown,
+  MarkdownEditor,
   Gestures,
   Icon,
   TimePicker,

@@ -11,12 +11,65 @@ order: 80
 </section>
 
 <section class="docs-section">
-  <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <h2><span>Box</span></h2>
+  <div class="bd-example">
+    <div class="p-1 border rounded bg-body-tertiary">
+      <p class="mb-0"><span>Basic Box container using spacing, border, and surface utilities.</span></p>
+    </div>
+  </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="p-1 border rounded bg-body-tertiary"&gt;
+  &lt;p class="mb-0"&gt;&lt;span&gt;Basic Box container using spacing, border, and surface utilities.&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>Horizontal Stack</span></h2>
+  <div class="bd-example">
     <div class="d-flex flex-row align-items-center gap-0.5">
       <span class="badge bg-primary"><span>Item 1</span></span>
       <span class="badge bg-secondary"><span>Item 2</span></span>
       <span class="badge bg-info"><span>Item 3</span></span>
     </div>
+  </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="d-flex flex-row align-items-center gap-0.5"&gt;
+  &lt;span class="badge bg-primary"&gt;&lt;span&gt;Item 1&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="badge bg-secondary"&gt;&lt;span&gt;Item 2&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="badge bg-info"&gt;&lt;span&gt;Item 3&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>Vertical Stack</span></h2>
+  <div class="bd-example">
+    <div class="d-flex flex-column align-items-start gap-0.5">
+      <span class="badge bg-primary"><span>Row 1</span></span>
+      <span class="badge bg-secondary"><span>Row 2</span></span>
+      <span class="badge bg-info"><span>Row 3</span></span>
+    </div>
+  </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="d-flex flex-column align-items-start gap-0.5"&gt;
+  &lt;span class="badge bg-primary"&gt;&lt;span&gt;Row 1&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="badge bg-secondary"&gt;&lt;span&gt;Row 2&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="badge bg-info"&gt;&lt;span&gt;Row 3&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>Center</span></h2>
+  <div class="bd-example">
+    <div class="d-flex align-items-center justify-content-center p-2 border rounded bg-body-tertiary">
+      <span class="badge bg-primary"><span>Centered Content</span></span>
+    </div>
+  </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="d-flex align-items-center justify-content-center p-2 border rounded bg-body-tertiary"&gt;
+  &lt;span class="badge bg-primary"&gt;&lt;span&gt;Centered Content&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
   </div>
 </section>

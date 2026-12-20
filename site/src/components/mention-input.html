@@ -1,16 +1,53 @@
----
+<!--
 title: Mention Input
 description: Zero-dependency @mention and /command autocomplete for inputs and textareas.
-group: components
----
+section: components
+-->
 
-<section class="mb-5">
-  <h2 class="h4 mb-3">Autocomplete Input</h2>
-  <p>Initialize <code>MentionInput</code> on an input or textarea to provide <code>@mention</code> or <code>/command</code> suggestions.</p>
-  <div class="bd-example p-3 border rounded mb-3">
-    <div data-boodoo="mention-input" data-boodoo-trigger="@">
-      <label for="demoMention" class="form-label">Comment</label>
-      <textarea id="demoMention" name="comment" class="form-control" rows="3" placeholder="Type @ to mention someone"></textarea>
+<section class="docs-section">
+  <h2><span>Autocomplete Input</span></h2>
+  <p>Initialize <code>MentionInput</code> on an input or textarea to provide <code>@mention</code> or
+    <code>/command</code> suggestions. Try typing <code>@</code> below.</p>
+
+  <div class="bd-example">
+    <div id="demoMentionWrap" class="position-relative" data-boodoo="mention-input" data-boodoo-trigger="@">
+      <label for="demoMention" class="form-label"><span>Comment</span></label>
+      <textarea id="demoMention" name="comment" class="form-control" rows="3"
+        placeholder="Type @ to mention someone (e.g. @alice, @bob)"></textarea>
     </div>
   </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div id="demoMentionWrap" class="position-relative" data-boodoo="mention-input" data-boodoo-trigger="@"&gt;
+  &lt;label for="demoMention" class="form-label"&gt;&lt;span&gt;Comment&lt;/span&gt;&lt;/label&gt;
+  &lt;textarea id="demoMention" name="comment" class="form-control" rows="3" placeholder="Type @ to mention someone"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+  </div>
 </section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { MentionInput } from 'boodoo';
+
+const wrap = document.querySelector('#demoMentionWrap');
+const mention = MentionInput.getOrCreateInstance(wrap, {
+  trigger: '@',
+  items: ['alice', 'bob', 'charlie', 'dana', 'evan']
+});
+
+wrap.addEventListener('boodoo:mention:select', (e) => {
+  console.log('Selected:', e.detail.value);
+});</code></pre>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.getElementById('demoMentionWrap');
+    if (wrap && window.boodoo && window.boodoo.MentionInput) {
+      const inst = window.boodoo.MentionInput.getOrCreateInstance(wrap);
+      inst.setItems(['alice', 'bob', 'charlie', 'dana', 'evan']);
+    }
+  });
+</script>

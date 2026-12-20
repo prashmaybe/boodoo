@@ -1,37 +1,63 @@
----
+<!--
 title: Fullscreen Dialog
 description: Immersive fullscreen modal dialog for rich workflows, editors, and checkout sheets.
----
+section: components
+-->
 
-<div class="docs-section">
-  <div class="docs-header mb-4">
-    <h1 class="display-5 fw-bold"><span>Fullscreen Dialog</span></h1>
-    <p class="lead"><span>Immersive edge-to-edge modal experience optimized for dense workflows, complex configuration
-        builders, mobile viewports, and multi-step forms.</span></p>
-  </div>
+<section class="docs-section">
+  <h2><span>Example Trigger</span></h2>
+  <p>Immersive edge-to-edge modal experience optimized for dense workflows, complex configuration builders, mobile
+    viewports, and multi-step forms.</p>
 
-  <div class="card mb-4">
-    <div class="card-header bg-body-tertiary">
-      <h5 class="card-title mb-0"><span>Example Trigger</span></h5>
-    </div>
-    <div class="card-body">
-      <button type="button" class="btn btn-outline-primary" data-boodoo-toggle="dialog-fullscreen"
-        data-boodoo-target="#demoFullscreenDialog">
-        <span>Launch Fullscreen Editor</span>
-      </button>
+  <div class="bd-example">
+    <button type="button" class="btn btn-outline-primary" data-boodoo-toggle="dialog-fullscreen"
+      data-boodoo-target="#demoFullscreenDialog">
+      <span>Launch Fullscreen Editor</span>
+    </button>
 
-      <div id="demoFullscreenDialog" class="dialog-fullscreen fade" tabindex="-1" role="dialog" aria-modal="true"
-        style="display: none;">
-        <div
-          class="dialog-fullscreen-header d-flex justify-content-between align-items-center p-3 border-bottom bg-body">
-          <h4 class="mb-0"><span>Fullscreen Workflow Editor</span></h4>
-          <button type="button" class="btn-close" data-boodoo-dismiss="dialog-fullscreen" aria-label="Close"></button>
-        </div>
-        <div class="dialog-fullscreen-body p-4 overflow-auto">
-          <p class="lead"><span>Edge-to-edge content container with independent scroll lock and responsive
-              breakpoints.</span></p>
-        </div>
+    <div id="demoFullscreenDialog" class="dialog-fullscreen fade" tabindex="-1" role="dialog" aria-modal="true"
+      aria-hidden="true" style="display: none;">
+      <div
+        class="dialog-fullscreen-header d-flex justify-content-between align-items-center p-1 border-bottom bg-body">
+        <h4 class="mb-0"><span>Fullscreen Workflow Editor</span></h4>
+        <button type="button" class="btn-close" data-boodoo-dismiss="dialog-fullscreen" aria-label="Close"></button>
+      </div>
+      <div class="dialog-fullscreen-body p-2 overflow-auto">
+        <p class="lead"><span>Edge-to-edge content container with independent scroll lock and responsive
+            breakpoints.</span></p>
       </div>
     </div>
   </div>
-</div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;button type="button" class="btn btn-outline-primary" data-boodoo-toggle="dialog-fullscreen" data-boodoo-target="#demoFullscreenDialog"&gt;
+  &lt;span&gt;Launch Fullscreen Editor&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;div id="demoFullscreenDialog" class="dialog-fullscreen fade" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true"&gt;
+  &lt;div class="dialog-fullscreen-header d-flex justify-content-between align-items-center p-1 border-bottom bg-body"&gt;
+    &lt;h4 class="mb-0"&gt;&lt;span&gt;Fullscreen Workflow Editor&lt;/span&gt;&lt;/h4&gt;
+    &lt;button type="button" class="btn-close" data-boodoo-dismiss="dialog-fullscreen" aria-label="Close"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="dialog-fullscreen-body p-2 overflow-auto"&gt;
+    &lt;p class="lead"&gt;&lt;span&gt;Edge-to-edge content container with independent scroll lock and responsive breakpoints.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <p>A default close button is automatically added when none is present. Disable it with
+    <code>data-boodoo-close-button="false"</code> or <code>{ closeButton: false }</code>.</p>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { DialogFullscreen } from 'boodoo';
+
+const dialog = DialogFullscreen.getOrCreateInstance('#demoFullscreenDialog', {
+  closeButton: true // set false to disable the default close button
+});
+dialog.show();
+// dialog.hide();
+// dialog.toggle();</code></pre>
+  </div>
+</section>

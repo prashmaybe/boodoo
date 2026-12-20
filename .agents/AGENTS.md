@@ -181,3 +181,10 @@ Website, framework, build tooling, and adapters must uphold DRY architecture and
 
 - Use `bg-*-subtle` utilities (`bg-primary-subtle`, `bg-secondary-subtle`, `bg-success-subtle`, `bg-danger-subtle`, `bg-warning-subtle`, `bg-info-subtle`) instead of `bg-soft-*`.
 
+
+## Docs Live Example Code Snippet Rule
+Every live interactive or visual example rendered on documentation pages (`site/src/**/*.html`) must use the standard `.bd-example` + `.highlight` pattern (matching `site/src/components/kbd.html`):
+
+1. **Mandatory Structure**: Wrap every live preview inside `<div class="bd-example">...</div>`, followed immediately by `<div class="highlight"><pre><code class="language-html">...</code></pre></div>` containing the exact escaped HTML of that example.
+2. **Exact Parity**: The escaped HTML inside `<div class="highlight">` must accurately reflect the live example markup in `<div class="bd-example">` directly above it so developers can copy-paste working code without discrepancies.
+3. **Standard Frontmatter & Sections**: Use HTML comment frontmatter (`<!-- title / description / section / order -->`) and `<section class="docs-section">` containers rather than ad-hoc YAML frontmatter or `<div class="card">` wrappers.

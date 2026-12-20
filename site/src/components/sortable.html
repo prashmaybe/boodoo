@@ -1,17 +1,41 @@
----
+<!--
 title: Sortable
 description: Zero-dependency drag-and-drop and keyboard-accessible list reordering.
-group: components
----
+section: components
+-->
 
-<section class="mb-5">
-  <h2 class="h4 mb-3">Reorderable List</h2>
-  <p>Use <code>data-boodoo="sortable"</code> on any list container. Supports pointer drag-and-drop and <code>Alt+ArrowUp</code> / <code>Alt+ArrowDown</code>.</p>
-  <div class="bd-example p-3 border rounded mb-3">
+<section class="docs-section">
+  <h2><span>Reorderable List</span></h2>
+  <p>Use <code>data-boodoo="sortable"</code> on any list container. Supports pointer drag-and-drop and
+    <code>Alt+ArrowUp</code> / <code>Alt+ArrowDown</code>.</p>
+
+  <div class="bd-example">
     <ul class="list-group" data-boodoo="sortable">
       <li class="list-group-item" data-id="1"><span>First item</span></li>
       <li class="list-group-item" data-id="2"><span>Second item</span></li>
       <li class="list-group-item" data-id="3"><span>Third item</span></li>
     </ul>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;ul class="list-group" data-boodoo="sortable"&gt;
+  &lt;li class="list-group-item" data-id="1"&gt;&lt;span&gt;First item&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item" data-id="2"&gt;&lt;span&gt;Second item&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item" data-id="3"&gt;&lt;span&gt;Third item&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { Sortable } from 'boodoo';
+
+const list = document.querySelector('[data-boodoo="sortable"]');
+const sortable = new Sortable(list);
+
+list.addEventListener('boodoo:sortable:change', (e) => {
+  console.log(e.detail.oldIndex, e.detail.newIndex, e.detail.order);
+});</code></pre>
   </div>
 </section>

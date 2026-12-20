@@ -114,10 +114,7 @@
             title="Toggle theme">
             <span class="theme-icon"><i class="hi-moon" aria-hidden="true"></i></span>
           </button>
-          <a class="btn btn-outline-primary btn-sm rounded-pill px-2 d-none d-sm-inline-flex"
-            href="{{rootPrefix}}docs/getting-started/usage.html"><span>CDN</span></a>
-          <a class="btn btn-primary btn-sm rounded-pill px-2 d-none d-sm-inline-flex"
-            href="{{rootPrefix}}docs/getting-started/download.html"><span>Download</span></a>
+          {{headerActions}}
           <button class="navbar-toggler border-0 d-lg-none" type="button" data-boodoo-toggle="collapse"
             data-boodoo-target="#docsNav" aria-controls="docsNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -130,21 +127,7 @@
     <nav class="navbar navbar-expand-lg navbar-row-secondary py-0" aria-label="Main navigation">
       <div class="container">
         <div class="collapse navbar-collapse" id="docsNav">
-          <ul class="navbar-nav me-auto mb-0 fw-medium">
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html"><span>Home</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#features"><span>Features</span></a>
-            </li>
-            <li class="nav-item"><a class="nav-link"
-                href="{{rootPrefix}}index.html#components"><span>Components</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#icons"><span>Icons</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#mobile"><span>React
-                  Native</span></a></li>
-            <li class="nav-item"><a class="nav-link"
-                href="{{rootPrefix}}index.html#installation"><span>Installation</span></a></li>
-            <li class="nav-item"><a class="nav-link active"
-                href="{{rootPrefix}}docs/getting-started/introduction.html"><span>Docs</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}examples/"><span>Examples</span></a></li>
-          </ul>
+          {{topNav}}
           <div class="d-flex align-items-center gap-2 nav-row-secondary-actions">
             <!-- Version Switcher Dropdown -->
             <div class="dropdown d-inline-block">
@@ -180,12 +163,7 @@
               <i class="hi-github" aria-hidden="true"></i>
               <span>GitHub</span>
             </a>
-            <div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">
-              <a class="btn btn-outline-primary btn-sm rounded-pill px-2 flex-fill text-center"
-                href="{{rootPrefix}}docs/getting-started/usage.html"><span>CDN</span></a>
-              <a class="btn btn-primary btn-sm rounded-pill px-2 flex-fill text-center"
-                href="{{rootPrefix}}docs/getting-started/download.html"><span>Download</span></a>
-            </div>
+            {{headerActionsMobile}}
           </div>
         </div>
       </div>

@@ -1,29 +1,31 @@
----
+<!--
 title: Tour
 description: Step-by-step product walkthrough and interactive onboarding tour guide component.
----
+section: components
+-->
 
-<div class="docs-section">
-  <div class="docs-header mb-4">
-    <h1 class="display-5 fw-bold"><span>Tour</span></h1>
-    <p class="lead"><span>Step-by-step product walkthroughs, contextual feature callouts, backdrop highlights, and
-        keyboard-driven onboarding tours.</span></p>
+<section class="docs-section">
+  <h2><span>Product Tour Demo</span></h2>
+  <p>Step-by-step product walkthroughs, contextual feature callouts, backdrop highlights, and keyboard-driven onboarding
+    tours.</p>
+
+  <div class="bd-example">
+    <button type="button" class="btn btn-primary" id="startTourBtn">
+      <span>Start Onboarding Tour</span>
+    </button>
   </div>
 
-  <div class="card mb-4">
-    <div class="card-header bg-body-tertiary">
-      <h5 class="card-title mb-0"><span>Product Tour Demo</span></h5>
-    </div>
-    <div class="card-body">
-      <button type="button" class="btn btn-primary" id="startTourBtn">
-        <span>Start Onboarding Tour</span>
-      </button>
-    </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;button type="button" class="btn btn-primary" id="startTourBtn"&gt;
+  &lt;span&gt;Start Onboarding Tour&lt;/span&gt;
+&lt;/button&gt;</code></pre>
   </div>
+</section>
 
-  <div class="docs-section mb-4">
-    <h3 class="fw-bold"><span>Tour Configuration</span></h3>
-    <pre class="boodoo-code-block"><code class="language-javascript">import { Tour } from 'boodoo';
+<section class="docs-section">
+  <h2><span>Tour Configuration</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { Tour } from 'boodoo';
 
 let tour = null;
 
@@ -54,6 +56,7 @@ document.getElementById('startTourBtn').addEventListener('click', () =&gt; {
   }
   tour.start();
 });</code></pre>
+  </div>
     <div class="docs-section mb-4">
       <h3 class="fw-bold"><span>Options &amp; Events Reference</span></h3>
       <div class="table-responsive">

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "npm",
+    "label": "npm",
+    "href": "https://www.npmjs.com/package/boodoo",
+    "variant": "btn-outline-primary",
+    "external": true,
+    "title": "boodoo on npm"
+  },
+  {
+    "key": "cdn",
+    "label": "CDN",
+    "href": "docs/getting-started/usage.html",
+    "variant": "btn-outline-primary",
+    "external": false
+  },
+  {
+    "key": "download",
+    "label": "Download",
+    "href": "docs/getting-started/download.html",
+    "variant": "btn-primary",
+    "external": false
+  }
+]

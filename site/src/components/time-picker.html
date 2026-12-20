@@ -1,16 +1,63 @@
----
+<!--
 title: Time Picker
 description: Accessible, zero-dependency time selector with 12h/24h support and keyboard navigation.
-group: components
----
+section: components
+-->
 
-<section class="mb-5">
-  <h2 class="h4 mb-3">Basic Time Picker</h2>
-  <p>Attach <code>data-boodoo="time-picker"</code> to a wrapper or input element.</p>
-  <div class="bd-example p-3 border rounded mb-3">
+<section class="docs-section">
+  <h2><span>Basic Time Picker</span></h2>
+  <p>Attach <code>data-boodoo="time-picker"</code> to a wrapper or input element. Supports ArrowUp/ArrowDown, Enter, and
+    Escape keyboard navigation.</p>
+
+  <div class="bd-example">
     <div data-boodoo="time-picker" data-boodoo-step="30" class="position-relative" style="max-width: 260px;">
-      <label for="demoTimePicker" class="form-label">Meeting Time</label>
+      <label for="demoTimePicker" class="form-label"><span>Meeting Time</span></label>
       <input id="demoTimePicker" name="meetingTime" type="text" class="form-control" placeholder="Select time" readonly>
     </div>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div data-boodoo="time-picker" data-boodoo-step="30" class="position-relative"&gt;
+  &lt;label for="demoTimePicker" class="form-label"&gt;&lt;span&gt;Meeting Time&lt;/span&gt;&lt;/label&gt;
+  &lt;input id="demoTimePicker" name="meetingTime" type="text" class="form-control" placeholder="Select time" readonly&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>24-Hour Format</span></h2>
+  <p>Set <code>data-boodoo-24h="true"</code> and customize the minute interval with <code>data-boodoo-step</code>.</p>
+
+  <div class="bd-example">
+    <div data-boodoo="time-picker" data-boodoo-step="15" data-boodoo-24h="true" class="position-relative"
+      style="max-width: 260px;">
+      <label for="demoTimePicker24" class="form-label"><span>Start Time (24h)</span></label>
+      <input id="demoTimePicker24" name="startTime24" type="text" class="form-control" placeholder="Select time"
+        readonly>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div data-boodoo="time-picker" data-boodoo-step="15" data-boodoo-24h="true" class="position-relative"&gt;
+  &lt;label for="demoTimePicker24" class="form-label"&gt;&lt;span&gt;Start Time (24h)&lt;/span&gt;&lt;/label&gt;
+  &lt;input id="demoTimePicker24" name="startTime24" type="text" class="form-control" placeholder="Select time" readonly&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Initialization</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { TimePicker } from 'boodoo';
+
+const el = document.querySelector('#demoTimePicker');
+const picker = new TimePicker(el, {
+  step: 30,
+  use24h: false
+});
+
+el.addEventListener('boodoo:time:change', (e) => {
+  console.log(e.detail.value, e.detail.label);
+});</code></pre>
   </div>
 </section>
