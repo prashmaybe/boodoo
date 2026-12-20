@@ -18,7 +18,12 @@ section: components
   <div class="highlight">
     <pre><code class="language-html">&lt;div id="demoVirtualList" class="border rounded bg-body"&gt;&lt;/div&gt;
 &lt;p class="small text-muted mt-2 mb-0"&gt;&lt;span&gt;Only the visible DOM nodes are created and attached to the render tree at any time.&lt;/span&gt;&lt;/p&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { VirtualList } from 'boodoo/react';
+
+export default function App() {
+  return &lt;VirtualList /&gt;;
+}</template>
+</div>
 </section>
 
 <section class="docs-section">

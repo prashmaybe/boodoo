@@ -21,6 +21,17 @@ order: 2
 &lt;span class="avatar avatar-primary"&gt;
   &lt;img src="..." alt=""&gt;
 &lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Avatar initials="DJ" /&gt;
+      &lt;Avatar src="..." alt="" className="avatar-primary" /&gt;
+      &lt;Avatar initials="AI" className="avatar-success" /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="sizes">Sizes</h2>
@@ -39,6 +50,20 @@ order: 2
 &lt;span class=&quot;avatar avatar-lg&quot;&gt;LG&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-xl&quot;&gt;XL&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-xxl&quot;&gt;2X&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Avatar size="xs" initials="XS" /&gt;
+      &lt;Avatar size="sm" initials="SM" /&gt;
+      &lt;Avatar size="md" initials="MD" /&gt;
+      &lt;Avatar size="lg" initials="LG" /&gt;
+      &lt;Avatar size="xl" initials="XL" /&gt;
+      &lt;Avatar size="xl" initials="2X" className="avatar-xxl" /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="shapes">Shapes</h2>
@@ -51,6 +76,17 @@ order: 2
   <pre><code>&lt;span class=&quot;avatar avatar-square&quot;&gt;SQ&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-rounded&quot;&gt;RD&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;CI&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Avatar initials="SQ" className="avatar-square" /&gt;
+      &lt;Avatar initials="RD" className="avatar-rounded" /&gt;
+      &lt;Avatar initials="CI" /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="group">Avatar group</h2>
@@ -70,6 +106,18 @@ order: 2
   &lt;span class=&quot;avatar avatar-danger&quot;&gt;C&lt;/span&gt;
   &lt;span class=&quot;avatar avatar-more&quot;&gt;+8&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="avatar-group"&gt;
+      &lt;Avatar initials="A" className="avatar-primary" /&gt;
+      &lt;Avatar initials="B" className="avatar-success" /&gt;
+      &lt;Avatar initials="C" className="avatar-danger" /&gt;
+      &lt;span className="avatar avatar-more"&gt;+8&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="status">Status indicator</h2>
@@ -85,6 +133,18 @@ order: 2
 &lt;span class=&quot;avatar avatar-success&quot;&gt;&lt;span class=&quot;avatar-status&quot;&gt;&lt;/span&gt;OK&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-danger&quot;&gt;&lt;span class=&quot;avatar-status avatar-status-offline&quot;&gt;&lt;/span&gt;OF&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-info&quot;&gt;&lt;span class=&quot;avatar-status avatar-status-busy&quot;&gt;&lt;/span&gt;BU&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Avatar initials="JD" className="avatar-primary" /&gt;
+      &lt;Avatar initials="OK" status="online" className="avatar-success" /&gt;
+      &lt;Avatar initials="OF" status="offline" className="avatar-danger" /&gt;
+      &lt;Avatar initials="BU" status="busy" className="avatar-info" /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="soft">Soft variants</h2>
@@ -101,4 +161,17 @@ order: 2
 &lt;span class=&quot;avatar avatar-soft-danger&quot;&gt;D&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-soft-warning&quot;&gt;W&lt;/span&gt;
 &lt;span class=&quot;avatar avatar-soft-info&quot;&gt;I&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Avatar initials="P" className="avatar-soft-primary" /&gt;
+      &lt;Avatar initials="S" className="avatar-soft-success" /&gt;
+      &lt;Avatar initials="D" className="avatar-soft-danger" /&gt;
+      &lt;Avatar initials="W" className="avatar-soft-warning" /&gt;
+      &lt;Avatar initials="I" className="avatar-soft-info" /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>

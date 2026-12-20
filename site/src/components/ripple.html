@@ -35,6 +35,11 @@ order: 24
     &lt;h6 class=&quot;card-title mb-0&quot;&gt;Card with ripple&lt;/h6&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Ripple } from 'boodoo/react';
+
+export default function App() {
+  return &lt;Ripple /&gt;;
+}</template>
 </div>
 
 <h2 id="how">How it works</h2>
@@ -43,6 +48,11 @@ order: 24
 
 &lt;!-- or via data attribute -->
 &lt;div class="card ripple" data-boodoo-ripple&gt;...&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Ripple } from 'boodoo/react';
+
+export default function App() {
+  return &lt;Ripple /&gt;;
+}</template>
 </div>
 <p>The ripple is a <code>span.ripple-effect</code> appended inside the element, expanding from the pointer position. The
   CSS animation is defined in <code>scss/components/_ripple.scss</code>, and the logic in <code>js/src/ripple.js</code>.

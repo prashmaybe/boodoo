@@ -106,5 +106,18 @@ order: 28
     &lt;/li&gt;
   &lt;/ul&gt;
 &lt;/aside&gt;</code></pre>
+    <template class="highlight-react">import { Sidebar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Sidebar
+      brand="App Brand"
+      items={[
+        { key: 'dashboard', label: 'Dashboard', href: '#', icon: 'chart', active: true },
+        { key: 'projects', label: 'Projects', href: '#', icon: 'folder' },
+      ]}
+    /&gt;
+  );
+}</template>
   </div>
 </section>

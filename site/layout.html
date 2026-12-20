@@ -445,6 +445,54 @@
       }
       actionsBar.appendChild(copyBtn);
       container.appendChild(actionsBar);
+
+      // Optional explicit HTML / React snippet tabs (only when <template class="highlight-react"> is present)
+      var reactTemplate = container.querySelector('template.highlight-react');
+      var codeEl = pre.querySelector('code');
+      if (reactTemplate && codeEl && !container.querySelector('.highlight-tabs')) {
+        var htmlSource = codeEl.textContent || '';
+        var reactSource = (reactTemplate.content ? reactTemplate.content.textContent : reactTemplate.textContent || '').trim();
+
+        var tabsBar = document.createElement('div');
+        tabsBar.className = 'highlight-tabs';
+        tabsBar.setAttribute('role', 'tablist');
+        tabsBar.setAttribute('aria-label', 'Code format');
+
+        var htmlTab = document.createElement('button');
+        htmlTab.type = 'button';
+        htmlTab.className = 'highlight-tab active';
+        htmlTab.setAttribute('role', 'tab');
+        htmlTab.setAttribute('aria-selected', 'true');
+        htmlTab.textContent = 'HTML';
+
+        var reactTab = document.createElement('button');
+        reactTab.type = 'button';
+        reactTab.className = 'highlight-tab';
+        reactTab.setAttribute('role', 'tab');
+        reactTab.setAttribute('aria-selected', 'false');
+        reactTab.textContent = 'React';
+
+        htmlTab.addEventListener('click', function () {
+          htmlTab.classList.add('active');
+          htmlTab.setAttribute('aria-selected', 'true');
+          reactTab.classList.remove('active');
+          reactTab.setAttribute('aria-selected', 'false');
+          codeEl.textContent = htmlSource;
+        });
+
+        reactTab.addEventListener('click', function () {
+          reactTab.classList.add('active');
+          reactTab.setAttribute('aria-selected', 'true');
+          htmlTab.classList.remove('active');
+          htmlTab.setAttribute('aria-selected', 'false');
+          codeEl.textContent = reactSource;
+        });
+
+        tabsBar.appendChild(htmlTab);
+        tabsBar.appendChild(reactTab);
+        container.classList.add('highlight-has-tabs');
+        container.insertBefore(tabsBar, pre);
+      }
     });
 
     // Register Service Worker for offline PWA browsing
