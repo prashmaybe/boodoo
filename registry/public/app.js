@@ -455,11 +455,13 @@ const newCarousel = document.getElementById('new-carousel');
 
 function renderCarousel(container, items, emptyMessage) {
   if (!container) return;
+  const section = container.closest('section');
   container.textContent = '';
   if (!items || items.length === 0) {
-    container.appendChild(createEl('p', 'text-muted fs-sm mb-0', emptyMessage));
+    if (section) section.classList.add('d-none');
     return;
   }
+  if (section) section.classList.remove('d-none');
   for (const item of items) {
     const slide = createEl('div', 'reg-carousel-item');
     slide.appendChild(buildComponentCard(item));

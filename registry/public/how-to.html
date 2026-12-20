@@ -242,21 +242,6 @@ npx create-boodoo publish</code></pre>
               <td>Service &amp; MongoDB connection health check</td>
             </tr>
             <tr>
-              <td><code>POST /api/auth/register</code></td>
-              <td>Public</td>
-              <td>Create a publisher account</td>
-            </tr>
-            <tr>
-              <td><code>POST /api/auth/login</code></td>
-              <td>Public</td>
-              <td>Authenticate and receive a CLI Bearer JWT token</td>
-            </tr>
-            <tr>
-              <td><code>GET /api/auth/whoami</code></td>
-              <td>Bearer</td>
-              <td>Verify current authenticated publisher</td>
-            </tr>
-            <tr>
               <td><code>GET /api/components</code></td>
               <td>Public</td>
               <td>
@@ -286,52 +271,6 @@ npx create-boodoo publish</code></pre>
       </div>
     </section>
 
-    <!-- Self-Hosting Environment Variables -->
-    <section class="mb-2">
-      <h2 class="fs-2xl fw-bold mb-0.5">Self-Hosting Configuration</h2>
-      <p class="text-muted fs-sm mb-1">
-        Configure these environment variables in <code>.env</code> when running the registry API
-        yourself.
-      </p>
-      <div class="reg-table-wrap">
-        <table class="reg-table">
-          <thead>
-            <tr>
-              <th>Variable</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>PORT</code></td>
-              <td><code>4100</code></td>
-              <td>HTTP port for the Express API server</td>
-            </tr>
-            <tr>
-              <td><code>MONGODB_URI</code></td>
-              <td><code>mongodb://localhost:27017/boodoo-registry</code></td>
-              <td>MongoDB connection string</td>
-            </tr>
-            <tr>
-              <td><code>JWT_SECRET</code></td>
-              <td>—</td>
-              <td>Secret key used to sign CLI authentication tokens</td>
-            </tr>
-            <tr>
-              <td><code>JWT_EXPIRES_IN</code></td>
-              <td><code>30d</code></td>
-              <td>Lifetime of issued CLI Bearer tokens</td>
-            </tr>
-            <tr>
-              <td><code>CORS_ORIGIN</code></td>
-              <td><code>*</code></td>
-              <td>Allowed CORS origin(s) for browser requests</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <footer class="reg-footer mt-auto">
@@ -340,7 +279,6 @@ npx create-boodoo publish</code></pre>
         &copy; 2026 Boodoo Framework Component Registry. All rights reserved.
       </p>
       <div class="d-flex flex-wrap gap-1 fs-sm">
-        <a href="/registry/health" target="_blank" rel="noopener">API Health</a>
         <a href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
