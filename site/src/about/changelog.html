@@ -104,9 +104,22 @@ order: 7
               <code>clipboard.writeText()</code> alias; added delegated toggle and configurable default close button on
               <code>DialogFullscreen</code>; added <code>data-boodoo-items</code> support on
               <code>MentionInput</code>.</span></li>
-          <li><span><strong>Styles</strong>: Constrained <code>.time-picker-menu</code> and <code>.mention-menu</code>
-              with scrollable max-height in SCSS &amp; LESS, and fixed <code>.image-compare</code> default block width
-              so absolute overlays do not collapse to <code>0px</code>.</span></li>
+          <li><span><strong>Registry &amp; external components</strong>: Added the registry CLI <code>list</code>
+              command, tutorial and CLI doc pages, and cleaned up registry UI/docs and footer links (removed
+              <code>registry/detail.html</code> and API health links). Added <code>admin</code> role support in
+              <code>registry-api</code> so admins can publish new versions or unpublish any registry component, scoped
+              <code>registry/tsconfig.json</code> to <code>src/index.ts</code>, and removed unused legacy backend files
+              from <code>registry/src/</code>.</span></li>
+          <li><span><strong>React &amp; LESS parity</strong>: Added missing React components and HTML-equivalent aliases
+              for 1:1 parity, ported <code>_saas-components</code> to LESS with an SCSS/LESS parity CI test, and added
+              HTML/React snippet tabs with Haticons browser icons in docs.</span></li>
+          <li><span><strong>Security &amp; dependencies</strong>: Upgraded Haticons CDN to <code>1.0.4</code> across
+              docs, site, registry, CLI, and templates, and resolved <code>npm audit</code> vulnerabilities in root and
+              <code>registry/</code>.</span></li>
+          <li><span><strong>Styles &amp; dark theme</strong>: Constrained <code>.time-picker-menu</code> and
+              <code>.mention-menu</code> with scrollable max-height in SCSS &amp; LESS, fixed
+              <code>.image-compare</code> default block width so absolute overlays do not collapse to <code>0px</code>,
+              and fixed dark theme contrast.</span></li>
         </ul>
       </div>
     </div>

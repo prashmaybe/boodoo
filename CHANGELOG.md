@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.4] - 2026-12-20
+
+### Added
+- **Component Registry & External Components (`registry/`, `registry-api/`)**:
+  - Added the `list` command to the registry CLI for listing published components.
+  - Added tutorial and CLI documentation pages and cleaned up the registry UI/docs.
+  - Added `admin` role support (`CreatorRole`) in `registry-api` so admins can perform owner operations (publish new versions, unpublish/remove) on any registry component.
+  - Added live role verification via `isAdmin()` in `registry-api/src/middleware/auth.ts` and exposed `role` in JWT payloads and auth responses.
+- **1:1 React Parity & LESS Parity**:
+  - Added missing React components and HTML-equivalent aliases for 1:1 parity.
+  - Ported `_saas-components` to LESS and added SCSS/LESS parity CI testing.
+  - Added HTML/React snippet tabs and Haticons browser icons in documentation.
+- **JSON-Driven Navigation**:
+  - Added `site/data/site-nav.json`, `site/data/header-nav.json`, and `site/data/versions.json` synced across docs and static pages during `npm run site`.
+
+### Changed
+- **Haticons CDN Bump**: Upgraded Haticons CDN to `1.0.4` across docs, site, registry, CLI, and templates.
+- **Registry Cleanup & Security**:
+  - Scoped `registry/tsconfig.json` to `src/index.ts` and removed unused legacy backend files (`src/middleware`, `src/models`, `src/routes`) from the frontend `registry/` package.
+  - Simplified registry footer links, removed API health links, and removed `registry/detail.html` and its references.
+  - Fixed `npm audit` vulnerabilities in root and `registry/`.
+- **Release Bump**: Bumped package version to `1.4.4`.
+
+### Fixed
+- **Component Auto-Init & Exports**: Fixed `initDataApi` selectors for `TimePicker`, `Sortable`, `MentionInput`, and `FormValidator`; exported `MarkdownEditor` in the main bundle and `js/boodoo.d.ts` (and removed duplicate declaration); added `clipboard.writeText()` alias; added delegated toggle and configurable default close button on `DialogFullscreen`; added `data-boodoo-items` support on `MentionInput`.
+- **Styles & Theme**: Constrained `.time-picker-menu` and `.mention-menu` with scrollable max-height in SCSS & LESS, fixed `.image-compare` default block width, and fixed dark theme contrast issues.
+- **Tests & CI**: Guarded `document` in `DialogFullscreen`, matched `cleanText` in `ChipInput` test, and formatted files for CI checks.
+
 ## [1.4.3] - 2026-12-19
 
 ### Added
