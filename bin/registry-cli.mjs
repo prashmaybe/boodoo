@@ -192,6 +192,29 @@ export async function handleRegistryCommand(cmd, args) {
       return;
     }
 
+    case 'list':
+    case 'ls': {
+      const params = new URLSearchParams();
+      const layerIdx = args.indexOf('--layer');
+      const stackIdx = args.indexOf('--stack');
+      if (layerIdx !== -1 && args[layerIdx + 1]) params.set('layer', args[layerIdx + 1]);
+      if (stackIdx !== -1 && args[stackIdx + 1]) params.set('stack', args[stackIdx + 1]);
+      const qs = params.toString() ? `?${params.toString()}` : '';
+      const data = await apiRequest(`/api/components${qs}`);
+      if (!data.items || data.items.length === 0) {
+        console.log('No components found in the registry.');
+        return;
+      }
+      const total = data.pagination?.total ?? data.items.length;
+      console.log(`Available components (${total}):`);
+      for (const item of data.items) {
+        console.log(
+          `- ${item.name}@${item.version} [${item.layer}] (${(item.stacks || []).join(', ')}) — ${item.description}`
+        );
+      }
+      return;
+    }
+
     case 'search': {
       const query = args.join(' ').trim();
       const qs = query ? `?q=${encodeURIComponent(query)}` : '';

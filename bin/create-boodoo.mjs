@@ -3384,7 +3384,16 @@ Visit [https://boodooframework.com](https://boodooframework.com) for components,
 
 export async function main() {
   const rawArgs = process.argv.slice(2);
-  const registryCmds = new Set(['register', 'login', 'whoami', 'publish', 'add', 'search']);
+  const registryCmds = new Set([
+    'register',
+    'login',
+    'whoami',
+    'publish',
+    'add',
+    'search',
+    'list',
+    'ls',
+  ]);
   if (rawArgs[0] && registryCmds.has(rawArgs[0])) {
     try {
       await handleRegistryCommand(rawArgs[0], rawArgs.slice(1));

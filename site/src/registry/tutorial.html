@@ -1,0 +1,82 @@
+<!--
+title: Registry Tutorial
+description: Step-by-step guide to discovering, installing, and publishing Boodoo registry components.
+section: registry
+order: 2
+-->
+
+<section class="docs-section">
+  <h2><span>Registry Tutorial</span></h2>
+  <p class="lead"><span>Learn how to browse the Boodoo Component Registry, install components directly into your project, and publish your own reusable components from a public GitHub repository.</span></p>
+</section>
+
+<section class="docs-section">
+  <h3><span>1. Explore Available Components</span></h3>
+  <p><span>Browse the live catalog at <a href="https://boodooframework.com/registry/" target="_blank" rel="noopener">boodooframework.com/registry</a> or query the registry directly from your terminal using <code>create-boodoo</code>.</span></p>
+  <pre><code># List all available components
+npx create-boodoo list
+
+# Filter by atomic layer or target stack
+npx create-boodoo list --layer organism
+npx create-boodoo list --stack react
+
+# Search by keyword
+npx create-boodoo search login</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>2. Install a Component</span></h3>
+  <p><span>Use <code>add</code> to copy a component's source files directly into your project—zero runtime dependencies are added to <code>package.json</code>.</span></p>
+  <pre><code># Install latest version (all stacks)
+npx create-boodoo add auth-login-card
+
+# Install a specific version
+npx create-boodoo add auth-login-card@1.0.0
+
+# Install only files for a specific stack
+npx create-boodoo add auth-login-card --stack react</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>3. Structure Your Component Repository</span></h3>
+  <p><span>Create a public GitHub repository containing your component source files and a <code>registry.json</code> manifest at the root.</span></p>
+  <pre><code>boodoo-auth-login-card/
+├── registry.json
+├── html/
+│   └── auth-login-card.html
+├── react/
+│   └── AuthLoginCard.tsx
+└── react-native/
+    └── AuthLoginCard.tsx</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>4. Create <code>registry.json</code></span></h3>
+  <p><span>Define your component metadata, atomic layer, supported stacks, and file mappings. Use lowercase kebab-case for <code>name</code> and valid semver for <code>version</code>.</span></p>
+  <pre><code>{
+  "name": "auth-login-card",
+  "version": "1.0.0",
+  "description": "Accessible login card using Boodoo semantic tokens",
+  "layer": "organism",
+  "stacks": ["html", "react", "react-native"],
+  "repository": "https://github.com/you/boodoo-auth-login-card",
+  "license": "MIT",
+  "files": [
+    { "path": "html/auth-login-card.html", "stack": "html" },
+    { "path": "react/AuthLoginCard.tsx", "stack": "react" },
+    { "path": "react-native/AuthLoginCard.tsx", "stack": "react-native" }
+  ]
+}</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>5. Authenticate and Publish</span></h3>
+  <p><span>Sign in once with your publisher account and run <code>publish</code> from the directory containing <code>registry.json</code>.</span></p>
+  <pre><code>npx create-boodoo register
+# or if you already have an account:
+npx create-boodoo login
+
+# Publish or update your component
+npx create-boodoo publish</code></pre>
+  <p><span>To release an update, bump <code>version</code> in <code>registry.json</code>, push your changes to GitHub, and run <code>npx create-boodoo publish</code> again.</span></p>
+</section>

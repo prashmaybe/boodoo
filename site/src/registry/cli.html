@@ -1,0 +1,94 @@
+<!--
+title: CLI Registry Commands
+description: Complete create-boodoo CLI reference for all Boodoo Component Registry operations.
+section: registry
+order: 3
+-->
+
+<section class="docs-section">
+  <h2><span>create-boodoo CLI — Registry Operations</span></h2>
+  <p class="lead"><span>By default, <code>create-boodoo</code> connects directly to the hosted registry at <code>https://api.boodooframework.com</code> with no local setup required.</span></p>
+</section>
+
+<section class="docs-section">
+  <h3><span>Command Reference</span></h3>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><span>Command</span></th>
+          <th><span>Description</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>npx create-boodoo list</code></td>
+          <td><span>List all components currently available in the registry (alias: <code>ls</code>).</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo search &lt;query&gt;</code></td>
+          <td><span>Search components by name, description, or keyword.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo add &lt;name&gt;[@version]</code></td>
+          <td><span>Fetch and copy a component's source files into your current directory.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo register</code></td>
+          <td><span>Create a new publisher account and save your session in <code>~/.boodoorc</code>.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo login</code></td>
+          <td><span>Log in to an existing publisher account and save your session token.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo whoami</code></td>
+          <td><span>Display the currently authenticated publisher profile.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo publish</code></td>
+          <td><span>Publish or update the component defined by <code>./registry.json</code>.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="docs-section">
+  <h3><span>Listing &amp; Filtering</span></h3>
+  <p><span>Use <code>list</code> (or <code>ls</code>) with optional <code>--layer</code> and <code>--stack</code> flags to narrow results.</span></p>
+  <pre><code>npx create-boodoo list
+npx create-boodoo ls --layer molecule
+npx create-boodoo list --stack react
+npx create-boodoo list --layer organism --stack html</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Searching</span></h3>
+  <p><span>Pass one or more keywords to query the registry index.</span></p>
+  <pre><code>npx create-boodoo search pricing
+npx create-boodoo search auth login</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Adding Components</span></h3>
+  <p><span>Pin a version with <code>@version</code> and limit copied files to a single stack with <code>--stack</code>.</span></p>
+  <pre><code>npx create-boodoo add pricing-table
+npx create-boodoo add pricing-table@1.2.0
+npx create-boodoo add pricing-table --stack vue</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Publishing Workflow</span></h3>
+  <p><span>Authenticate once, then publish from the root of your component repository where <code>registry.json</code> lives.</span></p>
+  <pre><code>npx create-boodoo register
+npx create-boodoo login
+npx create-boodoo whoami
+npx create-boodoo publish</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Custom Registry Endpoint</span></h3>
+  <p><span>To point the CLI at a different compatible registry API, set the <code>BOODOO_REGISTRY_URL</code> environment variable.</span></p>
+  <pre><code>BOODOO_REGISTRY_URL=https://api.boodooframework.com npx create-boodoo list</code></pre>
+</section>
