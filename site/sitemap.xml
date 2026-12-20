@@ -1063,7 +1063,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://boodooframework.com/docs/registry/cli.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://boodooframework.com/docs/registry/index.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://boodooframework.com/docs/registry/tutorial.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
