@@ -354,9 +354,9 @@ export function renderVersionSwitcher(rootPrefix = '', version = VERSION) {
               </button>
               <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                 <li><span class="dropdown-header">Active Release</span></li>
-                <li><a class="dropdown-item active d-flex justify-content-between align-items-center"
+                <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-1 text-nowrap"
                     href="${rootPrefix}docs/about/changelog.html"><span>v${escapeHtml(version)} (Latest)</span> <span
-                      class="badge bg-primary">Current</span></a></li>
+                      class="badge bg-light text-primary">Current</span></a></li>
                 <li>
                   <hr class="dropdown-divider">
                 </li>

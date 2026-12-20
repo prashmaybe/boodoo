@@ -17,6 +17,7 @@ export class BottomSheet extends BaseComponent {
   constructor(target, config = {}) {
     super(target, config);
     this._backdrop = null;
+    this._backdropTimer = null;
     this._handle = this._element.querySelector('.bottom-sheet-handle-wrap');
     this._startY = 0;
     this._currentY = 0;
@@ -72,13 +73,21 @@ export class BottomSheet extends BaseComponent {
     }
 
     if (this._backdrop) {
-      this._backdrop.classList.remove('show');
-      setTimeout(() => {
-        if (this._backdrop && this._backdrop.parentNode) {
-          this._backdrop.parentNode.removeChild(this._backdrop);
-        }
-        this._backdrop = null;
-      }, 300);
+      this._clearBackdropTimer();
+      const backdrop = this._backdrop;
+      this._backdrop = null;
+      backdrop.classList.remove('show');
+      backdrop.style.pointerEvents = 'none';
+      if (backdrop.parentNode) {
+        backdrop.parentNode.removeChild(backdrop);
+      }
+    }
+    if (!document.querySelector('.bottom-sheet.show')) {
+      document.querySelectorAll('.bottom-sheet-backdrop').forEach((el) => {
+        el.classList.remove('show');
+        el.style.pointerEvents = 'none';
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
     }
 
     document.body.style.overflow = '';
@@ -90,8 +99,20 @@ export class BottomSheet extends BaseComponent {
     triggerEvent(this._element, 'boodoo.hidden.bottomSheet');
   }
 
+  _clearBackdropTimer() {
+    if (this._backdropTimer) {
+      clearTimeout(this._backdropTimer);
+      this._backdropTimer = null;
+    }
+  }
+
   _createBackdrop() {
-    if (this._backdrop) return;
+    this._clearBackdropTimer();
+    if (this._backdrop) {
+      this._backdrop.style.pointerEvents = '';
+      this._backdrop.classList.add('show');
+      return;
+    }
     const backdrop = document.createElement('div');
     backdrop.className = 'bottom-sheet-backdrop';
     document.body.appendChild(backdrop);
@@ -99,7 +120,17 @@ export class BottomSheet extends BaseComponent {
     backdrop.classList.add('show');
 
     backdrop.addEventListener('click', () => {
-      this.hide();
+      if (this._isShown) {
+        this.hide();
+      }
+      backdrop.classList.remove('show');
+      backdrop.style.pointerEvents = 'none';
+      if (backdrop.parentNode) {
+        backdrop.parentNode.removeChild(backdrop);
+      }
+      if (this._backdrop === backdrop) {
+        this._backdrop = null;
+      }
     });
 
     this._backdrop = backdrop;
@@ -211,6 +242,7 @@ export class BottomSheet extends BaseComponent {
       window.removeEventListener('mouseup', this._upHandler);
       this._upHandler = null;
     }
+    this._clearBackdropTimer();
     if (this._backdrop && this._backdrop.parentNode) {
       this._backdrop.parentNode.removeChild(this._backdrop);
       this._backdrop = null;
