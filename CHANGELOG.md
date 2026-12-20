@@ -525,7 +525,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Official Haticons Suite Adoption (`site/`, `scss/_helpers.scss`, `less/_helpers.less`, `README.md`)**:
   - Adopted Haticons as the official icon toolkit companion for Boodoo, providing 569+ pixel-crafted, high-fidelity vector icons with zero external runtime dependencies.
-  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
+  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
   - Enhanced SCSS (`scss/_helpers.scss`) and LESS (`less/_helpers.less`) with automatic styling support for `hi-*` font icon classes (`line-height: 1`, `font-style: normal`) via `.icon` prefix and child selectors.
   - Added `.alert-icon` flex layout and vertical centering parity in LESS (`less/components/_alerts.less`) mirroring SCSS.
 - **Dedicated Icons Documentation & Interactive Explorer (`site/src/content/icons.html`, `site/docs/content/icons.html`)**:

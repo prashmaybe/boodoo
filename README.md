@@ -403,7 +403,7 @@ Boodoo officially pairs with and supports **[Haticons](https://haticons.com/)** 
 ### Quick Start with Haticons
 ```html
 <!-- Load Haticons via CDN alongside Boodoo -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css">
 
 <!-- Use icons in buttons, badges, links, and alerts -->
 <button class="btn btn-primary d-inline-flex align-items-center gap-2">
