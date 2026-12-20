@@ -714,10 +714,6 @@
       {
         "route": "registry/index",
         "title": "Component Registry"
-      },
-      {
-        "route": "registry/detail",
-        "title": "Component Detail"
       }
     ]
   }

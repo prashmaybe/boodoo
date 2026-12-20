@@ -33,7 +33,6 @@
     { title: 'AI Rules, Context & Platform Maps', category: 'Getting Started', route: 'getting-started/ai-guidelines', desc: 'Comprehensive guide to AI skills, rules, platform maps, context window optimization, billing reduction, and agent guidance with Boodoo MCP.', keywords: 'ai skills rules platform map context tokens billing optimization llm agent guidance tastes prompt', icon: '🧠' },
     { title: 'create-boodoo CLI', category: 'Getting Started', route: 'getting-started/create-boodoo', desc: 'Scaffold a production-ready Boodoo project in seconds with npx create-boodoo across HTML, React + Vite, Vue 3, Next.js, and React Native.', keywords: 'create-boodoo cli scaffold npx template react vite vue nextjs html react-native quick start', icon: '⚡' },
     { title: 'Component Registry', category: 'Registry', route: 'registry/index', desc: 'Browse, search, and install community and official Boodoo components and starter repositories.', keywords: 'registry components catalog community install browse api starters', icon: '🧩' },
-    { title: 'Registry Component Detail', category: 'Registry', route: 'registry/detail', desc: 'Detailed view, installation command, and metadata for a Boodoo Component Registry item.', keywords: 'registry component detail install metadata version', icon: '📦' },
 
     // Layout
     { title: 'Containers', category: 'Layout', route: 'layout/containers', desc: 'Containers are the fundamental building block that contain and pad content.', keywords: 'container fluid responsive wrapper layout width max-width', icon: '📐' },
