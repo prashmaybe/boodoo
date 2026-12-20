@@ -38,7 +38,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
       bio: bio ? String(bio) : '',
     });
     res.status(201).json({
-      token: signToken(String(creator._id)),
+      token: signToken(String(creator._id), creator.role),
       creator: {
         id: creator._id,
         handle: creator.handle,
@@ -46,6 +46,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
         email: creator.email,
         bio: creator.bio,
         authProvider: creator.authProvider,
+        role: creator.role,
       },
     });
   } catch (err) {
@@ -73,7 +74,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
       return;
     }
     res.json({
-      token: signToken(String(creator._id)),
+      token: signToken(String(creator._id), creator.role),
       creator: {
         id: creator._id,
         handle: creator.handle,
@@ -81,6 +82,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
         email: creator.email,
         bio: creator.bio,
         authProvider: creator.authProvider,
+        role: creator.role,
       },
     });
   } catch (err) {
@@ -116,7 +118,7 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
       });
     }
     res.json({
-      token: signToken(String(creator._id)),
+      token: signToken(String(creator._id), creator.role),
       creator: {
         id: creator._id,
         handle: creator.handle,
@@ -125,6 +127,7 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
         bio: creator.bio,
         avatarUrl: creator.avatarUrl,
         authProvider: creator.authProvider,
+        role: creator.role,
       },
     });
   } catch (err) {

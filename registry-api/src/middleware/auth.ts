@@ -1,14 +1,22 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { Creator, CreatorRole } from '../models/Creator';
 
 export interface AuthRequest extends Request {
   creatorId?: string;
+  role?: CreatorRole;
 }
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-boodoo-registry-secret';
 
-export function signToken(creatorId: string): string {
-  return jwt.sign({ sub: creatorId }, JWT_SECRET, { expiresIn: '7d' });
+export function signToken(creatorId: string, role: CreatorRole = 'user'): string {
+  return jwt.sign({ sub: creatorId, role }, JWT_SECRET, { expiresIn: '7d' });
+}
+
+export async function isAdmin(creatorId?: string): Promise<boolean> {
+  if (!creatorId) return false;
+  const creator = await Creator.findById(creatorId).select('role').lean();
+  return creator?.role === 'admin';
 }
 
 export function requireAuth(req: AuthRequest, res: Response, next: NextFunction): void {
@@ -19,8 +27,9 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
     return;
   }
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as { sub: string };
+    const payload = jwt.verify(token, JWT_SECRET) as { sub: string; role?: CreatorRole };
     req.creatorId = payload.sub;
+    req.role = payload.role;
     next();
   } catch {
     res.status(401).json({ error: 'Invalid or expired token' });
