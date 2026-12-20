@@ -161,6 +161,8 @@ export function StepIndicator({
   );
 }
 
+export const Stepper = StepIndicator;
+
 export function VirtualList({
   items = [],
   itemHeight = 48,
@@ -252,6 +254,70 @@ export function Markdown({ content = '', className = '', ...props }) {
     },
     ...props,
   });
+}
+
+export function MarkdownEditor({
+  id = 'boodoo-markdown-editor',
+  name,
+  value = '',
+  onChange,
+  placeholder = 'Write Markdown here...',
+  rows = 6,
+  className = '',
+  ...props
+}) {
+  const [tab, setTab] = React.useState('write');
+
+  return React.createElement(
+    'div',
+    {
+      className: ['boodoo-markdown-editor', 'border', 'rounded', className]
+        .filter(Boolean)
+        .join(' '),
+      ...props,
+    },
+    React.createElement(
+      'div',
+      { className: 'd-flex gap-0.5 p-0.5 border-bottom bg-body-secondary' },
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: ['btn', 'btn-sm', tab === 'write' ? 'btn-primary' : 'btn-ghost']
+            .filter(Boolean)
+            .join(' '),
+          onClick: () => setTab('write'),
+        },
+        'Write'
+      ),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          className: ['btn', 'btn-sm', tab === 'preview' ? 'btn-primary' : 'btn-ghost']
+            .filter(Boolean)
+            .join(' '),
+          onClick: () => setTab('preview'),
+        },
+        'Preview'
+      )
+    ),
+    tab === 'write'
+      ? React.createElement('textarea', {
+          id,
+          name: name || id,
+          rows,
+          className: 'form-control border-0 rounded-0 font-monospace',
+          placeholder,
+          value,
+          onChange,
+        })
+      : React.createElement(
+          'div',
+          { className: 'p-1' },
+          React.createElement(Markdown, { content: value })
+        )
+  );
 }
 
 export function Icon({ name = '', size = 20, className = '', label = '', ...props }) {
