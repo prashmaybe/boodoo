@@ -275,7 +275,8 @@
 // 6. Image Comparison Slider
 .image-compare {
   position: relative;
-  display: inline-block;
+  display: block;
+  width: 100%;
   overflow: hidden;
   border-radius: var(--boodoo-border-radius, 0.5rem);
   user-select: none;

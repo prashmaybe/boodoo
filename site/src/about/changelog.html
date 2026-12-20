@@ -65,6 +65,53 @@ order: 7
 
 <ul class="timeline changelog-timeline mt-4">
 
+  <!-- Version 1.4.4 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-4">
+            <span>v1.4.4</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 20, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.4"
+            target="_blank" rel="noopener">
+            <span>v1.4.4</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+          <span>Version 1.4.4 Release &mdash; JSON Navigation, Docs Parity &amp; Component Auto-Init Fixes</span>
+        </h3>
+        <p><span>boodoo <strong>v1.4.4</strong> unifies top navigation, header actions, and the version switcher under
+            static JSON sources of truth, standardizes component docs pages on the <code>.bd-example</code> +
+            <code>.highlight</code> pattern, and resolves runtime initialization and styling bugs across multiple
+            interactive components.</span></p>
+        <ul class="mb-0">
+          <li><span><strong>JSON-driven navigation</strong>: Added <code>site/data/site-nav.json</code>,
+              <code>site/data/header-nav.json</code>, and <code>site/data/versions.json</code> synced across docs and
+              static pages during <code>npm run site</code>.</span></li>
+          <li><span><strong>Component fixes</strong>: Fixed <code>initDataApi</code> selectors for
+              <code>TimePicker</code>, <code>Sortable</code>, <code>MentionInput</code>, and
+              <code>FormValidator</code>; exported <code>MarkdownEditor</code> in the main bundle; added
+              <code>clipboard.writeText()</code> alias; added delegated toggle and configurable default close button on
+              <code>DialogFullscreen</code>; added <code>data-boodoo-items</code> support on
+              <code>MentionInput</code>.</span></li>
+          <li><span><strong>Styles</strong>: Constrained <code>.time-picker-menu</code> and <code>.mention-menu</code>
+              with scrollable max-height in SCSS &amp; LESS, and fixed <code>.image-compare</code> default block width
+              so absolute overlays do not collapse to <code>0px</code>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </li>
+
   <!-- Version 1.4.3 -->
   <li class="timeline-item">
     <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
@@ -74,7 +121,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-3">
             <span>v1.4.3</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">

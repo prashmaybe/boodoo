@@ -22,6 +22,7 @@ const layoutFile = path.join(root, 'site', 'layout.html');
 const navFile = path.join(root, 'site', 'data', 'docs-nav.json');
 const siteNavFile = path.join(root, 'site', 'data', 'site-nav.json');
 const headerNavFile = path.join(root, 'site', 'data', 'header-nav.json');
+const versionsFile = path.join(root, 'site', 'data', 'versions.json');
 const outDir = path.join(root, 'site', 'docs');
 const distDir = path.join(root, 'dist');
 
@@ -336,6 +337,39 @@ const headerNav = fs.existsSync(headerNavFile)
   ? JSON.parse(fs.readFileSync(headerNavFile, 'utf8'))
   : [];
 
+const versionsList = fs.existsSync(versionsFile)
+  ? JSON.parse(fs.readFileSync(versionsFile, 'utf8'))
+  : [];
+
+export function renderVersionSwitcher(rootPrefix = '', version = VERSION) {
+  const archiveItems = versionsList
+    .map(
+      (v) =>
+        `                <li><a class="dropdown-item" href="${v.url}" target="_blank" rel="noopener"><span>v${escapeHtml(v.version)}</span></a></li>`
+    )
+    .join('\n');
+  return `<!-- Version Switcher Dropdown -->
+            <div class="dropdown d-inline-block">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill py-0 px-2 fw-medium"
+                type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
+                <span>v${escapeHtml(version)}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li><span class="dropdown-header">Active Release</span></li>
+                <li><a class="dropdown-item active d-flex justify-content-between align-items-center"
+                    href="${rootPrefix}docs/about/changelog.html"><span>v${escapeHtml(version)} (Latest)</span> <span
+                      class="badge bg-primary">Current</span></a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><span class="dropdown-header">Release Archives</span></li>
+${archiveItems}
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases" target="_blank"
+                    rel="noopener"><span>All Releases &rarr;</span></a></li>
+              </ul>
+            </div>`;
+}
+
 export function renderHeaderActions(rootPrefix = '') {
   return headerNav
     .map((item) => {
@@ -419,11 +453,13 @@ function buildPage(sectionDef, { route, full }) {
   const topNav = renderTopNav(route === 'getting-started/templates' ? 'templates' : 'docs', rootPrefix);
   const headerActions = renderHeaderActions(rootPrefix);
   const headerActionsMobile = renderHeaderActionsMobile(rootPrefix);
+  const versionSwitcher = renderVersionSwitcher(rootPrefix, VERSION);
 
   let html = layout
     .replaceAll('{{rootPrefix}}', rootPrefix)
     .replaceAll('{{headerActions}}', headerActions)
     .replaceAll('{{headerActionsMobile}}', headerActionsMobile)
+    .replaceAll('{{versionSwitcher}}', versionSwitcher)
     .replaceAll('{{topNav}}', topNav)
     .replaceAll('{{title}}', title)
     .replaceAll('{{description}}', meta.description || `${title} — boodoo docs`)

@@ -355,8 +355,9 @@
   }
 }
 
-// TimePicker scrollable menu
-.time-picker-menu {
+// TimePicker & MentionInput scrollable menus
+.time-picker-menu,
+.mention-menu {
   max-height: 16rem;
   overflow-y: auto;
   width: 100%;
