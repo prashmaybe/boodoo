@@ -643,14 +643,46 @@ async function loadHomeCarousels() {
     // Fall through to local registry compositions below
   }
 
+  const coreDownloadCounts = {};
+  try {
+    const coreRes = await fetch(`${API_BASE}/api/registry/core/downloads`);
+    if (coreRes.ok) {
+      const coreData = await coreRes.json();
+      if (coreData && typeof coreData.downloads === 'object') {
+        Object.assign(coreDownloadCounts, coreData.downloads);
+      }
+    }
+  } catch {
+    // Offline or endpoint not yet deployed — default to 0
+  }
+
   const byName = new Map();
   for (const item of apiItems) {
-    byName.set(item.name, { ...item, source: 'registry' });
+    byName.set(item.name, { ...item, source: item.source || 'registry' });
+  }
+  const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
+  for (const core of coreItems) {
+    const trackedDownloads = coreDownloadCounts[core.name] || 0;
+    if (!byName.has(core.name)) {
+      byName.set(core.name, {
+        ...core,
+        source: 'core',
+        downloads: trackedDownloads || core.downloads || 0,
+      });
+    } else {
+      const existing = byName.get(core.name);
+      byName.set(core.name, {
+        ...core,
+        ...existing,
+        source: 'core',
+        downloads: Math.max(existing.downloads || 0, trackedDownloads, core.downloads || 0),
+      });
+    }
   }
 
   const items = [...byName.values()];
   if (statTotal) {
-    statTotal.textContent = String(Math.max(apiTotal, items.length));
+    statTotal.textContent = String(Math.max(apiTotal, apiItems.length));
   }
 
   const popular = [...items].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 12);

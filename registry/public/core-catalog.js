@@ -1,4 +1,4 @@
-// Generated from docs/ai/component-index.json (77 core Boodoo components)
+// Generated from docs/ai/component-index.json + individual component docs (92 core Boodoo components)
 window.BOODOO_CORE_CATALOG = [
   {
     "name": "accordion",
@@ -20,18 +20,17 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
-    "name": "advanced-components",
-    "title": "Advanced Components",
+    "name": "activity-feed",
+    "title": "Activity Feed",
     "source": "core",
     "layer": "organism",
-    "description": "Built-in Boodoo component: CSS custom properties, dark mode, WCAG 2.2 AA.",
+    "description": "Built-in Boodoo Activity Feed component.",
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html",
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#activity-feed",
     "keywords": [
-      "advanced-components",
-      "component",
+      "activity-feed",
       "core"
     ]
   },
@@ -70,6 +69,37 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "native-android",
+    "title": "Android (Material You)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for Android (Material You).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#android",
+    "keywords": [
+      "native-android",
+      "native",
+      "core"
+    ]
+  },
+  {
+    "name": "audio-player",
+    "title": "Audio Player",
+    "source": "core",
+    "layer": "molecule",
+    "description": "Built-in Boodoo Audio Player component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#audio-player",
+    "keywords": [
+      "audio-player",
+      "core"
+    ]
+  },
+  {
     "name": "avatar",
     "title": "Avatar",
     "source": "core",
@@ -96,7 +126,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/back-to-top.html",
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#back-to-top",
     "keywords": [
       "backtotop",
       "navigation",
@@ -139,6 +169,21 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "bento-grid",
+    "title": "Bento Grid Layout",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo Bento Grid Layout component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/bento-grid.html",
+    "keywords": [
+      "bento-grid",
+      "core"
+    ]
+  },
+  {
     "name": "bottom-sheet",
     "title": "Bottom Sheet",
     "source": "core",
@@ -169,6 +214,21 @@ window.BOODOO_CORE_CATALOG = [
     "keywords": [
       "breadcrumb",
       "navigation",
+      "core"
+    ]
+  },
+  {
+    "name": "breadcrumb-dropdown",
+    "title": "Breadcrumb Dropdown",
+    "source": "core",
+    "layer": "molecule",
+    "description": "Built-in Boodoo Breadcrumb Dropdown component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#breadcrumb-dropdown",
+    "keywords": [
+      "breadcrumb-dropdown",
       "core"
     ]
   },
@@ -261,6 +321,21 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "chat-bubble",
+    "title": "Chat Bubble & AI Stream",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo Chat Bubble & AI Stream component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#chat-bubble",
+    "keywords": [
+      "chat-bubble",
+      "core"
+    ]
+  },
+  {
     "name": "chip",
     "title": "Chip",
     "source": "core",
@@ -302,7 +377,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/close.html",
+    "docsUrl": "https://boodooframework.com/docs/components/buttons.html",
     "keywords": [
       "close",
       "component",
@@ -334,7 +409,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/color-picker.html",
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#color-picker",
     "keywords": [
       "colorpicker",
       "forms",
@@ -393,6 +468,21 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "code-copy-box",
+    "title": "Copy Snippet Box",
+    "source": "core",
+    "layer": "molecule",
+    "description": "Built-in Boodoo Copy Snippet Box component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#code-copy-box",
+    "keywords": [
+      "code-copy-box",
+      "core"
+    ]
+  },
+  {
     "name": "data-table",
     "title": "Data Table",
     "source": "core",
@@ -418,7 +508,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/date-picker.html",
+    "docsUrl": "https://boodooframework.com/docs/forms/pickers.html",
     "keywords": [
       "date-picker",
       "forms",
@@ -434,10 +524,25 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/dialog-fullscreen.html",
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#dialog-fullscreen",
     "keywords": [
       "dialogfullscreen",
       "overlay",
+      "core"
+    ]
+  },
+  {
+    "name": "diff-viewer",
+    "title": "Diff Viewer",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo Diff Viewer component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#diff-viewer",
+    "keywords": [
+      "diff-viewer",
       "core"
     ]
   },
@@ -485,7 +590,7 @@ window.BOODOO_CORE_CATALOG = [
       "html",
       "react"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/dropzone.html",
+    "docsUrl": "https://boodooframework.com/docs/forms/dropzone.html",
     "keywords": [
       "dropzone",
       "forms",
@@ -510,22 +615,6 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
-    "name": "extended-components",
-    "title": "Extended Components",
-    "source": "core",
-    "layer": "organism",
-    "description": "Built-in Boodoo component: CSS custom properties, dark mode, WCAG 2.2 AA.",
-    "stacks": [
-      "html"
-    ],
-    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html",
-    "keywords": [
-      "extended-components",
-      "component",
-      "core"
-    ]
-  },
-  {
     "name": "fabdock",
     "title": "FABDock",
     "source": "core",
@@ -534,7 +623,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/fabdock.html",
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#fab-dock",
     "keywords": [
       "fabdock",
       "component",
@@ -550,7 +639,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/filter-bar.html",
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#filter-bar",
     "keywords": [
       "filterbar",
       "forms",
@@ -566,7 +655,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/floating-bar.html",
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#floating-bar",
     "keywords": [
       "floatingbar",
       "layout",
@@ -598,7 +687,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/gestures.html",
+    "docsUrl": "https://boodooframework.com/docs/components/native.html",
     "keywords": [
       "gestures",
       "component",
@@ -614,7 +703,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/icon.html",
+    "docsUrl": "https://boodooframework.com/docs/content/icons.html",
     "keywords": [
       "icon",
       "component",
@@ -630,10 +719,57 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/image-compare.html",
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#image-compare",
     "keywords": [
       "imagecompare",
       "media",
+      "core"
+    ]
+  },
+  {
+    "name": "native-ios",
+    "title": "iOS (HIG)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for iOS (HIG).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#ios",
+    "keywords": [
+      "native-ios",
+      "native",
+      "core"
+    ]
+  },
+  {
+    "name": "native-ipados",
+    "title": "iPadOS (Sidebar & Split View)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for iPadOS (Sidebar & Split View).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#ipados",
+    "keywords": [
+      "native-ipados",
+      "native",
+      "core"
+    ]
+  },
+  {
+    "name": "kanban-board",
+    "title": "Kanban / Pipeline Board",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo Kanban / Pipeline Board component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#kanban-board",
+    "keywords": [
+      "kanban-board",
       "core"
     ]
   },
@@ -687,6 +823,22 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "native-linux",
+    "title": "Linux (GNOME Adwaita)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for Linux (GNOME Adwaita).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#linux",
+    "keywords": [
+      "native-linux",
+      "native",
+      "core"
+    ]
+  },
+  {
     "name": "list-group",
     "title": "List Group",
     "source": "core",
@@ -703,6 +855,22 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "native-macos",
+    "title": "macOS Sonoma (Aqua)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for macOS Sonoma (Aqua).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#macos",
+    "keywords": [
+      "native-macos",
+      "native",
+      "core"
+    ]
+  },
+  {
     "name": "markdown",
     "title": "Markdown",
     "source": "core",
@@ -711,10 +879,25 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/markdown.html",
+    "docsUrl": "https://boodooframework.com/docs/content/markdown.html",
     "keywords": [
       "markdown",
       "content",
+      "core"
+    ]
+  },
+  {
+    "name": "mega-menu",
+    "title": "Mega Menu",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo Mega Menu component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#mega-menu",
+    "keywords": [
+      "mega-menu",
       "core"
     ]
   },
@@ -753,39 +936,6 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
-    "name": "modern-components",
-    "title": "Modern Components",
-    "source": "core",
-    "layer": "organism",
-    "description": "Built-in Boodoo component: CSS custom properties, dark mode, WCAG 2.2 AA.",
-    "stacks": [
-      "html"
-    ],
-    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html",
-    "keywords": [
-      "modern-components",
-      "component",
-      "core"
-    ]
-  },
-  {
-    "name": "native",
-    "title": "Native",
-    "source": "core",
-    "layer": "organism",
-    "description": "Built-in Boodoo component: CSS custom properties, dark mode, WCAG 2.2 AA.",
-    "stacks": [
-      "html",
-      "react-native"
-    ],
-    "docsUrl": "https://boodooframework.com/docs/components/native.html",
-    "keywords": [
-      "native",
-      "component",
-      "core"
-    ]
-  },
-  {
     "name": "nav",
     "title": "Nav",
     "source": "core",
@@ -795,7 +945,7 @@ window.BOODOO_CORE_CATALOG = [
       "html",
       "react-native"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/nav.html",
+    "docsUrl": "https://boodooframework.com/docs/components/navs.html",
     "keywords": [
       "nav",
       "navigation",
@@ -846,7 +996,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/otp.html",
+    "docsUrl": "https://boodooframework.com/docs/forms/otp.html",
     "keywords": [
       "otp",
       "forms",
@@ -878,10 +1028,26 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/password-meter.html",
+    "docsUrl": "https://boodooframework.com/docs/forms/password-meter.html",
     "keywords": [
       "passwordmeter",
       "forms",
+      "core"
+    ]
+  },
+  {
+    "name": "native-photon",
+    "title": "Photon (Electron Desktop)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for Photon (Electron Desktop).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#photon",
+    "keywords": [
+      "native-photon",
+      "native",
       "core"
     ]
   },
@@ -911,7 +1077,7 @@ window.BOODOO_CORE_CATALOG = [
       "html",
       "react-native"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/popover.html",
+    "docsUrl": "https://boodooframework.com/docs/components/popovers.html",
     "keywords": [
       "popover",
       "overlay",
@@ -979,7 +1145,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/scroll-spy.html",
+    "docsUrl": "https://boodooframework.com/docs/components/scrollspy.html",
     "keywords": [
       "scrollspy",
       "component",
@@ -1052,6 +1218,21 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "sparkline",
+    "title": "Sparkline",
+    "source": "core",
+    "layer": "atom",
+    "description": "Built-in Boodoo Sparkline component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#sparkline",
+    "keywords": [
+      "sparkline",
+      "core"
+    ]
+  },
+  {
     "name": "speed-dial",
     "title": "Speed Dial",
     "source": "core",
@@ -1101,6 +1282,21 @@ window.BOODOO_CORE_CATALOG = [
     ]
   },
   {
+    "name": "stat-widget",
+    "title": "Stat & Metric Widget",
+    "source": "core",
+    "layer": "molecule",
+    "description": "Built-in Boodoo Stat & Metric Widget component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/stat-widget.html",
+    "keywords": [
+      "stat-widget",
+      "core"
+    ]
+  },
+  {
     "name": "stepper",
     "title": "Stepper",
     "source": "core",
@@ -1126,10 +1322,25 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/tab.html",
+    "docsUrl": "https://boodooframework.com/docs/components/navs.html",
     "keywords": [
       "tab",
       "component",
+      "core"
+    ]
+  },
+  {
+    "name": "tag-input",
+    "title": "Tag & Token Input",
+    "source": "core",
+    "layer": "molecule",
+    "description": "Built-in Boodoo Tag & Token Input component.",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/modern-components.html#tag-input",
+    "keywords": [
+      "tag-input",
       "core"
     ]
   },
@@ -1194,7 +1405,7 @@ window.BOODOO_CORE_CATALOG = [
       "html",
       "react-native"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/tooltip.html",
+    "docsUrl": "https://boodooframework.com/docs/components/tooltips.html",
     "keywords": [
       "tooltip",
       "overlay",
@@ -1210,7 +1421,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/tour.html",
+    "docsUrl": "https://boodooframework.com/docs/components/extended-components.html#tour",
     "keywords": [
       "tour",
       "onboarding",
@@ -1226,7 +1437,7 @@ window.BOODOO_CORE_CATALOG = [
     "stacks": [
       "html"
     ],
-    "docsUrl": "https://boodooframework.com/docs/components/transfer-list.html",
+    "docsUrl": "https://boodooframework.com/docs/components/advanced-components.html#transfer-list",
     "keywords": [
       "transferlist",
       "forms",
@@ -1278,6 +1489,22 @@ window.BOODOO_CORE_CATALOG = [
     "keywords": [
       "virtuallist",
       "data-display",
+      "core"
+    ]
+  },
+  {
+    "name": "native-windows",
+    "title": "Windows 11 (Fluent Design)",
+    "source": "core",
+    "layer": "organism",
+    "description": "Built-in Boodoo native platform styling for Windows 11 (Fluent Design).",
+    "stacks": [
+      "html"
+    ],
+    "docsUrl": "https://boodooframework.com/docs/components/native.html#windows",
+    "keywords": [
+      "native-windows",
+      "native",
       "core"
     ]
   }

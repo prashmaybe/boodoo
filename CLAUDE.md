@@ -49,7 +49,7 @@ This document guides Anthropic Claude (Claude Code, Claude Projects, Web, Deskto
 
 ## CLI Reference
 - `npx boodoo create my-app`
-- `npx boodoo add modal` (or any of the 50+ components)
+- `npx boodoo add modal` (or any of the 92 components)
 - `npx boodoo migrate --from=bootstrap ./src`
 - `npx boodoo migrate --from=tailwind index.html`
 

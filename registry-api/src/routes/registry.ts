@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { Component } from '../models/Component';
 import { ComponentVersion } from '../models/ComponentVersion';
+import { CoreDownload } from '../models/CoreDownload';
 import { requireAuth, isAdmin, AuthRequest } from '../middleware/auth';
 import { runAutomatedChecks } from '../services/validator';
 
@@ -40,6 +41,34 @@ registryRouter.get('/', async (req: Request, res: Response) => {
     .limit(100);
 
   res.json({ count: components.length, components });
+});
+
+// Get CLI download counts for core Boodoo components
+registryRouter.get('/core/downloads', async (_req: Request, res: Response) => {
+  const docs = await CoreDownload.find({}).select('slug downloads -_id').lean();
+  const downloads: Record<string, number> = {};
+  for (const doc of docs) {
+    downloads[doc.slug] = doc.downloads;
+  }
+  res.json({ downloads });
+});
+
+// Increment CLI download count for a core Boodoo component
+registryRouter.post('/core/:slug/download', async (req: Request, res: Response) => {
+  const slug = String(req.params.slug)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]/g, '');
+  if (!slug) {
+    res.status(400).json({ error: 'Invalid component slug' });
+    return;
+  }
+  const updated = await CoreDownload.findOneAndUpdate(
+    { slug },
+    { $inc: { downloads: 1 }, $set: { lastDownloadedAt: new Date() } },
+    { upsert: true, new: true }
+  );
+  res.json({ slug: updated.slug, downloads: updated.downloads });
 });
 
 // Component detail page + version history
