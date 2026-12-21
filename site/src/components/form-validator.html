@@ -29,10 +29,32 @@ section: components
   &lt;/div&gt;
   &lt;button type="submit" class="btn btn-primary"&gt;&lt;span&gt;Submit&lt;/span&gt;&lt;/button&gt;
 &lt;/form&gt;</code></pre>
-  <template class="highlight-react">import { FormValidator } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, FormValidator, Input } from 'boodoo/react';
 
 export default function App() {
-  return &lt;FormValidator /&gt;;
+  const [validated, setValidated] = useState(false);
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    setValidated(true);
+  };
+
+  return (
+    &lt;FormValidator validated={validated} onSubmit={handleSubmit}&gt;
+      &lt;div className="mb-3"&gt;
+        &lt;Input
+          id="valEmail"
+          name="email"
+          type="email"
+          label="Email"
+          required
+        /&gt;
+        &lt;div className="invalid-feedback"&gt;Please enter a valid email address.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;Button variant="primary" type="submit"&gt;Submit&lt;/Button&gt;
+    &lt;/FormValidator&gt;
+  );
 }</template>
 </div>
 </section>

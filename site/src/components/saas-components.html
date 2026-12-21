@@ -88,6 +88,47 @@ section: components
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Badge, Button } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="row g-4"&gt;
+      &lt;div className="col-md-6"&gt;
+        &lt;div className="pricing-card"&gt;
+          &lt;div className="pricing-card__header"&gt;
+            &lt;h3 className="h5 mb-1"&gt;Starter&lt;/h3&gt;
+            &lt;p className="text-body-secondary small mb-0"&gt;For small teams getting started&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className="pricing-card__price"&gt;
+            &lt;span&gt;$19&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;ul className="pricing-card__features"&gt;
+            &lt;li&gt;Up to 5 team members&lt;/li&gt;
+            &lt;li&gt;10 GB storage&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;Button variant="primary" outline className="w-100"&gt;Choose Starter&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-6"&gt;
+        &lt;div className="pricing-card pricing-card--popular"&gt;
+          &lt;Badge variant="primary" className="pricing-card__badge"&gt;Popular&lt;/Badge&gt;
+          &lt;div className="pricing-card__header"&gt;
+            &lt;h3 className="h5 mb-1"&gt;Pro&lt;/h3&gt;
+            &lt;p className="text-body-secondary small mb-0"&gt;For growing SaaS teams&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className="pricing-card__price"&gt;
+            &lt;span&gt;$49&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;ul className="pricing-card__features"&gt;
+            &lt;li&gt;Unlimited team members&lt;/li&gt;
+            &lt;li&gt;100 GB storage&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;Button variant="primary" className="w-100"&gt;Upgrade to Pro&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
   </div>
 </section>
 
@@ -118,6 +159,19 @@ section: components
     &lt;div class="usage-meter__fill"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Progress } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="usage-meter mb-3"&gt;
+      &lt;div className="usage-meter__header d-flex justify-content-between mb-1"&gt;
+        &lt;span&gt;API Requests&lt;/span&gt;
+        &lt;span&gt;85,000 / 100,000&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;Progress value={85} max={100} variant="warning" /&gt;
+    &lt;/div&gt;
+  );
+}</template>
   </div>
 </section>
 
@@ -147,6 +201,18 @@ section: components
     &lt;button type="button" class="btn btn-sm btn-primary" data-boodoo-copy&gt;&lt;span&gt;Copy&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { ApiKeyField } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;ApiKeyField
+      id="docs-api-key"
+      label="API Key"
+      value="bd_live_9f8e7d6c5b4a3210"
+      onCopy={(key) =&gt; console.log('Copied:', key)}
+    /&gt;
+  );
+}</template>
   </div>
 </section>
 
@@ -170,5 +236,17 @@ section: components
   &lt;span class="avatar avatar-sm bg-info text-white"&gt;CM&lt;/span&gt;
   &lt;span class="avatar-group__more"&gt;+4&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="avatar-group"&gt;
+      &lt;Avatar initials="AL" size="sm" className="bg-primary text-white" /&gt;
+      &lt;Avatar initials="BK" size="sm" className="bg-success text-white" /&gt;
+      &lt;Avatar initials="CM" size="sm" className="bg-info text-white" /&gt;
+      &lt;span className="avatar-group__more"&gt;+4&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}</template>
   </div>
 </section>

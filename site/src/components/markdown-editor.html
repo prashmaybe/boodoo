@@ -16,10 +16,22 @@ section: components
 
   <div class="highlight">
     <pre><code class="language-html">&lt;div id="demoMarkdownEditor" data-value="## Hello Boodoo&amp;#10;&amp;#10;Write **bold**, _italic_, or `inline code` and toggle preview."&gt;&lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { MarkdownEditor } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { MarkdownEditor } from 'boodoo/react';
 
 export default function App() {
-  return &lt;MarkdownEditor /&gt;;
+  const [content, setContent] = useState('## Hello Boodoo\n\nWrite **bold**, _italic_, or `inline code` and toggle preview.');
+
+  return (
+    &lt;MarkdownEditor
+      id="postBody"
+      name="postBody"
+      value={content}
+      onChange={(e) =&gt; setContent(e.target.value)}
+      placeholder="Write markdown..."
+      rows={6}
+    /&gt;
+  );
 }</template>
 </div>
 </section>

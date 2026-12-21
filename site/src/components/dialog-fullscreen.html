@@ -43,10 +43,31 @@ section: components
     &lt;p class="lead"&gt;&lt;span&gt;Edge-to-edge content container with independent scroll lock and responsive breakpoints.&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { DialogFullscreen } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, DialogFullscreen } from 'boodoo/react';
 
 export default function App() {
-  return &lt;DialogFullscreen /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" outline onClick={() =&gt; setOpen(true)}&gt;
+        Launch Fullscreen Editor
+      &lt;/Button&gt;
+      &lt;DialogFullscreen
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Fullscreen Workflow Editor"
+        footer={
+          &lt;Button variant="secondary" onClick={() =&gt; setOpen(false)}&gt;Close&lt;/Button&gt;
+        }
+      &gt;
+        &lt;p className="lead"&gt;
+          Edge-to-edge content container with independent scroll lock and responsive breakpoints.
+        &lt;/p&gt;
+      &lt;/DialogFullscreen&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 </section>

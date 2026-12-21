@@ -39,10 +39,32 @@ order: 75
     &lt;button type="button" class="btn btn-danger btn-sm"&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ConfirmDialog } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, ConfirmDialog } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ConfirmDialog /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="danger" onClick={() =&gt; setOpen(true)}&gt;
+        Delete item
+      &lt;/Button&gt;
+      &lt;ConfirmDialog
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        onConfirm={() =&gt; {
+          console.log('Confirmed delete');
+          setOpen(false);
+        }}
+        title="Delete item?"
+        description="This action cannot be undone."
+        confirmText="Delete"
+        cancelText="Cancel"
+        confirmVariant="danger"
+      /&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 </section>

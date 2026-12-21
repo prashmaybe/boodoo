@@ -25,8 +25,14 @@ section: components
 &lt;/ul&gt;</code></pre>
   <template class="highlight-react">import { Sortable } from 'boodoo/react';
 
+const ITEMS = [
+  { id: '1', label: 'First item' },
+  { id: '2', label: 'Second item' },
+  { id: '3', label: 'Third item' },
+];
+
 export default function App() {
-  return &lt;Sortable /&gt;;
+  return &lt;Sortable items={ITEMS} /&gt;;
 }</template>
 </div>
 </section>

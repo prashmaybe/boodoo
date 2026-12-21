@@ -67,7 +67,8 @@ button[role="button"],
 
 // Variants
 @each $name, $color in $boodoo-theme-colors {
-  @if $name != "light" and $name != "dark" {
+  @if $name !="light" and $name !="dark" {
+
     .btn-#{$name},
     [data-boodoo-variant="#{$name}"] {
       --boodoo-btn-bg: var(--boodoo-#{$name}, #{$color});
@@ -106,50 +107,58 @@ button[role="button"],
         border-color: var(--boodoo-btn-border);
       }
     }
-  } @else {
+  }
+
+  @else {
+
     .btn-#{$name},
     [data-boodoo-variant="#{$name}"] {
       --boodoo-btn-bg: var(--boodoo-#{$name}, #{$color});
       --boodoo-btn-border: var(--boodoo-#{$name}, #{$color});
-      --boodoo-btn-color: #{if($name == "light", var(--boodoo-dark, #{$boodoo-dark}), var(--boodoo-white, #{$boodoo-white}))};
-      --boodoo-btn-hover-bg: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 90%, black);
-      --boodoo-btn-hover-border: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 90%, black);
-      --boodoo-btn-active-bg: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 85%, black);
-      --boodoo-btn-active-border: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 85%, black);
+      --boodoo-btn-color: #{if($name == "light", var(--boodoo-dark, #{$boodoo-dark}),
+      var(--boodoo-white, #{$boodoo-white}))
+    }
 
+    ;
+    --boodoo-btn-hover-bg: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 90%, black);
+    --boodoo-btn-hover-border: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 90%, black);
+    --boodoo-btn-active-bg: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 85%, black);
+    --boodoo-btn-active-border: color-mix(in srgb, var(--boodoo-#{$name}, #{$color}) 85%, black);
+
+    color: var(--boodoo-btn-color);
+    background-color: var(--boodoo-btn-bg);
+    border-color: var(--boodoo-btn-border);
+
+    &:hover {
+      color: var(--boodoo-btn-color);
+      background-color: var(--boodoo-btn-hover-bg);
+      border-color: var(--boodoo-btn-hover-border);
+    }
+
+    &:focus-visible {
+      box-shadow: $boodoo-btn-focus-box-shadow;
+    }
+
+    &:active,
+    &.active {
+      color: var(--boodoo-btn-color);
+      background-color: var(--boodoo-btn-active-bg);
+      border-color: var(--boodoo-btn-active-border);
+    }
+
+    &.disabled,
+    &:disabled {
       color: var(--boodoo-btn-color);
       background-color: var(--boodoo-btn-bg);
       border-color: var(--boodoo-btn-border);
-
-      &:hover {
-        color: var(--boodoo-btn-color);
-        background-color: var(--boodoo-btn-hover-bg);
-        border-color: var(--boodoo-btn-hover-border);
-      }
-
-      &:focus-visible {
-        box-shadow: $boodoo-btn-focus-box-shadow;
-      }
-
-      &:active,
-      &.active {
-        color: var(--boodoo-btn-color);
-        background-color: var(--boodoo-btn-active-bg);
-        border-color: var(--boodoo-btn-active-border);
-      }
-
-      &.disabled,
-      &:disabled {
-        color: var(--boodoo-btn-color);
-        background-color: var(--boodoo-btn-bg);
-        border-color: var(--boodoo-btn-border);
-      }
     }
   }
+}
 }
 
 // Outline variants
 @each $name, $color in $boodoo-theme-colors {
+
   .btn-outline-#{$name},
   [data-boodoo-variant="outline-#{$name}"] {
     --boodoo-btn-color: var(--boodoo-#{$name});
@@ -193,6 +202,7 @@ button[role="button"],
 
 // Soft variants (Material-toned subtle fills)
 @each $name, $color in $boodoo-theme-colors {
+
   .btn-soft-#{$name},
   [data-boodoo-variant="soft-#{$name}"] {
     --boodoo-btn-bg: #{tint-color($color, 88%)};
@@ -291,6 +301,15 @@ button[role="button"],
   padding: 0;
   border-radius: $boodoo-border-radius;
 
+  >i,
+  >span,
+  >svg,
+  [class^="hi-"],
+  [class*=" hi-"] {
+    color: inherit;
+    fill: currentColor;
+  }
+
   &.btn-lg {
     width: 3rem;
     height: 3rem;
@@ -346,12 +365,12 @@ button[role="button"],
   vertical-align: middle;
   border-radius: var(--boodoo-btn-border-radius, #{$boodoo-border-radius});
 
-  > .btn:first-child {
+  >.btn:first-child {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  > .btn-split-toggle {
+  >.btn-split-toggle {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     padding-left: 0.55rem;
@@ -506,8 +525,15 @@ button[role="button"],
 }
 
 @keyframes btn-copy-pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
-

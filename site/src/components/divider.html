@@ -24,7 +24,13 @@ order: 77
   <template class="highlight-react">import { Divider } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Divider /&gt;;
+  return (
+    &lt;&gt;
+      &lt;p className="mb-1"&gt;Section above divider&lt;/p&gt;
+      &lt;Divider className="my-1" /&gt;
+      &lt;p className="mb-0"&gt;Section below divider&lt;/p&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 </section>

@@ -476,7 +476,7 @@
       },
       {
         "route": "components/markdown-editor",
-        "title": "markdown-editor"
+        "title": "Markdown Editor"
       },
       {
         "route": "components/mention-input",
@@ -484,7 +484,7 @@
       },
       {
         "route": "components/saas-components",
-        "title": "saas-components"
+        "title": "SaaS Components"
       },
       {
         "route": "components/sortable",

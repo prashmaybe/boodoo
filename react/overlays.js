@@ -186,18 +186,18 @@ export function Dialog({
           'div',
           { className: 'modal-content' },
           title &&
-            React.createElement(
-              'div',
-              { className: 'modal-header' },
-              React.createElement('h5', { className: 'modal-title' }, title),
-              onClose &&
-                React.createElement('button', {
-                  type: 'button',
-                  className: 'btn-close',
-                  'aria-label': closeLabel,
-                  onClick: onClose,
-                })
-            ),
+          React.createElement(
+            'div',
+            { className: 'modal-header' },
+            React.createElement('h5', { className: 'modal-title' }, title),
+            onClose &&
+            React.createElement('button', {
+              type: 'button',
+              className: 'btn-close',
+              'aria-label': closeLabel,
+              onClick: onClose,
+            })
+          ),
           React.createElement('div', { className: 'modal-body' }, children),
           footer && React.createElement('div', { className: 'modal-footer' }, footer)
         )
@@ -256,10 +256,10 @@ export function ConfirmDialog({
       ? confirmMatchPrompt(mustMatch)
       : confirmMatchPrompt
     : [
-        'Please type ',
-        React.createElement('strong', { key: 'mustMatch' }, mustMatch),
-        ' to confirm:',
-      ];
+      'Please type ',
+      React.createElement('strong', { key: 'mustMatch' }, mustMatch),
+      ' to confirm:',
+    ];
 
   return React.createElement(
     Dialog,
@@ -293,25 +293,25 @@ export function ConfirmDialog({
     description && React.createElement('p', { className: 'text-muted mb-3' }, description),
     children,
     mustMatch &&
+    React.createElement(
+      'div',
+      { className: 'mt-3' },
       React.createElement(
-        'div',
-        { className: 'mt-3' },
-        React.createElement(
-          'label',
-          { className: 'form-label fw-medium', htmlFor: inputId },
-          matchPrompt
-        ),
-        React.createElement('input', {
-          id: inputId,
-          name: inputId,
-          type: 'text',
-          className: 'form-control',
-          value: typed,
-          onChange: (e) => setTyped(e.target.value),
-          placeholder: mustMatch,
-          autoComplete: 'off',
-        })
-      )
+        'label',
+        { className: 'form-label fw-medium', htmlFor: inputId },
+        matchPrompt
+      ),
+      React.createElement('input', {
+        id: inputId,
+        name: inputId,
+        type: 'text',
+        className: 'form-control',
+        value: typed,
+        onChange: (e) => setTyped(e.target.value),
+        placeholder: mustMatch,
+        autoComplete: 'off',
+      })
+    )
   );
 }
 
@@ -436,18 +436,18 @@ export function Offcanvas({
         ...props,
       },
       title &&
-        React.createElement(
-          'div',
-          { className: 'offcanvas-header' },
-          React.createElement('h5', { className: 'offcanvas-title' }, title),
-          onClose &&
-            React.createElement('button', {
-              type: 'button',
-              className: 'btn-close text-reset',
-              'aria-label': closeLabel,
-              onClick: onClose,
-            })
-        ),
+      React.createElement(
+        'div',
+        { className: 'offcanvas-header' },
+        React.createElement('h5', { className: 'offcanvas-title' }, title),
+        onClose &&
+        React.createElement('button', {
+          type: 'button',
+          className: 'btn-close text-reset',
+          'aria-label': closeLabel,
+          onClick: onClose,
+        })
+      ),
       React.createElement('div', { className: 'offcanvas-body' }, children)
     )
   );
@@ -480,37 +480,37 @@ export function Dropdown({ trigger, items = [], open, onToggle, className = '', 
       trigger
     ),
     isOpen &&
-      React.createElement(
-        'ul',
-        { className: 'dropdown-menu show' },
-        items.map((item, idx) =>
-          item.divider
-            ? React.createElement(
-                'li',
-                { key: idx },
-                React.createElement('hr', { className: 'dropdown-divider' })
-              )
-            : React.createElement(
-                'li',
-                { key: item.key || idx },
-                React.createElement(
-                  'button',
-                  {
-                    type: 'button',
-                    disabled: item.disabled,
-                    className: ['dropdown-item', item.disabled ? 'disabled' : '']
-                      .filter(Boolean)
-                      .join(' '),
-                    onClick: () => {
-                      item.onClick?.();
-                      toggle();
-                    },
-                  },
-                  item.label
-                )
-              )
-        )
+    React.createElement(
+      'ul',
+      { className: 'dropdown-menu show' },
+      items.map((item, idx) =>
+        item.divider
+          ? React.createElement(
+            'li',
+            { key: idx },
+            React.createElement('hr', { className: 'dropdown-divider' })
+          )
+          : React.createElement(
+            'li',
+            { key: item.key || idx },
+            React.createElement(
+              'button',
+              {
+                type: 'button',
+                disabled: item.disabled,
+                className: ['dropdown-item', item.disabled ? 'disabled' : '']
+                  .filter(Boolean)
+                  .join(' '),
+                onClick: () => {
+                  item.onClick?.();
+                  toggle();
+                },
+              },
+              item.label
+            )
+          )
       )
+    )
   );
 }
 
@@ -531,23 +531,23 @@ export function Tooltip({ content, children, placement = 'top', className = '', 
     },
     children,
     visible &&
-      React.createElement(
-        'div',
-        {
-          role: 'tooltip',
-          className: ['tooltip', `bs-tooltip-${placement}`, 'show'].join(' '),
-          style: {
-            position: 'absolute',
-            bottom: placement === 'top' ? '100%' : undefined,
-            top: placement === 'bottom' ? '100%' : undefined,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            pointerEvents: 'none',
-            zIndex: 1070,
-          },
+    React.createElement(
+      'div',
+      {
+        role: 'tooltip',
+        className: ['tooltip', `bs-tooltip-${placement}`, 'show'].join(' '),
+        style: {
+          position: 'absolute',
+          bottom: placement === 'top' ? '100%' : undefined,
+          top: placement === 'bottom' ? '100%' : undefined,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          pointerEvents: 'none',
+          zIndex: 1070,
         },
-        React.createElement('div', { className: 'tooltip-inner' }, content)
-      )
+      },
+      React.createElement('div', { className: 'tooltip-inner' }, content)
+    )
   );
 }
 
@@ -591,8 +591,8 @@ export function CommandPalette({
   const q = query.trim().toLowerCase();
   const filtered = q
     ? items.filter((it) =>
-        `${it.label || ''} ${it.group || ''} ${it.keywords || ''}`.toLowerCase().includes(q)
-      )
+      `${it.label || ''} ${it.group || ''} ${it.keywords || ''}`.toLowerCase().includes(q)
+    )
     : items;
 
   const node = React.createElement(
@@ -636,34 +636,34 @@ export function CommandPalette({
         { className: 'command-palette-body', role: 'listbox' },
         filtered.length === 0
           ? React.createElement(
-              'p',
-              { className: 'command-palette-empty text-muted text-center p-1 mb-0' },
-              emptyText
-            )
+            'p',
+            { className: 'command-palette-empty text-muted text-center p-1 mb-0' },
+            emptyText
+          )
           : filtered.map((item, idx) =>
-              React.createElement(
-                'button',
-                {
-                  key: item.id ?? item.key ?? idx,
-                  type: 'button',
-                  role: 'option',
-                  className:
-                    'command-palette-item w-100 text-start d-flex align-items-center justify-content-between',
-                  onClick: () => {
-                    onSelect?.(item);
-                    onClose?.();
-                  },
+            React.createElement(
+              'button',
+              {
+                key: item.id ?? item.key ?? idx,
+                type: 'button',
+                role: 'option',
+                className:
+                  'command-palette-item w-100 text-start d-flex align-items-center justify-content-between',
+                onClick: () => {
+                  onSelect?.(item);
+                  onClose?.();
                 },
-                React.createElement(
-                  'span',
-                  { className: 'd-flex align-items-center gap-0.5' },
-                  item.icon &&
-                    React.createElement('i', { className: item.icon, 'aria-hidden': 'true' }),
-                  React.createElement('span', null, item.label)
-                ),
-                item.shortcut && React.createElement('kbd', { className: 'kbd' }, item.shortcut)
-              )
+              },
+              React.createElement(
+                'span',
+                { className: 'd-flex align-items-center gap-0.5' },
+                item.icon &&
+                React.createElement('i', { className: item.icon, 'aria-hidden': 'true' }),
+                React.createElement('span', null, item.label)
+              ),
+              item.shortcut && React.createElement('kbd', { className: 'kbd' }, item.shortcut)
             )
+          )
       )
     )
   );
@@ -711,17 +711,17 @@ export function BottomSheet({
       },
       React.createElement('div', { className: 'bottom-sheet-handle', 'aria-hidden': 'true' }),
       title &&
-        React.createElement(
-          'div',
-          { className: 'bottom-sheet-header d-flex align-items-center justify-content-between' },
-          React.createElement('h5', { className: 'bottom-sheet-title mb-0' }, title),
-          React.createElement('button', {
-            type: 'button',
-            className: 'btn-close',
-            'aria-label': 'Close',
-            onClick: onClose,
-          })
-        ),
+      React.createElement(
+        'div',
+        { className: 'bottom-sheet-header d-flex align-items-center justify-content-between' },
+        React.createElement('h5', { className: 'bottom-sheet-title mb-0' }, title),
+        React.createElement('button', {
+          type: 'button',
+          className: 'btn-close',
+          'aria-label': 'Close',
+          onClick: onClose,
+        })
+      ),
       React.createElement('div', { className: 'bottom-sheet-body' }, children),
       footer && React.createElement('div', { className: 'bottom-sheet-footer' }, footer)
     )
@@ -759,43 +759,43 @@ export function ContextMenu({ items = [], onSelect, className = '', children, ..
     },
     children,
     open &&
-      React.createElement(
-        'ul',
-        { className: 'context-menu dropdown-menu show', role: 'menu' },
-        items.map((item, idx) =>
-          item.divider
-            ? React.createElement(
-                'li',
-                { key: idx },
-                React.createElement('hr', { className: 'dropdown-divider' })
-              )
-            : React.createElement(
-                'li',
-                { key: item.id ?? item.key ?? idx, role: 'none' },
-                React.createElement(
-                  'button',
-                  {
-                    type: 'button',
-                    role: 'menuitem',
-                    disabled: item.disabled,
-                    className: ['dropdown-item', item.danger ? 'text-danger' : '']
-                      .filter(Boolean)
-                      .join(' '),
-                    onClick: () => {
-                      setOpen(false);
-                      onSelect?.(item);
-                    },
-                  },
-                  item.icon &&
-                    React.createElement('i', {
-                      className: `${item.icon} me-0.5`,
-                      'aria-hidden': 'true',
-                    }),
-                  React.createElement('span', null, item.label)
-                )
-              )
-        )
+    React.createElement(
+      'ul',
+      { className: 'context-menu dropdown-menu show', role: 'menu' },
+      items.map((item, idx) =>
+        item.divider
+          ? React.createElement(
+            'li',
+            { key: idx },
+            React.createElement('hr', { className: 'dropdown-divider' })
+          )
+          : React.createElement(
+            'li',
+            { key: item.id ?? item.key ?? idx, role: 'none' },
+            React.createElement(
+              'button',
+              {
+                type: 'button',
+                role: 'menuitem',
+                disabled: item.disabled,
+                className: ['dropdown-item', item.danger ? 'text-danger' : '']
+                  .filter(Boolean)
+                  .join(' '),
+                onClick: () => {
+                  setOpen(false);
+                  onSelect?.(item);
+                },
+              },
+              item.icon &&
+              React.createElement('i', {
+                className: `${item.icon} me-0.5`,
+                'aria-hidden': 'true',
+              }),
+              React.createElement('span', null, item.label)
+            )
+          )
       )
+    )
   );
 }
 
@@ -862,15 +862,15 @@ export function Popover({
       children
     ),
     isOpen &&
-      React.createElement(
-        'div',
-        {
-          className: ['popover', `bs-popover-${placement}`, 'show'].join(' '),
-          role: 'tooltip',
-        },
-        title && React.createElement('h3', { className: 'popover-header' }, title),
-        React.createElement('div', { className: 'popover-body' }, content)
-      )
+    React.createElement(
+      'div',
+      {
+        className: ['popover', `bs-popover-${placement}`, 'show'].join(' '),
+        role: 'tooltip',
+      },
+      title && React.createElement('h3', { className: 'popover-header' }, title),
+      React.createElement('div', { className: 'popover-body' }, content)
+    )
   );
 }
 
@@ -922,39 +922,39 @@ export function Lightbox({
       onClick: onClose,
     }),
     items.length > 1 &&
-      React.createElement(
-        'button',
-        {
-          type: 'button',
-          className: 'lightbox-prev btn btn-icon',
-          'aria-label': 'Previous image',
-          onClick: () => onIndexChange?.((activeIndex - 1 + items.length) % items.length),
-        },
-        React.createElement('i', { className: 'hi-chevron-left', 'aria-hidden': 'true' })
-      ),
+    React.createElement(
+      'button',
+      {
+        type: 'button',
+        className: 'lightbox-prev btn btn-icon',
+        'aria-label': 'Previous image',
+        onClick: () => onIndexChange?.((activeIndex - 1 + items.length) % items.length),
+      },
+      React.createElement('i', { className: 'hi-chevron-left', 'aria-hidden': 'true' })
+    ),
     React.createElement(
       'figure',
       { className: 'lightbox-figure mb-0' },
       current.src &&
-        React.createElement('img', {
-          src: current.src,
-          alt: current.alt || '',
-          className: 'lightbox-img',
-        }),
+      React.createElement('img', {
+        src: current.src,
+        alt: current.alt || '',
+        className: 'lightbox-img',
+      }),
       current.caption &&
-        React.createElement('figcaption', { className: 'lightbox-caption' }, current.caption)
+      React.createElement('figcaption', { className: 'lightbox-caption' }, current.caption)
     ),
     items.length > 1 &&
-      React.createElement(
-        'button',
-        {
-          type: 'button',
-          className: 'lightbox-next btn btn-icon',
-          'aria-label': 'Next image',
-          onClick: () => onIndexChange?.((activeIndex + 1) % items.length),
-        },
-        React.createElement('i', { className: 'hi-chevron-right', 'aria-hidden': 'true' })
-      )
+    React.createElement(
+      'button',
+      {
+        type: 'button',
+        className: 'lightbox-next btn btn-icon',
+        'aria-label': 'Next image',
+        onClick: () => onIndexChange?.((activeIndex + 1) % items.length),
+      },
+      React.createElement('i', { className: 'hi-chevron-right', 'aria-hidden': 'true' })
+    )
   );
 
   return portal ? React.createElement(Portal, null, node) : node;
@@ -984,7 +984,7 @@ export function FloatingBar({
 
 export function SpeedDial({
   actions = [],
-  icon = 'hi-plus',
+  icon = 'hi-add-circle',
   label = 'Quick actions',
   open: controlledOpen,
   onOpenChange,
@@ -1005,30 +1005,30 @@ export function SpeedDial({
       ...props,
     },
     isOpen &&
-      React.createElement(
-        'div',
-        { className: 'speed-dial-actions', role: 'menu' },
-        actions.map((action, idx) =>
-          React.createElement(
-            'button',
-            {
-              key: action.id ?? action.key ?? idx,
-              type: 'button',
-              role: 'menuitem',
-              className: 'speed-dial-action btn btn-light btn-sm',
-              'aria-label': action.label,
-              title: action.label,
-              onClick: () => {
-                setOpen(false);
-                action.onClick?.();
-              },
+    React.createElement(
+      'div',
+      { className: 'speed-dial-actions', role: 'menu' },
+      actions.map((action, idx) =>
+        React.createElement(
+          'button',
+          {
+            key: action.id ?? action.key ?? idx,
+            type: 'button',
+            role: 'menuitem',
+            className: 'speed-dial-action btn btn-light btn-sm',
+            'aria-label': action.label,
+            title: action.label,
+            onClick: () => {
+              setOpen(false);
+              action.onClick?.();
             },
-            action.icon &&
-              React.createElement('i', { className: action.icon, 'aria-hidden': 'true' }),
-            React.createElement('span', { className: 'speed-dial-label' }, action.label)
-          )
+          },
+          action.icon &&
+          React.createElement('i', { className: action.icon, 'aria-hidden': 'true' }),
+          React.createElement('span', { className: 'speed-dial-label' }, action.label)
         )
-      ),
+      )
+    ),
     React.createElement(
       'button',
       {
@@ -1082,7 +1082,7 @@ export function Tour({
         })
       ),
       step.content &&
-        React.createElement('p', { className: 'tour-content text-muted mb-1' }, step.content),
+      React.createElement('p', { className: 'tour-content text-muted mb-1' }, step.content),
       React.createElement(
         'div',
         { className: 'd-flex align-items-center justify-content-between gap-0.5' },
@@ -1095,15 +1095,15 @@ export function Tour({
           'div',
           { className: 'd-flex gap-0.5' },
           !isFirst &&
-            React.createElement(
-              Button,
-              {
-                variant: 'outline-secondary',
-                size: 'sm',
-                onClick: () => onStepChange?.(currentStep - 1),
-              },
-              'Back'
-            ),
+          React.createElement(
+            Button,
+            {
+              variant: 'outline-secondary',
+              size: 'sm',
+              onClick: () => onStepChange?.(currentStep - 1),
+            },
+            'Back'
+          ),
           React.createElement(
             Button,
             {

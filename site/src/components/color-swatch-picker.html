@@ -27,10 +27,22 @@ order: 73
   &lt;button type="button" class="btn btn-warning rounded-pill" aria-label="Warning"&gt;&lt;/button&gt;
   &lt;button type="button" class="btn btn-danger rounded-pill" aria-label="Danger"&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ColorSwatchPicker } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { ColorSwatchPicker } from 'boodoo/react';
+
+const COLORS = ['#7c3aed', '#10b981', '#f59e0b', '#ef4444'];
 
 export default function App() {
-  return &lt;ColorSwatchPicker /&gt;;
+  const [color, setColor] = useState('#7c3aed');
+
+  return (
+    &lt;ColorSwatchPicker
+      colors={COLORS}
+      value={color}
+      onChange={setColor}
+      aria-label="Accent color"
+    /&gt;
+  );
 }</template>
 </div>
 </section>

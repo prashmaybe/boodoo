@@ -5,11 +5,13 @@ section: components
 order: 28
 -->
 <h1><span>Speed Dial</span></h1>
-<p class="lead"><span>Floating Action Button menu that expands to reveal a suite of secondary quick actions with staggered transitions.</span></p>
+<p class="lead"><span>Floating Action Button menu that expands to reveal a suite of secondary quick actions with
+    staggered transitions.</span></p>
 
 <h2 id="speed-dial-overview"><span>Speed Dial Example</span></h2>
 <div class="bd-example position-relative bg-light rounded overflow-hidden demo-h280">
-  <p class="text-muted p-3"><span>Click the floating action trigger at the bottom right to toggle secondary actions.</span></p>
+  <p class="text-muted p-3"><span>Click the floating action trigger at the bottom right to toggle secondary
+      actions.</span></p>
 
   <div class="fab-menu fab-bottom-end position-absolute" data-boodoo="speed-dial">
     <button type="button" class="btn btn-primary btn-fab fab-trigger shadow" aria-label="Toggle actions">
@@ -50,20 +52,20 @@ order: 28
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { SpeedDial } from 'boodoo/react';
 
-const ACTIONS = [
-  { id: 'edit', label: 'Edit Document', icon: 'hi-edit', onClick: () =&gt; console.log('Edit') },
-  { id: 'share', label: 'Share Link', icon: 'hi-share', onClick: () =&gt; console.log('Share') },
-  { id: 'print', label: 'Print', icon: 'hi-printer', onClick: () =&gt; console.log('Print') },
-];
+    const ACTIONS = [
+    { id: 'edit', label: 'Edit Document', icon: 'hi-edit', onClick: () =&gt; console.log('Edit') },
+    { id: 'share', label: 'Share Link', icon: 'hi-share', onClick: () =&gt; console.log('Share') },
+    { id: 'print', label: 'Print', icon: 'hi-printer', onClick: () =&gt; console.log('Print') },
+    ];
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;SpeedDial
-      actions={ACTIONS}
-      icon="hi-plus"
-      label="Quick actions"
-      className="fab-bottom-end"
+    actions={ACTIONS}
+    icon="hi-add-circle"
+    label="Quick actions"
+    className="fab-bottom-end"
     /&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>

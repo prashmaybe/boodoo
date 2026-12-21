@@ -25,10 +25,19 @@ order: 78
   &lt;input id="field-email-demo" name="field-email-demo" type="email" class="form-control" placeholder="name@example.com"&gt;
   &lt;small class="form-text text-muted"&gt;&lt;span&gt;We will never share your email.&lt;/span&gt;&lt;/small&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Field } from 'boodoo/react';
+  <template class="highlight-react">import { Field, Input } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Field /&gt;;
+  return (
+    &lt;Field
+      id="field-email-demo"
+      label="Email address"
+      description="We will never share your email."
+      required
+    &gt;
+      &lt;Input type="email" name="field-email-demo" placeholder="name@example.com" /&gt;
+    &lt;/Field&gt;
+  );
 }</template>
 </div>
 </section>

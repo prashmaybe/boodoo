@@ -18,7 +18,7 @@ order: 76
         <i class="hi-settings" aria-hidden="true"></i>
       </button>
       <button type="button" class="btn btn-primary btn-icon" aria-label="Add item">
-        <i class="hi-plus" aria-hidden="true"></i>
+        <i class="hi-add-circle" aria-hidden="true"></i>
       </button>
     </div>
   </div>
@@ -28,13 +28,28 @@ order: 76
     &lt;i class="hi-settings" aria-hidden="true"&gt;&lt;/i&gt;
   &lt;/button&gt;
   &lt;button type="button" class="btn btn-primary btn-icon" aria-label="Add item"&gt;
-    &lt;i class="hi-plus" aria-hidden="true"&gt;&lt;/i&gt;
+    &lt;i class="hi-add-circle" aria-hidden="true"&gt;&lt;/i&gt;
   &lt;/button&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { IconButton } from 'boodoo/react';
+    <template class="highlight-react">import { IconButton } from 'boodoo/react';
 
-export default function App() {
-  return &lt;IconButton /&gt;;
-}</template>
-</div>
+      export default function App() {
+      return (
+      &lt;div className="d-flex gap-0.5"&gt;
+      &lt;IconButton
+      variant="secondary"
+      outline
+      aria-label="Settings"
+      icon={&lt;i className="hi-settings" aria-hidden="true" /&gt;}
+      /&gt;
+      &lt;IconButton
+      variant="primary"
+      outline={false}
+      aria-label="Add item"
+      icon={&lt;i className="hi-add-circle" aria-hidden="true" /&gt;}
+      /&gt;
+      &lt;/div&gt;
+      );
+      }</template>
+  </div>
 </section>

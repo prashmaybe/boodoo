@@ -34,10 +34,25 @@ section: components
     &lt;button type="button" class="btn btn-sm btn-danger"&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { FloatingBar } from 'boodoo/react';
+  <template class="highlight-react">import { Badge, Button, FloatingBar } from 'boodoo/react';
 
 export default function App() {
-  return &lt;FloatingBar /&gt;;
+  return (
+    &lt;FloatingBar
+      open
+      position="bottom"
+      className="d-flex align-items-center justify-content-between p-1 bg-dark text-white rounded shadow-lg"
+    &gt;
+      &lt;div className="d-flex align-items-center gap-1"&gt;
+        &lt;Badge variant="primary"&gt;3 items selected&lt;/Badge&gt;
+        &lt;span className="small text-muted"&gt;Ready for batch processing&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div className="d-flex gap-1"&gt;
+        &lt;Button variant="light" outline size="sm"&gt;Archive&lt;/Button&gt;
+        &lt;Button variant="danger" size="sm"&gt;Delete&lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/FloatingBar&gt;
+  );
 }</template>
 </div>
 </section>

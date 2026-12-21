@@ -22,10 +22,26 @@ section: components
   &lt;label for="demoMention" class="form-label"&gt;&lt;span&gt;Comment&lt;/span&gt;&lt;/label&gt;
   &lt;textarea id="demoMention" name="comment" class="form-control" rows="3" placeholder="Type @ to mention someone"&gt;&lt;/textarea&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { MentionInput } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { MentionInput } from 'boodoo/react';
+
+const MENTIONS = ['alice', 'bob', 'charlie', 'dana', 'evan'];
 
 export default function App() {
-  return &lt;MentionInput /&gt;;
+  const [comment, setComment] = useState('');
+
+  return (
+    &lt;MentionInput
+      id="demoMention"
+      name="comment"
+      value={comment}
+      onChange={(e) =&gt; setComment(e.target.value)}
+      mentions={MENTIONS}
+      trigger="@"
+      placeholder="Type @ to mention someone (e.g. @alice, @bob)"
+      rows={3}
+    /&gt;
+  );
 }</template>
 </div>
 </section>
