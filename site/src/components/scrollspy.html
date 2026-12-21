@@ -29,13 +29,16 @@ order: 20
     </div>
     <div class="col-8">
       <div data-boodoo-spy="scroll" data-boodoo-target="#spyNav" data-boodoo-offset="0" tabindex="0"
-        class="border rounded p-2 demo-scroll-box">
+        class="border rounded p-2 demo-scroll-box overflow-y-auto">
         <h6 id="spy-simple">Simple</h6>
-        <p>This is some placeholder content for the scrollspy page.</p>
+        <p>This is some placeholder content for the scrollspy page. Keep scrolling inside this container to watch the active navigation item update automatically as each heading reaches the top edge.</p>
+        <p>Scrollspy calculates each section's position relative to the scroll container so it works cleanly inside overflow boxes as well as full-page layouts.</p>
         <h6 id="spy-clicks">Click &amp; keyboard</h6>
-        <p>This is some placeholder content.</p>
+        <p>This is some placeholder content for the click and keyboard section. Clicking any link in the sidebar jumps straight to its matching heading and highlights the corresponding item.</p>
+        <p>Use arrow keys or Tab to navigate through links for accessible keyboard browsing across sections.</p>
         <h6 id="spy-scroll">Scrolling</h6>
-        <p>This is some placeholder content.</p>
+        <p>This is some placeholder content for the scrolling section. When you reach the bottom of the scroll container, the final section is automatically marked active.</p>
+        <p>Additional spacing ensures every section can scroll smoothly into view inside the viewport.</p>
       </div>
     </div>
   </div>
@@ -51,7 +54,7 @@ order: 20
   &lt;/div&gt;
   &lt;div class="col-8"&gt;
     &lt;div data-boodoo-spy="scroll" data-boodoo-target="#spyNav" data-boodoo-offset="0" tabindex="0"
-      class="border rounded p-2 demo-scroll-box"&gt;
+      class="border rounded p-2 demo-scroll-box overflow-y-auto"&gt;
       &lt;h6 id="spy-simple"&gt;Simple&lt;/h6&gt;
       &lt;p&gt;This is some placeholder content for the scrollspy page.&lt;/p&gt;
       &lt;h6 id="spy-clicks"&gt;Click &amp;amp; keyboard&lt;/h6&gt;
@@ -61,10 +64,52 @@ order: 20
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Scrollspy } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Scrollspy } from 'boodoo/react';
+
+const SECTIONS = [
+  { id: 'spy-simple', label: 'Simple' },
+  { id: 'spy-clicks', label: 'Click &amp; keyboard' },
+  { id: 'spy-scroll', label: 'Scrolling' },
+];
 
 export default function App() {
-  return &lt;Scrollspy /&gt;;
+  const [activeId, setActiveId] = useState('spy-simple');
+
+  const handleScroll = (e) =&gt; {
+    const container = e.currentTarget;
+    const top = container.getBoundingClientRect().top;
+    let current = SECTIONS[0].id;
+    for (const s of SECTIONS) {
+      const el = document.getElementById(s.id);
+      if (el &amp;&amp; el.getBoundingClientRect().top - top &lt;= 16) {
+        current = s.id;
+      }
+    }
+    setActiveId(current);
+  };
+
+  return (
+    &lt;div className="row"&gt;
+      &lt;div className="col-4"&gt;
+        &lt;Scrollspy items={SECTIONS} activeId={activeId} /&gt;
+      &lt;/div&gt;
+      &lt;div className="col-8"&gt;
+        &lt;div
+          onScroll={handleScroll}
+          tabIndex={0}
+          className="border rounded p-2 demo-scroll-box overflow-y-auto"
+        &gt;
+          &lt;h6 id="spy-simple"&gt;Simple&lt;/h6&gt;
+          &lt;p&gt;This is some placeholder content for the scrollspy page.&lt;/p&gt;
+          &lt;h6 id="spy-clicks"&gt;Click &amp;amp; keyboard&lt;/h6&gt;
+          &lt;p&gt;This is some placeholder content.&lt;/p&gt;
+          &lt;h6 id="spy-scroll"&gt;Scrolling&lt;/h6&gt;
+          &lt;p&gt;This is some placeholder content.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -90,8 +135,13 @@ export default function App() {
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { Scrollspy } from 'boodoo/react';
 
+const ITEMS = [
+  { id: 'item-1', label: 'Item 1' },
+  { id: 'item-2', label: 'Item 2' },
+];
+
 export default function App() {
-  return &lt;Scrollspy /&gt;;
+  return &lt;Scrollspy items={ITEMS} activeId="item-1" /&gt;;
 }</template>
 </div>
 

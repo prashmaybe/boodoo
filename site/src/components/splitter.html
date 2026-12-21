@@ -35,7 +35,19 @@ order: 30
   <template class="highlight-react">import { Splitter } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Splitter /&gt;;
+  return (
+    &lt;Splitter minSize={150} className="border rounded overflow-hidden demo-h260"&gt;
+      &lt;div className="splitter-pane p-3 bg-light demo-w200"&gt;
+        &lt;h6 className="fw-bold mb-2"&gt;Sidebar Pane&lt;/h6&gt;
+        &lt;p className="text-muted small mb-0"&gt;Drag the middle bar to resize.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div className="splitter-gutter" /&gt;
+      &lt;div className="splitter-pane p-3 flex-grow-1"&gt;
+        &lt;h6 className="fw-bold mb-2"&gt;Main Editor Area&lt;/h6&gt;
+        &lt;p className="text-muted small mb-0"&gt;This pane flexes fluidly.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/Splitter&gt;
+  );
 }</template>
 </div>
 
@@ -63,6 +75,18 @@ export default function App() {
   <template class="highlight-react">import { Splitter } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Splitter /&gt;;
+  return (
+    &lt;Splitter vertical minSize={80} className="border rounded overflow-hidden demo-h300"&gt;
+      &lt;div className="splitter-pane p-3 bg-light demo-h120"&gt;
+        &lt;h6 className="fw-bold mb-1"&gt;Top Console&lt;/h6&gt;
+        &lt;p className="text-muted small mb-0"&gt;Outputs and logs pane.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div className="splitter-gutter" /&gt;
+      &lt;div className="splitter-pane p-3 flex-grow-1"&gt;
+        &lt;h6 className="fw-bold mb-1"&gt;Bottom Terminal&lt;/h6&gt;
+        &lt;p className="text-muted small mb-0"&gt;Interactive shell session.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/Splitter&gt;
+  );
 }</template>
 </div>

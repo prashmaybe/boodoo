@@ -17,10 +17,32 @@ order: 15
 </div>
 <div class="highlight"><pre><code>&lt;button class="btn btn-primary" type="button" data-boodoo-toggle="offcanvas" data-boodoo-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"&gt;Open left offcanvas&lt;/button&gt;
 &lt;button class="btn btn-outline-primary" type="button" data-boodoo-toggle="offcanvas" data-boodoo-target="#offcanvasEnd" aria-controls="offcanvasEnd"&gt;Open right offcanvas&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Offcanvas } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Offcanvas } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Offcanvas /&gt;;
+  const [placement, setPlacement] = useState(null);
+
+  return (
+    &lt;&gt;
+      &lt;div className="d-flex gap-2 flex-wrap"&gt;
+        &lt;Button variant="primary" onClick={() =&gt; setPlacement('start')}&gt;
+          Open left offcanvas
+        &lt;/Button&gt;
+        &lt;Button variant="primary" outline onClick={() =&gt; setPlacement('end')}&gt;
+          Open right offcanvas
+        &lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;Offcanvas
+        open={Boolean(placement)}
+        onClose={() =&gt; setPlacement(null)}
+        placement={placement || 'start'}
+        title={placement === 'end' ? 'Right offcanvas' : 'Left offcanvas'}
+      &gt;
+        &lt;p&gt;Content for the {placement || 'start'} offcanvas.&lt;/p&gt;
+      &lt;/Offcanvas&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -63,10 +85,28 @@ export default function App() {
 <div class="highlight">
   <pre><code>&lt;button class=&quot;btn btn-outline-primary&quot; type=&quot;button&quot; data-boodoo-toggle=&quot;offcanvas&quot; data-boodoo-target=&quot;#offcanvasTop&quot;&gt;Top&lt;/button&gt;
 &lt;button class=&quot;btn btn-outline-primary&quot; type=&quot;button&quot; data-boodoo-toggle=&quot;offcanvas&quot; data-boodoo-target=&quot;#offcanvasBottom&quot;&gt;Bottom&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Offcanvas } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Offcanvas } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Offcanvas /&gt;;
+  const [placement, setPlacement] = useState(null);
+
+  return (
+    &lt;&gt;
+      &lt;div className="d-flex gap-2 flex-wrap"&gt;
+        &lt;Button variant="primary" outline onClick={() =&gt; setPlacement('top')}&gt;Top&lt;/Button&gt;
+        &lt;Button variant="primary" outline onClick={() =&gt; setPlacement('bottom')}&gt;Bottom&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;Offcanvas
+        open={Boolean(placement)}
+        onClose={() =&gt; setPlacement(null)}
+        placement={placement || 'top'}
+        title={placement === 'bottom' ? 'Bottom offcanvas' : 'Top offcanvas'}
+      &gt;
+        &lt;p className="mb-0"&gt;Content from the {placement || 'top'}.&lt;/p&gt;
+      &lt;/Offcanvas&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -89,20 +129,50 @@ export default function App() {
 <h2 id="body-scroll">Body scrolling</h2>
 <p>By default, opening an offcanvas locks the body scroll (adding <code>modal-open</code> to <code>&lt;body&gt;</code>). Set <code>data-boodoo-scroll="true"</code> on the offcanvas to allow body scrolling while it's open.</p>
 <div class="highlight"><pre><code>&lt;div class="offcanvas offcanvas-start" data-boodoo-scroll="true"&gt;...&lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Offcanvas } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Offcanvas } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Offcanvas /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; setOpen(true)}&gt;Open offcanvas&lt;/Button&gt;
+      &lt;Offcanvas
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Scrolling enabled"
+        data-boodoo-scroll="true"
+      &gt;
+        &lt;p className="mb-0"&gt;Body scrolling remains enabled while open.&lt;/p&gt;
+      &lt;/Offcanvas&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
 <h2 id="static-backdrop">Static backdrop</h2>
 <p>Use <code>data-boodoo-backdrop="static"</code> to prevent closing when clicking the backdrop.</p>
 <div class="highlight"><pre><code>&lt;div class="offcanvas offcanvas-start" data-boodoo-backdrop="static"&gt;...&lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Offcanvas } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Offcanvas } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Offcanvas /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; setOpen(true)}&gt;Open static offcanvas&lt;/Button&gt;
+      &lt;Offcanvas
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Static backdrop"
+        data-boodoo-backdrop="static"
+      &gt;
+        &lt;p className="mb-0"&gt;Clicking the backdrop will not close this offcanvas.&lt;/p&gt;
+      &lt;/Offcanvas&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 

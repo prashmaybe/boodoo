@@ -38,10 +38,22 @@ order: 17
     &lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Placeholder } from 'boodoo/react';
+  <template class="highlight-react">import { Card, Placeholder } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Placeholder /&gt;;
+  return (
+    &lt;Card className="demo-card-sm"&gt;
+      &lt;h5 className="card-title placeholder-glow"&gt;
+        &lt;Placeholder col={6} /&gt;
+      &lt;/h5&gt;
+      &lt;p className="card-text placeholder-glow"&gt;
+        &lt;Placeholder col={7} /&gt;
+        &lt;Placeholder col={4} /&gt;
+        &lt;Placeholder col={4} /&gt;
+        &lt;Placeholder col={6} /&gt;
+      &lt;/p&gt;
+    &lt;/Card&gt;
+  );
 }</template>
 </div>
 
@@ -62,7 +74,12 @@ export default function App() {
   <template class="highlight-react">import { Placeholder } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Placeholder /&gt;;
+  return (
+    &lt;div className="d-flex gap-4 align-items-center"&gt;
+      &lt;Placeholder col={6} size="lg" animation="glow" /&gt;
+      &lt;Placeholder col={6} size="lg" animation="wave" /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -81,7 +98,14 @@ export default function App() {
   <template class="highlight-react">import { Placeholder } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Placeholder /&gt;;
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;Placeholder col={8} size="xs" /&gt;
+      &lt;Placeholder col={8} size="sm" /&gt;
+      &lt;Placeholder col={8} /&gt;
+      &lt;Placeholder col={8} size="lg" /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -104,9 +128,18 @@ export default function App() {
   &lt;div class=&quot;skeleton skeleton-text mb-2 demo-skeleton-line-2&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;skeleton skeleton-text demo-skeleton-line-3&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Placeholder } from 'boodoo/react';
+  <template class="highlight-react">import { Skeleton } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Placeholder /&gt;;
+  return (
+    &lt;div className="d-flex gap-3"&gt;
+      &lt;Skeleton variant="circle" className="demo-skeleton-avatar" /&gt;
+      &lt;div className="w-75"&gt;
+        &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-1" /&gt;
+        &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-2" /&gt;
+        &lt;Skeleton variant="text" className="demo-skeleton-line-3" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>

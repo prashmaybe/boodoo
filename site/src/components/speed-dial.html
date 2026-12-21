@@ -50,7 +50,20 @@ order: 28
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { SpeedDial } from 'boodoo/react';
 
+const ACTIONS = [
+  { id: 'edit', label: 'Edit Document', icon: 'hi-edit', onClick: () =&gt; console.log('Edit') },
+  { id: 'share', label: 'Share Link', icon: 'hi-share', onClick: () =&gt; console.log('Share') },
+  { id: 'print', label: 'Print', icon: 'hi-printer', onClick: () =&gt; console.log('Print') },
+];
+
 export default function App() {
-  return &lt;SpeedDial /&gt;;
+  return (
+    &lt;SpeedDial
+      actions={ACTIONS}
+      icon="hi-plus"
+      label="Quick actions"
+      className="fab-bottom-end"
+    /&gt;
+  );
 }</template>
 </div>

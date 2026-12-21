@@ -63,10 +63,19 @@ order: 25
     &lt;/div&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { Stepper } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Stepper } from 'boodoo/react';
+
+const STEPS = [
+  { key: 'account', title: 'Account' },
+  { key: 'profile', title: 'Profile' },
+  { key: 'review', title: 'Review' },
+];
 
 export default function App() {
-  return &lt;Stepper /&gt;;
+  const [step, setStep] = useState(1);
+
+  return &lt;Stepper steps={STEPS} currentStep={step} onStepClick={setStep} /&gt;;
 }</template>
 </div>
 </section>
@@ -124,8 +133,20 @@ export default function App() {
 &lt;/ul&gt;</code></pre>
   <template class="highlight-react">import { Stepper } from 'boodoo/react';
 
+const STEPS = [
+  { key: 'placed', title: 'Order Placed' },
+  { key: 'processing', title: 'Processing' },
+  { key: 'delivered', title: 'Delivered' },
+];
+
 export default function App() {
-  return &lt;Stepper /&gt;;
+  return (
+    &lt;Stepper
+      steps={STEPS}
+      currentStep={1}
+      className="stepper-vertical"
+    /&gt;
+  );
 }</template>
 </div>
 </section>
@@ -195,10 +216,45 @@ export default function App() {
 &lt;button type="button" class="btn btn-primary" data-boodoo-stepper="next" data-boodoo-target="#wizardStepper"&gt;
   &lt;span&gt;Next Step&lt;/span&gt;
 &lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Stepper } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Stepper } from 'boodoo/react';
+
+const STEPS = [
+  { key: 'account', title: 'Account' },
+  { key: 'billing', title: 'Billing' },
+  { key: 'confirm', title: 'Confirm' },
+];
 
 export default function App() {
-  return &lt;Stepper /&gt;;
+  const [step, setStep] = useState(0);
+
+  return (
+    &lt;&gt;
+      &lt;Stepper steps={STEPS} currentStep={step} onStepClick={setStep} /&gt;
+      &lt;div className="p-3 bg-light rounded border my-3"&gt;
+        {step === 0 &amp;&amp; &lt;p className="mb-0"&gt;Step 1: Enter your account email.&lt;/p&gt;}
+        {step === 1 &amp;&amp; &lt;p className="mb-0"&gt;Step 2: Choose billing tier.&lt;/p&gt;}
+        {step === 2 &amp;&amp; &lt;p className="mb-0"&gt;Step 3: Review and confirm.&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;div className="d-flex justify-content-between"&gt;
+        &lt;Button
+          variant="secondary"
+          outline
+          disabled={step === 0}
+          onClick={() =&gt; setStep((s) =&gt; Math.max(0, s - 1))}
+        &gt;
+          Previous
+        &lt;/Button&gt;
+        &lt;Button
+          variant="primary"
+          disabled={step === STEPS.length - 1}
+          onClick={() =&gt; setStep((s) =&gt; Math.min(STEPS.length - 1, s + 1))}
+        &gt;
+          Next Step
+        &lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 </section>
@@ -250,8 +306,22 @@ export default function App() {
 &lt;/ul&gt;</code></pre>
   <template class="highlight-react">import { Stepper } from 'boodoo/react';
 
+const STEPS = [
+  { key: '0', label: '0%' },
+  { key: '25', label: '25%' },
+  { key: '50', label: '50%' },
+  { key: '75', label: '75%' },
+  { key: '100', label: '100%' },
+];
+
 export default function App() {
-  return &lt;Stepper /&gt;;
+  return (
+    &lt;Stepper
+      steps={STEPS}
+      currentStep={1}
+      className="stepper-progress"
+    /&gt;
+  );
 }</template>
 </div>
 </section>
@@ -287,10 +357,20 @@ export default function App() {
     &lt;span&gt;Closed&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Stepper } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Stepper /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="process-flow"&gt;
+      &lt;div className="process-step completed"&gt;
+        &lt;span className="process-icon"&gt;&lt;i className="hi-check" aria-hidden="true" /&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div className="process-step"&gt;
+        &lt;span&gt;Unqualified&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div className="process-step"&gt;
+        &lt;span&gt;Closed&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>
@@ -338,10 +418,21 @@ export default function App() {
     &lt;span class="step-name"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/span&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { Stepper } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Stepper /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;ul className="stepper-icons"&gt;
+      &lt;li className="step-item completed"&gt;
+        &lt;span className="step-illustration"&gt;&lt;i className="hi-user" aria-hidden="true" /&gt;&lt;/span&gt;
+        &lt;span className="step-bullet" /&gt;
+        &lt;span className="step-name"&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li className="step-item active"&gt;
+        &lt;span className="step-illustration"&gt;&lt;i className="hi-settings" aria-hidden="true" /&gt;&lt;/span&gt;
+        &lt;span className="step-bullet" /&gt;
+        &lt;span className="step-name"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  );
 }</template>
 </div>
 </section>
@@ -400,10 +491,19 @@ export default function App() {
     &lt;span class="node-label"&gt;&lt;span&gt;Pay&lt;/span&gt;&lt;/span&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { Stepper } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Stepper /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;ul className="stepper-minimal"&gt;
+      &lt;li className="step-node completed"&gt;
+        &lt;span className="node-dot"&gt;&lt;i className="hi-check" aria-hidden="true" /&gt;&lt;/span&gt;
+        &lt;span className="node-label"&gt;&lt;span&gt;Cart&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li className="step-node active"&gt;
+        &lt;span className="node-dot" /&gt;
+        &lt;span className="node-label"&gt;&lt;span&gt;Pay&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  );
 }</template>
 </div>
 </section>

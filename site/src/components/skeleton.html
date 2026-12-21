@@ -36,7 +36,14 @@ order: 28
   <template class="highlight-react">import { Skeleton } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Skeleton /&gt;;
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;Skeleton variant="avatar" animation="wave" /&gt;
+      &lt;Skeleton variant="text" animation="wave" /&gt;
+      &lt;Skeleton variant="image" animation="wave" /&gt;
+      &lt;Skeleton variant="button" animation="wave" /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>

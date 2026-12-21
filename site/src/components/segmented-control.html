@@ -42,10 +42,43 @@ order: 22
     &lt;button type="button" class="segmented-item" aria-selected="false"&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { SegmentedControl } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { SegmentedControl } from 'boodoo/react';
+
+const PERIODS = [
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'year', label: 'Year' },
+];
+
+const TABS = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'analytics', label: 'Analytics' },
+  { value: 'settings', label: 'Settings' },
+];
 
 export default function App() {
-  return &lt;SegmentedControl /&gt;;
+  const [period, setPeriod] = useState('day');
+  const [tab, setTab] = useState('overview');
+
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;SegmentedControl
+        options={PERIODS}
+        value={period}
+        onChange={setPeriod}
+        aria-label="View switch"
+      /&gt;
+      &lt;SegmentedControl
+        options={TABS}
+        value={tab}
+        onChange={setTab}
+        className="segmented-control-block"
+        aria-label="Block switch"
+      /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>
@@ -80,10 +113,37 @@ export default function App() {
     &lt;button type=&quot;button&quot; class=&quot;segmented-item&quot;&gt;&lt;span&gt;Pro Plan&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { SegmentedControl } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { SegmentedControl } from 'boodoo/react';
 
 export default function App() {
-  return &lt;SegmentedControl /&gt;;
+  const [view, setView] = useState('list');
+  const [plan, setPlan] = useState('standard');
+
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;SegmentedControl
+        className="segmented-control-sm"
+        options={[
+          { value: 'list', label: 'List' },
+          { value: 'grid', label: 'Grid' },
+        ]}
+        value={view}
+        onChange={setView}
+        aria-label="Small switch"
+      /&gt;
+      &lt;SegmentedControl
+        className="segmented-control-lg"
+        options={[
+          { value: 'standard', label: 'Standard' },
+          { value: 'pro', label: 'Pro Plan' },
+        ]}
+        value={plan}
+        onChange={setPlan}
+        aria-label="Large switch"
+      /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>

@@ -89,10 +89,18 @@ export default function App({ page = 2, onPageChange }) {
   &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;#&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
   &lt;li class=&quot;page-item active&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;#&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;&lt;/nav&gt;</code></pre>
-  <template class="highlight-react">import { Pagination } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Pagination } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Pagination /&gt;;
+  const [page, setPage] = useState(2);
+
+  return (
+    &lt;&gt;
+      &lt;Pagination className="pagination-lg" currentPage={page} totalPages={2} onPageChange={setPage} /&gt;
+      &lt;Pagination className="pagination-sm" currentPage={page} totalPages={2} onPageChange={setPage} /&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -140,9 +148,19 @@ export default function App({ page = 2, onPageChange }) {
   &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;#&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
   &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;#&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;&lt;/nav&gt;</code></pre>
-  <template class="highlight-react">import { Pagination } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Pagination } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Pagination /&gt;;
+  const [page, setPage] = useState(1);
+
+  return (
+    &lt;Pagination
+      className="pagination-simple"
+      currentPage={page}
+      totalPages={4}
+      onPageChange={setPage}
+    /&gt;
+  );
 }</template>
 </div>

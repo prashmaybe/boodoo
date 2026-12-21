@@ -22,7 +22,7 @@ order: 21
   <template class="highlight-react">import { Spinner } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Spinner /&gt;;
+  return &lt;Spinner variant="primary" /&gt;;
 }</template>
 </div>
 
@@ -43,7 +43,15 @@ export default function App() {
   <template class="highlight-react">import { Spinner } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Spinner /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-3"&gt;
+      &lt;Spinner variant="primary" /&gt;
+      &lt;Spinner variant="success" /&gt;
+      &lt;Spinner variant="danger" /&gt;
+      &lt;Spinner variant="warning" /&gt;
+      &lt;Spinner variant="info" /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -61,7 +69,13 @@ export default function App() {
   <template class="highlight-react">import { Spinner } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Spinner /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-3"&gt;
+      &lt;Spinner variant="primary" grow /&gt;
+      &lt;Spinner variant="success" grow /&gt;
+      &lt;Spinner variant="danger" grow /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -79,7 +93,13 @@ export default function App() {
   <template class="highlight-react">import { Spinner } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Spinner /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-3 align-items-center"&gt;
+      &lt;Spinner size="sm" /&gt;
+      &lt;Spinner /&gt;
+      &lt;Spinner className="spinner-border-lg" /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -101,9 +121,16 @@ export default function App() {
 
 &lt;!-- CSS-only loading state -->
 &lt;button type="button" class="btn btn-primary btn-loading"&gt;Saving...&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Spinner } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Spinner } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Spinner /&gt;;
+  return (
+    &lt;div className="d-flex gap-2 flex-wrap"&gt;
+      &lt;Button variant="primary" disabled&gt;
+        &lt;Spinner size="sm" aria-hidden="true" /&gt;
+      &lt;/Button&gt;
+      &lt;Button variant="primary" loading&gt;Saving...&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>

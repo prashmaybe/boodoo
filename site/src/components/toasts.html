@@ -39,10 +39,22 @@ order: 22
   &lt;/div&gt;
   &lt;div class="toast-body"&gt;&lt;span&gt;Hello, world! This is a toast message.&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Toast } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Toast } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Toast /&gt;;
+  const [open, setOpen] = useState(true);
+
+  return (
+    &lt;Toast
+      open={open}
+      onClose={() =&gt; setOpen(false)}
+      title="boodoo"
+      time="11 mins ago"
+    &gt;
+      &lt;span&gt;Hello, world! This is a toast message.&lt;/span&gt;
+    &lt;/Toast&gt;
+  );
 }</template>
 </div>
 
@@ -81,7 +93,16 @@ export default function App() {
   <template class="highlight-react">import { Toast } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Toast /&gt;;
+  return (
+    &lt;div className="toast-container top-0 end-0 position-absolute"&gt;
+      &lt;Toast title="Notification"&gt;
+        &lt;span&gt;Some quick example text to build on the toast.&lt;/span&gt;
+      &lt;/Toast&gt;
+      &lt;Toast title="Second toast"&gt;
+        &lt;span&gt;See, another stacked toast.&lt;/span&gt;
+      &lt;/Toast&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -111,7 +132,13 @@ export default function App() {
   <template class="highlight-react">import { Toast } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Toast /&gt;;
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;Toast className="toast-primary"&gt;&lt;span&gt;Primary toast&lt;/span&gt;&lt;/Toast&gt;
+      &lt;Toast className="toast-success"&gt;&lt;span&gt;Success toast&lt;/span&gt;&lt;/Toast&gt;
+      &lt;Toast className="toast-danger"&gt;&lt;span&gt;Danger toast&lt;/span&gt;&lt;/Toast&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -128,7 +155,7 @@ t.show();
 boodoo.toast.success('Settings saved successfully!');
 boodoo.toast.danger('Could not connect to server.');
 boodoo.toast.info('New version 1.0.3 is now ready.');</code></pre>
-</div>d-flex flex-wrap gap-1
+</div>
 <div class="bd-example">
   <div class="d-flex flex-wrap gap-2">
     <button class="btn btn-primary" id="toastProgBtn" type="button"><span>Show Default Toast</span></button>
@@ -150,7 +177,7 @@ boodoo.toast.info('New version 1.0.3 is now ready.');</code></pre>
       boodoo.toast.info('A new background worker update is active.');
     });
   </script>
-</div>d-flex flex-wrap gap-1
+</div>
 <div class="highlight">
   <pre><code>&lt;div class=&quot;d-flex flex-wrap gap-2&quot;&gt;
   &lt;button class=&quot;btn btn-primary&quot; id=&quot;toastProgBtn&quot; type=&quot;button&quot;&gt;&lt;span&gt;Show Default Toast&lt;/span&gt;&lt;/button&gt;
@@ -173,10 +200,37 @@ boodoo.toast.info('New version 1.0.3 is now ready.');</code></pre>
   });
 &lt;/script&gt;
 </code></pre>
-  <template class="highlight-react">import { Toast } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Toast } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Toast /&gt;;
+  const [toast, setToast] = useState(null);
+
+  return (
+    &lt;&gt;
+      &lt;div className="d-flex flex-wrap gap-2"&gt;
+        &lt;Button variant="primary" onClick={() =&gt; setToast({ title: 'Notification', text: 'Hello from boodoo!' })}&gt;
+          Show Default Toast
+        &lt;/Button&gt;
+        &lt;Button variant="success" onClick={() =&gt; setToast({ className: 'toast-success', text: 'Project deployed!' })}&gt;
+          Success Toast
+        &lt;/Button&gt;
+        &lt;Button variant="danger" onClick={() =&gt; setToast({ className: 'toast-danger', text: 'Failed to sync token.' })}&gt;
+          Danger Toast
+        &lt;/Button&gt;
+      &lt;/div&gt;
+      {toast &amp;&amp; (
+        &lt;Toast
+          open
+          onClose={() =&gt; setToast(null)}
+          title={toast.title}
+          className={toast.className}
+        &gt;
+          &lt;span&gt;{toast.text}&lt;/span&gt;
+        &lt;/Toast&gt;
+      )}
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -208,9 +262,23 @@ export default function App() {
   &lt;/div&gt;
   &lt;div class="toast-progress toast-progress-5s"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Toast } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Toast } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Toast /&gt;;
+  const [open, setOpen] = useState(true);
+
+  return (
+    &lt;Toast
+      open={open}
+      onClose={() =&gt; setOpen(false)}
+      title="System Alert"
+      time="just now"
+      className="position-relative overflow-hidden"
+    &gt;
+      &lt;span&gt;Auto-dismissing notification with visual countdown indicator.&lt;/span&gt;
+      &lt;div className="toast-progress toast-progress-5s" /&gt;
+    &lt;/Toast&gt;
+  );
 }</template>
 </div>
