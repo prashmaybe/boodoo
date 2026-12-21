@@ -4,8 +4,11 @@ description: High-performance DOM list and windowing container capable of render
 section: components
 -->
 
+<h1>Virtual List</h1>
+<p class="lead">High-performance windowed rendering primitive for large DOM datasets, infinite scroll lists, and virtualized feeds with zero dependencies.</p>
+
 <section class="docs-section">
-  <h2><span>Live Windowing Demo (5,000 Items)</span></h2>
+  <h2 id="demo"><span>Live Windowing Demo (5,000 Items)</span></h2>
   <p>High-performance windowed rendering primitive for large DOM datasets, infinite scroll lists, and virtualized feeds
     with zero dependencies.</p>
 
@@ -108,9 +111,9 @@ const vList = new VirtualList('#demoVirtualList', {
       </table>
     </div>
   </div>
-  </div>
+</section>
 
-  <script>
+<script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.boodoo && window.boodoo.VirtualList) {
         const items = Array.from({ length: 5000 }, (_, i) => `Server Log Event #${i + 1}`);
