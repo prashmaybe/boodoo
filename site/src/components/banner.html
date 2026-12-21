@@ -18,12 +18,12 @@ order: 4
   <div class="bd-example p-0 border rounded overflow-hidden">
     <div class="banner banner-primary" data-boodoo-banner>
       <div class="banner-content">
-        <span class="banner-icon"><span>🚀</span></span>
-        <p class="banner-text mb-0"><span>boodoo v{{version}} is now live! Check out native charts, React Native charts,
-            and brand identity.</span></p>
+        <span class="banner-icon"><i class="hi-bolt" aria-hidden="true"></i></span>
+        <p class="banner-text mb-0"><span>boodoo v{{version}} is now live! Explore 77+ components, React parity, and the
+            component registry.</span></p>
       </div>
       <div class="banner-actions">
-        <a href="#whats-new" class="banner-link"><span>Learn more</span></a>
+        <a href="../about/changelog.html" class="banner-link"><span>Learn more</span></a>
         <button type="button" class="btn-close" data-boodoo-dismiss="banner" aria-label="Dismiss banner"></button>
       </div>
     </div>
@@ -32,14 +32,27 @@ order: 4
   <div class="highlight">
     <pre><code class="language-html">&lt;div class="banner banner-primary banner-sticky-top" data-boodoo-banner&gt;
   &lt;div class="banner-content"&gt;
-    &lt;span class="banner-icon"&gt;&lt;span&gt;🚀&lt;/span&gt;&lt;/span&gt;
-    &lt;p class="banner-text mb-0"&gt;&lt;span&gt;boodoo v{{version}} is now live!&lt;/span&gt;&lt;/p&gt;
+    &lt;span class="banner-icon"&gt;&lt;i class="hi-bolt" aria-hidden="true"&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;p class="banner-text mb-0"&gt;&lt;span&gt;boodoo v{{version}} is now live! Explore 77+ components, React parity, and the component registry.&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="banner-actions"&gt;
     &lt;a href="#" class="banner-link"&gt;&lt;span&gt;Learn more&lt;/span&gt;&lt;/a&gt;
-    &lt;button type="button" class="btn-close" data-boodoo-dismiss="banner" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn-close" data-boodoo-dismiss="banner" aria-label="Dismiss banner"&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+    <template class="highlight-react">import { Banner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Banner
+      variant="primary"
+      message="boodoo v{{version}} is now live! Explore 77+ components, React parity, and the component registry."
+      actionLabel="Learn more"
+      onAction={() =&gt; {}}
+      dismissible
+    /&gt;
+  );
+}</template>
   </div>
 </section>
 
@@ -47,12 +60,11 @@ order: 4
   <h2><span>Floating Announcement Pill</span></h2>
   <p><span>Elevated floating capsule banner using <code>.banner-floating</code>:</span></p>
 
-  <div class="bd-example p-2 border rounded bg-light position-relative">
-    <div class="banner banner-success banner-floating position-static w-100"
-      class="banner banner-success banner-floating position-static w-100 demo-banner-floating-static"
+  <div class="bd-example p-1 border rounded position-relative">
+    <div class="banner banner-success banner-floating position-static w-100 demo-banner-floating-static"
       data-boodoo-banner>
       <div class="banner-content">
-        <span class="banner-icon"><span>🎉</span></span>
+        <span class="banner-icon"><i class="hi-check-circle" aria-hidden="true"></i></span>
         <p class="banner-text mb-0"><span>System upgrade completed successfully.</span></p>
       </div>
       <div class="banner-actions">
@@ -64,12 +76,23 @@ order: 4
   <div class="highlight">
     <pre><code class="language-html">&lt;div class="banner banner-success banner-floating" data-boodoo-banner&gt;
   &lt;div class="banner-content"&gt;
-    &lt;span class="banner-icon"&gt;&lt;span&gt;🎉&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="banner-icon"&gt;&lt;i class="hi-check-circle" aria-hidden="true"&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;p class="banner-text mb-0"&gt;&lt;span&gt;System upgrade completed successfully.&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="banner-actions"&gt;
-    &lt;button type="button" class="btn-close" data-boodoo-dismiss="banner" aria-label="Dismiss"&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn-close" data-boodoo-dismiss="banner" aria-label="Dismiss banner"&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+    <template class="highlight-react">import { Banner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Banner
+      variant="success"
+      message="System upgrade completed successfully."
+      dismissible
+    /&gt;
+  );
+}</template>
   </div>
 </section>

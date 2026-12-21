@@ -13,7 +13,7 @@ export class ImageCompare extends BaseComponent {
 
   constructor(element, config = {}) {
     super(element, config);
-    this._overlay = this._element.querySelector('.image-compare-overlay');
+    this._overlay = this._element.querySelector('.image-compare-overlay, .image-compare-after');
     this._handle = this._element.querySelector('.image-compare-handle');
     this._isDragging = false;
     this._onMove = this._onMove.bind(this);

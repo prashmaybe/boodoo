@@ -28,6 +28,10 @@ export const clipboard = {
     }
   },
 
+  writeText(text) {
+    return this.copy(text);
+  },
+
   init() {
     if (typeof document === 'undefined') return;
     document.addEventListener('click', async (e) => {

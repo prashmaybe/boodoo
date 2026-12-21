@@ -44,7 +44,24 @@ order: 11
   &lt;span&gt;JavaScript&lt;/span&gt;
   &lt;button type="button" class="chip-remove" aria-label="Remove tag"&gt;&amp;times;&lt;/button&gt;
 &lt;/span&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Chip } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;Chip variant="primary" onClose={() =&gt; {}} closeLabel="Remove tag"&gt;
+        JavaScript
+      &lt;/Chip&gt;
+      &lt;Chip variant="success" onClose={() =&gt; {}} closeLabel="Remove tag"&gt;
+        Sass / SCSS
+      &lt;/Chip&gt;
+      &lt;Chip variant="info" onClose={() =&gt; {}} closeLabel="Remove tag"&gt;
+        HTML5
+      &lt;/Chip&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>
 
 <section class="docs-section">
@@ -75,5 +92,50 @@ order: 11
   &lt;/span&gt;
   &lt;input type="text" class="chip-input-field" id="tagInputField" name="tags" placeholder="Add tag..."&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { useState } from 'react';
+import { Chip } from 'boodoo/react';
+
+export default function App() {
+  const [tags, setTags] = useState(['Design Systems', 'Mobile-First']);
+  const [value, setValue] = useState('');
+
+  const addTag = (raw) =&gt; {
+    const tag = raw.trim();
+    if (tag &amp;&amp; !tags.includes(tag)) setTags([...tags, tag]);
+    setValue('');
+  };
+
+  return (
+    &lt;div className="chip-input-container"&gt;
+      {tags.map((tag) =&gt; (
+        &lt;Chip
+          key={tag}
+          variant="primary"
+          closeLabel={`Remove ${tag}`}
+          onClose={() =&gt; setTags(tags.filter((t) =&gt; t !== tag))}
+        &gt;
+          {tag}
+        &lt;/Chip&gt;
+      ))}
+      &lt;input
+        type="text"
+        className="chip-input-field"
+        id="tagInputField"
+        name="tags"
+        placeholder="Add tag..."
+        value={value}
+        onChange={(e) =&gt; setValue(e.target.value)}
+        onKeyDown={(e) =&gt; {
+          if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            addTag(value);
+          } else if (e.key === 'Backspace' &amp;&amp; !value &amp;&amp; tags.length) {
+            setTags(tags.slice(0, -1));
+          }
+        }}
+      /&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>

@@ -12,7 +12,7 @@ order: 71
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <div class="card p-1">
       <span class="text-muted fs-sm"><span>Monthly Revenue</span></span>
       <div class="d-flex align-items-baseline justify-content-between mt-0.5">
@@ -21,4 +21,26 @@ order: 71
       </div>
     </div>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="card p-1"&gt;
+  &lt;span class="text-muted fs-sm"&gt;&lt;span&gt;Monthly Revenue&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="d-flex align-items-baseline justify-content-between mt-0.5"&gt;
+    &lt;strong class="fs-2xl"&gt;&lt;span&gt;$48,200&lt;/span&gt;&lt;/strong&gt;
+    &lt;span class="badge bg-success-subtle text-success"&gt;&lt;span&gt;+12.4%&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { StatWidget } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;StatWidget
+      title="Monthly Revenue"
+      value="$48,200"
+      change="+12.4%"
+      trend="up"
+      icon={&lt;i className="hi-credit-card" aria-hidden="true" /&gt;}
+    /&gt;
+  );
+}</template>
+</div>
 </section>

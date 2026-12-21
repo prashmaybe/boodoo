@@ -61,6 +61,22 @@ order: 1
 &lt;div class="alert alert-dark" role="alert"&gt;
   &lt;span&gt;A simple dark alert—check it out!&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Alert } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Alert variant="primary"&gt;A simple primary alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="secondary"&gt;A simple secondary alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="success"&gt;A simple success alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="danger"&gt;A simple danger alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="warning"&gt;A simple warning alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="info"&gt;A simple info alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="light"&gt;A simple light alert—check it out!&lt;/Alert&gt;
+      &lt;Alert variant="dark"&gt;A simple dark alert—check it out!&lt;/Alert&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="link">Link color</h2>
@@ -80,6 +96,20 @@ order: 1
 &lt;div class=&quot;alert alert-success&quot; role=&quot;alert&quot;&gt;
   &lt;span&gt;A simple success alert with &lt;a href=&quot;#&quot; class=&quot;alert-link&quot;&gt;an example link&lt;/a&gt;. Give it a click if you like.&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Alert } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Alert variant="primary"&gt;
+        A simple primary alert with &lt;a href="#" className="alert-link"&gt;an example link&lt;/a&gt;. Give it a click if you like.
+      &lt;/Alert&gt;
+      &lt;Alert variant="success"&gt;
+        A simple success alert with &lt;a href="#" className="alert-link"&gt;an example link&lt;/a&gt;. Give it a click if you like.
+      &lt;/Alert&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="icon">With icons</h2>
@@ -102,6 +132,20 @@ order: 1
   &lt;i class="hi-check-circle-fill alert-icon me-2" aria-hidden="true"&gt;&lt;/i&gt;
   &lt;div&gt;&lt;span&gt;A success alert indicating your transaction was completed.&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Alert, Icon } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Alert variant="info" icon={&lt;Icon name="info-alt" /&gt;}&gt;
+        An example informational alert with an official Haticon.
+      &lt;/Alert&gt;
+      &lt;Alert variant="success" icon={&lt;Icon name="check-circle-fill" /&gt;}&gt;
+        A success alert indicating your transaction was completed.
+      &lt;/Alert&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="dismissing">Dismissing</h2>
@@ -118,6 +162,15 @@ order: 1
   &lt;span&gt;&lt;strong&gt;Holy guacamole!&lt;/strong&gt; You should check in on some of those fields below.&lt;/span&gt;
   &lt;button type="button" class="btn-close" data-boodoo-dismiss="alert" aria-label="Close"&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Alert } from 'boodoo/react';
+
+export default function App({ onDismiss }) {
+  return (
+    &lt;Alert variant="warning" dismissible onDismiss={onDismiss}&gt;
+      &lt;strong&gt;Holy guacamole!&lt;/strong&gt; You should check in on some of those fields below.
+    &lt;/Alert&gt;
+  );
+}</template>
 </div>
 
 <h2 id="js">JavaScript behavior</h2>

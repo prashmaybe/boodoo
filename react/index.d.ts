@@ -704,3 +704,15 @@ export declare const Placeholder: React.FC<Record<string, any>>;
 export declare const Ripple: React.FC<Record<string, any>>;
 export declare const ViewTransition: React.FC<Record<string, any>>;
 export declare const AiPrompt: React.FC<Record<string, any>>;
+
+export declare const Collapse: React.FC<Record<string, any>>;
+export declare const MarkdownEditor: React.FC<Record<string, any>>;
+export declare const InputGroup: React.FC<Record<string, any>>;
+export declare const FloatingLabel: React.FC<Record<string, any>>;
+
+export declare const SegmentedControl: typeof SegmentedButtons;
+export declare const Stepper: typeof StepIndicator;
+export declare const ListGroup: typeof List;
+export declare const ListGroupItem: typeof ListItem;
+export declare const Range: typeof Slider;
+export declare const TimePicker: typeof TimePickerInput;

@@ -27,6 +27,20 @@ order: 18
   data-boodoo-content="And here's some amazing content. It's very engaging. Right?"&gt;
   Click to toggle popover
 &lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Popover } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Popover
+      title="Popover title"
+      content="And here's some amazing content. It's very engaging. Right?"
+    &gt;
+      &lt;Button variant="danger" size="lg" className="ripple"&gt;
+        Click to toggle popover
+      &lt;/Button&gt;
+    &lt;/Popover&gt;
+  );
+}</template>
 </div>
 
 <h2 id="placements">Placements</h2>
@@ -51,6 +65,26 @@ order: 18
   data-boodoo-title=&quot;Start&quot; data-boodoo-content=&quot;Start placement&quot;&gt;Start&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-secondary&quot; data-boodoo-toggle=&quot;popover&quot; data-boodoo-placement=&quot;end&quot;
   data-boodoo-content=&quot;End placement&quot;&gt;End&lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Popover } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex gap-2 flex-wrap"&gt;
+      &lt;Popover placement="top" content="Top popover"&gt;
+        &lt;Button variant="secondary" outline&gt;Top&lt;/Button&gt;
+      &lt;/Popover&gt;
+      &lt;Popover placement="bottom" content="Bottom popover"&gt;
+        &lt;Button variant="secondary" outline&gt;Bottom&lt;/Button&gt;
+      &lt;/Popover&gt;
+      &lt;Popover placement="start" title="Start" content="Start placement"&gt;
+        &lt;Button variant="secondary" outline&gt;Start&lt;/Button&gt;
+      &lt;/Popover&gt;
+      &lt;Popover placement="end" content="End placement"&gt;
+        &lt;Button variant="secondary" outline&gt;End&lt;/Button&gt;
+      &lt;/Popover&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="dismiss">Dismiss on next click</h2>
@@ -69,6 +103,21 @@ order: 18
   data-boodoo-content=&quot;And here&#39;s some amazing content. Focus-managed for accessibility.&quot;&gt;
   Dismissible popover
 &lt;/a&gt;</code></pre>
+  <template class="highlight-react">import { Button, Popover } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Popover
+      trigger="hover"
+      title="Dismissible popover"
+      content="Hover or click to toggle this popover."
+    &gt;
+      &lt;Button variant="primary" outline size="lg"&gt;
+        Dismissible popover
+      &lt;/Button&gt;
+    &lt;/Popover&gt;
+  );
+}</template>
 </div>
 
 <h2 id="js">JavaScript</h2>
@@ -103,6 +152,19 @@ document.querySelectorAll('[data-boodoo-toggle="popover"]').forEach(function (el
   &lt;strong&gt;&lt;span&gt;Native Popover&lt;/span&gt;&lt;/strong&gt;
   &lt;p class="mb-0"&gt;&lt;span&gt;Zero JavaScript required.&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;&gt;
+      &lt;button type="button" className="btn btn-outline-primary" popoverTarget="myPopover"&gt;
+        Toggle Native Popover
+      &lt;/button&gt;
+      &lt;div id="myPopover" popover="auto" className="popover p-3"&gt;
+        &lt;strong&gt;Native Popover&lt;/strong&gt;
+        &lt;p className="mb-0"&gt;Zero JavaScript required.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="css-anchor-positioning"><span>CSS Anchor Positioning &amp; @starting-style</span></h2>
@@ -119,4 +181,35 @@ document.querySelectorAll('[data-boodoo-toggle="popover"]').forEach(function (el
   &lt;strong&gt;&lt;span&gt;CSS Anchor Positioned&lt;/span&gt;&lt;/strong&gt;
   &lt;p class="mb-0 text-muted"&gt;&lt;span&gt;Fluidly tethered and flips vertically without JS math.&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;&gt;
+      &lt;button
+        type="button"
+        className="btn btn-primary"
+        popoverTarget="anchorPopover"
+        style={{ anchorName: '--my-anchor' }}
+      &gt;
+        Anchor Popover
+      &lt;/button&gt;
+      &lt;div
+        id="anchorPopover"
+        popover="auto"
+        className="popover p-3 shadow-lg"
+        style={{
+          positionAnchor: '--my-anchor',
+          top: 'anchor(bottom)',
+          left: 'anchor(center)',
+          transform: 'translateX(-50%)',
+          positionTryOptions: 'flip-block, flip-inline',
+        }}
+      &gt;
+        &lt;strong&gt;CSS Anchor Positioned&lt;/strong&gt;
+        &lt;p className="mb-0 text-muted"&gt;
+          Fluidly tethered and flips vertically without JS math.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>

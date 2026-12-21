@@ -182,7 +182,41 @@ order: 15
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Badge, DataTable } from 'boodoo/react';
+
+const COLUMNS = [
+  { key: 'name', label: 'User', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  {
+    key: 'status',
+    label: 'Status',
+    sortable: true,
+    render: (value) =&gt; (
+      &lt;Badge variant={value === 'Active' ? 'success' : 'warning'} soft&gt;
+        {value}
+      &lt;/Badge&gt;
+    ),
+  },
+  { key: 'spend', label: 'Spend', sortable: true },
+];
+
+const USERS = [
+  { id: 1, name: 'Jane Doe', role: 'Lead Architect', status: 'Active', spend: '$4,250.00' },
+  { id: 2, name: 'Alex Smith', role: 'Product Designer', status: 'Pending', spend: '$1,120.00' },
+  { id: 3, name: 'Marcus Roy', role: 'Full Stack Dev', status: 'Active', spend: '$2,890.00' },
+];
+
+export default function App() {
+  return (
+    &lt;DataTable
+      columns={COLUMNS}
+      data={USERS}
+      searchable
+      id="users-datatable"
+    /&gt;
+  );
+}</template>
+</div>
 </section>
 
 <section class="docs-section">

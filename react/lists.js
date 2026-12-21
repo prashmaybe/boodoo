@@ -224,3 +224,25 @@ export function ListItem({
     children
   );
 }
+
+export function Collapse({ open = false, horizontal = false, className = '', children, ...props }) {
+  return React.createElement(
+    'div',
+    {
+      className: [
+        'collapse',
+        horizontal ? 'collapse-horizontal' : '',
+        open ? 'show' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      'aria-hidden': !open,
+      ...props,
+    },
+    children
+  );
+}
+
+export const ListGroup = List;
+export const ListGroupItem = ListItem;

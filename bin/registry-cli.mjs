@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
+import { URLSearchParams } from 'node:url';
 
 const REGISTRY_URL = (process.env.BOODOO_REGISTRY_URL || 'https://api.boodooframework.com').replace(
   /\/+$/,
@@ -187,6 +188,29 @@ export async function handleRegistryCommand(cmd, args) {
         fs.writeFileSync(dest, content, 'utf8');
         console.log(
           `\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
+        );
+      }
+      return;
+    }
+
+    case 'list':
+    case 'ls': {
+      const params = new URLSearchParams();
+      const layerIdx = args.indexOf('--layer');
+      const stackIdx = args.indexOf('--stack');
+      if (layerIdx !== -1 && args[layerIdx + 1]) params.set('layer', args[layerIdx + 1]);
+      if (stackIdx !== -1 && args[stackIdx + 1]) params.set('stack', args[stackIdx + 1]);
+      const qs = params.toString() ? `?${params.toString()}` : '';
+      const data = await apiRequest(`/api/components${qs}`);
+      if (!data.items || data.items.length === 0) {
+        console.log('No components found in the registry.');
+        return;
+      }
+      const total = data.pagination?.total ?? data.items.length;
+      console.log(`Available components (${total}):`);
+      for (const item of data.items) {
+        console.log(
+          `- ${item.name}@${item.version} [${item.layer}] (${(item.stacks || []).join(', ')}) — ${item.description}`
         );
       }
       return;

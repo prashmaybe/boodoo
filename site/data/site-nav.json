@@ -1,0 +1,52 @@
+[
+  {
+    "key": "home",
+    "label": "Home",
+    "href": "index.html"
+  },
+  {
+    "key": "features",
+    "label": "Features",
+    "href": "index.html#features"
+  },
+  {
+    "key": "components",
+    "label": "Components",
+    "href": "index.html#components"
+  },
+  {
+    "key": "icons",
+    "label": "Icons",
+    "href": "index.html#icons"
+  },
+  {
+    "key": "mobile",
+    "label": "React Native",
+    "href": "index.html#mobile"
+  },
+  {
+    "key": "installation",
+    "label": "Installation",
+    "href": "index.html#installation"
+  },
+  {
+    "key": "docs",
+    "label": "Docs",
+    "href": "docs/getting-started/introduction.html"
+  },
+  {
+    "key": "templates",
+    "label": "Templates",
+    "href": "docs/getting-started/templates.html"
+  },
+  {
+    "key": "examples",
+    "label": "Examples",
+    "href": "examples/"
+  },
+  {
+    "key": "registry",
+    "label": "Registry",
+    "href": "registry/"
+  }
+]

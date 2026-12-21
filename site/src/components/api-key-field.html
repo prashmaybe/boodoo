@@ -12,7 +12,7 @@ order: 72
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <div class="input-group">
       <input id="api-key-demo" name="api-key-demo" type="password" class="form-control font-monospace" value="bd_live_example_token_1234" readonly aria-label="API Key">
       <button type="button" class="btn btn-outline-secondary" aria-label="Copy API key">
@@ -20,4 +20,24 @@ order: 72
       </button>
     </div>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="input-group"&gt;
+  &lt;input id="api-key-demo" name="api-key-demo" type="password" class="form-control font-monospace" value="bd_live_example_token_1234" readonly aria-label="API Key"&gt;
+  &lt;button type="button" class="btn btn-outline-secondary" aria-label="Copy API key"&gt;
+    &lt;i class="hi-copy" aria-hidden="true"&gt;&lt;/i&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { ApiKeyField } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;ApiKeyField
+      id="api-key-demo"
+      label="API Key"
+      value="bd_live_example_token_1234"
+      onCopy={(key) =&gt; console.log('Copied:', key)}
+    /&gt;
+  );
+}</template>
+</div>
 </section>

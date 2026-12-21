@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.4] - 2026-12-21
+
+### Added
+- **Native Platform Chrome Components (`react/native.js`, `react-native/native.js`)**:
+  - Added `NativeWindow`, `NativeTitlebar`, `NativeButton`, `NativeCard`, `NativeSidebar`, `NativeAppBar`, and `NativeToolbar` for Windows 11, macOS, iOS, iPadOS, Android Material 3, Linux Adwaita, and Photon.
+  - Pure React Native equivalents built with `View`, `Text`, `Pressable`, and `StyleSheet.create()`.
+- **Advanced React Components (`react/advanced.js`)**:
+  - Added `ChatBubble`, `AIStream`, `FilterPill`, `FilterBar`, `KanbanBoard`, `KanbanColumn`, `KanbanCard`, and `BackToTop`.
+- **Component Registry & External Components (`registry/`, `registry-api/`)**:
+  - Added the `list` command to the registry CLI for listing published components.
+  - Added tutorial and CLI documentation pages and cleaned up the registry UI/docs.
+  - Added `admin` role support (`CreatorRole`) in `registry-api` so admins can perform owner operations (publish new versions, unpublish/remove) on any registry component.
+  - Added live role verification via `isAdmin()` in `registry-api/src/middleware/auth.ts` and exposed `role` in JWT payloads and auth responses.
+- **1:1 React Parity & LESS Parity**:
+  - Added missing React components and HTML-equivalent aliases for 1:1 parity.
+  - Ported `_saas-components` to LESS and added SCSS/LESS parity CI testing.
+  - Added HTML/React snippet tabs and Haticons browser icons in documentation.
+- **JSON-Driven Navigation**:
+  - Added `site/data/site-nav.json`, `site/data/header-nav.json`, and `site/data/versions.json` synced across docs and static pages during `npm run site`.
+
+### Changed
+- **Haticons CDN Bump**: Upgraded Haticons CDN to `1.0.4` across docs, site, registry, CLI, and templates.
+- **Registry Cleanup & Security**:
+  - Scoped `registry/tsconfig.json` to `src/index.ts` and removed unused legacy backend files (`src/middleware`, `src/models`, `src/routes`) from the frontend `registry/` package.
+  - Simplified registry footer links, removed API health links, and removed `registry/detail.html` and its references.
+  - Fixed `npm audit` vulnerabilities in root and `registry/`.
+- **Release Bump**: Bumped package version to `1.4.4`.
+
+### Fixed
+- **Component & CSS Fixes**:
+  - Fixed `.btn-close` and `.btn-close-white` SVG data URL encoding (`%23000` / `%23fff`) so close icons render properly in modals, alerts, toasts, and offcanvas.
+  - Fixed `.btn-icon` icon color inheritance (`color: inherit; fill: currentColor;`) so Haticons display properly on primary and colored icon buttons.
+  - Fixed `.bg-*-subtle` helper utilities to apply the matching emphasis text color so text remains visible on light subtle backgrounds.
+  - Fixed `ScrollSpy` container scrolling to attach listeners to the spied element when not `body`/`documentElement`, use container-relative coordinates, and properly handle `data-boodoo-offset="0"`.
+- **Documentation & React Snippets**:
+  - Replaced placeholder `<Component />` React snippets across component docs pages (`buttons`, `button-group`, `card`, `chip`, `collapse`, `combobox`, `command-palette`, `context-menu`, `data-table`, `dropdowns`, `empty-state`, `kbd`, `lightbox`, `list-group`, `modal`, `navbar`, `navs`, `offcanvas`, `pagination`, `placeholder`, `popovers`, `progress`, `rating`, `scrollspy`, `segmented-control`, `skeleton`, `speed-dial`, `spinners`, `splitter`, `stepper`, `timeline`, `toasts`, `tooltips`, `tree-view`, `ripple`, `native`, `modern-components`, `extended-components`, `ai-prompt`, `dock`, `kpi-card`, `advanced-components`, `api-key-field`, `bento-grid`, `box`, `chip-input`, `clipboard`, `color-swatch-picker`, `confirm-dialog`, `dialog-fullscreen`, `divider`, `field`, `floating-bar`, `form-validator`, `icon-button`, `image-compare`, `markdown-editor`, `mention-input`, `saas-components`, `sortable`, `stat-widget`, `sticky-header`, `surface`, `time-picker`, `tour`, `view-transition`, `virtual-list`) with accurate, working `boodoo/react` examples.
+  - Fixed unclosed `<section>` and missing page header in `virtual-list.html`.
+- **Component Auto-Init & Exports**: Fixed `initDataApi` selectors for `TimePicker`, `Sortable`, `MentionInput`, and `FormValidator`; exported `MarkdownEditor` in the main bundle and `js/boodoo.d.ts` (and removed duplicate declaration); added `clipboard.writeText()` alias; added delegated toggle and configurable default close button on `DialogFullscreen`; added `data-boodoo-items` support on `MentionInput`.
+- **Styles & Theme**: Constrained `.time-picker-menu` and `.mention-menu` with scrollable max-height in SCSS & LESS, fixed `.image-compare` default block width, and fixed dark theme contrast issues.
+- **Tests & CI**: Guarded `document` in `DialogFullscreen`, matched `cleanText` in `ChipInput` test, and formatted files for CI checks.
+
 ## [1.4.3] - 2026-12-19
 
 ### Added
@@ -525,7 +566,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Official Haticons Suite Adoption (`site/`, `scss/_helpers.scss`, `less/_helpers.less`, `README.md`)**:
   - Adopted Haticons as the official icon toolkit companion for Boodoo, providing 569+ pixel-crafted, high-fidelity vector icons with zero external runtime dependencies.
-  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
+  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
   - Enhanced SCSS (`scss/_helpers.scss`) and LESS (`less/_helpers.less`) with automatic styling support for `hi-*` font icon classes (`line-height: 1`, `font-style: normal`) via `.icon` prefix and child selectors.
   - Added `.alert-icon` flex layout and vertical centering parity in LESS (`less/components/_alerts.less`) mirroring SCSS.
 - **Dedicated Icons Documentation & Interactive Explorer (`site/src/content/icons.html`, `site/docs/content/icons.html`)**:

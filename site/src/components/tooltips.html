@@ -36,6 +36,26 @@ order: 23
         data-boodoo-title="Tooltip on top"&gt;
   Tooltip on top
 &lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex gap-3 flex-wrap"&gt;
+      &lt;Tooltip content="Tooltip on top" placement="top"&gt;
+        &lt;Button variant="secondary"&gt;Tooltip on top&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Tooltip content="Tooltip on bottom" placement="bottom"&gt;
+        &lt;Button variant="secondary"&gt;Tooltip on bottom&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Tooltip content="Tooltip on start" placement="start"&gt;
+        &lt;Button variant="secondary"&gt;Tooltip on start&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Tooltip content="Tooltip on end" placement="end"&gt;
+        &lt;Button variant="secondary"&gt;Tooltip on end&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="markup">Markup</h2>
@@ -61,6 +81,15 @@ order: 23
   <pre><code>&lt;!-- toggles on click -->
 &lt;button data-boodoo-toggle="tooltip" data-boodoo-trigger="click"
         data-boodoo-title="Click to show"&gt;Click&lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Tooltip content="Click to show" data-boodoo-trigger="click"&gt;
+      &lt;Button variant="secondary"&gt;Click&lt;/Button&gt;
+    &lt;/Tooltip&gt;
+  );
+}</template>
 </div>
 
 <h2 id="delay">Delay</h2>
@@ -68,6 +97,15 @@ order: 23
 <div class="highlight">
   <pre><code>&lt;button data-boodoo-toggle="tooltip" data-boodoo-delay="250"
         data-boodoo-title="Delayed"&gt;Delayed tooltip&lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Tooltip content="Delayed" data-boodoo-delay="250"&gt;
+      &lt;Button variant="secondary"&gt;Delayed tooltip&lt;/Button&gt;
+    &lt;/Tooltip&gt;
+  );
+}</template>
 </div>
 
 <h2 id="js">JavaScript</h2>

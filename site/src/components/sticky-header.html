@@ -12,10 +12,27 @@ order: 74
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <header class="sticky-top bg-body border-bottom py-0.5 px-1 d-flex align-items-center justify-content-between">
       <strong><span>App Title</span></strong>
       <button type="button" class="btn btn-primary btn-sm"><span>Action</span></button>
     </header>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;header class="sticky-top bg-body border-bottom py-0.5 px-1 d-flex align-items-center justify-content-between"&gt;
+  &lt;strong&gt;&lt;span&gt;App Title&lt;/span&gt;&lt;/strong&gt;
+  &lt;button type="button" class="btn btn-primary btn-sm"&gt;&lt;span&gt;Action&lt;/span&gt;&lt;/button&gt;
+&lt;/header&gt;</code></pre>
+  <template class="highlight-react">import { Button, StickyHeader } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;StickyHeader
+      title="App Title"
+      description="Page actions stay anchored while scrolling."
+      actions={&lt;Button variant="primary" size="sm"&gt;Action&lt;/Button&gt;}
+    /&gt;
+  );
+}</template>
+</div>
 </section>

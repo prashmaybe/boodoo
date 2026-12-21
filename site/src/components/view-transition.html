@@ -1,15 +1,100 @@
----
+<!--
 title: View Transitions
 description: Progressive-enhancement wrapper around document.startViewTransition with prefers-reduced-motion support.
-group: components
----
+section: components
+-->
 
-<section class="mb-5">
-  <h2 class="h4 mb-3">Usage</h2>
-  <p>Import <code>startViewTransition</code> or <code>ViewTransition</code> from <code>boodoo</code> to animate DOM updates smoothly while respecting <code>prefers-reduced-motion</code>.</p>
-  <pre class="p-3 bg-light rounded"><code>import { startViewTransition } from 'boodoo';
+<section class="docs-section">
+  <h2><span>Overview</span></h2>
+  <p>Import <code>startViewTransition</code> or <code>ViewTransition</code> from <code>boodoo</code> to animate DOM
+    updates smoothly while respecting <code>prefers-reduced-motion</code>.</p>
+
+  <div class="bd-example">
+    <div class="d-flex flex-column gap-1 align-items-start">
+      <button type="button" class="btn btn-primary btn-sm" id="vtToggleBtn">
+        <span>Toggle View State</span>
+      </button>
+      <div class="card p-1" id="vtDemoCard">
+        <p class="mb-0" id="vtDemoText"><span>State A — Ready for smooth transition</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="d-flex flex-column gap-1 align-items-start"&gt;
+  &lt;button type="button" class="btn btn-primary btn-sm" id="vtToggleBtn"&gt;
+    &lt;span&gt;Toggle View State&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="card p-1" id="vtDemoCard"&gt;
+    &lt;p class="mb-0" id="vtDemoText"&gt;&lt;span&gt;State A — Ready for smooth transition&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Card, ViewTransition } from 'boodoo/react';
+
+export default function App() {
+  const [toggled, setToggled] = useState(false);
+
+  const handleToggle = () =&gt; {
+    if (document.startViewTransition) {
+      document.startViewTransition(() =&gt; setToggled((prev) =&gt; !prev));
+    } else {
+      setToggled((prev) =&gt; !prev);
+    }
+  };
+
+  return (
+    &lt;div className="d-flex flex-column gap-1 align-items-start"&gt;
+      &lt;Button variant="primary" size="sm" onClick={handleToggle}&gt;
+        Toggle View State
+      &lt;/Button&gt;
+      &lt;ViewTransition&gt;
+        &lt;Card className="p-1"&gt;
+          &lt;p className="mb-0"&gt;
+            {toggled
+              ? 'State B — Transition complete'
+              : 'State A — Ready for smooth transition'}
+          &lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/ViewTransition&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
+</section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { startViewTransition } from 'boodoo';
 
 await startViewTransition(() => {
   // Update DOM state
 });</code></pre>
+  </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('vtToggleBtn');
+    const text = document.getElementById('vtDemoText');
+    if (!btn || !text) return;
+    let toggled = false;
+    btn.addEventListener('click', () => {
+      const update = () => {
+        toggled = !toggled;
+        text.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = toggled
+          ? 'State B — Transition complete'
+          : 'State A — Ready for smooth transition';
+        text.appendChild(span);
+      };
+      if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(update);
+      } else {
+        update();
+      }
+    });
+  });
+</script>

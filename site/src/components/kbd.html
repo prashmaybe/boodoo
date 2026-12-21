@@ -78,7 +78,45 @@ order: 11
     &lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Kbd } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;div className="d-flex align-items-center gap-2"&gt;
+        &lt;span&gt;Press&lt;/span&gt;
+        &lt;span className="kbd-group"&gt;
+          &lt;Kbd&gt;&lt;span&gt;⌘&lt;/span&gt;&lt;/Kbd&gt;
+          &lt;Kbd&gt;&lt;span&gt;K&lt;/span&gt;&lt;/Kbd&gt;
+        &lt;/span&gt;
+        &lt;span&gt;to open the command palette.&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div className="d-flex align-items-center gap-2"&gt;
+        &lt;span&gt;Save document:&lt;/span&gt;
+        &lt;span className="kbd-group"&gt;
+          &lt;Kbd&gt;&lt;span&gt;Ctrl&lt;/span&gt;&lt;/Kbd&gt;
+          &lt;Kbd&gt;&lt;span&gt;S&lt;/span&gt;&lt;/Kbd&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div className="d-flex align-items-center gap-2"&gt;
+        &lt;span&gt;Undo / Redo:&lt;/span&gt;
+        &lt;span className="kbd-group"&gt;
+          &lt;Kbd&gt;&lt;span&gt;Ctrl&lt;/span&gt;&lt;/Kbd&gt;
+          &lt;Kbd&gt;&lt;span&gt;Z&lt;/span&gt;&lt;/Kbd&gt;
+        &lt;/span&gt;
+        &lt;span&gt;and&lt;/span&gt;
+        &lt;span className="kbd-group"&gt;
+          &lt;Kbd&gt;&lt;span&gt;Ctrl&lt;/span&gt;&lt;/Kbd&gt;
+          &lt;Kbd&gt;&lt;span&gt;Shift&lt;/span&gt;&lt;/Kbd&gt;
+          &lt;Kbd&gt;&lt;span&gt;Z&lt;/span&gt;&lt;/Kbd&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>
 
 <section class="docs-section">
@@ -100,5 +138,17 @@ order: 11
   &lt;kbd class=&quot;kbd&quot;&gt;&lt;span&gt;ENTER&lt;/span&gt;&lt;/kbd&gt;
   &lt;kbd class=&quot;kbd kbd-lg&quot;&gt;&lt;span&gt;SPACE&lt;/span&gt;&lt;/kbd&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Kbd } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex align-items-center gap-2"&gt;
+      &lt;Kbd className="kbd-xs"&gt;&lt;span&gt;ESC&lt;/span&gt;&lt;/Kbd&gt;
+      &lt;Kbd className="kbd-sm"&gt;&lt;span&gt;TAB&lt;/span&gt;&lt;/Kbd&gt;
+      &lt;Kbd&gt;&lt;span&gt;ENTER&lt;/span&gt;&lt;/Kbd&gt;
+      &lt;Kbd className="kbd-lg"&gt;&lt;span&gt;SPACE&lt;/span&gt;&lt;/Kbd&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>

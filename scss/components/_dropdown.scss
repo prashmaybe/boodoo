@@ -354,3 +354,12 @@
     margin-top: var(--boodoo-dropdown-spacer, 0.125rem);
   }
 }
+
+// TimePicker & MentionInput scrollable menus
+.time-picker-menu,
+.mention-menu {
+  max-height: 16rem;
+  overflow-y: auto;
+  width: 100%;
+  min-width: 10rem;
+}

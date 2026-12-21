@@ -63,6 +63,45 @@ order: 14
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Navbar } from 'boodoo/react';
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;Navbar brand="Navbar" className="navbar-light bg-white border rounded-3"&gt;
+      &lt;button
+        className="navbar-toggler"
+        type="button"
+        aria-controls="navbasic"
+        aria-expanded={open}
+        aria-label="Toggle navigation"
+        onClick={() =&gt; setOpen((prev) =&gt; !prev)}
+      &gt;
+        &lt;span className="navbar-toggler-icon" /&gt;
+      &lt;/button&gt;
+      &lt;div className={`collapse navbar-collapse${open ? ' show' : ''}`} id="navbasic"&gt;
+        &lt;ul className="navbar-nav me-auto mb-2 mb-lg-0"&gt;
+          &lt;li className="nav-item"&gt;&lt;a className="nav-link active" aria-current="page" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li className="nav-item"&gt;&lt;a className="nav-link" href="#"&gt;Link&lt;/a&gt;&lt;/li&gt;
+          &lt;li className="nav-item"&gt;&lt;a className="nav-link disabled" href="#"&gt;Disabled&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;form className="d-flex" role="search"&gt;
+          &lt;input
+            className="form-control me-2"
+            type="search"
+            id="navbarSearch"
+            name="q"
+            placeholder="Search"
+            aria-label="Search"
+          /&gt;
+          &lt;Button variant="primary" outline type="submit"&gt;Search&lt;/Button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/Navbar&gt;
+  );
+}</template>
 </div>
 
 <h2 id="color">Color schemes</h2>
@@ -101,6 +140,23 @@ order: 14
     &lt;/ul&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Navbar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;Navbar brand="Dark" className="navbar-expand navbar-dark bg-dark rounded-3"&gt;
+        &lt;span className="navbar-text"&gt;.navbar-dark&lt;/span&gt;
+      &lt;/Navbar&gt;
+      &lt;Navbar brand="Primary" className="navbar-expand navbar-primary rounded-3"&gt;
+        &lt;ul className="navbar-nav ms-auto"&gt;
+          &lt;li className="nav-item"&gt;&lt;a className="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li className="nav-item"&gt;&lt;a className="nav-link" href="#"&gt;Link&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/Navbar&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="sticky">Fixed &amp; sticky</h2>
@@ -109,6 +165,18 @@ order: 14
 </p>
 <div class="highlight">
   <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-sticky-top"&gt;...&lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Navbar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Navbar brand="Brand" className="navbar-sticky-top"&gt;
+      &lt;ul className="navbar-nav ms-auto"&gt;
+        &lt;li className="nav-item"&gt;&lt;a className="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li className="nav-item"&gt;&lt;a className="nav-link" href="#"&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/Navbar&gt;
+  );
+}</template>
 </div>
 
 <h2 id="blur">Blur &amp; transparent</h2>
@@ -116,4 +184,16 @@ order: 14
 </p>
 <div class="highlight">
   <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-transparent navbar-blur"&gt;...&lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Navbar } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Navbar brand="Brand" className="navbar-transparent navbar-blur"&gt;
+      &lt;ul className="navbar-nav ms-auto"&gt;
+        &lt;li className="nav-item"&gt;&lt;a className="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li className="nav-item"&gt;&lt;a className="nav-link" href="#"&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/Navbar&gt;
+  );
+}</template>
 </div>

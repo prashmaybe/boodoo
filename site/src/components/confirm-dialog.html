@@ -12,7 +12,7 @@ order: 75
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <div class="card">
       <div class="card-header">
         <h5 class="card-title mb-0"><span>Delete item?</span></h5>
@@ -26,4 +26,45 @@ order: 75
       </div>
     </div>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;h5 class="card-title mb-0"&gt;&lt;span&gt;Delete item?&lt;/span&gt;&lt;/h5&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;p class="mb-0 text-muted"&gt;&lt;span&gt;This action cannot be undone.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer d-flex justify-content-end gap-0.5"&gt;
+    &lt;button type="button" class="btn btn-outline-secondary btn-sm"&gt;&lt;span&gt;Cancel&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn btn-danger btn-sm"&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, ConfirmDialog } from 'boodoo/react';
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="danger" onClick={() =&gt; setOpen(true)}&gt;
+        Delete item
+      &lt;/Button&gt;
+      &lt;ConfirmDialog
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        onConfirm={() =&gt; {
+          console.log('Confirmed delete');
+          setOpen(false);
+        }}
+        title="Delete item?"
+        description="This action cannot be undone."
+        confirmText="Delete"
+        cancelText="Cancel"
+        confirmVariant="danger"
+      /&gt;
+    &lt;/&gt;
+  );
+}</template>
+</div>
 </section>

@@ -31,7 +31,15 @@ order: 27
   &lt;span class="rating-star"&gt;★&lt;/span&gt;
   &lt;span class="rating-star"&gt;★&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { useState } from 'react';
+import { Rating } from 'boodoo/react';
+
+export default function App() {
+  const [value, setValue] = useState(4);
+
+  return &lt;Rating value={value} onChange={setValue} max={5} /&gt;;
+}</template>
+</div>
 </section>
 
 <section class="docs-section">
@@ -53,5 +61,10 @@ order: 27
   &lt;span class=&quot;rating-star&quot;&gt;★&lt;/span&gt;
   &lt;span class=&quot;rating-star&quot;&gt;★&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Rating } from 'boodoo/react';
+
+export default function App() {
+  return &lt;Rating value={5} max={5} disabled className="rating-readonly" /&gt;;
+}</template>
+</div>
 </section>

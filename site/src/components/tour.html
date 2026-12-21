@@ -1,29 +1,75 @@
----
+<!--
 title: Tour
 description: Step-by-step product walkthrough and interactive onboarding tour guide component.
----
+section: components
+-->
 
-<div class="docs-section">
-  <div class="docs-header mb-4">
-    <h1 class="display-5 fw-bold"><span>Tour</span></h1>
-    <p class="lead"><span>Step-by-step product walkthroughs, contextual feature callouts, backdrop highlights, and
-        keyboard-driven onboarding tours.</span></p>
+<section class="docs-section">
+  <h2><span>Product Tour Demo</span></h2>
+  <p>Step-by-step product walkthroughs, contextual feature callouts, backdrop highlights, and keyboard-driven onboarding
+    tours.</p>
+
+  <div class="bd-example">
+    <button type="button" class="btn btn-primary" id="startTourBtn">
+      <span>Start Onboarding Tour</span>
+    </button>
   </div>
 
-  <div class="card mb-4">
-    <div class="card-header bg-body-tertiary">
-      <h5 class="card-title mb-0"><span>Product Tour Demo</span></h5>
-    </div>
-    <div class="card-body">
-      <button type="button" class="btn btn-primary" id="startTourBtn">
-        <span>Start Onboarding Tour</span>
-      </button>
-    </div>
-  </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;button type="button" class="btn btn-primary" id="startTourBtn"&gt;
+  &lt;span&gt;Start Onboarding Tour&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Tour } from 'boodoo/react';
 
-  <div class="docs-section mb-4">
-    <h3 class="fw-bold"><span>Tour Configuration</span></h3>
-    <pre class="boodoo-code-block"><code class="language-javascript">import { Tour } from 'boodoo';
+const STEPS = [
+  {
+    title: 'Product Tour Demo',
+    content: 'Click Next to walk through key elements on this page.',
+  },
+  {
+    title: 'Theme Switcher',
+    content: 'Toggle between light and dark mode at any time.',
+  },
+  {
+    title: 'Tour Configuration',
+    content: 'Configure steps and handlers directly in React.',
+  },
+];
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+
+  return (
+    &lt;&gt;
+      &lt;Button
+        variant="primary"
+        onClick={() =&gt; {
+          setStep(0);
+          setOpen(true);
+        }}
+      &gt;
+        Start Onboarding Tour
+      &lt;/Button&gt;
+      &lt;Tour
+        open={open}
+        steps={STEPS}
+        currentStep={step}
+        onStepChange={setStep}
+        onClose={() =&gt; setOpen(false)}
+        onFinish={() =&gt; setOpen(false)}
+      /&gt;
+    &lt;/&gt;
+  );
+}</template>
+</div>
+</section>
+
+<section class="docs-section">
+  <h2><span>Tour Configuration</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { Tour } from 'boodoo';
 
 let tour = null;
 
@@ -54,6 +100,7 @@ document.getElementById('startTourBtn').addEventListener('click', () =&gt; {
   }
   tour.start();
 });</code></pre>
+  </div>
     <div class="docs-section mb-4">
       <h3 class="fw-bold"><span>Options &amp; Events Reference</span></h3>
       <div class="table-responsive">

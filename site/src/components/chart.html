@@ -10,21 +10,36 @@ order: 14
   <p class="lead"><span>Boodoo Charts deliver zero-dependency, ultra-lightweight data visualizations inspired by
       Chart.js. Render bar charts, continuous line and area charts, full-size pie and donut analytics, polar area
       slices, and multi-axis radar charts that seamlessly bind to Boodoo theme tokens and dark mode.</span></p>
+  <div class="d-flex flex-wrap gap-0.5 mt-1">
+    <span class="badge bg-primary-subtle text-primary rounded-pill"><span>Bar</span></span>
+    <span class="badge bg-success-subtle text-success rounded-pill"><span>Line</span></span>
+    <span class="badge bg-info-subtle text-info rounded-pill"><span>Area</span></span>
+    <span class="badge bg-warning-subtle text-warning rounded-pill"><span>Donut</span></span>
+    <span class="badge bg-secondary-subtle text-secondary rounded-pill"><span>Pie</span></span>
+    <span class="badge bg-primary-subtle text-primary rounded-pill"><span>Radar</span></span>
+    <span class="badge bg-info-subtle text-info rounded-pill"><span>Polar Area</span></span>
+  </div>
 </section>
 
 <!-- 1. Interactive Bar Chart -->
 <section class="docs-section">
-  <h2><span>Interactive Bar Chart</span></h2>
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-0.5">
+    <h2 class="mb-0"><span>Interactive Bar Chart</span></h2>
+    <span class="badge bg-primary-subtle text-primary rounded-pill"><span>2026 Metrics</span></span>
+  </div>
   <p><span>Bar charts display categorized numeric metrics with automated scaling, gridlines, and interactive hover
       tooltips.</span></p>
 
-  <div class="bd-example p-2 border rounded bg-white">
+  <div class="bd-example p-1 border rounded">
     <div class="row">
-      <div class="col-lg-8 mx-auto">
-        <div class="card p-2 shadow-sm">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <h5 class="m-0"><span>Monthly Framework Downloads</span></h5>
-            <span class="badge badge-soft-primary"><span>2026 Metrics</span></span>
+      <div class="col-lg-10 mx-auto">
+        <div class="card border-0 shadow-sm p-1">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-1">
+            <div>
+              <h5 class="m-0"><span>Monthly Framework Downloads</span></h5>
+              <span class="text-muted fs-xs"><span>Jan &ndash; Jun 2026</span></span>
+            </div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill"><span>Bar</span></span>
           </div>
           <div id="demoBarChart" class="chart-wrapper">
             <canvas id="demoBarCanvas" aria-label="Monthly Downloads Bar Chart"></canvas>
@@ -45,6 +60,24 @@ order: 14
     }]
   }
 });</code></pre>
+    <template class="highlight-react">import { Chart } from 'boodoo/react';
+
+      export function BarChartDemo() {
+      return (
+      &lt;Chart
+      type="bar"
+      label="Monthly Framework Downloads"
+      data={[
+      { label: 'Jan', value: 12400 },
+      { label: 'Feb', value: 19800 },
+      { label: 'Mar', value: 24500 },
+      { label: 'Apr', value: 31200 },
+      { label: 'May', value: 42100 },
+      { label: 'Jun', value: 58400 },
+      ]}
+      /&gt;
+      );
+      }</template>
   </div>
 </section>
 
@@ -53,13 +86,16 @@ order: 14
   <h2><span>Continuous Line &amp; Area Charts</span></h2>
   <p><span>Visualize continuous telemetry, chronological latency curves, and filled volumetric distributions.</span></p>
 
-  <div class="bd-example p-2 border rounded bg-white">
-    <div class="row g-4">
+  <div class="bd-example p-1 border rounded">
+    <div class="row g-1">
       <div class="col-lg-6">
-        <div class="card p-2 shadow-sm">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <h5 class="m-0"><span>API Response Latency (Line)</span></h5>
-            <span class="badge badge-soft-success"><span>99.9% Uptime</span></span>
+        <div class="card border-0 shadow-sm p-1">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-1">
+            <div>
+              <h5 class="m-0"><span>API Response Latency (Line)</span></h5>
+              <span class="text-muted fs-xs"><span>24-hour rolling window</span></span>
+            </div>
+            <span class="badge bg-success-subtle text-success rounded-pill"><span>99.9% Uptime</span></span>
           </div>
           <div id="demoLineChart" class="chart-wrapper">
             <canvas id="demoLineCanvas" aria-label="API Latency Line Chart"></canvas>
@@ -67,10 +103,13 @@ order: 14
         </div>
       </div>
       <div class="col-lg-6">
-        <div class="card p-2 shadow-sm">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <h5 class="m-0"><span>Server Bandwidth (Area)</span></h5>
-            <span class="badge badge-soft-info"><span>Real-time</span></span>
+        <div class="card border-0 shadow-sm p-1">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-1">
+            <div>
+              <h5 class="m-0"><span>Server Bandwidth (Area)</span></h5>
+              <span class="text-muted fs-xs"><span>Weekly transfer (GB)</span></span>
+            </div>
+            <span class="badge bg-info-subtle text-info rounded-pill"><span>Real-time</span></span>
           </div>
           <div id="demoAreaChart" class="chart-wrapper">
             <canvas id="demoAreaCanvas" aria-label="Server Bandwidth Area Chart"></canvas>
@@ -92,6 +131,25 @@ const areaChart = new boodoo.Chart('#demoAreaChart', {
     }]
   }
 });</code></pre>
+    <template class="highlight-react">import { Chart } from 'boodoo/react';
+
+      export function AreaChartDemo() {
+      return (
+      &lt;Chart
+      type="area"
+      label="Server Bandwidth (Area)"
+      data={[
+      { label: 'Mon', value: 140 },
+      { label: 'Tue', value: 210 },
+      { label: 'Wed', value: 180 },
+      { label: 'Thu', value: 290 },
+      { label: 'Fri', value: 340 },
+      { label: 'Sat', value: 420 },
+      { label: 'Sun', value: 380 },
+      ]}
+      /&gt;
+      );
+      }</template>
   </div>
 </section>
 
@@ -101,19 +159,25 @@ const areaChart = new boodoo.Chart('#demoAreaChart', {
   <p><span>Full-sized proportional slices with percentage calculations, hover tooltips, and central metric
       readouts.</span></p>
 
-  <div class="bd-example p-2 border rounded bg-white">
-    <div class="row justify-content-center">
+  <div class="bd-example p-1 border rounded">
+    <div class="row g-1 justify-content-center">
       <div class="col-md-6 col-lg-5">
-        <div class="card p-2 shadow-sm text-center">
-          <h5 class="mb-2"><span>Traffic by Platform (Donut)</span></h5>
+        <div class="card border-0 shadow-sm p-1 text-center">
+          <div class="mb-1">
+            <h5 class="m-0"><span>Traffic by Platform (Donut)</span></h5>
+            <span class="text-muted fs-xs"><span>Share by device type</span></span>
+          </div>
           <div id="demoDonutChart" class="chart-wrapper">
             <canvas id="demoDonutCanvas" aria-label="Platform Share Donut Chart"></canvas>
           </div>
         </div>
       </div>
       <div class="col-md-6 col-lg-5">
-        <div class="card p-2 shadow-sm text-center">
-          <h5 class="mb-2"><span>Customer Segments (Pie)</span></h5>
+        <div class="card border-0 shadow-sm p-1 text-center">
+          <div class="mb-1">
+            <h5 class="m-0"><span>Customer Segments (Pie)</span></h5>
+            <span class="text-muted fs-xs"><span>Active accounts</span></span>
+          </div>
           <div id="demoPieChart" class="chart-wrapper">
             <canvas id="demoPieCanvas" aria-label="Customer Segments Pie Chart"></canvas>
           </div>
@@ -135,6 +199,21 @@ const areaChart = new boodoo.Chart('#demoAreaChart', {
     donutCutout: 0.55
   }
 });</code></pre>
+    <template class="highlight-react">import { Chart } from 'boodoo/react';
+
+      export function DonutChartDemo() {
+      return (
+      &lt;Chart
+      type="donut"
+      label="Traffic by Platform (Donut)"
+      data={[
+      { label: 'Desktop', value: 58 },
+      { label: 'Mobile', value: 34 },
+      { label: 'Tablet', value: 8 },
+      ]}
+      /&gt;
+      );
+      }</template>
   </div>
 </section>
 
@@ -144,19 +223,25 @@ const areaChart = new boodoo.Chart('#demoAreaChart', {
   <p><span>Multi-axis evaluation radar grids and magnitude-scaled radial polar charts for skills assessment, system
       telemetry, and category benchmarking.</span></p>
 
-  <div class="bd-example p-2 border rounded bg-white">
-    <div class="row justify-content-center">
+  <div class="bd-example p-1 border rounded">
+    <div class="row g-1 justify-content-center">
       <div class="col-md-6 col-lg-5">
-        <div class="card p-2 shadow-sm text-center">
-          <h5 class="mb-2"><span>Performance Radar</span></h5>
+        <div class="card border-0 shadow-sm p-1 text-center">
+          <div class="mb-1">
+            <h5 class="m-0"><span>Performance Radar</span></h5>
+            <span class="text-muted fs-xs"><span>Model Alpha benchmark</span></span>
+          </div>
           <div id="demoRadarChart" class="chart-wrapper">
             <canvas id="demoRadarCanvas" aria-label="Performance Radar Chart"></canvas>
           </div>
         </div>
       </div>
       <div class="col-md-6 col-lg-5">
-        <div class="card p-2 shadow-sm text-center">
-          <h5 class="mb-2"><span>Resource Distribution (Polar Area)</span></h5>
+        <div class="card border-0 shadow-sm p-1 text-center">
+          <div class="mb-1">
+            <h5 class="m-0"><span>Resource Distribution (Polar Area)</span></h5>
+            <span class="text-muted fs-xs"><span>Cluster utilization</span></span>
+          </div>
           <div id="demoPolarChart" class="chart-wrapper">
             <canvas id="demoPolarCanvas" aria-label="Resource Distribution Polar Area Chart"></canvas>
           </div>
@@ -190,6 +275,36 @@ const polarChart = new boodoo.Chart('#demoPolarChart', {
     }]
   }
 });</code></pre>
+    <template class="highlight-react">import { Chart } from 'boodoo/react';
+
+      export function RadarAndPolarDemo() {
+      return (
+      &lt;&gt;
+      &lt;Chart
+      type="radar"
+      label="Performance Radar"
+      data={[
+      { label: 'Speed', value: 85 },
+      { label: 'Reliability', value: 90 },
+      { label: 'Comfort', value: 75 },
+      { label: 'Safety', value: 95 },
+      { label: 'Efficiency', value: 80 },
+      ]}
+      /&gt;
+      &lt;Chart
+      type="polarArea"
+      label="Resource Distribution (Polar Area)"
+      data={[
+      { label: 'Compute', value: 45 },
+      { label: 'Storage', value: 78 },
+      { label: 'Network', value: 62 },
+      { label: 'Database', value: 90 },
+      { label: 'Cache', value: 35 },
+      ]}
+      /&gt;
+      &lt;/&gt;
+      );
+      }</template>
   </div>
 </section>
 

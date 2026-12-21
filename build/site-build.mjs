@@ -20,6 +20,9 @@ const root = path.resolve(__dirname, '..');
 const srcDir = path.join(root, 'site', 'src');
 const layoutFile = path.join(root, 'site', 'layout.html');
 const navFile = path.join(root, 'site', 'data', 'docs-nav.json');
+const siteNavFile = path.join(root, 'site', 'data', 'site-nav.json');
+const headerNavFile = path.join(root, 'site', 'data', 'header-nav.json');
+const versionsFile = path.join(root, 'site', 'data', 'versions.json');
 const outDir = path.join(root, 'site', 'docs');
 const distDir = path.join(root, 'dist');
 
@@ -326,6 +329,82 @@ for (const fileDef of walk(srcDir)) {
     data.meta.title;
 }
 
+const siteNav = fs.existsSync(siteNavFile) ? JSON.parse(fs.readFileSync(siteNavFile, 'utf8')) : [];
+
+const headerNav = fs.existsSync(headerNavFile)
+  ? JSON.parse(fs.readFileSync(headerNavFile, 'utf8'))
+  : [];
+
+const versionsList = fs.existsSync(versionsFile)
+  ? JSON.parse(fs.readFileSync(versionsFile, 'utf8'))
+  : [];
+
+export function renderVersionSwitcher(rootPrefix = '', version = VERSION) {
+  const archiveItems = versionsList
+    .map(
+      (v) =>
+        `                <li><a class="dropdown-item" href="${v.url}" target="_blank" rel="noopener"><span>v${escapeHtml(v.version)}</span></a></li>`
+    )
+    .join('\n');
+  return `<!-- Version Switcher Dropdown -->
+            <div class="dropdown d-inline-block">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill py-0 px-2 fw-medium"
+                type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
+                <span>v${escapeHtml(version)}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li><span class="dropdown-header">Active Release</span></li>
+                <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-1 text-nowrap"
+                    href="${rootPrefix}docs/about/changelog.html"><span>v${escapeHtml(version)} (Latest)</span> <span
+                      class="badge bg-light text-primary">Current</span></a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><span class="dropdown-header">Release Archives</span></li>
+${archiveItems}
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases" target="_blank"
+                    rel="noopener"><span>All Releases &rarr;</span></a></li>
+              </ul>
+            </div>`;
+}
+
+export function renderHeaderActions(rootPrefix = '') {
+  return headerNav
+    .map((item) => {
+      const href = item.external ? item.href : `${rootPrefix}${item.href}`;
+      const extAttrs = item.external ? ' target="_blank" rel="noopener"' : '';
+      const titleAttr = item.title ? ` title="${escapeHtml(item.title)}"` : '';
+      return `<a class="btn ${item.variant} btn-sm rounded-pill px-1 d-none d-sm-inline-flex" href="${href}"${extAttrs}${titleAttr}><span>${escapeHtml(item.label)}</span></a>`;
+    })
+    .join('\n          ');
+}
+
+export function renderHeaderActionsMobile(rootPrefix = '') {
+  const items = headerNav
+    .map((item) => {
+      const href = item.external ? item.href : `${rootPrefix}${item.href}`;
+      const extAttrs = item.external ? ' target="_blank" rel="noopener"' : '';
+      const titleAttr = item.title ? ` title="${escapeHtml(item.title)}"` : '';
+      return `              <a class="btn ${item.variant} btn-sm rounded-pill px-2 flex-fill text-center" href="${href}"${extAttrs}${titleAttr}><span>${escapeHtml(item.label)}</span></a>`;
+    })
+    .join('\n');
+  return `<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">\n${items}\n            </div>`;
+}
+
+export function renderTopNav(activeKey = 'docs', rootPrefix = '') {
+  const items = siteNav
+    .map((item) => {
+      const isActive = item.key === activeKey;
+      const href =
+        activeKey === 'home' && item.href.startsWith('index.html#')
+          ? item.href.slice('index.html'.length)
+          : `${rootPrefix}${item.href}`;
+      return `            <li class="nav-item"><a class="nav-link${isActive ? ' active' : ''}" href="${href}"><span>${escapeHtml(item.label)}</span></a></li>`;
+    })
+    .join('\n');
+  return `<ul class="navbar-nav me-auto mb-0 fw-medium">\n${items}\n          </ul>`;
+}
+
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const VERSION = pkg.version;
 const sizes = getDistSizes();
@@ -369,8 +448,20 @@ function buildPage(sectionDef, { route, full }) {
     archiveUrls,
   });
 
+  const topNav = renderTopNav(
+    route === 'getting-started/templates' ? 'templates' : 'docs',
+    rootPrefix
+  );
+  const headerActions = renderHeaderActions(rootPrefix);
+  const headerActionsMobile = renderHeaderActionsMobile(rootPrefix);
+  const versionSwitcher = renderVersionSwitcher(rootPrefix, VERSION);
+
   let html = layout
     .replaceAll('{{rootPrefix}}', rootPrefix)
+    .replaceAll('{{headerActions}}', headerActions)
+    .replaceAll('{{headerActionsMobile}}', headerActionsMobile)
+    .replaceAll('{{versionSwitcher}}', versionSwitcher)
+    .replaceAll('{{topNav}}', topNav)
     .replaceAll('{{title}}', title)
     .replaceAll('{{description}}', meta.description || `${title} — boodoo docs`)
     .replaceAll('{{sidebar}}', sidebar)
@@ -398,6 +489,46 @@ for (const fileDef of files) {
   count++;
 }
 console.log(`Built ${count} docs pages → site/docs/`);
+
+// Sync top navbar links from site/data/site-nav.json into standalone static pages
+function syncStaticSiteNav() {
+  const targets = [
+    { file: path.join(root, 'site', 'index.html'), activeKey: 'home', rootPrefix: '' },
+    {
+      file: path.join(root, 'site', 'examples', 'index.html'),
+      activeKey: 'examples',
+      rootPrefix: '../',
+    },
+    { file: path.join(root, 'site', '404.html'), activeKey: '', rootPrefix: '/' },
+  ];
+  const navUlRe = /<ul class="navbar-nav me-auto mb-0 fw-medium">[\s\S]*?<\/ul>/;
+  const headerActionsRe =
+    /(<button class="theme-toggle-btn"[\s\S]*?<\/button>)([\s\S]*?)(<button class="navbar-toggler)/;
+  const mobileActionsRe =
+    /<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">[\s\S]*?<\/div>/;
+  for (const t of targets) {
+    if (!fs.existsSync(t.file)) continue;
+    let html = fs.readFileSync(t.file, 'utf8');
+    const orig = html;
+    if (navUlRe.test(html)) {
+      html = html.replace(navUlRe, renderTopNav(t.activeKey, t.rootPrefix));
+    }
+    if (headerActionsRe.test(html)) {
+      html = html.replace(
+        headerActionsRe,
+        `$1\n          ${renderHeaderActions(t.rootPrefix)}\n          $3`
+      );
+    }
+    if (mobileActionsRe.test(html)) {
+      html = html.replace(mobileActionsRe, renderHeaderActionsMobile(t.rootPrefix));
+    }
+    if (html !== orig) {
+      fs.writeFileSync(t.file, html);
+    }
+  }
+  console.log('Synced top nav and header actions from site/data/*.json into static pages');
+}
+syncStaticSiteNav();
 
 // Copy static assets (site CSS writes are inline in layout; keep future-proof)
 const staticSrc = path.join(root, 'site', 'assets');

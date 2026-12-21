@@ -75,5 +75,27 @@ order: 14
     &lt;/button&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { ContextMenu } from 'boodoo/react';
+
+const MENU_ITEMS = [
+  { id: 'copy', label: 'Copy to Clipboard' },
+  { id: 'share', label: 'Share Link' },
+  { divider: true },
+  { id: 'delete', label: 'Delete Item', danger: true },
+];
+
+export default function App() {
+  return (
+    &lt;ContextMenu
+      items={MENU_ITEMS}
+      onSelect={(item) =&gt; console.log('Selected:', item.label)}
+    &gt;
+      &lt;div className="p-5 border border-dashed rounded text-center bg-light"&gt;
+        &lt;h5 className="mb-1"&gt;&lt;span&gt;Right-click anywhere inside this target area&lt;/span&gt;&lt;/h5&gt;
+        &lt;p className="text-muted mb-0"&gt;&lt;span&gt;The floating menu opens on right-click.&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/ContextMenu&gt;
+  );
+}</template>
+</div>
 </section>

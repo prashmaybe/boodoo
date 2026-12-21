@@ -133,3 +133,5 @@ export function SegmentedButtons({ options = [], value, onChange, className = ''
     })
   );
 }
+
+export const SegmentedControl = SegmentedButtons;

@@ -57,5 +57,27 @@ order: 26
     &lt;/div&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { Timeline, TimelineItem } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Timeline&gt;
+      &lt;TimelineItem
+        title="Deployment Succeeded"
+        time="5 minutes ago"
+        badge={&lt;i className="hi-check" aria-hidden="true" /&gt;}
+      &gt;
+        &lt;p className="mb-0"&gt;Production cluster updated to version 1.0.3 with zero downtime.&lt;/p&gt;
+      &lt;/TimelineItem&gt;
+      &lt;TimelineItem
+        title="Automated Tests Passed"
+        time="12 minutes ago"
+        badge={&lt;i className="hi-info" aria-hidden="true" /&gt;}
+      &gt;
+        &lt;p className="mb-0"&gt;148 unit and end-to-end test suites completed successfully.&lt;/p&gt;
+      &lt;/TimelineItem&gt;
+    &lt;/Timeline&gt;
+  );
+}</template>
+</div>
 </section>

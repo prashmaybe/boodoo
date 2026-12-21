@@ -109,5 +109,5 @@ export class Sortable extends BaseComponent {
   }
 }
 
-initDataApi(Sortable, 'sortable');
+initDataApi(Sortable, '[data-boodoo="sortable"]');
 export default Sortable;

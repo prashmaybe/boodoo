@@ -16,12 +16,12 @@
 - **No Inline Styles**: Avoid inline `style="..."` attributes; use Boodoo utility classes or CSS classes with `var(--boodoo-*)` tokens.
 
 ## CDN Links
-- Combined CSS Bundle: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo.min.css`
-- JavaScript Component Library: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/js/boodoo.min.js`
-- Flexbox Grid Bundle: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-grid.min.css`
-- Reboot/Reset Base CSS: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-reboot.min.css`
-- Utility Classes CSS: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-utilities.min.css`
-- CSS Micro-Animations: `https://cdn.jsdelivr.net/npm/boodoo@1.4.3/dist/css/boodoo-animations.min.css`
+- Combined CSS Bundle: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/css/boodoo.min.css`
+- JavaScript Component Library: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/js/boodoo.min.js`
+- Flexbox Grid Bundle: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/css/boodoo-grid.min.css`
+- Reboot/Reset Base CSS: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/css/boodoo-reboot.min.css`
+- Utility Classes CSS: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/css/boodoo-utilities.min.css`
+- CSS Micro-Animations: `https://cdn.jsdelivr.net/npm/boodoo@1.4.4/dist/css/boodoo-animations.min.css`
 
 ## Documentation Pages Index
 

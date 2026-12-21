@@ -69,5 +69,22 @@ order: 31
     &lt;span class="kpi-subtitle"&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { KpiCard } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="row g-3"&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;KpiCard label="Total Revenue" value="$128,430" trend="↑ 14.8%" trendTone="success" /&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;KpiCard label="Active Users" value="42,850" trend="↑ 8.2%" trendTone="success" /&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;KpiCard label="Churn Rate" value="1.24%" trend="↓ 0.4%" trendTone="danger" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>

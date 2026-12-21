@@ -91,6 +91,7 @@
 @import "components/_modern-components";
 @import "components/_extended-components";
 @import "components/_advanced-components";
+@import "components/_saas-components";
 
 // 7. Helpers & utilities
 @import "_helpers";
@@ -396,4 +397,13 @@
   border-radius: 0;
   background-color: var(--boodoo-body-bg);
   color: var(--boodoo-body-color);
+}
+
+// TimePicker & MentionInput scrollable menus
+.time-picker-menu,
+.mention-menu {
+  max-height: 16rem;
+  overflow-y: auto;
+  width: 100%;
+  min-width: 10rem;
 }

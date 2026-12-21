@@ -181,3 +181,29 @@ Website, framework, build tooling, and adapters must uphold DRY architecture and
 
 - Use `bg-*-subtle` utilities (`bg-primary-subtle`, `bg-secondary-subtle`, `bg-success-subtle`, `bg-danger-subtle`, `bg-warning-subtle`, `bg-info-subtle`) instead of `bg-soft-*`.
 
+
+## Docs Live Example Code Snippet Rule
+Every live interactive or visual example rendered on documentation pages (`site/src/**/*.html`) must use the standard `.bd-example` + `.highlight` pattern (matching `site/src/components/kbd.html`):
+
+1. **Mandatory Structure**: Wrap every live preview inside `<div class="bd-example">...</div>`, followed immediately by `<div class="highlight"><pre><code class="language-html">...</code></pre></div>` containing the exact escaped HTML of that example.
+2. **Exact Parity**: The escaped HTML inside `<div class="highlight">` must accurately reflect the live example markup in `<div class="bd-example">` directly above it so developers can copy-paste working code without discrepancies.
+3. **Standard Frontmatter & Sections**: Use HTML comment frontmatter (`<!-- title / description / section / order -->`) and `<section class="docs-section">` containers rather than ad-hoc YAML frontmatter or `<div class="card">` wrappers.
+
+
+## Registry Component AI Compatibility & Modularity Rule
+Every component published to or documented in the Boodoo Component Registry (`registry/`, `site/src/registry/`, and external component repositories) must be 100% AI-compatible and strictly modular:
+
+1. **Standardized Manifest (`registry.json`)**: Every component repository must include a valid root `registry.json` with `name` (lowercase kebab-case), `version` (semver), `description`, `layer` (`atom`, `molecule`, `organism`, `page-template`, `multi-page-template`, `email-template`, or `other`), `stacks`, `repository` (public GitHub URL), `license`, and explicit `files` mappings (`{ path, stack }`) so AI agents and `create-boodoo` can parse and install it deterministically.
+2. **Modular Stack-Separated Layout**: Organize source files into dedicated per-stack directories (`html/`, `react/`, `vue/`, `svelte/`, `solid/`, `react-native/`, `wordpress/`, `php/`). Keep each component focused, self-contained, and free of monolithic cross-stack bundles or hidden side effects.
+3. **Boodoo Native Conventions & Design Tokens**: Use Boodoo CSS classes, `data-boodoo-*` attributes, `var(--boodoo-*)` semantic tokens (zero hardcoded theme colors or inline `style="..."` attributes), and `haticons` (`<i class="hi-..." aria-hidden="true"></i>`). React Native implementations must use `StyleSheet.create()` with zero DOM dependencies and zero inline style literals (`style={{`).
+4. **Accessibility & Semantic Markup**: Wrap all text strings in semantic elements (`<p>`, `<span>`, `<h1>`–`<h6>`, `<label>`, `<a>`, etc.) rather than raw container blocks, and include `id` and/or `name` attributes on every form field (`<input>`, `<select>`, `<textarea>`).
+5. **Zero External Runtime Dependencies & Safe Code**: Registry components must avoid mandatory third-party runtime dependencies, unescaped `innerHTML` interpolation, and unsafe URL protocols.
+6. **AI Discovery & Documentation Parity**: Component names, layers, stacks, and CLI commands documented in `registry/public/`, `site/src/registry/`, `/llms.txt`, and `docs/ai/component-index.json` must match real `create-boodoo` behavior (`list`/`ls`, `search`, `add`, `register`, `login`, `whoami`, `publish`).
+
+
+## Service Worker Cache Version Bump Rule
+Every version update PR must bump the Service Worker cache version in `site/sw.js` to match `package.json`:
+
+1. **Synchronized Cache Name**: Update `const CACHE_NAME = 'boodoo-cache-v<version>'` in `site/sw.js` to match the new release version in `package.json` on every version bump.
+2. **Stale Asset Prevention**: The `activate` handler deletes all caches whose name does not match `CACHE_NAME`, ensuring returning visitors and docs pages never stay stuck on stale cached JS/CSS bundles.
+3. **Network-First for Code & Docs**: Keep `site/sw.js` using network-first for `localhost`/`127.0.0.1` and `.html`/`.js`/`.css` requests (falling back to cache offline).

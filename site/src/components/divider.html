@@ -12,9 +12,25 @@ order: 77
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <p class="mb-1"><span>Section above divider</span></p>
     <hr class="my-1">
     <p class="mb-0"><span>Section below divider</span></p>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;p class="mb-1"&gt;&lt;span&gt;Section above divider&lt;/span&gt;&lt;/p&gt;
+&lt;hr class="my-1"&gt;
+&lt;p class="mb-0"&gt;&lt;span&gt;Section below divider&lt;/span&gt;&lt;/p&gt;</code></pre>
+  <template class="highlight-react">import { Divider } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;p className="mb-1"&gt;Section above divider&lt;/p&gt;
+      &lt;Divider className="my-1" /&gt;
+      &lt;p className="mb-0"&gt;Section below divider&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</template>
+</div>
 </section>

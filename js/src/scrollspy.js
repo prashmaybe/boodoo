@@ -35,26 +35,45 @@ export class ScrollSpy extends BaseComponent {
     );
     this._sections = this._links.map((a) => document.querySelector(a.getAttribute('href')));
 
+    const offsetAttr = this._element.getAttribute('data-boodoo-offset');
+    this._offset = offsetAttr !== null ? Number(offsetAttr) || 0 : (this._config.offset ?? 10);
+
+    this._isWindow = this._element === document.body || this._element === document.documentElement;
+    this._scrollTarget = this._isWindow ? window : this._element;
+
     this._bound = throttle(() => this._onScroll(), 100);
-    window.addEventListener('scroll', this._bound, { passive: true });
+    this._scrollTarget.addEventListener('scroll', this._bound, { passive: true });
     this._onScroll();
   }
 
   _onScroll() {
-    const pos = window.scrollY + (this._config.offset || 10);
     const sections = this._sections.filter(Boolean);
+    if (!sections.length) return;
     let current = null;
 
-    for (let i = 0; i < sections.length; i++) {
-      const section = sections[i];
-      if (section.offsetTop <= pos) {
-        current = section;
+    if (this._isWindow) {
+      const pos = window.scrollY + this._offset;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= pos) {
+          current = sections[i];
+        }
       }
-    }
-
-    // If we're at the bottom, activate the last section
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
-      current = sections[sections.length - 1];
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+        current = sections[sections.length - 1];
+      }
+    } else {
+      const container = this._element;
+      const containerTop = container.getBoundingClientRect().top;
+      const pos = container.scrollTop + this._offset + 1;
+      for (let i = 0; i < sections.length; i++) {
+        const relTop = sections[i].getBoundingClientRect().top - containerTop + container.scrollTop;
+        if (relTop <= pos) {
+          current = sections[i];
+        }
+      }
+      if (container.scrollTop + container.clientHeight >= container.scrollHeight - 5) {
+        current = sections[sections.length - 1];
+      }
     }
 
     if (current === this._active) return;
@@ -83,7 +102,9 @@ export class ScrollSpy extends BaseComponent {
   }
 
   dispose() {
-    window.removeEventListener('scroll', this._bound);
+    if (this._scrollTarget && this._bound) {
+      this._scrollTarget.removeEventListener('scroll', this._bound);
+    }
     this._links.forEach((a) => {
       a.classList.remove('active');
       a.removeAttribute('aria-current');

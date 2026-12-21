@@ -70,13 +70,44 @@ order: 8
     &lt;button type="button" data-boodoo-target="#carouselExample" data-boodoo-slide-to="1" aria-label="Slide 2"&gt;&lt;/button&gt;
     &lt;button type="button" data-boodoo-target="#carouselExample" data-boodoo-slide-to="2" aria-label="Slide 3"&gt;&lt;/button&gt;
   &lt;/div&gt;
-&lt;/div&gt;</code></pre></div>
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Carousel } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Carousel
+      id="carouselExample"
+      interval={4000}
+      slides={[
+        { content: 'First slide', className: 'bg-primary text-white p-5 text-center' },
+        { content: 'Second slide', className: 'bg-danger text-white p-5 text-center' },
+        { content: 'Third slide', className: 'bg-info text-dark p-5 text-center' },
+      ]}
+    /&gt;
+  );
+}</template>
+</div>
 
 <h2 id="fade">Crossfade</h2>
 <p>Add <code>.carousel-fade</code> to animate slides with a fade transition instead of a slide.</p>
 <div class="highlight"><pre><code>&lt;div id="myCarousel" class="carousel slide carousel-fade" data-boodoo-ride="carousel"&gt;
   ...
-&lt;/div&gt;</code></pre></div>
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Carousel } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Carousel
+      id="myCarousel"
+      className="carousel-fade"
+      slides={[
+        { content: 'First slide' },
+        { content: 'Second slide' },
+      ]}
+    /&gt;
+  );
+}</template>
+</div>
 
 <h2 id="dark">Dark variant</h2>
 <p>Add <code>.carousel-dark</code> to the control, indicators, and captions for use on light backgrounds.</p>

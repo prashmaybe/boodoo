@@ -19,6 +19,17 @@ order: 3
   <pre><code>&lt;h1&gt;Example heading &lt;span class=&quot;badge bg-primary text-white&quot;&gt;New&lt;/span&gt;&lt;/h1&gt;
 &lt;h2&gt;Example heading &lt;span class=&quot;badge bg-primary text-white&quot;&gt;New&lt;/span&gt;&lt;/h2&gt;
 &lt;h3&gt;Example heading &lt;span class=&quot;badge bg-primary text-white&quot;&gt;New&lt;/span&gt;&lt;/h3&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Example heading &lt;Badge variant="primary"&gt;New&lt;/Badge&gt;&lt;/h1&gt;
+      &lt;h2&gt;Example heading &lt;Badge variant="primary"&gt;New&lt;/Badge&gt;&lt;/h2&gt;
+      &lt;h3&gt;Example heading &lt;Badge variant="primary"&gt;New&lt;/Badge&gt;&lt;/h3&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="colors">Colors</h2>
@@ -41,6 +52,22 @@ order: 3
 &lt;span class=&quot;badge bg-info text-white&quot;&gt;Info&lt;/span&gt;
 &lt;span class=&quot;badge bg-light text-dark&quot;&gt;Light&lt;/span&gt;
 &lt;span class=&quot;badge bg-dark text-white&quot;&gt;Dark&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Badge variant="primary"&gt;Primary&lt;/Badge&gt;
+      &lt;Badge variant="secondary"&gt;Secondary&lt;/Badge&gt;
+      &lt;Badge variant="success"&gt;Success&lt;/Badge&gt;
+      &lt;Badge variant="danger"&gt;Danger&lt;/Badge&gt;
+      &lt;Badge variant="warning"&gt;Warning&lt;/Badge&gt;
+      &lt;Badge variant="info"&gt;Info&lt;/Badge&gt;
+      &lt;Badge variant="light"&gt;Light&lt;/Badge&gt;
+      &lt;Badge variant="dark"&gt;Dark&lt;/Badge&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="soft">Soft badges</h2>
@@ -57,6 +84,19 @@ order: 3
 &lt;span class=&quot;badge badge-soft-danger&quot;&gt;Danger&lt;/span&gt;
 &lt;span class=&quot;badge badge-soft-warning&quot;&gt;Warning&lt;/span&gt;
 &lt;span class=&quot;badge badge-soft-info&quot;&gt;Info&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Badge variant="primary" soft&gt;Primary&lt;/Badge&gt;
+      &lt;Badge variant="success" soft&gt;Success&lt;/Badge&gt;
+      &lt;Badge variant="danger" soft&gt;Danger&lt;/Badge&gt;
+      &lt;Badge variant="warning" soft&gt;Warning&lt;/Badge&gt;
+      &lt;Badge variant="info" soft&gt;Info&lt;/Badge&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="outline">Outline badges</h2>
@@ -69,6 +109,17 @@ order: 3
   <pre><code>&lt;span class=&quot;badge badge-outline-primary&quot;&gt;Primary&lt;/span&gt;
 &lt;span class=&quot;badge badge-outline-success&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge badge-outline-danger&quot;&gt;Danger&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Badge variant="primary" outline&gt;Primary&lt;/Badge&gt;
+      &lt;Badge variant="success" outline&gt;Success&lt;/Badge&gt;
+      &lt;Badge variant="danger" outline&gt;Danger&lt;/Badge&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="pill">Pill badges</h2>
@@ -81,6 +132,17 @@ order: 3
   <pre><code>&lt;span class=&quot;badge badge-pill bg-primary text-white&quot;&gt;Primary&lt;/span&gt;
 &lt;span class=&quot;badge badge-pill badge-soft-success&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge badge-pill bg-warning text-white&quot;&gt;Warning&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Badge variant="primary" pill&gt;Primary&lt;/Badge&gt;
+      &lt;Badge variant="success" soft pill&gt;Success&lt;/Badge&gt;
+      &lt;Badge variant="warning" pill&gt;Warning&lt;/Badge&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>
 
 <h2 id="positioned">Positioned badge</h2>
@@ -125,4 +187,20 @@ order: 3
 &lt;span class="badge badge-role-security"&gt;&lt;span&gt;Security&lt;/span&gt;&lt;/span&gt;
 &lt;span class="badge badge-role-guest"&gt;&lt;span&gt;Guest&lt;/span&gt;&lt;/span&gt;
 &lt;span class="badge badge-role-viewer"&gt;&lt;span&gt;Viewer&lt;/span&gt;&lt;/span&gt;</code></pre>
+  <template class="highlight-react">import { Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Badge className="badge-role-admin"&gt;Admin&lt;/Badge&gt;
+      &lt;Badge className="badge-role-owner"&gt;Owner&lt;/Badge&gt;
+      &lt;Badge className="badge-role-member"&gt;Member&lt;/Badge&gt;
+      &lt;Badge className="badge-role-developer"&gt;Developer&lt;/Badge&gt;
+      &lt;Badge className="badge-role-billing"&gt;Billing&lt;/Badge&gt;
+      &lt;Badge className="badge-role-security"&gt;Security&lt;/Badge&gt;
+      &lt;Badge className="badge-role-guest"&gt;Guest&lt;/Badge&gt;
+      &lt;Badge className="badge-role-viewer"&gt;Viewer&lt;/Badge&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>

@@ -41,7 +41,7 @@
       rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="{{rootPrefix}}dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css">
   <link rel="stylesheet" href="{{rootPrefix}}assets/docs.css">
   <script type="application/ld+json">
   {
@@ -114,10 +114,7 @@
             title="Toggle theme">
             <span class="theme-icon"><i class="hi-moon" aria-hidden="true"></i></span>
           </button>
-          <a class="btn btn-outline-primary btn-sm rounded-pill px-2 d-none d-sm-inline-flex"
-            href="{{rootPrefix}}docs/getting-started/usage.html"><span>CDN</span></a>
-          <a class="btn btn-primary btn-sm rounded-pill px-2 d-none d-sm-inline-flex"
-            href="{{rootPrefix}}docs/getting-started/download.html"><span>Download</span></a>
+          {{headerActions}}
           <button class="navbar-toggler border-0 d-lg-none" type="button" data-boodoo-toggle="collapse"
             data-boodoo-target="#docsNav" aria-controls="docsNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -130,62 +127,15 @@
     <nav class="navbar navbar-expand-lg navbar-row-secondary py-0" aria-label="Main navigation">
       <div class="container">
         <div class="collapse navbar-collapse" id="docsNav">
-          <ul class="navbar-nav me-auto mb-0 fw-medium">
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html"><span>Home</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#features"><span>Features</span></a>
-            </li>
-            <li class="nav-item"><a class="nav-link"
-                href="{{rootPrefix}}index.html#components"><span>Components</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#icons"><span>Icons</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}index.html#mobile"><span>React
-                  Native</span></a></li>
-            <li class="nav-item"><a class="nav-link"
-                href="{{rootPrefix}}index.html#installation"><span>Installation</span></a></li>
-            <li class="nav-item"><a class="nav-link active"
-                href="{{rootPrefix}}docs/getting-started/introduction.html"><span>Docs</span></a></li>
-            <li class="nav-item"><a class="nav-link" href="{{rootPrefix}}examples/"><span>Examples</span></a></li>
-          </ul>
+          {{topNav}}
           <div class="d-flex align-items-center gap-2 nav-row-secondary-actions">
-            <!-- Version Switcher Dropdown -->
-            <div class="dropdown d-inline-block">
-              <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill py-0 px-2 fw-medium"
-                type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
-                <span>v{{version}}</span>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-                <li><span class="dropdown-header">Active Release</span></li>
-                <li><a class="dropdown-item active d-flex justify-content-between align-items-center"
-                    href="{{rootPrefix}}docs/about/changelog.html"><span>v{{version}} (Latest)</span> <span
-                      class="badge bg-primary">Current</span></a></li>
-                <li>
-                  <hr class="dropdown-divider">
-                </li>
-                <li><span class="dropdown-header">Release Archives</span></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.5"
-                    target="_blank" rel="noopener"><span>v1.3.5</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.4"
-                    target="_blank" rel="noopener"><span>v1.3.4</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.3"
-                    target="_blank" rel="noopener"><span>v1.3.3</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.2"
-                    target="_blank" rel="noopener"><span>v1.3.2</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.1"
-                    target="_blank" rel="noopener"><span>v1.3.1</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases" target="_blank"
-                    rel="noopener"><span>All Releases &rarr;</span></a></li>
-              </ul>
-            </div>
+            {{versionSwitcher}}
             <a class="nav-link nav-github-link d-inline-flex align-items-center gap-1 text-muted"
               href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
               <i class="hi-github" aria-hidden="true"></i>
               <span>GitHub</span>
             </a>
-            <div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">
-              <a class="btn btn-outline-primary btn-sm rounded-pill px-2 flex-fill text-center"
-                href="{{rootPrefix}}docs/getting-started/usage.html"><span>CDN</span></a>
-              <a class="btn btn-primary btn-sm rounded-pill px-2 flex-fill text-center"
-                href="{{rootPrefix}}docs/getting-started/download.html"><span>Download</span></a>
-            </div>
+            {{headerActionsMobile}}
           </div>
         </div>
       </div>
@@ -369,7 +319,7 @@
         var isJsOnly = /^\s*(const|let|var|function|import|document\.|window\.|boodoo\.)/.test(rawCode) && !/<[a-z][\s\S]*>/i.test(rawCode);
 
         // Official high-speed CDN URLs hosted for boodoo CSS and JS
-        var cdnCss = 'https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css;https://cdn.jsdelivr.net/npm/haticons@1.0.3/dist/css/haticons.min.css;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+        var cdnCss = 'https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css;https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
         var cdnJs = 'https://cdn.jsdelivr.net/npm/boodoo/dist/js/boodoo.min.js';
 
         var htmlPayload = '';
@@ -495,6 +445,54 @@
       }
       actionsBar.appendChild(copyBtn);
       container.appendChild(actionsBar);
+
+      // Optional explicit HTML / React snippet tabs (only when <template class="highlight-react"> is present)
+      var reactTemplate = container.querySelector('template.highlight-react');
+      var codeEl = pre.querySelector('code');
+      if (reactTemplate && codeEl && !container.querySelector('.highlight-tabs')) {
+        var htmlSource = codeEl.textContent || '';
+        var reactSource = (reactTemplate.content ? reactTemplate.content.textContent : reactTemplate.textContent || '').trim();
+
+        var tabsBar = document.createElement('div');
+        tabsBar.className = 'highlight-tabs';
+        tabsBar.setAttribute('role', 'tablist');
+        tabsBar.setAttribute('aria-label', 'Code format');
+
+        var htmlTab = document.createElement('button');
+        htmlTab.type = 'button';
+        htmlTab.className = 'highlight-tab active';
+        htmlTab.setAttribute('role', 'tab');
+        htmlTab.setAttribute('aria-selected', 'true');
+        htmlTab.textContent = 'HTML';
+
+        var reactTab = document.createElement('button');
+        reactTab.type = 'button';
+        reactTab.className = 'highlight-tab';
+        reactTab.setAttribute('role', 'tab');
+        reactTab.setAttribute('aria-selected', 'false');
+        reactTab.textContent = 'React';
+
+        htmlTab.addEventListener('click', function () {
+          htmlTab.classList.add('active');
+          htmlTab.setAttribute('aria-selected', 'true');
+          reactTab.classList.remove('active');
+          reactTab.setAttribute('aria-selected', 'false');
+          codeEl.textContent = htmlSource;
+        });
+
+        reactTab.addEventListener('click', function () {
+          reactTab.classList.add('active');
+          reactTab.setAttribute('aria-selected', 'true');
+          htmlTab.classList.remove('active');
+          htmlTab.setAttribute('aria-selected', 'false');
+          codeEl.textContent = reactSource;
+        });
+
+        tabsBar.appendChild(htmlTab);
+        tabsBar.appendChild(reactTab);
+        container.classList.add('highlight-has-tabs');
+        container.insertBefore(tabsBar, pre);
+      }
     });
 
     // Register Service Worker for offline PWA browsing

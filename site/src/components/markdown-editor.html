@@ -1,29 +1,45 @@
-<!-- title: Markdown Editor -->
-<section class="mb-4">
-  <h1><span>Markdown Editor</span></h1>
-  <p class="lead text-secondary">
-    <span>Zero-dependency accessible Markdown editor with toolbar formatting, keyboard shortcuts, and live sanitized preview.</span>
-  </p>
-</section>
+<!--
+title: Markdown Editor
+description: Zero-dependency accessible Markdown editor with toolbar formatting, keyboard shortcuts, and live sanitized preview.
+section: components
+-->
 
-<section class="mb-4">
+<section class="docs-section">
   <h2><span>Interactive Demo</span></h2>
-  <div id="demoMarkdownEditor" data-value="## Hello Boodoo&#10;&#10;Write **bold**, _italic_, or `inline code` and toggle preview."></div>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.boodoo && window.boodoo.MarkdownEditor) {
-        new window.boodoo.MarkdownEditor('#demoMarkdownEditor', {
-          id: 'demoMarkdownTextarea',
-          name: 'demoMarkdownTextarea'
-        });
-      }
-    });
-  </script>
+  <p class="lead"><span>Zero-dependency accessible Markdown editor with toolbar formatting, keyboard shortcuts, and live
+      sanitized preview.</span></p>
+
+  <div class="bd-example">
+    <div id="demoMarkdownEditor"
+      data-value="## Hello Boodoo&#10;&#10;Write **bold**, _italic_, or `inline code` and toggle preview."></div>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div id="demoMarkdownEditor" data-value="## Hello Boodoo&amp;#10;&amp;#10;Write **bold**, _italic_, or `inline code` and toggle preview."&gt;&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { MarkdownEditor } from 'boodoo/react';
+
+export default function App() {
+  const [content, setContent] = useState('## Hello Boodoo\n\nWrite **bold**, _italic_, or `inline code` and toggle preview.');
+
+  return (
+    &lt;MarkdownEditor
+      id="postBody"
+      name="postBody"
+      value={content}
+      onChange={(e) =&gt; setContent(e.target.value)}
+      placeholder="Write markdown..."
+      rows={6}
+    /&gt;
+  );
+}</template>
+</div>
 </section>
 
-<section class="mb-4">
+<section class="docs-section">
   <h2><span>Usage</span></h2>
-  <pre><code>import { MarkdownEditor } from 'boodoo';
+  <div class="highlight">
+    <pre><code class="language-javascript">import { MarkdownEditor } from 'boodoo';
 
 const editor = new MarkdownEditor('#editor', {
   id: 'postBody',
@@ -35,4 +51,16 @@ const editor = new MarkdownEditor('#editor', {
 editor.togglePreview();
 const markdown = editor.getValue();
 editor.dispose();</code></pre>
+  </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.boodoo && window.boodoo.MarkdownEditor) {
+      new window.boodoo.MarkdownEditor('#demoMarkdownEditor', {
+        id: 'demoMarkdownTextarea',
+        name: 'demoMarkdownTextarea'
+      });
+    }
+  });
+</script>

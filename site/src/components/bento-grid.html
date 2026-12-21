@@ -12,7 +12,7 @@ order: 70
 
 <section class="docs-section">
   <h2><span>Basic Example</span></h2>
-  <div class="bd-example p-2 border rounded">
+  <div class="bd-example">
     <div class="row g-1">
       <div class="col-md-8">
         <div class="card p-1">
@@ -28,4 +28,36 @@ order: 70
       </div>
     </div>
   </div>
+  <div class="highlight">
+    <pre><code class="language-html">&lt;div class="row g-1"&gt;
+  &lt;div class="col-md-8"&gt;
+    &lt;div class="card p-1"&gt;
+      &lt;h5 class="card-title"&gt;&lt;span&gt;Primary Metric&lt;/span&gt;&lt;/h5&gt;
+      &lt;p class="card-text text-muted mb-0"&gt;&lt;span&gt;Wide BentoItem spanning two columns on desktop.&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card p-1"&gt;
+      &lt;h5 class="card-title"&gt;&lt;span&gt;Summary&lt;/span&gt;&lt;/h5&gt;
+      &lt;p class="card-text text-muted mb-0"&gt;&lt;span&gt;Single-column BentoItem.&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { BentoGrid, BentoItem } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;BentoGrid columns={3}&gt;
+      &lt;BentoItem colSpan={2}&gt;
+        &lt;h5 className="card-title"&gt;Primary Metric&lt;/h5&gt;
+        &lt;p className="card-text text-muted mb-0"&gt;Wide BentoItem spanning two columns on desktop.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+      &lt;BentoItem&gt;
+        &lt;h5 className="card-title"&gt;Summary&lt;/h5&gt;
+        &lt;p className="card-text text-muted mb-0"&gt;Single-column BentoItem.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+    &lt;/BentoGrid&gt;
+  );
+}</template>
+</div>
 </section>

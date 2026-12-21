@@ -38,7 +38,27 @@ order: 32
     &lt;button type="button" class="btn btn-sm btn-primary rounded-pill"&gt;&lt;span&gt;Send →&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">import { useState } from 'react';
+import { AiPrompt } from 'boodoo/react';
+
+export default function App() {
+  const [prompt, setPrompt] = useState('');
+
+  return (
+    &lt;AiPrompt
+      id="ai-input"
+      name="prompt"
+      value={prompt}
+      onChange={(e) =&gt; setPrompt(e.target.value)}
+      onSubmit={(text) =&gt; {
+        console.log('Prompt:', text);
+        setPrompt('');
+      }}
+      placeholder="Ask Boodoo AI anything..."
+    /&gt;
+  );
+}</template>
+</div>
 </section>
 
 <section class="docs-section mt-5">
@@ -63,5 +83,17 @@ order: 32
 &lt;div class="chat-bubble chat-bubble-ai"&gt;
   &lt;p&gt;&lt;span&gt;AI assistant reply goes here...&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  </div>
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="d-flex flex-column gap-2"&gt;
+      &lt;div className="chat-bubble chat-bubble-user"&gt;
+        &lt;p className="mb-0"&gt;User question goes here...&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div className="chat-bubble chat-bubble-ai"&gt;
+        &lt;p className="mb-0"&gt;AI assistant reply goes here...&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
+</div>
 </section>

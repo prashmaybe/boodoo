@@ -984,7 +984,7 @@ export function FloatingBar({
 
 export function SpeedDial({
   actions = [],
-  icon = 'hi-plus',
+  icon = 'hi-add-circle',
   label = 'Quick actions',
   open: controlledOpen,
   onOpenChange,

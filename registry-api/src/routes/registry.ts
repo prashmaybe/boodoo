@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { Component } from '../models/Component';
 import { ComponentVersion } from '../models/ComponentVersion';
-import { requireAuth, AuthRequest } from '../middleware/auth';
+import { requireAuth, isAdmin, AuthRequest } from '../middleware/auth';
 import { runAutomatedChecks } from '../services/validator';
 
 export const registryRouter = Router();
@@ -156,9 +156,13 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
 // Publish a new version of an existing component
 registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res: Response) => {
   const slug = String(req.params.slug).toLowerCase();
-  const component = await Component.findOne({ slug, creatorId: req.creatorId, status: 'live' });
+  const component = await Component.findOne({ slug, status: 'live' });
   if (!component) {
-    res.status(404).json({ error: 'Component not found or not owned by you' });
+    res.status(404).json({ error: 'Component not found' });
+    return;
+  }
+  if (String(component.creatorId) !== req.creatorId && !(await isAdmin(req.creatorId))) {
+    res.status(403).json({ error: 'Component not owned by you' });
     return;
   }
 
@@ -208,16 +212,19 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
   });
 });
 
-// Remove/unpublish own component
+// Remove/unpublish own component (or any component if admin)
 registryRouter.delete('/:slug', requireAuth, async (req: AuthRequest, res: Response) => {
-  const component = await Component.findOneAndUpdate(
-    { slug: String(req.params.slug).toLowerCase(), creatorId: req.creatorId },
-    { status: 'removed' },
-    { new: true }
-  );
-  if (!component) {
-    res.status(404).json({ error: 'Component not found or not owned by you' });
+  const slug = String(req.params.slug).toLowerCase();
+  const existing = await Component.findOne({ slug });
+  if (!existing) {
+    res.status(404).json({ error: 'Component not found' });
     return;
   }
-  res.json({ removed: true, slug: component.slug });
+  if (String(existing.creatorId) !== req.creatorId && !(await isAdmin(req.creatorId))) {
+    res.status(403).json({ error: 'Component not owned by you' });
+    return;
+  }
+  existing.status = 'removed';
+  await existing.save();
+  res.json({ removed: true, slug: existing.slug });
 });

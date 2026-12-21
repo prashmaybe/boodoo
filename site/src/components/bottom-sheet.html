@@ -43,6 +43,23 @@ order: 4
     &lt;span&gt;Full-Height Sheet&lt;/span&gt;
   &lt;/button&gt;
 &lt;/div&gt;</code></pre>
+    <template class="highlight-react">import { useState } from 'react';
+import { BottomSheet, Button } from 'boodoo/react';
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; setOpen(true)}&gt;
+        Open Bottom Sheet
+      &lt;/Button&gt;
+      &lt;BottomSheet open={open} onClose={() =&gt; setOpen(false)} title="Quick Share &amp; Actions"&gt;
+        &lt;p&gt;Swipe down on the handle or tap outside to dismiss.&lt;/p&gt;
+      &lt;/BottomSheet&gt;
+    &lt;/&gt;
+  );
+}</template>
   </div>
 </section>
 
@@ -215,7 +232,7 @@ const { isOpen, open, close } = useDisclosure();
   &lt;/button&gt;
 
   &lt;div v-if="isOpen" class="bottom-sheet show" role="dialog" aria-modal="true"&gt;
-    &lt;div class="bottom-sheet-handle-wrap"&gt;&lt;div class="bottom-sheet-handle"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="bottom-sheet-handle-wrap" aria-hidden="true"&gt;&lt;div class="bottom-sheet-handle"&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class="bottom-sheet-header"&gt;
       &lt;h5 class="bottom-sheet-title"&gt;&lt;span&gt;Actions&lt;/span&gt;&lt;/h5&gt;
       &lt;button type="button" class="btn-close" @click="close" aria-label="Close"&gt;&lt;/button&gt;
@@ -278,8 +295,8 @@ const styles = StyleSheet.create({
 </section>
 
 <!-- Interactive Demo Sheets mounted on page -->
-<div class="bottom-sheet" id="demoSheet" tabindex="-1" aria-labelledby="demoSheetTitle">
-  <div class="bottom-sheet-handle-wrap">
+<div class="bottom-sheet" id="demoSheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="demoSheetTitle">
+  <div class="bottom-sheet-handle-wrap" aria-hidden="true">
     <div class="bottom-sheet-handle"></div>
   </div>
   <div class="bottom-sheet-header">
@@ -287,18 +304,18 @@ const styles = StyleSheet.create({
     <button type="button" class="btn-close" data-boodoo-dismiss="bottom-sheet" aria-label="Close"></button>
   </div>
   <div class="bottom-sheet-body">
-    <p>Swipe down on the handle or drag anywhere to dismiss this bottom sheet.</p>
+    <p><span>Swipe down on the handle or drag anywhere to dismiss this bottom sheet.</span></p>
     <div class="list-group">
-      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-        <span>📤</span>
+      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-1">
+        <i class="hi-share" aria-hidden="true"></i>
         <span>Share link via Mail or Apps</span>
       </a>
-      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-        <span>📋</span>
+      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-1">
+        <i class="hi-copy" aria-hidden="true"></i>
         <span>Copy URL to Clipboard</span>
       </a>
-      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-        <span>⭐</span>
+      <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-1">
+        <i class="hi-star" aria-hidden="true"></i>
         <span>Add to Favorites</span>
       </a>
     </div>
@@ -313,8 +330,8 @@ const styles = StyleSheet.create({
   </div>
 </div>
 
-<div class="bottom-sheet bottom-sheet-half" id="demoSheetHalf" tabindex="-1" aria-labelledby="halfSheetTitle">
-  <div class="bottom-sheet-handle-wrap">
+<div class="bottom-sheet bottom-sheet-half" id="demoSheetHalf" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="halfSheetTitle">
+  <div class="bottom-sheet-handle-wrap" aria-hidden="true">
     <div class="bottom-sheet-handle"></div>
   </div>
   <div class="bottom-sheet-header">
@@ -322,7 +339,7 @@ const styles = StyleSheet.create({
     <button type="button" class="btn-close" data-boodoo-dismiss="bottom-sheet" aria-label="Close"></button>
   </div>
   <div class="bottom-sheet-body">
-    <p>This is a half-height sheet variant using <code>.bottom-sheet-half</code>, ideal for quick option selections.</p>
+    <p><span>This is a half-height sheet variant using <code>.bottom-sheet-half</code>, ideal for quick option selections.</span></p>
   </div>
   <div class="bottom-sheet-footer">
     <button type="button" class="btn btn-primary" data-boodoo-dismiss="bottom-sheet">
@@ -331,8 +348,8 @@ const styles = StyleSheet.create({
   </div>
 </div>
 
-<div class="bottom-sheet bottom-sheet-full" id="demoSheetFull" tabindex="-1" aria-labelledby="fullSheetTitle">
-  <div class="bottom-sheet-handle-wrap">
+<div class="bottom-sheet bottom-sheet-full" id="demoSheetFull" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="fullSheetTitle">
+  <div class="bottom-sheet-handle-wrap" aria-hidden="true">
     <div class="bottom-sheet-handle"></div>
   </div>
   <div class="bottom-sheet-header">
@@ -340,8 +357,8 @@ const styles = StyleSheet.create({
     <button type="button" class="btn-close" data-boodoo-dismiss="bottom-sheet" aria-label="Close"></button>
   </div>
   <div class="bottom-sheet-body">
-    <p>This is a full-height sheet variant using <code>.bottom-sheet-full</code>, covering the full viewport on mobile
-      for immersive task flows.</p>
+    <p><span>This is a full-height sheet variant using <code>.bottom-sheet-full</code>, covering the full viewport on mobile
+      for immersive task flows.</span></p>
   </div>
   <div class="bottom-sheet-footer">
     <button type="button" class="btn btn-secondary" data-boodoo-dismiss="bottom-sheet">

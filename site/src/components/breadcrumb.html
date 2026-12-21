@@ -23,7 +23,21 @@ order: 4
     &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Library&lt;/a&gt;&lt;/li&gt;
     &lt;li class="breadcrumb-item active" aria-current="page"&gt;Data&lt;/li&gt;
   &lt;/ol&gt;
-&lt;/nav&gt;</code></pre></div>
+&lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Breadcrumb } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Breadcrumb
+      items={[
+        { key: 'home', label: 'Home', href: '#' },
+        { key: 'library', label: 'Library', href: '#' },
+        { key: 'data', label: 'Data' },
+      ]}
+    /&gt;
+  );
+}</template>
+</div>
 
 <h2 id="divider">Dividers</h2>
 <p>Dividers are automatically added by CSS via <code>::before</code> and <code>content</code>. Change the divider with a CSS custom property or use the icon flavor.</p>
@@ -41,7 +55,21 @@ order: 4
     &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li class="breadcrumb-item active" aria-current="page"&gt;Library&lt;/li&gt;
   &lt;/ol&gt;
-&lt;/nav&gt;</code></pre></div>
+&lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Breadcrumb } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Breadcrumb
+      className="breadcrumb-icon"
+      items={[
+        { key: 'home', label: 'Home', href: '#' },
+        { key: 'library', label: 'Library' },
+      ]}
+    /&gt;
+  );
+}</template>
+</div>
 
 <h2 id="background">With background</h2>
 <div class="bd-example">
@@ -61,4 +89,18 @@ order: 4
     &lt;li class=&quot;breadcrumb-item active&quot; aria-current=&quot;page&quot;&gt;Data&lt;/li&gt;
   &lt;/ol&gt;
 &lt;/nav&gt;</code></pre>
+  <template class="highlight-react">import { Breadcrumb } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;Breadcrumb
+      className="breadcrumb-bg"
+      items={[
+        { key: 'home', label: 'Home', href: '#' },
+        { key: 'library', label: 'Library', href: '#' },
+        { key: 'data', label: 'Data' },
+      ]}
+    /&gt;
+  );
+}</template>
 </div>

@@ -19,7 +19,24 @@ export class MentionInput extends BaseComponent {
       : this._element.querySelector('input, textarea');
 
     this._trigger = this._config.trigger || this._element.dataset.boodooTrigger || '@';
-    this._items = Array.isArray(this._config.items) ? this._config.items : [];
+    let initialItems = Array.isArray(this._config.items) ? this._config.items : [];
+    if (!initialItems.length && this._element.dataset.boodooItems) {
+      const raw = this._element.dataset.boodooItems.trim();
+      if (raw.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) initialItems = parsed;
+        } catch {
+          // ignore malformed JSON
+        }
+      } else {
+        initialItems = raw
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+    }
+    this._items = initialItems;
     this._filtered = [];
     this._activeIndex = 0;
     this._isOpen = false;
@@ -164,5 +181,5 @@ export class MentionInput extends BaseComponent {
   }
 }
 
-initDataApi(MentionInput, 'mention-input');
+initDataApi(MentionInput, '[data-boodoo="mention-input"]');
 export default MentionInput;

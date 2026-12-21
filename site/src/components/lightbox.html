@@ -46,4 +46,62 @@ order: 17
     &lt;/a&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Lightbox } from 'boodoo/react';
+
+const IMAGES = [
+  {
+    src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&amp;auto=format&amp;fit=crop&amp;q=80',
+    thumb: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&amp;auto=format&amp;fit=crop&amp;q=80',
+    alt: 'Mountain Landscape',
+    caption: 'Misty mountain landscape at sunrise',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&amp;auto=format&amp;fit=crop&amp;q=80',
+    thumb: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&amp;auto=format&amp;fit=crop&amp;q=80',
+    alt: 'Fog over forest',
+    caption: 'Serene fog over forest hills',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1200&amp;auto=format&amp;fit=crop&amp;q=80',
+    thumb: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=400&amp;auto=format&amp;fit=crop&amp;q=80',
+    alt: 'Valley view',
+    caption: 'Emerald valley between rugged peaks',
+  },
+];
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+
+  return (
+    &lt;&gt;
+      &lt;div className="row g-3"&gt;
+        {IMAGES.map((img, i) =&gt; (
+          &lt;div className="col-sm-4" key={img.src}&gt;
+            &lt;a
+              href={img.src}
+              className="lightbox-trigger d-block"
+              onClick={(e) =&gt; {
+                e.preventDefault();
+                setIndex(i);
+                setOpen(true);
+              }}
+            &gt;
+              &lt;img src={img.thumb} alt={img.alt} className="img-fluid rounded shadow-sm" /&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+
+      &lt;Lightbox
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        items={IMAGES}
+        activeIndex={index}
+        onIndexChange={setIndex}
+      /&gt;
+    &lt;/&gt;
+  );
+}</template>
 </div>

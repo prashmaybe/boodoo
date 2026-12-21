@@ -15,8 +15,11 @@ description: Accessible, keyboard-navigable multi-chip tag editor and badge sele
       <h5 class="card-title mb-0"><span>Interactive Chip Editor</span></h5>
     </div>
     <div class="card-body">
-      <div id="demoChipInput" class="boodoo-chip-input-container p-2 border rounded"
-        data-placeholder="Type tag and press Enter..."></div>
+      <div id="demoChipInput" class="chip-input-container"
+        data-placeholder="Type tag and press Enter...">
+        <input type="text" id="demoChipInputField" name="tags" class="chip-input-field"
+          placeholder="Type tag and press Enter..." />
+      </div>
       <p class="text-muted small mt-2 mb-0"><span>Type text and press <kbd>Enter</kbd> or <kbd>,</kbd> to create tags.
           Press <kbd>Backspace</kbd> to delete.</span></p>
     </div>
@@ -24,7 +27,8 @@ description: Accessible, keyboard-navigable multi-chip tag editor and badge sele
 
   <div class="docs-section mb-4">
     <h3 class="fw-bold"><span>HTML &amp; JavaScript Usage</span></h3>
-    <pre class="boodoo-code-block"><code class="language-html">&lt;div id="myTags" class="boodoo-chip-input-container" data-placeholder="Add skills..."&gt;&lt;/div&gt;
+    <div class="highlight">
+      <pre><code class="language-html">&lt;div id="myTags" class="chip-input-container" data-placeholder="Add skills..."&gt;&lt;/div&gt;
 
 &lt;script&gt;
   import { ChipInput } from 'boodoo';
@@ -36,6 +40,23 @@ description: Accessible, keyboard-navigable multi-chip tag editor and badge sele
     onChange: (chips) => console.log('Current tags:', chips)
   });
 &lt;/script&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { ChipInput } from 'boodoo/react';
+
+export default function App() {
+  const [chips, setChips] = useState(['JavaScript', 'TypeScript', 'CSS']);
+
+  return (
+    &lt;ChipInput
+      id="myTags"
+      name="tags"
+      value={chips}
+      onChange={setChips}
+      placeholder="Add skills..."
+    /&gt;
+  );
+}</template>
+</div>
   </div>
 
   <div class="docs-section mb-4">
@@ -84,6 +105,8 @@ description: Accessible, keyboard-navigable multi-chip tag editor and badge sele
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (window.boodoo && window.boodoo.ChipInput) {
+      const existing = window.boodoo.ChipInput.getInstance('#demoChipInput');
+      if (existing) existing.dispose();
       new window.boodoo.ChipInput('#demoChipInput', {
         initialChips: ['Design Systems', 'CSS3', 'Accessibility'],
       });

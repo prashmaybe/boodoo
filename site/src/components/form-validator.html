@@ -1,20 +1,78 @@
----
+<!--
 title: Form Validator
 description: Zero-dependency form validation tied to .is-valid/.is-invalid classes and ARIA attributes.
-group: components
----
+section: components
+-->
 
-<section class="mb-5">
-  <h2 class="h4 mb-3">Validated Form</h2>
-  <p>Attach <code>data-boodoo="form-validator"</code> to any <code>&lt;form&gt;</code> element.</p>
-  <div class="bd-example p-3 border rounded mb-3">
+<section class="docs-section">
+  <h2><span>Validated Form</span></h2>
+  <p>Attach <code>data-boodoo="form-validator"</code> to any <code>&lt;form&gt;</code> element for live validation with
+    <code>.is-valid</code> / <code>.is-invalid</code> classes and ARIA attributes.</p>
+
+  <div class="bd-example">
     <form data-boodoo="form-validator">
       <div class="mb-3">
-        <label for="valEmail" class="form-label">Email</label>
+        <label for="valEmail" class="form-label"><span>Email</span></label>
         <input id="valEmail" name="email" type="email" class="form-control" required>
         <div class="invalid-feedback"><span>Please enter a valid email address.</span></div>
       </div>
-      <button type="submit" class="btn btn-primary">Submit</button>
+      <button type="submit" class="btn btn-primary"><span>Submit</span></button>
     </form>
+  </div>
+
+  <div class="highlight">
+    <pre><code class="language-html">&lt;form data-boodoo="form-validator"&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="valEmail" class="form-label"&gt;&lt;span&gt;Email&lt;/span&gt;&lt;/label&gt;
+    &lt;input id="valEmail" name="email" type="email" class="form-control" required&gt;
+    &lt;div class="invalid-feedback"&gt;&lt;span&gt;Please enter a valid email address.&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-primary"&gt;&lt;span&gt;Submit&lt;/span&gt;&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, FormValidator, Input } from 'boodoo/react';
+
+export default function App() {
+  const [validated, setValidated] = useState(false);
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    setValidated(true);
+  };
+
+  return (
+    &lt;FormValidator validated={validated} onSubmit={handleSubmit}&gt;
+      &lt;div className="mb-3"&gt;
+        &lt;Input
+          id="valEmail"
+          name="email"
+          type="email"
+          label="Email"
+          required
+        /&gt;
+        &lt;div className="invalid-feedback"&gt;Please enter a valid email address.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;Button variant="primary" type="submit"&gt;Submit&lt;/Button&gt;
+    &lt;/FormValidator&gt;
+  );
+}</template>
+</div>
+</section>
+
+<section class="docs-section">
+  <h2><span>JavaScript Usage</span></h2>
+  <div class="highlight">
+    <pre><code class="language-javascript">import { FormValidator } from 'boodoo';
+
+const form = document.querySelector('[data-boodoo="form-validator"]');
+const validator = new FormValidator(form, {
+  live: true,
+  rules: {
+    email: { required: true, email: true }
+  }
+});
+
+form.addEventListener('boodoo:form:valid', () => console.log('Valid!'));
+form.addEventListener('boodoo:form:invalid', (e) => console.log('Errors:', e.detail.errors));</code></pre>
   </div>
 </section>

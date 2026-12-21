@@ -124,5 +124,5 @@ export class FormValidator extends BaseComponent {
   }
 }
 
-initDataApi(FormValidator, 'form-validator');
+initDataApi(FormValidator, '[data-boodoo="form-validator"]');
 export default FormValidator;

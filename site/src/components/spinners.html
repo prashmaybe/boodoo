@@ -19,6 +19,11 @@ order: 21
   <pre><code>&lt;div class="spinner-border text-primary" role="status"&gt;
   &lt;span class="visually-hidden"&gt;Loading...&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Spinner } from 'boodoo/react';
+
+export default function App() {
+  return &lt;Spinner variant="primary" /&gt;;
+}</template>
 </div>
 
 <h2 id="colors">Colors</h2>
@@ -35,6 +40,19 @@ order: 21
 &lt;div class=&quot;spinner-border text-danger&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-border text-warning&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-border text-info&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Spinner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-wrap gap-3"&gt;
+      &lt;Spinner variant="primary" /&gt;
+      &lt;Spinner variant="success" /&gt;
+      &lt;Spinner variant="danger" /&gt;
+      &lt;Spinner variant="warning" /&gt;
+      &lt;Spinner variant="info" /&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="growing">Growing spinner</h2>
@@ -48,6 +66,17 @@ order: 21
   <pre><code>&lt;div class=&quot;spinner-grow text-primary&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-grow text-success&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-grow text-danger&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Spinner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-wrap gap-3"&gt;
+      &lt;Spinner variant="primary" grow /&gt;
+      &lt;Spinner variant="success" grow /&gt;
+      &lt;Spinner variant="danger" grow /&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="size">Size</h2>
@@ -61,6 +90,17 @@ order: 21
   <pre><code>&lt;div class=&quot;spinner-border spinner-border-sm&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-border&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;spinner-border spinner-border-lg&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading...&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Spinner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex flex-wrap gap-3 align-items-center"&gt;
+      &lt;Spinner size="sm" /&gt;
+      &lt;Spinner /&gt;
+      &lt;Spinner className="spinner-border-lg" /&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <h2 id="buttons">Buttons</h2>
@@ -81,4 +121,16 @@ order: 21
 
 &lt;!-- CSS-only loading state -->
 &lt;button type="button" class="btn btn-primary btn-loading"&gt;Saving...&lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { Button, Spinner } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="d-flex gap-2 flex-wrap"&gt;
+      &lt;Button variant="primary" disabled&gt;
+        &lt;Spinner size="sm" aria-hidden="true" /&gt;
+      &lt;/Button&gt;
+      &lt;Button variant="primary" loading&gt;Saving...&lt;/Button&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>

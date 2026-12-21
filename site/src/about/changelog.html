@@ -65,6 +65,80 @@ order: 7
 
 <ul class="timeline changelog-timeline mt-4">
 
+  <!-- Version 1.4.4 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-4">
+            <span>v1.4.4</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 21, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.4"
+            target="_blank" rel="noopener">
+            <span>v1.4.4</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+          <span>Version 1.4.4 Release &mdash; JSON Navigation, Docs Parity &amp; Component Auto-Init Fixes</span>
+        </h3>
+        <p><span>boodoo <strong>v1.4.4</strong> unifies top navigation, header actions, and the version switcher under
+            static JSON sources of truth, standardizes component docs pages on the <code>.bd-example</code> +
+            <code>.highlight</code> pattern, and resolves runtime initialization and styling bugs across multiple
+            interactive components.</span></p>
+        <ul class="mb-0">
+          <li><span><strong>JSON-driven navigation</strong>: Added <code>site/data/site-nav.json</code>,
+              <code>site/data/header-nav.json</code>, and <code>site/data/versions.json</code> synced across docs and
+              static pages during <code>npm run site</code>.</span></li>
+          <li><span><strong>Component fixes</strong>: Fixed <code>initDataApi</code> selectors for
+              <code>TimePicker</code>, <code>Sortable</code>, <code>MentionInput</code>, and
+              <code>FormValidator</code>; exported <code>MarkdownEditor</code> in the main bundle; added
+              <code>clipboard.writeText()</code> alias; added delegated toggle and configurable default close button on
+              <code>DialogFullscreen</code>; added <code>data-boodoo-items</code> support on
+              <code>MentionInput</code>.</span></li>
+          <li><span><strong>Registry &amp; external components</strong>: Added the registry CLI <code>list</code>
+              command, tutorial and CLI doc pages, and cleaned up registry UI/docs and footer links (removed
+              <code>registry/detail.html</code> and API health links). Added <code>admin</code> role support in
+              <code>registry-api</code> so admins can publish new versions or unpublish any registry component, scoped
+              <code>registry/tsconfig.json</code> to <code>src/index.ts</code>, and removed unused legacy backend files
+              from <code>registry/src/</code>.</span></li>
+          <li><span><strong>React &amp; LESS parity</strong>: Added missing React components and HTML-equivalent aliases
+              for 1:1 parity, ported <code>_saas-components</code> to LESS with an SCSS/LESS parity CI test, and added
+              HTML/React snippet tabs with Haticons browser icons in docs.</span></li>
+          <li><span><strong>Security &amp; dependencies</strong>: Upgraded Haticons CDN to <code>1.0.4</code> across
+              docs, site, registry, CLI, and templates, and resolved <code>npm audit</code> vulnerabilities in root and
+              <code>registry/</code>.</span></li>
+          <li><span><strong>Native &amp; advanced React components</strong>: Added
+              <code>react/native.js</code> and <code>react-native/native.js</code> (<code>NativeWindow</code>,
+              <code>NativeTitlebar</code>, <code>NativeButton</code>, <code>NativeCard</code>,
+              <code>NativeSidebar</code>, <code>NativeAppBar</code>, <code>NativeToolbar</code>), plus
+              <code>react/advanced.js</code> (<code>ChatBubble</code>, <code>AIStream</code>, <code>FilterPill</code>,
+              <code>FilterBar</code>, <code>KanbanBoard</code>, <code>KanbanColumn</code>, <code>KanbanCard</code>,
+              <code>BackToTop</code>).</span></li>
+          <li><span><strong>Component &amp; CSS fixes</strong>: Fixed <code>.btn-close</code> and
+              <code>.btn-close-white</code> SVG data URL encoding (<code>%23000</code> / <code>%23fff</code>),
+              <code>.btn-icon</code> icon color inheritance, <code>.bg-*-subtle</code> emphasis text colors,
+              <code>ScrollSpy</code> container-relative scrolling and <code>data-boodoo-offset="0"</code>, and
+              <code>virtual-list.html</code> section/header layout.</span></li>
+          <li><span><strong>React doc snippets</strong>: Replaced placeholder <code>&lt;Component /&gt;</code> snippets
+              with working <code>boodoo/react</code> examples across the component documentation pages.</span></li>
+          <li><span><strong>Styles &amp; dark theme</strong>: Constrained <code>.time-picker-menu</code> and
+              <code>.mention-menu</code> with scrollable max-height in SCSS &amp; LESS, fixed
+              <code>.image-compare</code> default block width so absolute overlays do not collapse to <code>0px</code>,
+              and fixed dark theme contrast.</span></li>
+        </ul>
+      </div>
+    </div>
+  </li>
+
   <!-- Version 1.4.3 -->
   <li class="timeline-item">
     <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
@@ -74,7 +148,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-3">
             <span>v1.4.3</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">

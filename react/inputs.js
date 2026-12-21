@@ -943,3 +943,31 @@ export function FormValidator({
     children
   );
 }
+
+export function InputGroup({ size, className = '', children, ...props }) {
+  return React.createElement(
+    'div',
+    {
+      className: ['input-group', size ? `input-group-${size}` : '', className]
+        .filter(Boolean)
+        .join(' '),
+      ...props,
+    },
+    children
+  );
+}
+
+export function FloatingLabel({ controlId, label, className = '', children, ...props }) {
+  return React.createElement(
+    'div',
+    {
+      className: ['form-floating', className].filter(Boolean).join(' '),
+      ...props,
+    },
+    children,
+    label ? React.createElement('label', { htmlFor: controlId }, label) : null
+  );
+}
+
+export const Range = Slider;
+export const TimePicker = TimePickerInput;
