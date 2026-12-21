@@ -30,7 +30,14 @@ order: 72
   <template class="highlight-react">import { ApiKeyField } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ApiKeyField /&gt;;
+  return (
+    &lt;ApiKeyField
+      id="api-key-demo"
+      label="API Key"
+      value="bd_live_example_token_1234"
+      onCopy={(key) =&gt; console.log('Copied:', key)}
+    /&gt;
+  );
 }</template>
 </div>
 </section>

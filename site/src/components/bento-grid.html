@@ -43,10 +43,21 @@ order: 70
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { BentoGrid } from 'boodoo/react';
+  <template class="highlight-react">import { BentoGrid, BentoItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;BentoGrid /&gt;;
+  return (
+    &lt;BentoGrid columns={3}&gt;
+      &lt;BentoItem colSpan={2}&gt;
+        &lt;h5 className="card-title"&gt;Primary Metric&lt;/h5&gt;
+        &lt;p className="card-text text-muted mb-0"&gt;Wide BentoItem spanning two columns on desktop.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+      &lt;BentoItem&gt;
+        &lt;h5 className="card-title"&gt;Summary&lt;/h5&gt;
+        &lt;p className="card-text text-muted mb-0"&gt;Single-column BentoItem.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+    &lt;/BentoGrid&gt;
+  );
 }</template>
 </div>
 </section>

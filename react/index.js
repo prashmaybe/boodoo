@@ -24,6 +24,7 @@ export * from './lists.js';
 export * from './navigation.js';
 export * from './overlays.js';
 export * from './native.js';
+export * from './advanced.js';
 
 // Re-export core components directly for explicit barrel discoverability
 export { Button } from './buttons.js';

@@ -102,6 +102,23 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { StatWidget } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="row g-3"&gt;
+      &lt;div className="col-12 col-md-4"&gt;
+        &lt;StatWidget title="Total Revenue" value="$128,450" change="14.8% vs last month" trend="up" icon="$" /&gt;
+      &lt;/div&gt;
+      &lt;div className="col-12 col-md-4"&gt;
+        &lt;StatWidget title="Active Subscriptions" value="3,420" change="8.2% new accounts" trend="up" icon="#" /&gt;
+      &lt;/div&gt;
+      &lt;div className="col-12 col-md-4"&gt;
+        &lt;StatWidget title="Bounce Rate" value="24.3%" change="2.1% improved retention" trend="down" icon="%" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <!-- 2. Activity Feed & Notification Center -->
@@ -162,6 +179,27 @@ order: 28
     &lt;/div&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
+  <template class="highlight-react">import { Avatar, Badge } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;ul className="activity-feed demo-max-w600"&gt;
+      &lt;li className="feed-item unread"&gt;
+        &lt;div className="feed-avatar"&gt;
+          &lt;Avatar initials="JD" size="sm" className="text-bg-primary" /&gt;
+        &lt;/div&gt;
+        &lt;div className="feed-body"&gt;
+          &lt;h5 className="feed-title"&gt;New team invitation accepted&lt;/h5&gt;
+          &lt;p className="feed-text"&gt;Jane Doe has accepted your invitation to join the workspace.&lt;/p&gt;
+          &lt;p className="feed-meta"&gt;10 minutes ago&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div className="feed-action"&gt;
+          &lt;Badge variant="primary"&gt;New&lt;/Badge&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  );
+}</template>
 </div>
 
 <!-- 3. Mega Menu -->
@@ -240,6 +278,42 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button } from 'boodoo/react';
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;div className="position-relative p-3 bg-light rounded"&gt;
+      &lt;Button variant="primary" outline onClick={() =&gt; setOpen((prev) =&gt; !prev)}&gt;
+        Toggle Mega Menu
+      &lt;/Button&gt;
+      {open &amp;&amp; (
+        &lt;div className="mega-menu"&gt;
+          &lt;div className="mega-menu-panel show"&gt;
+            &lt;div className="mega-menu-grid"&gt;
+              &lt;div&gt;
+                &lt;h5 className="mega-menu-heading"&gt;Products&lt;/h5&gt;
+                &lt;ul className="mega-menu-list"&gt;
+                  &lt;li&gt;&lt;a href="#analytics"&gt;Analytics Cloud&lt;/a&gt;&lt;/li&gt;
+                  &lt;li&gt;&lt;a href="#security"&gt;Enterprise Shield&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h5 className="mega-menu-heading"&gt;Developers&lt;/h5&gt;
+                &lt;ul className="mega-menu-list"&gt;
+                  &lt;li&gt;&lt;a href="#api"&gt;API Documentation&lt;/a&gt;&lt;/li&gt;
+                  &lt;li&gt;&lt;a href="#sdk"&gt;Client SDKs&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <!-- 4. Breadcrumb with Dropdown -->
@@ -308,6 +382,17 @@ order: 28
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Dock } from 'boodoo/react';
+
+const ITEMS = [
+  { id: 'invoice', label: 'New Invoice', href: '#invoice', icon: 'hi-file' },
+  { id: 'upload', label: 'Upload File', href: '#upload', icon: 'hi-upload' },
+  { id: 'message', label: 'Send Message', href: '#message', icon: 'hi-mail' },
+];
+
+export default function App() {
+  return &lt;Dock items={ITEMS} /&gt;;
+}</template>
 </div>
 
 <!-- 6. Fullscreen Dialog -->

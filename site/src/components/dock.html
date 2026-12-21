@@ -57,8 +57,16 @@ order: 30
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { Dock } from 'boodoo/react';
 
+const ITEMS = [
+  { id: 'finder', label: 'Finder', href: '#finder', icon: 'hi-folder' },
+  { id: 'terminal', label: 'Terminal', href: '#terminal', icon: 'hi-terminal' },
+  { id: 'browser', label: 'Browser', href: '#browser', icon: 'hi-globe' },
+  { id: 'settings', label: 'Settings', href: '#settings', icon: 'hi-settings' },
+  { id: 'trash', label: 'Trash', href: '#trash', icon: 'hi-trash' },
+];
+
 export default function App() {
-  return &lt;Dock /&gt;;
+  return &lt;Dock items={ITEMS} /&gt;;
 }</template>
 </div>
 </section>

@@ -31,7 +31,23 @@ section: components
   <template class="highlight-react">import { ClipboardButton } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ClipboardButton /&gt;;
+  return (
+    &lt;div className="input-group"&gt;
+      &lt;input
+        type="text"
+        id="clipSource"
+        name="clipSource"
+        className="form-control"
+        value="npm install boodoo"
+        readOnly
+      /&gt;
+      &lt;ClipboardButton
+        text="npm install boodoo"
+        label="Copy Command"
+        copiedLabel="Copied!"
+      /&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>

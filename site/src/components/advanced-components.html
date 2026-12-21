@@ -91,6 +91,25 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { AIStream, ChatBubble } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;div className="chat-thread"&gt;
+      &lt;ChatBubble direction="incoming" author="Boodoo Assistant" time="10:42 AM"&gt;
+        &lt;p className="mb-0"&gt;Hello! How can I assist you with your design system today?&lt;/p&gt;
+      &lt;/ChatBubble&gt;
+      &lt;ChatBubble direction="outgoing" author="You" time="10:43 AM"&gt;
+        &lt;p className="mb-0"&gt;Can you explain how to build a responsive Bento grid?&lt;/p&gt;
+      &lt;/ChatBubble&gt;
+      &lt;ChatBubble direction="incoming" author="Boodoo Assistant" time="Just now"&gt;
+        &lt;AIStream&gt;
+          &lt;p className="mb-0"&gt;Apply BentoGrid and BentoItem from boodoo/react.&lt;/p&gt;
+        &lt;/AIStream&gt;
+      &lt;/ChatBubble&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -138,6 +157,29 @@ order: 28
     &lt;button type="button" class="btn btn-sm btn-outline-secondary filter-clear-btn"&gt;&lt;span&gt;Reset filters&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { FilterBar, FilterPill } from 'boodoo/react';
+
+export default function App() {
+  const [search, setSearch] = useState('');
+  const [active, setActive] = useState('all');
+
+  return (
+    &lt;FilterBar
+      searchValue={search}
+      onSearchChange={(e) =&gt; setSearch(e.target.value)}
+      onReset={() =&gt; {
+        setSearch('');
+        setActive('all');
+      }}
+    &gt;
+      &lt;FilterPill label="All" active={active === 'all'} onClick={() =&gt; setActive('all')} /&gt;
+      &lt;FilterPill label="Drafts" active={active === 'draft'} onClick={() =&gt; setActive('draft')} /&gt;
+      &lt;FilterPill label="Published" active={active === 'published'} onClick={() =&gt; setActive('published')} /&gt;
+      &lt;FilterPill label="Archived" active={active === 'archived'} onClick={() =&gt; setActive('archived')} /&gt;
+    &lt;/FilterBar&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -271,6 +313,30 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Badge, KanbanBoard, KanbanCard, KanbanColumn } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;KanbanBoard&gt;
+      &lt;KanbanColumn title="To Do" count={2}&gt;
+        &lt;KanbanCard
+          title="Add Dark Mode Tokens"
+          meta={&lt;Badge variant="primary"&gt;v1.2&lt;/Badge&gt;}
+        /&gt;
+        &lt;KanbanCard
+          title="Write API Documentation"
+          meta={&lt;Badge variant="secondary"&gt;Docs&lt;/Badge&gt;}
+        /&gt;
+      &lt;/KanbanColumn&gt;
+      &lt;KanbanColumn title="In Progress" count={1}&gt;
+        &lt;KanbanCard
+          title="Release v1.2.1 Components"
+          meta={&lt;Badge variant="success"&gt;Core&lt;/Badge&gt;}
+        /&gt;
+      &lt;/KanbanColumn&gt;
+    &lt;/KanbanBoard&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -383,6 +449,26 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { BentoGrid, BentoItem } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;BentoGrid columns={3}&gt;
+      &lt;BentoItem colSpan={2}&gt;
+        &lt;h3 className="bento-title"&gt;Performance Analytics&lt;/h3&gt;
+        &lt;p className="bento-desc mb-0"&gt;Real-time throughput metrics across all regions.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+      &lt;BentoItem&gt;
+        &lt;h3 className="bento-title"&gt;Active Users&lt;/h3&gt;
+        &lt;strong className="fs-2xl fw-bold"&gt;18.4k&lt;/strong&gt;
+      &lt;/BentoItem&gt;
+      &lt;BentoItem colSpan={3}&gt;
+        &lt;h3 className="bento-title"&gt;Edge Security&lt;/h3&gt;
+        &lt;p className="bento-desc mb-0"&gt;Zero-trust request filtering and automated TLS rotation.&lt;/p&gt;
+      &lt;/BentoItem&gt;
+    &lt;/BentoGrid&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -475,6 +561,46 @@ order: 28
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button } from 'boodoo/react';
+
+export default function App() {
+  const [available, setAvailable] = useState(['React &amp; Next.js', 'Vue.js &amp; Nuxt', 'SvelteKit']);
+  const [selected, setSelected] = useState(['Boodoo Framework']);
+
+  return (
+    &lt;div className="transfer-list"&gt;
+      &lt;div className="transfer-panel"&gt;
+        &lt;div className="transfer-header"&gt;&lt;span className="transfer-panel-title"&gt;Available&lt;/span&gt;&lt;/div&gt;
+        &lt;div className="transfer-items"&gt;
+          {available.map((item) =&gt; (
+            &lt;div className="transfer-item" key={item}&gt;&lt;span&gt;{item}&lt;/span&gt;&lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="transfer-controls"&gt;
+        &lt;Button size="sm" variant="primary" outline onClick={() =&gt; {
+          if (!available.length) return;
+          setSelected([...selected, available[0]]);
+          setAvailable(available.slice(1));
+        }}&gt;→&lt;/Button&gt;
+        &lt;Button size="sm" variant="secondary" outline onClick={() =&gt; {
+          if (!selected.length) return;
+          setAvailable([...available, selected[0]]);
+          setSelected(selected.slice(1));
+        }}&gt;←&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;div className="transfer-panel"&gt;
+        &lt;div className="transfer-header"&gt;&lt;span className="transfer-panel-title"&gt;Selected&lt;/span&gt;&lt;/div&gt;
+        &lt;div className="transfer-items"&gt;
+          {selected.map((item) =&gt; (
+            &lt;div className="transfer-item" key={item}&gt;&lt;span&gt;{item}&lt;/span&gt;&lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -538,6 +664,32 @@ order: 28
     &lt;span class="audio-wave-bar" style="height: 30%;"&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { Button } from 'boodoo/react';
+
+export default function App() {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    &lt;div className="audio-player"&gt;
+      &lt;div className="audio-controls d-flex align-items-center gap-0.5"&gt;
+        &lt;Button
+          variant="primary"
+          size="sm"
+          className="rounded-circle"
+          aria-label={playing ? 'Pause audio' : 'Play audio'}
+          onClick={() =&gt; setPlaying((p) =&gt; !p)}
+        &gt;
+          {playing ? '⏸' : '▶'}
+        &lt;/Button&gt;
+        &lt;div className="audio-meta"&gt;
+          &lt;span className="audio-title"&gt;Deep Focus Session #4&lt;/span&gt;
+          &lt;span className="audio-time"&gt;01:24 / 04:30&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -594,6 +746,20 @@ order: 28
     &lt;input type="color" id="nativeColorVal" name="nativeColorVal" class="color-picker-native" value="#7c3aed" aria-label="Pick custom color"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { useState } from 'react';
+import { ColorPicker } from 'boodoo/react';
+
+export default function App() {
+  const [color, setColor] = useState('#7c3aed');
+
+  return (
+    &lt;ColorPicker
+      id="demoColorPicker"
+      value={color}
+      onChange={setColor}
+    /&gt;
+  );
+}</template>
 </div>
 
 <hr class="my-3">
@@ -619,4 +785,9 @@ order: 28
   <pre><code class="language-html">&lt;button type="button" class="back-to-top" data-boodoo="back-to-top" aria-label="Back to top"&gt;
   &lt;span&gt;&uarr;&lt;/span&gt;
 &lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { BackToTop } from 'boodoo/react';
+
+export default function App() {
+  return &lt;BackToTop label="Back to top" /&gt;;
+}</template>
 </div>

@@ -24,7 +24,11 @@ order: 80
   <template class="highlight-react">import { Box } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Box /&gt;;
+  return (
+    &lt;Box className="p-1 border rounded bg-body-tertiary"&gt;
+      &lt;p className="mb-0"&gt;Basic Box container using spacing, border, and surface utilities.&lt;/p&gt;
+    &lt;/Box&gt;
+  );
 }</template>
 </div>
 </section>
@@ -44,10 +48,16 @@ export default function App() {
   &lt;span class="badge bg-secondary"&gt;&lt;span&gt;Item 2&lt;/span&gt;&lt;/span&gt;
   &lt;span class="badge bg-info"&gt;&lt;span&gt;Item 3&lt;/span&gt;&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Box } from 'boodoo/react';
+  <template class="highlight-react">import { Badge, HStack } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Box /&gt;;
+  return (
+    &lt;HStack className="align-items-center gap-0.5"&gt;
+      &lt;Badge variant="primary"&gt;Item 1&lt;/Badge&gt;
+      &lt;Badge variant="secondary"&gt;Item 2&lt;/Badge&gt;
+      &lt;Badge variant="info"&gt;Item 3&lt;/Badge&gt;
+    &lt;/HStack&gt;
+  );
 }</template>
 </div>
 </section>
@@ -67,10 +77,16 @@ export default function App() {
   &lt;span class="badge bg-secondary"&gt;&lt;span&gt;Row 2&lt;/span&gt;&lt;/span&gt;
   &lt;span class="badge bg-info"&gt;&lt;span&gt;Row 3&lt;/span&gt;&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Box } from 'boodoo/react';
+  <template class="highlight-react">import { Badge, VStack } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Box /&gt;;
+  return (
+    &lt;VStack className="align-items-start gap-0.5"&gt;
+      &lt;Badge variant="primary"&gt;Row 1&lt;/Badge&gt;
+      &lt;Badge variant="secondary"&gt;Row 2&lt;/Badge&gt;
+      &lt;Badge variant="info"&gt;Row 3&lt;/Badge&gt;
+    &lt;/VStack&gt;
+  );
 }</template>
 </div>
 </section>
@@ -86,10 +102,14 @@ export default function App() {
     <pre><code class="language-html">&lt;div class="d-flex align-items-center justify-content-center p-2 border rounded bg-body-tertiary"&gt;
   &lt;span class="badge bg-primary"&gt;&lt;span&gt;Centered Content&lt;/span&gt;&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Box } from 'boodoo/react';
+  <template class="highlight-react">import { Badge, Center } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Box /&gt;;
+  return (
+    &lt;Center className="p-2 border rounded bg-body-tertiary"&gt;
+      &lt;Badge variant="primary"&gt;Centered Content&lt;/Badge&gt;
+    &lt;/Center&gt;
+  );
 }</template>
 </div>
 </section>

@@ -40,10 +40,21 @@ description: Accessible, keyboard-navigable multi-chip tag editor and badge sele
     onChange: (chips) => console.log('Current tags:', chips)
   });
 &lt;/script&gt;</code></pre>
-  <template class="highlight-react">import { ChipInput } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { ChipInput } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ChipInput /&gt;;
+  const [chips, setChips] = useState(['JavaScript', 'TypeScript', 'CSS']);
+
+  return (
+    &lt;ChipInput
+      id="myTags"
+      name="tags"
+      value={chips}
+      onChange={setChips}
+      placeholder="Add skills..."
+    /&gt;
+  );
 }</template>
 </div>
   </div>
