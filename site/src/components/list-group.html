@@ -24,10 +24,18 @@ order: 11
   &lt;li class="list-group-item"&gt;A fourth item&lt;/li&gt;
   &lt;li class="list-group-item"&gt;And a fifth one&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="demo-card-md"&gt;
+      &lt;ListGroupItem&gt;An item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A second item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A third item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A fourth item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;And a fifth one&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -45,10 +53,16 @@ export default function App() {
   &lt;a href=&quot;#&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;A second link item&lt;/a&gt;
   &lt;a href=&quot;#&quot; class=&quot;list-group-item list-group-item-action disabled&quot;&gt;A disabled link item&lt;/a&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="demo-card-md"&gt;
+      &lt;ListGroupItem action active aria-current="true"&gt;The current item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem action&gt;A second item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem action disabled&gt;A disabled item&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -67,10 +81,16 @@ export default function App() {
   &lt;li class=&quot;list-group-item&quot;&gt;A second item&lt;/li&gt;
   &lt;li class=&quot;list-group-item&quot;&gt;A third item&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup flush className="demo-card-md"&gt;
+      &lt;ListGroupItem&gt;An item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A second item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A third item&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -89,10 +109,16 @@ export default function App() {
   &lt;li class=&quot;list-group-item&quot;&gt;Dapibus ac facilisis in&lt;/li&gt;
   &lt;li class=&quot;list-group-item&quot;&gt;Morbi leo risus&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup numbered className="demo-card-md"&gt;
+      &lt;ListGroupItem&gt;Cras justo odio&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;Dapibus ac facilisis in&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;Morbi leo risus&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -111,10 +137,16 @@ export default function App() {
   &lt;li class=&quot;list-group-item&quot;&gt;A second item&lt;/li&gt;
   &lt;li class=&quot;list-group-item&quot;&gt;A third item&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="list-group-horizontal-md demo-card-lg"&gt;
+      &lt;ListGroupItem&gt;An item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A second item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem&gt;A third item&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -136,10 +168,18 @@ export default function App() {
   &lt;li class=&quot;list-group-item list-group-item-warning&quot;&gt;A simple warning list group item&lt;/li&gt;
   &lt;li class=&quot;list-group-item list-group-item-info&quot;&gt;A simple info list group item&lt;/li&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="demo-card-md"&gt;
+      &lt;ListGroupItem className="list-group-item-primary"&gt;A simple primary list group item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem className="list-group-item-success"&gt;A simple success list group item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem className="list-group-item-danger"&gt;A simple danger list group item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem className="list-group-item-warning"&gt;A simple warning list group item&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem className="list-group-item-info"&gt;A simple info list group item&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -167,10 +207,21 @@ export default function App() {
     &lt;small&gt;And some small print.&lt;/small&gt;
   &lt;/a&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="demo-card-md"&gt;
+      &lt;ListGroupItem action active className="flex-column align-items-start"&gt;
+        &lt;div className="d-flex w-100 justify-content-between"&gt;
+          &lt;h5 className="mb-1"&gt;List group item heading&lt;/h5&gt;
+          &lt;small&gt;3 days ago&lt;/small&gt;
+        &lt;/div&gt;
+        &lt;p className="mb-1"&gt;Some placeholder content in a paragraph.&lt;/p&gt;
+        &lt;small&gt;And some small print.&lt;/small&gt;
+      &lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>
 
@@ -189,9 +240,15 @@ export default function App() {
   &lt;a href=&quot;#&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Orders&lt;/a&gt;
   &lt;a href=&quot;#&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Customers&lt;/a&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ListGroup } from 'boodoo/react';
+  <template class="highlight-react">import { ListGroup, ListGroupItem } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ListGroup /&gt;;
+  return (
+    &lt;ListGroup className="list-group-light demo-sidebar-list"&gt;
+      &lt;ListGroupItem action active&gt;Dashboard&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem action&gt;Orders&lt;/ListGroupItem&gt;
+      &lt;ListGroupItem action&gt;Customers&lt;/ListGroupItem&gt;
+    &lt;/ListGroup&gt;
+  );
 }</template>
 </div>

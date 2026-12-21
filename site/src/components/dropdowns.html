@@ -53,10 +53,22 @@ order: 10
     &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Something else here&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Dropdown } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Dropdown } from 'boodoo/react';
+
+const ITEMS = [
+  { key: 'action', label: 'Action' },
+  { key: 'another', label: 'Another action' },
+  { divider: true },
+  { key: 'other', label: 'Something else here' },
+];
 
 export default function App() {
-  return &lt;Dropdown /&gt;;
+  return (
+    &lt;Dropdown
+      trigger={&lt;Button variant="primary" className="dropdown-toggle"&gt;Dropdown button&lt;/Button&gt;}
+      items={ITEMS}
+    /&gt;
+  );
 }</template>
 </div>
 
@@ -82,10 +94,21 @@ export default function App() {
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;Another action&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Dropdown } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Dropdown } from 'boodoo/react';
+
+const ITEMS = [
+  { key: 'action', label: 'Action' },
+  { key: 'another', label: 'Another action' },
+];
 
 export default function App() {
-  return &lt;Dropdown /&gt;;
+  return (
+    &lt;Dropdown
+      className="dropup"
+      trigger={&lt;Button variant="secondary" className="dropdown-toggle"&gt;Dropup&lt;/Button&gt;}
+      items={ITEMS}
+    /&gt;
+  );
 }</template>
 </div>
 
@@ -110,10 +133,21 @@ export default function App() {
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;Another action&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Dropdown } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Dropdown } from 'boodoo/react';
+
+const ITEMS = [
+  { key: 'action', label: 'Action' },
+  { key: 'another', label: 'Another action' },
+];
 
 export default function App() {
-  return &lt;Dropdown /&gt;;
+  return (
+    &lt;Dropdown
+      className="d-inline-block"
+      trigger={&lt;Button variant="primary" className="dropdown-toggle"&gt;Right-aligned menu&lt;/Button&gt;}
+      items={ITEMS}
+    /&gt;
+  );
 }</template>
 </div>
 
@@ -143,10 +177,23 @@ export default function App() {
     &lt;span class=&quot;dropdown-item-text&quot;&gt;Plain text item&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Dropdown } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Dropdown } from 'boodoo/react';
+
+const ITEMS = [
+  { key: 'action', label: 'Action' },
+  { key: 'another', label: 'Another action' },
+  { divider: true },
+  { key: 'disabled', label: 'Disabled item', disabled: true },
+];
 
 export default function App() {
-  return &lt;Dropdown /&gt;;
+  return (
+    &lt;Dropdown
+      className="d-inline-block"
+      trigger={&lt;Button variant="secondary" outline className="dropdown-toggle"&gt;Menu items&lt;/Button&gt;}
+      items={ITEMS}
+    /&gt;
+  );
 }</template>
 </div>
 
@@ -171,10 +218,21 @@ export default function App() {
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;Another action&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Dropdown } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Dropdown } from 'boodoo/react';
+
+const ITEMS = [
+  { key: 'action', label: 'Action' },
+  { key: 'another', label: 'Another action' },
+];
 
 export default function App() {
-  return &lt;Dropdown /&gt;;
+  return (
+    &lt;Dropdown
+      className="d-inline-block"
+      trigger={&lt;Button variant="dark" className="dropdown-toggle"&gt;Dark menu&lt;/Button&gt;}
+      items={ITEMS}
+    /&gt;
+  );
 }</template>
 </div>
 

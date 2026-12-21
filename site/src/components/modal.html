@@ -28,10 +28,32 @@ order: 12
   <pre><code>&lt;button type="button" class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#exampleModal"&gt;
   Launch demo modal
 &lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Modal } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Modal } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Modal /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; setOpen(true)}&gt;
+        Launch demo modal
+      &lt;/Button&gt;
+      &lt;Modal
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Modal title"
+        footer={
+          &lt;&gt;
+            &lt;Button variant="secondary" onClick={() =&gt; setOpen(false)}&gt;Close&lt;/Button&gt;
+            &lt;Button variant="primary"&gt;Save changes&lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;p&gt;Modal body text goes here.&lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -63,10 +85,27 @@ export default function App() {
 <div class="highlight">
   <pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn-outline-primary&quot; data-boodoo-toggle=&quot;modal&quot;
   data-boodoo-target=&quot;#centeredModal&quot;&gt;Vertically centered modal&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Modal } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Modal } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Modal /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" outline onClick={() =&gt; setOpen(true)}&gt;
+        Vertically centered modal
+      &lt;/Button&gt;
+      &lt;Modal
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Centered modal"
+        className="modal-dialog-centered"
+      &gt;
+        &lt;p&gt;Placeholder for the centered modal.&lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 <div class="modal fade" id="centeredModal" tabindex="-1" aria-labelledby="centeredModalLabel" aria-hidden="true">
@@ -93,10 +132,30 @@ export default function App() {
 <div class="highlight">
   <pre><code>&lt;button type=&quot;button&quot; class=&quot;btn btn-outline-primary&quot; data-boodoo-toggle=&quot;modal&quot; data-boodoo-target=&quot;#scrollModal&quot;&gt;Launch
   scrolling modal&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Modal } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Modal } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Modal /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" outline onClick={() =&gt; setOpen(true)}&gt;
+        Launch scrolling modal
+      &lt;/Button&gt;
+      &lt;Modal
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        title="Long content modal"
+        className="modal-dialog-scrollable"
+        footer={&lt;Button variant="secondary" onClick={() =&gt; setOpen(false)}&gt;Close&lt;/Button&gt;}
+      &gt;
+        &lt;p&gt;Cras mattis consectetur purus sit amet fermentum.&lt;/p&gt;
+        &lt;p&gt;Praesent commodo cursus magna, vel scelerisque nisl consectetur et.&lt;/p&gt;
+        &lt;p&gt;Aenean lacinia bibendum nulla sed consectetur.&lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 <div class="modal fade" id="scrollModal" tabindex="-1" aria-labelledby="scrollModalLabel" aria-hidden="true">
@@ -133,10 +192,28 @@ export default function App() {
   data-boodoo-target=&quot;#smallModal&quot;&gt;Small&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-primary&quot; data-boodoo-toggle=&quot;modal&quot;
   data-boodoo-target=&quot;#largeModal&quot;&gt;Large&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Modal } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Modal } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Modal /&gt;;
+  const [size, setSize] = useState(null);
+
+  return (
+    &lt;&gt;
+      &lt;div className="d-flex gap-2 flex-wrap"&gt;
+        &lt;Button variant="primary" outline onClick={() =&gt; setSize('sm')}&gt;Small&lt;/Button&gt;
+        &lt;Button variant="primary" outline onClick={() =&gt; setSize('lg')}&gt;Large&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;Modal
+        open={Boolean(size)}
+        onClose={() =&gt; setSize(null)}
+        title={size === 'sm' ? 'Small modal' : 'Large modal'}
+        className={size ? `modal-${size}` : ''}
+      &gt;
+        &lt;p&gt;Modal body text goes here.&lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 <div class="modal fade" id="smallModal" tabindex="-1" aria-hidden="true">
@@ -207,10 +284,36 @@ other.toggle();</code></pre>
     &lt;button type="button" class="btn btn-secondary" onclick="document.getElementById('nativeDemoDialog').close()"&gt;&lt;span&gt;Close&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
-  <template class="highlight-react">import { Modal } from 'boodoo/react';
+  <template class="highlight-react">import { useRef } from 'react';
+import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Modal /&gt;;
+  const dialogRef = useRef(null);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; dialogRef.current?.showModal()}&gt;
+        Open Native &amp;lt;dialog&amp;gt;
+      &lt;/Button&gt;
+      &lt;dialog className="modal" ref={dialogRef}&gt;
+        &lt;div className="modal-header"&gt;
+          &lt;h5 className="modal-title"&gt;Native HTML5 Dialog&lt;/h5&gt;
+          &lt;button
+            type="button"
+            className="btn-close"
+            onClick={() =&gt; dialogRef.current?.close()}
+            aria-label="Close"
+          /&gt;
+        &lt;/div&gt;
+        &lt;div className="modal-body"&gt;
+          &lt;p&gt;Uses the browser&amp;apos;s built-in dialog element with native focus trapping and backdrop.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div className="modal-footer"&gt;
+          &lt;Button variant="secondary" onClick={() =&gt; dialogRef.current?.close()}&gt;Close&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 

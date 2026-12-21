@@ -40,10 +40,23 @@ order: 17
     &lt;button type="button" class="btn btn-primary"&gt;&lt;span&gt;+ Create Project&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { EmptyState } from 'boodoo/react';
+  <template class="highlight-react">import { Button, EmptyState } from 'boodoo/react';
 
 export default function App() {
-  return &lt;EmptyState /&gt;;
+  return (
+    &lt;EmptyState
+      className="empty-state-card"
+      icon={&lt;span&gt;📦&lt;/span&gt;}
+      title="No projects found"
+      description="You haven't created any workspaces yet."
+      action={
+        &lt;div className="d-flex justify-content-center gap-1"&gt;
+          &lt;Button variant="secondary" outline&gt;Read Documentation&lt;/Button&gt;
+          &lt;Button variant="primary"&gt;+ Create Project&lt;/Button&gt;
+        &lt;/div&gt;
+      }
+    /&gt;
+  );
 }</template>
 </div>
 </section>
@@ -84,7 +97,14 @@ export default function App() {
   <template class="highlight-react">import { EmptyState } from 'boodoo/react';
 
 export default function App() {
-  return &lt;EmptyState /&gt;;
+  return (
+    &lt;EmptyState
+      className="empty-state-sm border rounded bg-white"
+      icon={&lt;span&gt;✓&lt;/span&gt;}
+      title="All caught up!"
+      description="You have completed all pending inbox tasks."
+    /&gt;
+  );
 }</template>
 </div>
 </section>
@@ -118,10 +138,20 @@ export default function App() {
     &lt;button type="button" class="btn btn-outline-primary btn-sm"&gt;&lt;span&gt;Clear filters&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { EmptyState } from 'boodoo/react';
+  <template class="highlight-react">import { Button, EmptyState } from 'boodoo/react';
 
 export default function App() {
-  return &lt;EmptyState /&gt;;
+  return (
+    &lt;EmptyState
+      className="empty-state-sm border rounded bg-white"
+      icon={&lt;i className="hi-filter" aria-hidden="true" /&gt;}
+      title="No matching rows"
+      description="No records matched your active search or filter criteria."
+      action={
+        &lt;Button variant="primary" outline size="sm"&gt;Clear filters&lt;/Button&gt;
+      }
+    /&gt;
+  );
 }</template>
 </div>
 </section>

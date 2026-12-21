@@ -39,7 +39,13 @@ order: 7
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;Card image="..." className="w-100"&gt;
+      &lt;h5 className="card-title"&gt;Card title&lt;/h5&gt;
+      &lt;p className="card-text"&gt;Some quick example text.&lt;/p&gt;
+      &lt;a href="#" className="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+    &lt;/Card&gt;
+  );
 }</template>
 </div>
 
@@ -68,7 +74,15 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;Card&gt;
+      &lt;h5 className="card-title"&gt;Card title&lt;/h5&gt;
+      &lt;h6 className="card-subtitle mb-2 text-muted"&gt;Card subtitle&lt;/h6&gt;
+      &lt;p className="card-text"&gt;Some quick example text to build on the card title.&lt;/p&gt;
+      &lt;a href="#" className="card-link"&gt;Card link&lt;/a&gt;
+      &lt;a href="#" className="card-link"&gt;Another link&lt;/a&gt;
+    &lt;/Card&gt;
+  );
 }</template>
 </div>
 
@@ -95,7 +109,13 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;Card header={&lt;span&gt;Featured&lt;/span&gt;}&gt;
+      &lt;h5 className="card-title"&gt;Special title treatment&lt;/h5&gt;
+      &lt;p className="card-text"&gt;With supporting text below as a natural lead-in to additional content.&lt;/p&gt;
+      &lt;a href="#" className="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+    &lt;/Card&gt;
+  );
 }</template>
 </div>
 
@@ -125,10 +145,21 @@ export default function App() {
     &lt;p class=&quot;card-text&quot;&gt;&lt;small class=&quot;text-muted&quot;&gt;Last updated 3 mins ago&lt;/small&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Card } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Card /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="card card-horizontal"&gt;
+      &lt;img src="..." alt="..." className="demo-img-h200" /&gt;
+      &lt;div className="card-body"&gt;
+        &lt;h5 className="card-title"&gt;Horizontal card&lt;/h5&gt;
+        &lt;p className="card-text"&gt;
+          This is a wider card with supporting text below as a natural lead-in to additional content.
+        &lt;/p&gt;
+        &lt;p className="card-text"&gt;
+          &lt;small className="text-muted"&gt;Last updated 3 mins ago&lt;/small&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -197,7 +228,28 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;div className="row g-3"&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;Card className="text-bg-primary mb-3 card-primary" header={&lt;span&gt;Header&lt;/span&gt;}&gt;
+          &lt;h5 className="card-title"&gt;Primary card title&lt;/h5&gt;
+          &lt;p className="card-text"&gt;Some quick example text.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;Card className="card-success" header={&lt;span&gt;Header&lt;/span&gt;}&gt;
+          &lt;h5 className="card-title"&gt;Success card title&lt;/h5&gt;
+          &lt;p className="card-text"&gt;Some quick example text.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;Card className="card-danger" header={&lt;span&gt;Header&lt;/span&gt;}&gt;
+          &lt;h5 className="card-title"&gt;Danger card title&lt;/h5&gt;
+          &lt;p className="card-text"&gt;Some quick example text.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -263,7 +315,30 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;div className="row g-3"&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;Card className="card-hover"&gt;
+          &lt;h5 className="card-title"&gt;Hover card&lt;/h5&gt;
+          &lt;p className="card-text mb-0"&gt;Hover me — I lift.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;a href="#" className="card card-clickable text-decoration-none"&gt;
+          &lt;div className="card-body"&gt;
+            &lt;h5 className="card-title"&gt;Clickable card&lt;/h5&gt;
+            &lt;p className="card-text mb-0"&gt;I'm a link card with a stretch.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div className="col-md-4"&gt;
+        &lt;Card className="card-raised"&gt;
+          &lt;h5 className="card-title"&gt;Raised (elevation 2)&lt;/h5&gt;
+          &lt;p className="card-text mb-0"&gt;Material elevation look.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -306,7 +381,18 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;div className="card-group"&gt;
+      &lt;Card footer={&lt;small className="text-muted"&gt;Last updated 3 mins ago&lt;/small&gt;}&gt;
+        &lt;h5 className="card-title"&gt;Card title&lt;/h5&gt;
+        &lt;p className="card-text"&gt;With supporting text.&lt;/p&gt;
+      &lt;/Card&gt;
+      &lt;Card footer={&lt;small className="text-muted"&gt;Last updated 3 mins ago&lt;/small&gt;}&gt;
+        &lt;h5 className="card-title"&gt;Card title&lt;/h5&gt;
+        &lt;p className="card-text"&gt;Equal height thanks to flexbox.&lt;/p&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -334,10 +420,18 @@ export default function App() {
       content.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Card } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Card /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;img src="..." className="card-img" alt="..." /&gt;
+      &lt;div className="card-img-overlay text-white"&gt;
+        &lt;h5 className="card-title"&gt;Card title&lt;/h5&gt;
+        &lt;p className="card-text mb-0"&gt;
+          This is a wider card with supporting text below as a natural lead-in to additional content.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -381,7 +475,19 @@ export default function App() {
   <template class="highlight-react">import { Card } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Card /&gt;;
+  return (
+    &lt;div className="card-container demo-max-w600"&gt;
+      &lt;Card image="..." className="card-responsive"&gt;
+        &lt;h5 className="card-title"&gt;&lt;span&gt;Container-Responsive Card&lt;/span&gt;&lt;/h5&gt;
+        &lt;p className="card-text"&gt;
+          &lt;span&gt;
+            When parent width exceeds 480px, this card automatically shifts to a horizontal layout without viewport media queries.
+          &lt;/span&gt;
+        &lt;/p&gt;
+        &lt;div&gt;&lt;a href="#" className="btn btn-primary btn-sm"&gt;&lt;span&gt;Learn more&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -412,9 +518,12 @@ export default function App() {
   &lt;span class="badge badge-danger"&gt;&lt;span&gt;Alert&lt;/span&gt;&lt;/span&gt;
   &lt;p class="card-text"&gt;&lt;span&gt;Styled natively via :has(.badge-danger)&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Card } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Card /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="card p-3"&gt;
+      &lt;span className="badge badge-danger"&gt;&lt;span&gt;Alert&lt;/span&gt;&lt;/span&gt;
+      &lt;p className="card-text"&gt;&lt;span&gt;Styled natively via :has(.badge-danger)&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>

@@ -35,7 +35,19 @@ order: 5
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;Button variant="primary"&gt;Primary&lt;/Button&gt;
+      &lt;Button variant="secondary"&gt;Secondary&lt;/Button&gt;
+      &lt;Button variant="success"&gt;Success&lt;/Button&gt;
+      &lt;Button variant="danger"&gt;Danger&lt;/Button&gt;
+      &lt;Button variant="warning"&gt;Warning&lt;/Button&gt;
+      &lt;Button variant="info"&gt;Info&lt;/Button&gt;
+      &lt;Button variant="light"&gt;Light&lt;/Button&gt;
+      &lt;Button variant="dark"&gt;Dark&lt;/Button&gt;
+      &lt;Button variant="link"&gt;Link&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -61,7 +73,17 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;Button variant="primary" outline&gt;Primary&lt;/Button&gt;
+      &lt;Button variant="secondary" outline&gt;Secondary&lt;/Button&gt;
+      &lt;Button variant="success" outline&gt;Success&lt;/Button&gt;
+      &lt;Button variant="danger" outline&gt;Danger&lt;/Button&gt;
+      &lt;Button variant="warning" outline&gt;Warning&lt;/Button&gt;
+      &lt;Button variant="info" outline&gt;Info&lt;/Button&gt;
+      &lt;Button variant="dark" outline&gt;Dark&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -84,7 +106,15 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;Button variant="primary" soft&gt;Primary&lt;/Button&gt;
+      &lt;Button variant="success" soft&gt;Success&lt;/Button&gt;
+      &lt;Button variant="danger" soft&gt;Danger&lt;/Button&gt;
+      &lt;Button variant="warning" soft&gt;Warning&lt;/Button&gt;
+      &lt;Button variant="info" soft&gt;Info&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -102,7 +132,13 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap align-items-center gap-2"&gt;
+      &lt;Button variant="primary" size="lg"&gt;Large button&lt;/Button&gt;
+      &lt;Button variant="primary"&gt;Default button&lt;/Button&gt;
+      &lt;Button variant="primary" size="sm"&gt;Small button&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -121,7 +157,14 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;Button variant="primary" className="active"&gt;Active button&lt;/Button&gt;
+      &lt;Button variant="primary" disabled&gt;Disabled button&lt;/Button&gt;
+      &lt;Button variant="primary" loading&gt;Processing&lt;/Button&gt;
+      &lt;Button variant="primary" size="lg" className="ripple"&gt;Large with ripple&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -141,7 +184,12 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-grid gap-2"&gt;
+      &lt;Button variant="primary"&gt;Button&lt;/Button&gt;
+      &lt;Button variant="primary" outline&gt;Button&lt;/Button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 <p>Use <code>.d-grid</code> and a gap utility to create full-width, stacked buttons. The <code>.btn-block</code> class
@@ -163,7 +211,16 @@ export default function App() {
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex gap-2"&gt;
+      &lt;Button variant="primary" className="ripple"&gt;
+        &lt;span&gt;Ripple button&lt;/span&gt;
+      &lt;/Button&gt;
+      &lt;div className="rounded-3 p-4 ripple border text-center w-50" data-boodoo-ripple&gt;
+        &lt;span&gt;Click me — ripple surface&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -216,13 +273,49 @@ export default function App() {
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;&lt;span&gt;Export as CSV&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;&lt;span&gt;Export as JSON&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;#&quot;&gt;&lt;span&gt;Export as PDF&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;d-flex align-items-center gap-2
+  &lt;/ul&gt;
 &lt;/div&gt;
 </code></pre>
   <template class="highlight-react">import { Button } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Button /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-3"&gt;
+      &lt;div className="btn-split"&gt;
+        &lt;Button variant="primary"&gt;&lt;span&gt;Publish Action&lt;/span&gt;&lt;/Button&gt;
+        &lt;Button
+          variant="primary"
+          className="btn-split-toggle"
+          data-boodoo-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Toggle options"
+        /&gt;
+        &lt;ul className="dropdown-menu"&gt;
+          &lt;li&gt;&lt;a className="dropdown-item" href="#"&gt;&lt;span&gt;Save as draft&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a className="dropdown-item" href="#"&gt;&lt;span&gt;Schedule release&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;hr className="dropdown-divider" /&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a className="dropdown-item text-danger" href="#"&gt;&lt;span&gt;Unpublish&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+
+      &lt;div className="btn-split"&gt;
+        &lt;Button variant="success" outline&gt;&lt;span&gt;Export Data&lt;/span&gt;&lt;/Button&gt;
+        &lt;Button
+          variant="success"
+          outline
+          className="btn-split-toggle"
+          data-boodoo-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Toggle format options"
+        /&gt;
+        &lt;ul className="dropdown-menu"&gt;
+          &lt;li&gt;&lt;a className="dropdown-item" href="#"&gt;&lt;span&gt;Export as CSV&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a className="dropdown-item" href="#"&gt;&lt;span&gt;Export as JSON&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a className="dropdown-item" href="#"&gt;&lt;span&gt;Export as PDF&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -252,6 +345,24 @@ export default function App() {
   &lt;span&gt;✨&lt;/span&gt;
   &lt;span&gt;Compose&lt;/span&gt;
 &lt;/button&gt;</code></pre>
+  <template class="highlight-react">import { FAB } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;FAB variant="primary" position="bottom-end" aria-label="Compose"&gt;
+        &lt;span&gt;+&lt;/span&gt;
+      &lt;/FAB&gt;
+
+      &lt;FAB variant="primary" position="bottom-end" className="fab-extended"&gt;
+        &lt;span&gt;✨&lt;/span&gt;
+        &lt;span&gt;Compose&lt;/span&gt;
+      &lt;/FAB&gt;
+    &lt;/&gt;
+  );
+}</template>
+</div>
+
   <h2 id="copy-clipboard">Copy-to-Clipboard Buttons</h2>
   <p>Easily wire one-click copy functionality using <code>.btn-copy</code> and the <code>data-boodoo-copy</code>
     attribute:</p>
@@ -276,10 +387,24 @@ export default function App() {
 &lt;button type="button" class="btn-copy btn-copy-icon-only" data-boodoo-copy="https://boodooframework.com" aria-label="Copy URL"&gt;
   &lt;span class="copy-icon"&gt;&lt;span&gt;📋&lt;/span&gt;&lt;/span&gt;
 &lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Button } from 'boodoo/react';
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="d-flex align-items-center gap-3"&gt;
+      &lt;button type="button" className="btn-copy" data-boodoo-copy="npm install boodoo"&gt;
+        &lt;span className="copy-icon"&gt;&lt;span&gt;📋&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;Copy command&lt;/span&gt;
+      &lt;/button&gt;
 
-export default function App() {
-  return &lt;Button /&gt;;
+      &lt;button
+        type="button"
+        className="btn-copy btn-copy-icon-only"
+        data-boodoo-copy="https://boodooframework.com"
+        aria-label="Copy URL"
+      &gt;
+        &lt;span className="copy-icon"&gt;&lt;span&gt;📋&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -299,9 +424,19 @@ export default function App() {
 &lt;button role="button" data-boodoo-variant="outline-secondary"&gt;
   &lt;span&gt;Semantic Outline&lt;/span&gt;
 &lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Button } from 'boodoo/react';
-
-export default function App() {
-  return &lt;Button /&gt;;
+  <template class="highlight-react">export default function App() {
+  return (
+    &lt;div className="d-flex flex-wrap gap-1"&gt;
+      &lt;button role="button" data-boodoo-variant="primary" data-size="lg"&gt;
+        &lt;span&gt;Semantic Primary Large&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button role="button" data-boodoo-variant="outline-secondary"&gt;
+        &lt;span&gt;Semantic Outline&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button role="button" data-boodoo-variant="soft-danger" data-size="sm"&gt;
+        &lt;span&gt;Semantic Soft Danger&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>

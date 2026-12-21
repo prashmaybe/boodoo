@@ -48,10 +48,47 @@ order: 9
       when the trigger is activated.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Collapse } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Card, Collapse } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Collapse /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;p className="d-flex gap-1"&gt;
+        &lt;a
+          className="btn btn-primary"
+          href="#collapseExample"
+          role="button"
+          aria-expanded={open}
+          aria-controls="collapseExample"
+          onClick={(e) =&gt; {
+            e.preventDefault();
+            setOpen((prev) =&gt; !prev);
+          }}
+        &gt;
+          Link with href
+        &lt;/a&gt;
+        &lt;Button
+          variant="primary"
+          outline
+          aria-expanded={open}
+          aria-controls="collapseExample"
+          onClick={() =&gt; setOpen((prev) =&gt; !prev)}
+        &gt;
+          Button with toggle
+        &lt;/Button&gt;
+      &lt;/p&gt;
+      &lt;Collapse id="collapseExample" open={open}&gt;
+        &lt;Card&gt;
+          &lt;p className="mb-0"&gt;
+            Some placeholder content for the collapse component. This panel is hidden by default but revealed when the trigger is activated.
+          &lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/Collapse&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -84,10 +121,31 @@ export default function App() {
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Collapse } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Card, Collapse } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Collapse /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;
+        &lt;Button
+          variant="primary"
+          aria-expanded={open}
+          aria-controls="collapseWidthExample"
+          onClick={() =&gt; setOpen((prev) =&gt; !prev)}
+        &gt;
+          Toggle width
+        &lt;/Button&gt;
+      &lt;/p&gt;
+      &lt;Collapse id="collapseWidthExample" open={open} horizontal&gt;
+        &lt;Card className="demo-collapse-w"&gt;
+          &lt;p className="mb-0"&gt;This is some placeholder width content.&lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/Collapse&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 
@@ -98,9 +156,35 @@ export default function App() {
   <pre><code>&lt;!-- single button, two targets -->
 &lt;button data-boodoo-toggle="collapse"
         data-boodoo-target="#targetOne #targetTwo"&gt;Toggle both&lt;/button&gt;</code></pre>
-  <template class="highlight-react">import { Collapse } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Card, Collapse } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Collapse /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button
+        variant="primary"
+        aria-expanded={open}
+        aria-controls="targetOne targetTwo"
+        onClick={() =&gt; setOpen((prev) =&gt; !prev)}
+      &gt;
+        Toggle both
+      &lt;/Button&gt;
+      &lt;div className="row g-2 mt-1"&gt;
+        &lt;div className="col"&gt;
+          &lt;Collapse id="targetOne" open={open}&gt;
+            &lt;Card&gt;&lt;p className="mb-0"&gt;First collapsible panel.&lt;/p&gt;&lt;/Card&gt;
+          &lt;/Collapse&gt;
+        &lt;/div&gt;
+        &lt;div className="col"&gt;
+          &lt;Collapse id="targetTwo" open={open}&gt;
+            &lt;Card&gt;&lt;p className="mb-0"&gt;Second collapsible panel.&lt;/p&gt;&lt;/Card&gt;
+          &lt;/Collapse&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>

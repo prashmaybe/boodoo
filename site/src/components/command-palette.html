@@ -84,10 +84,35 @@ order: 30
     &lt;span&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; to close&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { CommandPalette } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, CommandPalette } from 'boodoo/react';
+
+const COMMANDS = [
+  { label: 'Go to Dashboard', group: 'Navigation', shortcut: 'G D' },
+  { label: 'View Projects', group: 'Navigation', shortcut: 'G P' },
+  { label: 'Toggle Dark Mode', group: 'Preferences', shortcut: 'T' },
+];
 
 export default function App() {
-  return &lt;CommandPalette /&gt;;
+  const [open, setOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;Button variant="primary" onClick={() =&gt; setOpen(true)}&gt;
+        Open Command Palette (Ctrl+K)
+      &lt;/Button&gt;
+      &lt;CommandPalette
+        open={open}
+        onClose={() =&gt; setOpen(false)}
+        items={COMMANDS}
+        onSelect={(item) =&gt; {
+          console.log('Selected:', item.label);
+          setOpen(false);
+        }}
+        placeholder="Type a command or search..."
+      /&gt;
+    &lt;/&gt;
+  );
 }</template>
 </div>
 </section>

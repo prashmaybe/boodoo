@@ -39,10 +39,30 @@ order: 11
     &lt;li class="combobox-empty"&gt;&lt;span&gt;No options match&lt;/span&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Combobox } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Combobox } from 'boodoo/react';
+
+const FRUITS = [
+  { label: 'Apple', value: 'apple' },
+  { label: 'Banana', value: 'banana' },
+  { label: 'Cherry', value: 'cherry' },
+];
 
 export default function App() {
-  return &lt;Combobox /&gt;;
+  const [value, setValue] = useState('');
+
+  return (
+    &lt;Combobox
+      id="fruitInput"
+      name="fruitInput"
+      items={FRUITS}
+      value={value}
+      onChange={setValue}
+      placeholder="Search..."
+      clearLabel="Clear"
+      emptyLabel="No options match"
+    /&gt;
+  );
 }</template>
 </div>
 
