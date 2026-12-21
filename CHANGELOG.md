@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.4.4] - 2026-12-20
+## [1.4.4] - 2026-12-21
 
 ### Added
+- **Native Platform Chrome Components (`react/native.js`, `react-native/native.js`)**:
+  - Added `NativeWindow`, `NativeTitlebar`, `NativeButton`, `NativeCard`, `NativeSidebar`, `NativeAppBar`, and `NativeToolbar` for Windows 11, macOS, iOS, iPadOS, Android Material 3, Linux Adwaita, and Photon.
+  - Pure React Native equivalents built with `View`, `Text`, `Pressable`, and `StyleSheet.create()`.
+- **Advanced React Components (`react/advanced.js`)**:
+  - Added `ChatBubble`, `AIStream`, `FilterPill`, `FilterBar`, `KanbanBoard`, `KanbanColumn`, `KanbanCard`, and `BackToTop`.
 - **Component Registry & External Components (`registry/`, `registry-api/`)**:
   - Added the `list` command to the registry CLI for listing published components.
   - Added tutorial and CLI documentation pages and cleaned up the registry UI/docs.
@@ -31,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Release Bump**: Bumped package version to `1.4.4`.
 
 ### Fixed
+- **Component & CSS Fixes**:
+  - Fixed `.btn-close` and `.btn-close-white` SVG data URL encoding (`%23000` / `%23fff`) so close icons render properly in modals, alerts, toasts, and offcanvas.
+  - Fixed `.btn-icon` icon color inheritance (`color: inherit; fill: currentColor;`) so Haticons display properly on primary and colored icon buttons.
+  - Fixed `.bg-*-subtle` helper utilities to apply the matching emphasis text color so text remains visible on light subtle backgrounds.
+  - Fixed `ScrollSpy` container scrolling to attach listeners to the spied element when not `body`/`documentElement`, use container-relative coordinates, and properly handle `data-boodoo-offset="0"`.
+- **Documentation & React Snippets**:
+  - Replaced placeholder `<Component />` React snippets across component docs pages (`buttons`, `button-group`, `card`, `chip`, `collapse`, `combobox`, `command-palette`, `context-menu`, `data-table`, `dropdowns`, `empty-state`, `kbd`, `lightbox`, `list-group`, `modal`, `navbar`, `navs`, `offcanvas`, `pagination`, `placeholder`, `popovers`, `progress`, `rating`, `scrollspy`, `segmented-control`, `skeleton`, `speed-dial`, `spinners`, `splitter`, `stepper`, `timeline`, `toasts`, `tooltips`, `tree-view`, `ripple`, `native`, `modern-components`, `extended-components`, `ai-prompt`, `dock`, `kpi-card`, `advanced-components`, `api-key-field`, `bento-grid`, `box`, `chip-input`, `clipboard`, `color-swatch-picker`, `confirm-dialog`, `dialog-fullscreen`, `divider`, `field`, `floating-bar`, `form-validator`, `icon-button`, `image-compare`, `markdown-editor`, `mention-input`, `saas-components`, `sortable`, `stat-widget`, `sticky-header`, `surface`, `time-picker`, `tour`, `view-transition`, `virtual-list`) with accurate, working `boodoo/react` examples.
+  - Fixed unclosed `<section>` and missing page header in `virtual-list.html`.
 - **Component Auto-Init & Exports**: Fixed `initDataApi` selectors for `TimePicker`, `Sortable`, `MentionInput`, and `FormValidator`; exported `MarkdownEditor` in the main bundle and `js/boodoo.d.ts` (and removed duplicate declaration); added `clipboard.writeText()` alias; added delegated toggle and configurable default close button on `DialogFullscreen`; added `data-boodoo-items` support on `MentionInput`.
 - **Styles & Theme**: Constrained `.time-picker-menu` and `.mention-menu` with scrollable max-height in SCSS & LESS, fixed `.image-compare` default block width, and fixed dark theme contrast issues.
 - **Tests & CI**: Guarded `document` in `DialogFullscreen`, matched `cleanText` in `ChipInput` test, and formatted files for CI checks.

@@ -78,7 +78,7 @@ order: 7
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-          <span class="text-muted small"><span>December 20, 2026</span></span>
+          <span class="text-muted small"><span>December 21, 2026</span></span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.4"
             target="_blank" rel="noopener">
             <span>v1.4.4</span>
@@ -116,6 +116,20 @@ order: 7
           <li><span><strong>Security &amp; dependencies</strong>: Upgraded Haticons CDN to <code>1.0.4</code> across
               docs, site, registry, CLI, and templates, and resolved <code>npm audit</code> vulnerabilities in root and
               <code>registry/</code>.</span></li>
+          <li><span><strong>Native &amp; advanced React components</strong>: Added
+              <code>react/native.js</code> and <code>react-native/native.js</code> (<code>NativeWindow</code>,
+              <code>NativeTitlebar</code>, <code>NativeButton</code>, <code>NativeCard</code>,
+              <code>NativeSidebar</code>, <code>NativeAppBar</code>, <code>NativeToolbar</code>), plus
+              <code>react/advanced.js</code> (<code>ChatBubble</code>, <code>AIStream</code>, <code>FilterPill</code>,
+              <code>FilterBar</code>, <code>KanbanBoard</code>, <code>KanbanColumn</code>, <code>KanbanCard</code>,
+              <code>BackToTop</code>).</span></li>
+          <li><span><strong>Component &amp; CSS fixes</strong>: Fixed <code>.btn-close</code> and
+              <code>.btn-close-white</code> SVG data URL encoding (<code>%23000</code> / <code>%23fff</code>),
+              <code>.btn-icon</code> icon color inheritance, <code>.bg-*-subtle</code> emphasis text colors,
+              <code>ScrollSpy</code> container-relative scrolling and <code>data-boodoo-offset="0"</code>, and
+              <code>virtual-list.html</code> section/header layout.</span></li>
+          <li><span><strong>React doc snippets</strong>: Replaced placeholder <code>&lt;Component /&gt;</code> snippets
+              with working <code>boodoo/react</code> examples across the component documentation pages.</span></li>
           <li><span><strong>Styles &amp; dark theme</strong>: Constrained <code>.time-picker-menu</code> and
               <code>.mention-menu</code> with scrollable max-height in SCSS &amp; LESS, fixed
               <code>.image-compare</code> default block width so absolute overlays do not collapse to <code>0px</code>,

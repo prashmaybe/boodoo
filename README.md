@@ -180,13 +180,13 @@ All distribution assets are tested, minified, and verified on every release buil
 
 | Asset | Minified | Gzip | Brotli | Description |
 | :--- | :---: | :---: | :---: | :--- |
-| `boodoo.min.css` | 559.6 KB | 77.8 KB | 53.2 KB | Full framework (all 50+ components + utilities) |
-| `boodoo-utilities.min.css` | 197.6 KB | 22.9 KB | 12.6 KB | 150+ responsive atomic utility classes only |
-| `boodoo-grid.min.css` | 18.7 KB | 2.3 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
+| `boodoo.min.css` | 560.5 KB | 78.7 KB | 53.4 KB | Full framework (all 50+ components + utilities) |
+| `boodoo-utilities.min.css` | 197.6 KB | 23.2 KB | 12.6 KB | 150+ responsive atomic utility classes only |
+| `boodoo-grid.min.css` | 18.7 KB | 2.4 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
 | `boodoo-reboot.min.css` | 11.7 KB | 3.2 KB | 2.8 KB | Modern CSS reset & base typography |
-| `boodoo-animations.min.css` | 4.4 KB | 1.0 KB | 0.9 KB | Motion utilities & keyframes |
-| `boodoo.min.js` | 167.6 KB | 39.9 KB | 33.9 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
-| `boodoo.js` | 279.8 KB | 51.6 KB | 42.6 KB | Pure vanilla JS unminified bundle with source maps |
+| `boodoo-animations.min.css` | 4.4 KB | 1.1 KB | 0.9 KB | Motion utilities & keyframes |
+| `boodoo.min.js` | 176.9 KB | 42.4 KB | 35.9 KB | Pure vanilla JS minified with charts & full a11y suite (zero dependencies) |
+| `boodoo.js` | 294.2 KB | 54.8 KB | 44.8 KB | Pure vanilla JS unminified bundle with source maps |
 
 #### 🔬 Reproducible Benchmark Instructions
 
