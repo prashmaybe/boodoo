@@ -24,7 +24,11 @@ order: 79
   <template class="highlight-react">import { Surface } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Surface /&gt;;
+  return (
+    &lt;Surface elevation={1} className="p-1 border rounded"&gt;
+      &lt;p className="mb-0"&gt;Content inside a Surface container.&lt;/p&gt;
+    &lt;/Surface&gt;
+  );
 }</template>
 </div>
 </section>

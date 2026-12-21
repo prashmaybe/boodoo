@@ -21,10 +21,21 @@ section: components
   &lt;label for="demoTimePicker" class="form-label"&gt;&lt;span&gt;Meeting Time&lt;/span&gt;&lt;/label&gt;
   &lt;input id="demoTimePicker" name="meetingTime" type="text" class="form-control" placeholder="Select time" readonly&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { TimePicker } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { TimePicker } from 'boodoo/react';
 
 export default function App() {
-  return &lt;TimePicker /&gt;;
+  const [time, setTime] = useState('');
+
+  return (
+    &lt;TimePicker
+      id="demoTimePicker"
+      name="meetingTime"
+      value={time}
+      onChange={(val) =&gt; setTime(val)}
+      step={30}
+    /&gt;
+  );
 }</template>
 </div>
 </section>
@@ -47,10 +58,22 @@ export default function App() {
   &lt;label for="demoTimePicker24" class="form-label"&gt;&lt;span&gt;Start Time (24h)&lt;/span&gt;&lt;/label&gt;
   &lt;input id="demoTimePicker24" name="startTime24" type="text" class="form-control" placeholder="Select time" readonly&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { TimePicker } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { TimePicker } from 'boodoo/react';
 
 export default function App() {
-  return &lt;TimePicker /&gt;;
+  const [time, setTime] = useState('');
+
+  return (
+    &lt;TimePicker
+      id="demoTimePicker24"
+      name="startTime24"
+      value={time}
+      onChange={(val) =&gt; setTime(val)}
+      step={15}
+      use24h
+    /&gt;
+  );
 }</template>
 </div>
 </section>

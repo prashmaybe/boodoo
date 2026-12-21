@@ -32,7 +32,15 @@ order: 71
   <template class="highlight-react">import { StatWidget } from 'boodoo/react';
 
 export default function App() {
-  return &lt;StatWidget /&gt;;
+  return (
+    &lt;StatWidget
+      title="Monthly Revenue"
+      value="$48,200"
+      change="+12.4%"
+      trend="up"
+      icon={&lt;i className="hi-credit-card" aria-hidden="true" /&gt;}
+    /&gt;
+  );
 }</template>
 </div>
 </section>

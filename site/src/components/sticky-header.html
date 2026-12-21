@@ -23,10 +23,16 @@ order: 74
   &lt;strong&gt;&lt;span&gt;App Title&lt;/span&gt;&lt;/strong&gt;
   &lt;button type="button" class="btn btn-primary btn-sm"&gt;&lt;span&gt;Action&lt;/span&gt;&lt;/button&gt;
 &lt;/header&gt;</code></pre>
-  <template class="highlight-react">import { StickyHeader } from 'boodoo/react';
+  <template class="highlight-react">import { Button, StickyHeader } from 'boodoo/react';
 
 export default function App() {
-  return &lt;StickyHeader /&gt;;
+  return (
+    &lt;StickyHeader
+      title="App Title"
+      description="Page actions stay anchored while scrolling."
+      actions={&lt;Button variant="primary" size="sm"&gt;Action&lt;/Button&gt;}
+    /&gt;
+  );
 }</template>
 </div>
 </section>

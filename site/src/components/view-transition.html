@@ -29,10 +29,36 @@ section: components
     &lt;p class="mb-0" id="vtDemoText"&gt;&lt;span&gt;State A — Ready for smooth transition&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ViewTransition } from 'boodoo/react';
+  <template class="highlight-react">import { useState } from 'react';
+import { Button, Card, ViewTransition } from 'boodoo/react';
 
 export default function App() {
-  return &lt;ViewTransition /&gt;;
+  const [toggled, setToggled] = useState(false);
+
+  const handleToggle = () =&gt; {
+    if (document.startViewTransition) {
+      document.startViewTransition(() =&gt; setToggled((prev) =&gt; !prev));
+    } else {
+      setToggled((prev) =&gt; !prev);
+    }
+  };
+
+  return (
+    &lt;div className="d-flex flex-column gap-1 align-items-start"&gt;
+      &lt;Button variant="primary" size="sm" onClick={handleToggle}&gt;
+        Toggle View State
+      &lt;/Button&gt;
+      &lt;ViewTransition&gt;
+        &lt;Card className="p-1"&gt;
+          &lt;p className="mb-0"&gt;
+            {toggled
+              ? 'State B — Transition complete'
+              : 'State A — Ready for smooth transition'}
+          &lt;/p&gt;
+        &lt;/Card&gt;
+      &lt;/ViewTransition&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 </section>
