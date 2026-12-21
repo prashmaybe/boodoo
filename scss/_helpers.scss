@@ -82,6 +82,7 @@
 // Subtle bg/border
 @each $name, $color in $boodoo-theme-colors {
   .bg-#{$name}-subtle {
+    color: map.get($boodoo-text-emphasis-map, $name);
     background-color: map.get($boodoo-bg-subtle-map, $name) !important;
   }
   .border-#{$name}-subtle {
