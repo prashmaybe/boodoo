@@ -199,3 +199,11 @@ Every component published to or documented in the Boodoo Component Registry (`re
 4. **Accessibility & Semantic Markup**: Wrap all text strings in semantic elements (`<p>`, `<span>`, `<h1>`–`<h6>`, `<label>`, `<a>`, etc.) rather than raw container blocks, and include `id` and/or `name` attributes on every form field (`<input>`, `<select>`, `<textarea>`).
 5. **Zero External Runtime Dependencies & Safe Code**: Registry components must avoid mandatory third-party runtime dependencies, unescaped `innerHTML` interpolation, and unsafe URL protocols.
 6. **AI Discovery & Documentation Parity**: Component names, layers, stacks, and CLI commands documented in `registry/public/`, `site/src/registry/`, `/llms.txt`, and `docs/ai/component-index.json` must match real `create-boodoo` behavior (`list`/`ls`, `search`, `add`, `register`, `login`, `whoami`, `publish`).
+
+
+## Service Worker Cache Version Bump Rule
+Every version update PR must bump the Service Worker cache version in `site/sw.js` to match `package.json`:
+
+1. **Synchronized Cache Name**: Update `const CACHE_NAME = 'boodoo-cache-v<version>'` in `site/sw.js` to match the new release version in `package.json` on every version bump.
+2. **Stale Asset Prevention**: The `activate` handler deletes all caches whose name does not match `CACHE_NAME`, ensuring returning visitors and docs pages never stay stuck on stale cached JS/CSS bundles.
+3. **Network-First for Code & Docs**: Keep `site/sw.js` using network-first for `localhost`/`127.0.0.1` and `.html`/`.js`/`.css` requests (falling back to cache offline).

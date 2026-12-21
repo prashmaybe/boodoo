@@ -1,18 +1,20 @@
 // BOODOO COMPONENTS — Bottom Sheet
-// Touch-friendly mobile drawer sheet with handle, snapping, and slide-up animation.
+// Touch-friendly mobile drawer sheet with drag handle, velocity swipe-to-dismiss,
+// sizing variants, reduced-motion support, and dynamic token theming.
 
 .bottom-sheet-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--boodoo-backdrop-bg, rgba(0, 0, 0, 0.5));
   backdrop-filter: blur(2px);
   z-index: var(--boodoo-zindex-modal-backdrop, 1040);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 
   &.show {
     opacity: 1;
@@ -29,10 +31,11 @@
   max-width: 680px;
   margin: 0 auto;
   max-height: 90vh;
+  padding-bottom: env(safe-area-inset-bottom, 0);
   background-color: var(--boodoo-card-bg, var(--boodoo-body-bg, #ffffff));
   color: var(--boodoo-body-color, #1e293b);
-  border-top-left-radius: 1.25rem;
-  border-top-right-radius: 1.25rem;
+  border-top-left-radius: var(--boodoo-radius-xl, 1.25rem);
+  border-top-right-radius: var(--boodoo-radius-xl, 1.25rem);
   box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.15), 0 -8px 10px -6px rgba(0, 0, 0, 0.1);
   z-index: var(--boodoo-zindex-modal, 1050);
   display: flex;
@@ -40,9 +43,15 @@
   transform: translateY(100%);
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
+  will-change: transform;
 
   &.show {
     transform: translateY(0);
+  }
+
+  &.is-dragging {
+    transition: none;
+    user-select: none;
   }
 
   &.bottom-sheet-full {
@@ -63,7 +72,7 @@
   padding: 0.75rem 0 0.25rem;
   cursor: grab;
   user-select: none;
-  touch-action: pan-y;
+  touch-action: none;
 
   &:active {
     cursor: grabbing;
@@ -101,6 +110,7 @@
   flex: 1 1 auto;
   padding: 1.25rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -111,4 +121,12 @@
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--boodoo-border-color, #e2e8f0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet-backdrop,
+  .bottom-sheet,
+  .bottom-sheet-handle {
+    transition: none;
+  }
 }

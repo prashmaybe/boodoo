@@ -1,5 +1,5 @@
-// Boodoo Offline Service Worker (Cache-first for assets, Network-first for docs)
-const CACHE_NAME = 'boodoo-cache-v1.3.5';
+// Boodoo Offline Service Worker (Network-first for HTML/JS/CSS, Cache-first for static media)
+const CACHE_NAME = 'boodoo-cache-v1.4.4';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -32,6 +32,36 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+  const isCodeOrDoc =
+    event.request.headers.get('accept')?.includes('text/html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.html');
+
+  if (isLocal || isCodeOrDoc) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+          }
+          return networkResponse;
+        })
+        .catch(() =>
+          caches.match(event.request).then((cachedResponse) => {
+            if (cachedResponse) return cachedResponse;
+            if (event.request.headers.get('accept')?.includes('text/html')) {
+              return caches.match('/404.html');
+            }
+          })
+        )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
