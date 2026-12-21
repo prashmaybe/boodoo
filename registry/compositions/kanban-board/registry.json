@@ -1,0 +1,44 @@
+{
+  "": "https://boodooframework.com/schemas/registry.json",
+  "name": "kanban-board",
+  "version": "1.0.0",
+  "description": "Drag-and-drop task management board with columns, priorities, and assignees.",
+  "layer": "page-template",
+  "stacks": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "repository": "https://github.com/prashmaybe/boodoo",
+  "boodooVersion": ">=1.4.4",
+  "license": "MIT",
+  "keywords": [
+    "kanban",
+    "board",
+    "drag-and-drop",
+    "tasks",
+    "composition"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "html/kanban-board.html",
+      "target": "components/kanban-board.html",
+      "stack": "html"
+    },
+    {
+      "path": "react/kanban-board.tsx",
+      "target": "components/kanban-board.tsx",
+      "stack": "react"
+    },
+    {
+      "path": "vue/kanban-board.tsx",
+      "target": "components/kanban-board.tsx",
+      "stack": "vue"
+    }
+  ],
+  "author": {
+    "name": "Boodoo Framework",
+    "github": "prashmaybe"
+  }
+}

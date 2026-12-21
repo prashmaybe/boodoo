@@ -1,0 +1,44 @@
+{
+  "": "https://boodooframework.com/schemas/registry.json",
+  "name": "crud-data-view",
+  "version": "1.0.0",
+  "description": "Complete CRUD view combining DataTable, search filters, pagination, and modals.",
+  "layer": "page-template",
+  "stacks": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "repository": "https://github.com/prashmaybe/boodoo",
+  "boodooVersion": ">=1.4.4",
+  "license": "MIT",
+  "keywords": [
+    "crud",
+    "data-table",
+    "admin",
+    "pagination",
+    "composition"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "html/crud-data-view.html",
+      "target": "components/crud-data-view.html",
+      "stack": "html"
+    },
+    {
+      "path": "react/crud-data-view.tsx",
+      "target": "components/crud-data-view.tsx",
+      "stack": "react"
+    },
+    {
+      "path": "vue/crud-data-view.tsx",
+      "target": "components/crud-data-view.tsx",
+      "stack": "vue"
+    }
+  ],
+  "author": {
+    "name": "Boodoo Framework",
+    "github": "prashmaybe"
+  }
+}

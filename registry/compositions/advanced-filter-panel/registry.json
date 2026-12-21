@@ -1,0 +1,44 @@
+{
+  "": "https://boodooframework.com/schemas/registry.json",
+  "name": "advanced-filter-panel",
+  "version": "1.0.0",
+  "description": "Complex filter UI with saved filter presets and dynamic AND/OR condition groups.",
+  "layer": "organism",
+  "stacks": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "repository": "https://github.com/prashmaybe/boodoo",
+  "boodooVersion": ">=1.4.4",
+  "license": "MIT",
+  "keywords": [
+    "filter",
+    "builder",
+    "query",
+    "saved-filters",
+    "composition"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "html/advanced-filter-panel.html",
+      "target": "components/advanced-filter-panel.html",
+      "stack": "html"
+    },
+    {
+      "path": "react/advanced-filter-panel.tsx",
+      "target": "components/advanced-filter-panel.tsx",
+      "stack": "react"
+    },
+    {
+      "path": "vue/advanced-filter-panel.tsx",
+      "target": "components/advanced-filter-panel.tsx",
+      "stack": "vue"
+    }
+  ],
+  "author": {
+    "name": "Boodoo Framework",
+    "github": "prashmaybe"
+  }
+}

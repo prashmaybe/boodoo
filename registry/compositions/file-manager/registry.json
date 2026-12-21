@@ -1,0 +1,44 @@
+{
+  "": "https://boodooframework.com/schemas/registry.json",
+  "name": "file-manager",
+  "version": "1.0.0",
+  "description": "File explorer interface with folder navigation, drag-and-drop upload, and selection.",
+  "layer": "page-template",
+  "stacks": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "repository": "https://github.com/prashmaybe/boodoo",
+  "boodooVersion": ">=1.4.4",
+  "license": "MIT",
+  "keywords": [
+    "files",
+    "explorer",
+    "folders",
+    "upload",
+    "composition"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "html/file-manager.html",
+      "target": "components/file-manager.html",
+      "stack": "html"
+    },
+    {
+      "path": "react/file-manager.tsx",
+      "target": "components/file-manager.tsx",
+      "stack": "react"
+    },
+    {
+      "path": "vue/file-manager.tsx",
+      "target": "components/file-manager.tsx",
+      "stack": "vue"
+    }
+  ],
+  "author": {
+    "name": "Boodoo Framework",
+    "github": "prashmaybe"
+  }
+}
