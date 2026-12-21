@@ -19,26 +19,41 @@ const mimeTypes = {
   '.woff2': 'font/woff2',
 };
 
-const server = http.createServer((req, res) => {
-  const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const safeRelative = path.normalize(reqPath === '/' ? 'index.html' : reqPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  const siteRoot = path.resolve(rootDir, 'site');
-  const resolvedRoot = path.resolve(rootDir);
-  let filePath = path.resolve(siteRoot, safeRelative.replace(/^[/\\]+/, ''));
-  if (!filePath.startsWith(siteRoot + path.sep) && filePath !== siteRoot) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.resolve(resolvedRoot, safeRelative.replace(/^[/\\]+/, ''));
-    if (!filePath.startsWith(resolvedRoot + path.sep) && filePath !== resolvedRoot) {
-      res.writeHead(403);
-      res.end('Forbidden');
-      return;
+function indexFiles(baseDir, prefix = '') {
+  const map = new Map();
+  if (!fs.existsSync(baseDir)) return map;
+  for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
+    const fullPath = path.join(baseDir, entry.name);
+    const relPath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      for (const [k, v] of indexFiles(fullPath, relPath)) {
+        map.set(k, v);
+      }
+    } else if (entry.isFile()) {
+      map.set(relPath, fullPath);
     }
   }
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  return map;
+}
+
+const siteFiles = indexFiles(path.resolve(rootDir, 'site'));
+const distFiles = indexFiles(path.resolve(rootDir, 'dist'), 'dist');
+
+const server = http.createServer((req, res) => {
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
+  const key = path.posix
+    .normalize(reqPath === '/' ? 'index.html' : reqPath)
+    .replace(/^(\.\.\/)+/, '')
+    .replace(/^\/+/, '');
+  const filePath = siteFiles.get(key) || distFiles.get(key);
+  if (!filePath) {
     res.writeHead(404);
     res.end('Not found');
     return;
