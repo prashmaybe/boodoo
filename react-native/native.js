@@ -7,11 +7,7 @@ import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 
 export function NativeWindow({ style, children, ...props }) {
-  return React.createElement(
-    View,
-    { style: [styles.window, style], ...props },
-    children
-  );
+  return React.createElement(View, { style: [styles.window, style], ...props }, children);
 }
 
 export function NativeTitlebar({
@@ -105,11 +101,7 @@ export function NativeButton({
 }
 
 export function NativeCard({ style, children, ...props }) {
-  return React.createElement(
-    View,
-    { style: [styles.card, style], ...props },
-    children
-  );
+  return React.createElement(View, { style: [styles.card, style], ...props }, children);
 }
 
 export function NativeSidebar({ title, style, children, ...props }) {

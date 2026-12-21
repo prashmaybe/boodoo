@@ -38,8 +38,7 @@ export class ScrollSpy extends BaseComponent {
     const offsetAttr = this._element.getAttribute('data-boodoo-offset');
     this._offset = offsetAttr !== null ? Number(offsetAttr) || 0 : (this._config.offset ?? 10);
 
-    this._isWindow =
-      this._element === document.body || this._element === document.documentElement;
+    this._isWindow = this._element === document.body || this._element === document.documentElement;
     this._scrollTarget = this._isWindow ? window : this._element;
 
     this._bound = throttle(() => this._onScroll(), 100);

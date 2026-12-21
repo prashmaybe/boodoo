@@ -141,7 +141,8 @@ export function KanbanColumn({ title, count, className = '', children, ...props 
       'div',
       { className: 'kanban-column-header' },
       React.createElement('span', { className: 'kanban-column-title' }, title),
-      count !== undefined && React.createElement('span', { className: 'badge badge-secondary' }, count)
+      count !== undefined &&
+        React.createElement('span', { className: 'badge badge-secondary' }, count)
     ),
     React.createElement('div', { className: 'kanban-column-body' }, children)
   );
@@ -151,7 +152,12 @@ export function KanbanCard({ title, meta, className = '', children, ...props }) 
   return React.createElement(
     'div',
     { className: ['kanban-card', className].filter(Boolean).join(' '), ...props },
-    title && React.createElement('div', { className: 'kanban-card-title' }, React.createElement('p', null, title)),
+    title &&
+      React.createElement(
+        'div',
+        { className: 'kanban-card-title' },
+        React.createElement('p', null, title)
+      ),
     children,
     meta && React.createElement('div', { className: 'kanban-card-meta' }, meta)
   );

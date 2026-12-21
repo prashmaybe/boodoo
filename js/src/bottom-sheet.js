@@ -83,8 +83,7 @@ export class BottomSheet extends BaseComponent {
     if (!triggerEvent(this._element, 'boodoo.show.bottomSheet')) return;
 
     this._isShown = true;
-    this._lastFocused =
-      typeof document !== 'undefined' ? document.activeElement : null;
+    this._lastFocused = typeof document !== 'undefined' ? document.activeElement : null;
 
     if (this._config.backdrop) {
       this._createBackdrop();

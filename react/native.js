@@ -54,9 +54,21 @@ export function NativeTitlebar({
       React.createElement(
         'div',
         { className: 'native-traffic-lights' },
-        React.createElement('span', { className: 'native-dot dot-close', title: 'Close', onClick: onClose }),
-        React.createElement('span', { className: 'native-dot dot-minimize', title: 'Minimize', onClick: onMinimize }),
-        React.createElement('span', { className: 'native-dot dot-maximize', title: 'Zoom', onClick: onMaximize })
+        React.createElement('span', {
+          className: 'native-dot dot-close',
+          title: 'Close',
+          onClick: onClose,
+        }),
+        React.createElement('span', {
+          className: 'native-dot dot-minimize',
+          title: 'Minimize',
+          onClick: onMinimize,
+        }),
+        React.createElement('span', {
+          className: 'native-dot dot-maximize',
+          title: 'Zoom',
+          onClick: onMaximize,
+        })
       ),
       title && React.createElement('span', { className: 'native-titlebar-title' }, title),
       children
@@ -91,12 +103,22 @@ export function NativeTitlebar({
       { className: 'native-titlebar-controls' },
       React.createElement(
         'button',
-        { type: 'button', className: 'native-titlebar-btn', 'aria-label': 'Minimize', onClick: onMinimize },
+        {
+          type: 'button',
+          className: 'native-titlebar-btn',
+          'aria-label': 'Minimize',
+          onClick: onMinimize,
+        },
         '—'
       ),
       React.createElement(
         'button',
-        { type: 'button', className: 'native-titlebar-btn', 'aria-label': 'Maximize', onClick: onMaximize },
+        {
+          type: 'button',
+          className: 'native-titlebar-btn',
+          'aria-label': 'Maximize',
+          onClick: onMaximize,
+        },
         '▢'
       ),
       React.createElement(
