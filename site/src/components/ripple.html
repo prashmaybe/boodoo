@@ -35,10 +35,23 @@ order: 24
     &lt;h6 class=&quot;card-title mb-0&quot;&gt;Card with ripple&lt;/h6&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Ripple } from 'boodoo/react';
+  <template class="highlight-react">import { Badge, Button, Card, Ripple } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Ripple /&gt;;
+  return (
+    &lt;div className="d-flex flex-wrap gap-3 align-items-center"&gt;
+      &lt;Button variant="primary" className="ripple"&gt;Ripple button&lt;/Button&gt;
+      &lt;Button variant="primary" outline className="ripple"&gt;Outline + ripple&lt;/Button&gt;
+      &lt;Ripple className="d-inline-block"&gt;
+        &lt;Badge variant="primary" soft role="button" tabIndex={0}&gt;Ripple badge&lt;/Badge&gt;
+      &lt;/Ripple&gt;
+      &lt;Ripple&gt;
+        &lt;Card className="card-hover demo-box-w14" role="button" tabIndex={0}&gt;
+          &lt;h6 className="card-title mb-0"&gt;Card with ripple&lt;/h6&gt;
+        &lt;/Card&gt;
+      &lt;/Ripple&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 
@@ -48,10 +61,17 @@ export default function App() {
 
 &lt;!-- or via data attribute -->
 &lt;div class="card ripple" data-boodoo-ripple&gt;...&lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Ripple } from 'boodoo/react';
+  <template class="highlight-react">import { Button, Card, Ripple } from 'boodoo/react';
 
 export default function App() {
-  return &lt;Ripple /&gt;;
+  return (
+    &lt;div className="d-flex gap-2 align-items-center"&gt;
+      &lt;Button variant="primary" className="ripple"&gt;Ripple button&lt;/Button&gt;
+      &lt;Ripple&gt;
+        &lt;Card&gt;Ripple surface&lt;/Card&gt;
+      &lt;/Ripple&gt;
+    &lt;/div&gt;
+  );
 }</template>
 </div>
 <p>The ripple is a <code>span.ripple-effect</code> appended inside the element, expanding from the pointer position. The

@@ -51,8 +51,34 @@ order: 29
 &lt;/ul&gt;</code></pre>
   <template class="highlight-react">import { TreeView } from 'boodoo/react';
 
+const NODES = [
+  {
+    id: 'src',
+    label: 'src',
+    icon: 'hi-folder text-warning',
+    children: [
+      {
+        id: 'components',
+        label: 'components',
+        icon: 'hi-folder text-warning',
+        children: [
+          { id: 'modal', label: 'modal.js', icon: 'hi-file text-muted' },
+          { id: 'toast', label: 'toast.js', icon: 'hi-file text-muted' },
+        ],
+      },
+      { id: 'index', label: 'index.js', icon: 'hi-file text-muted' },
+    ],
+  },
+  { id: 'pkg', label: 'package.json', icon: 'hi-file text-muted' },
+];
+
 export default function App() {
-  return &lt;TreeView /&gt;;
+  return (
+    &lt;TreeView
+      nodes={NODES}
+      onSelect={(node) =&gt; console.log('Selected:', node.label)}
+    /&gt;
+  );
 }</template>
 </div>
 </section>

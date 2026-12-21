@@ -93,6 +93,22 @@ order: 26
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { NativeButton, NativeCard, NativeTitlebar, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="windows" className="p-3"&gt;
+      &lt;NativeTitlebar platform="windows" title="Fluent Desktop Application" /&gt;
+      &lt;div className="p-1"&gt;
+        &lt;NativeCard&gt;
+          &lt;h5 className="fw-semibold mb-1"&gt;Fluent Surface Card&lt;/h5&gt;
+          &lt;NativeButton variant="primary"&gt;Primary Action&lt;/NativeButton&gt;
+          &lt;NativeButton&gt;Standard&lt;/NativeButton&gt;
+        &lt;/NativeCard&gt;
+      &lt;/div&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="macos"><span>macOS Sonoma (Aqua &amp; Vibrancy)</span></h2>
@@ -179,6 +195,24 @@ order: 26
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { NativeButton, NativeSidebar, NativeTitlebar, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="macos" className="p-3"&gt;
+      &lt;NativeTitlebar platform="macos" title="macOS Desktop App" /&gt;
+      &lt;div className="native-window-content"&gt;
+        &lt;NativeSidebar title="Favorites"&gt;
+          &lt;a href="#" className="native-sidebar-item active"&gt;Dashboard&lt;/a&gt;
+          &lt;a href="#" className="native-sidebar-item"&gt;Projects&lt;/a&gt;
+        &lt;/NativeSidebar&gt;
+        &lt;main className="p-3 flex-fill bg-white"&gt;
+          &lt;NativeButton variant="primary"&gt;Primary Action&lt;/NativeButton&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="ios"><span>iOS (Human Interface Guidelines)</span></h2>
@@ -269,6 +303,21 @@ order: 26
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { NativeButton, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="ios" className="p-3"&gt;
+      &lt;nav className="native-navbar"&gt;
+        &lt;a href="#" className="native-nav-link"&gt;‹ Back&lt;/a&gt;
+        &lt;span className="native-nav-title"&gt;Settings&lt;/span&gt;
+        &lt;a href="#" className="native-nav-link"&gt;Done&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;div className="native-ios-large-title"&gt;Preferences&lt;/div&gt;
+      &lt;NativeButton variant="primary" className="w-100"&gt;Continue&lt;/NativeButton&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="ipados"><span>iPadOS (Sidebar &amp; Split View)</span></h2>
@@ -327,6 +376,22 @@ order: 26
     &lt;/main&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Button, NativeSidebar, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="ipados" className="p-3"&gt;
+      &lt;NativeSidebar title="Files" className="native-sidebar-col"&gt;
+        &lt;a href="#" className="native-nav-item active"&gt;All Documents&lt;/a&gt;
+        &lt;a href="#" className="native-nav-item"&gt;Recent Files&lt;/a&gt;
+      &lt;/NativeSidebar&gt;
+      &lt;main className="native-detail-col"&gt;
+        &lt;h5 className="fw-bold mb-2"&gt;All Documents&lt;/h5&gt;
+        &lt;Button variant="primary" outline size="sm"&gt;Create Folder&lt;/Button&gt;
+      &lt;/main&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="android"><span>Android (Material Design 3 / Material You)</span></h2>
@@ -393,6 +458,21 @@ order: 26
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { NativeAppBar, NativeButton, NativeCard, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="android" className="p-3"&gt;
+      &lt;NativeAppBar title="Inbox" /&gt;
+      &lt;div className="p-3"&gt;
+        &lt;NativeCard className="mb-3"&gt;
+          &lt;h6 className="fw-bold mb-1"&gt;Material 3 Elevated Card&lt;/h6&gt;
+        &lt;/NativeCard&gt;
+        &lt;NativeButton variant="primary"&gt;Filled Action&lt;/NativeButton&gt;
+      &lt;/div&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="linux"><span>Linux (GNOME Adwaita / GTK4)</span></h2>
@@ -445,6 +525,19 @@ order: 26
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { NativeButton, NativeTitlebar, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="linux" className="p-3"&gt;
+      &lt;NativeTitlebar platform="linux" title="Files — Libadwaita" /&gt;
+      &lt;div className="p-3"&gt;
+        &lt;NativeButton variant="primary"&gt;Suggested Action&lt;/NativeButton&gt;
+        &lt;NativeButton className="ms-2"&gt;Cancel&lt;/NativeButton&gt;
+      &lt;/div&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
 
 <h2 id="photon"><span>Photon (Electron &amp; Classic Desktop UI)</span></h2>
@@ -550,4 +643,22 @@ order: 26
     &lt;span&gt;Ready — 1 workspace active&lt;/span&gt;
   &lt;/footer&gt;
 &lt;/div&gt;</code></pre>
+  <template class="highlight-react">import { Button, NativeToolbar, NativeWindow } from 'boodoo/react';
+
+export default function App() {
+  return (
+    &lt;NativeWindow platform="photon" className="border rounded overflow-hidden shadow-sm"&gt;
+      &lt;NativeToolbar
+        title="Photon App Window"
+        actions={&lt;Button variant="primary"&gt;Save&lt;/Button&gt;}
+        footer={&lt;span&gt;Ready — 1 workspace active&lt;/span&gt;}
+      &gt;
+        &lt;div className="p-3"&gt;
+          &lt;Button className="btn-positive"&gt;Commit&lt;/Button&gt;
+          &lt;Button className="btn-negative ms-2"&gt;Revert&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/NativeToolbar&gt;
+    &lt;/NativeWindow&gt;
+  );
+}</template>
 </div>
