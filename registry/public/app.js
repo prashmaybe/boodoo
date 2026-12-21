@@ -75,7 +75,12 @@ const form = document.getElementById('filter-form');
 const grid = document.getElementById('results-grid');
 const resultCount = document.getElementById('result-count');
 const statTotal = document.getElementById('stat-total');
+const statCore = document.getElementById('stat-core');
 const statStatus = document.getElementById('stat-status');
+
+if (statCore && Array.isArray(window.BOODOO_CORE_CATALOG)) {
+  statCore.textContent = String(window.BOODOO_CORE_CATALOG.length);
+}
 const layerSelect = document.getElementById('layer-select');
 const clearBtn = document.getElementById('clear-filters');
 const pillButtons = document.querySelectorAll('.reg-pill[data-layer]');
@@ -300,14 +305,6 @@ function getUnifiedItems(apiItems) {
   const byName = new Map();
   for (const item of apiItems || []) {
     byName.set(item.name, { ...item, source: 'registry' });
-  }
-  const compositions = Array.isArray(window.BOODOO_REGISTRY_COMPOSITIONS)
-    ? window.BOODOO_REGISTRY_COMPOSITIONS
-    : [];
-  for (const comp of compositions) {
-    if (!byName.has(comp.name)) {
-      byName.set(comp.name, { ...comp, source: 'registry' });
-    }
   }
   const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
   return [...byName.values(), ...coreItems.map((c) => ({ ...c, source: 'core' }))];
@@ -546,27 +543,6 @@ function renderDetail(item) {
 }
 
 function findLocalComponent(name) {
-  const compositions = Array.isArray(window.BOODOO_REGISTRY_COMPOSITIONS)
-    ? window.BOODOO_REGISTRY_COMPOSITIONS
-    : [];
-  const comp = compositions.find((c) => c.name === name);
-  if (comp) {
-    return {
-      ...comp,
-      version: comp.version || '1.0.0',
-      boodooVersion: comp.boodooVersion || '>=1.4.4',
-      downloads: comp.downloads || 0,
-      author: comp.author || { name: 'Boodoo Framework', github: 'prashmaybe' },
-      files:
-        comp.files ||
-        (comp.stacks || []).map((stack) => ({
-          path: `${stack}/${comp.name}${stack === 'html' ? '.html' : '.tsx'}`,
-          target: `components/${comp.name}${stack === 'html' ? '.html' : '.tsx'}`,
-          stack,
-        })),
-      versions: comp.versions || [comp.version || '1.0.0'],
-    };
-  }
   const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
   const core = coreItems.find((c) => c.name === name);
   if (core) {
@@ -670,14 +646,6 @@ async function loadHomeCarousels() {
   const byName = new Map();
   for (const item of apiItems) {
     byName.set(item.name, { ...item, source: 'registry' });
-  }
-  const compositions = Array.isArray(window.BOODOO_REGISTRY_COMPOSITIONS)
-    ? window.BOODOO_REGISTRY_COMPOSITIONS
-    : [];
-  for (const comp of compositions) {
-    if (!byName.has(comp.name)) {
-      byName.set(comp.name, { ...comp, source: 'registry' });
-    }
   }
 
   const items = [...byName.values()];
