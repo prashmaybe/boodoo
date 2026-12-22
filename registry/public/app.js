@@ -318,6 +318,11 @@ function getUnifiedItems(apiItems) {
   return [...byName.values(), ...coreItems.map((c) => ({ ...c, source: 'core' }))];
 }
 
+function updateClearButtonVisibility(hasFilters) {
+  if (!clearBtn) return;
+  clearBtn.classList.toggle('d-none', !hasFilters);
+}
+
 function applyClientFilters() {
   if (!form || !grid) return;
   const fd = new FormData(form);
@@ -325,6 +330,7 @@ function applyClientFilters() {
   const layer = String(fd.get('layer') || '');
   const stack = String(fd.get('stack') || '');
   updateActivePill(layer);
+  updateClearButtonVisibility(Boolean(q || layer || stack || activeSource));
 
   const unified = getUnifiedItems(cachedApiItems);
   const filtered = unified.filter((item) => matchesFilters(item, q, layer, stack));
