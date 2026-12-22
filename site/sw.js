@@ -1,5 +1,5 @@
 // Boodoo Offline Service Worker (Network-first for HTML/JS/CSS, Cache-first for static media)
-const CACHE_NAME = 'boodoo-cache-v1.4.4';
+const CACHE_NAME = 'boodoo-cache-v1.4.5';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

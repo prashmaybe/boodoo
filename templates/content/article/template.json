@@ -3,7 +3,14 @@
   "name": "Article",
   "category": "content",
   "description": "Long-form article reader layout with author metadata and readable typography.",
-  "platforms": ["html", "react", "vue"],
-  "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.0"
+  "platforms": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "variations": [
+    "minimal",
+    "dark"
+  ],
+  "boodooVersion": "^1.4.5"
 }

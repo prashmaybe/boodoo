@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.5] - 2026-12-22
+
+### Added
+- **Component Registry Variant Support (`bin/registry-cli.mjs`, `registry-api/`)**:
+  - Added optional `variants` field (`Record<string, { description?: string; files: string[] }>`) to the `Component` Mongoose schema, validator payload, and `POST /` / `GET /:slug/install` routes.
+  - Added `--variant <name>` flag and interactive variant picker (with an `all` option) to `npx create-boodoo add`.
+  - Components without `variants` continue to install their default `files` directly.
+  - Added explicit error handling when an invalid variant name/selection is passed (both for components with `variants` and components without `variants`).
+
+### Changed
+- **Documentation (`registry/public/how-to.html`)**:
+  - Documented `--variant` CLI usage, interactive variant selection, and the optional `variants` field in the sample `registry.json` manifest.
+- **Release Bump**: Bumped package version to `1.4.5`.
+
+---
+
 ## [1.4.4] - 2026-12-21
 
 ### Added

@@ -463,7 +463,7 @@ function renderDetail(item) {
   const metaRow = createEl('div', 'row g-1 mb-2');
   const metaItems = [
     ['Installs', String(item.downloads || 0)],
-    ['Boodoo Version', item.boodooVersion || '>=1.4.4'],
+    ['Boodoo Version', item.boodooVersion || '>=1.4.5'],
     ['Author', item.author?.name || item.author?.github || 'Unknown'],
     ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
   ];
@@ -563,7 +563,7 @@ function findLocalComponent(name) {
     return {
       ...core,
       version: 'core',
-      boodooVersion: '>=1.4.4',
+      boodooVersion: '>=1.4.5',
       downloads: 0,
       author: { name: 'Boodoo Framework', github: 'prashmaybe' },
       files: [],
