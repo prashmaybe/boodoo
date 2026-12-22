@@ -1,12 +1,12 @@
 <!--
 title: create-boodoo CLI
-description: Complete reference for the create-boodoo CLI: all 15 project templates, TypeScript/JavaScript flags, AI rule scaffolding (--ai), interactive setup, and usage examples.
+description: Complete reference for the create-boodoo CLI: all 20 project templates, UI template scaffolding (--platform), TypeScript/JavaScript flags, AI rule scaffolding (--ai), registry commands, component variants, built-in templates & examples, and usage examples.
 section: getting-started
 order: 15
 -->
 <div class="bd-intro mb-4">
   <h1 class="bd-title fw-bold" id="content"><span>create-boodoo CLI</span></h1>
-  <p class="bd-lead lead text-muted"><span>The official zero-config project scaffolder for Boodoo. Create a ready-to-run project across 15 templates—including React, Next.js, Vue 3, Svelte, SolidJS, Angular, Electron, and React Native—with TypeScript/JavaScript support and optional AI rules.</span></p>
+  <p class="bd-lead lead text-muted"><span>The official zero-config project scaffolder and component registry CLI for Boodoo. Create a ready-to-run project across 20 templates—including React, Next.js, Vue 3, Svelte, SvelteKit, SolidJS, Astro, Angular, Electron, Tauri, Capacitor, Chrome Extensions, and React Native—and install registry components, variants, built-in UI templates, and examples.</span></p>
 </div>
 
 <section class="mb-5">
@@ -48,7 +48,12 @@ npm run dev</code></pre>
         <tr>
           <td><code>--template &lt;name&gt;</code></td>
           <td><code>-t &lt;name&gt;</code>, <code>--template=&lt;name&gt;</code></td>
-          <td><span>Select a project template by number (<code>1</code>–<code>15</code>) or alias without prompting.</span></td>
+          <td><span>Select a project template by number (<code>1</code>–<code>20</code>) or alias, or a UI template ID from <code>templates/</code> without prompting.</span></td>
+        </tr>
+        <tr>
+          <td><code>--platform &lt;name&gt;</code></td>
+          <td><code>-p &lt;name&gt;</code>, <code>--platform=&lt;name&gt;</code></td>
+          <td><span>Select the target platform (e.g., <code>html</code>, <code>react</code>, <code>vue</code>) when scaffolding a built-in UI template.</span></td>
         </tr>
         <tr>
           <td><code>--ts</code></td>
@@ -71,8 +76,8 @@ npm run dev</code></pre>
 </section>
 
 <section class="mb-5">
-  <h2 class="fw-bold" id="templates"><span>All 15 Supported Templates</span></h2>
-  <p><span>Pass any template number (<code>1</code>–<code>15</code>) or alias to <code>--template</code> (or <code>-t</code>):</span></p>
+  <h2 class="fw-bold" id="templates"><span>All 20 Supported Project Templates</span></h2>
+  <p><span>Pass any template number (<code>1</code>–<code>20</code>) or alias to <code>--template</code> (or <code>-t</code>):</span></p>
   <div class="table-responsive">
     <table class="table table-bordered">
       <thead>
@@ -174,9 +179,103 @@ npm run dev</code></pre>
           <td><span>Vite + SolidJS with <code>boodoo/solid</code> primitives &amp; <code>boodoo/css</code></span></td>
           <td><code>npm run dev</code></td>
         </tr>
+        <tr>
+          <td><span>16</span></td>
+          <td><code>astro</code></td>
+          <td><span>Astro site with Boodoo CSS &amp; tokens</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>17</span></td>
+          <td><code>sveltekit</code></td>
+          <td><span>SvelteKit full-stack app with <code>boodoo/svelte</code> &amp; <code>boodoo/css</code></span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>18</span></td>
+          <td><code>tauri</code></td>
+          <td><span>Tauri desktop app with Boodoo UI</span></td>
+          <td><code>npm run dev</code></td>
+        </tr>
+        <tr>
+          <td><span>19</span></td>
+          <td><code>capacitor</code></td>
+          <td><span>Capacitor cross-platform mobile app with Boodoo UI</span></td>
+          <td><code>npm start</code></td>
+        </tr>
+        <tr>
+          <td><span>20</span></td>
+          <td><code>chrome-extension</code>, <code>extension</code></td>
+          <td><span>Chrome Extension starter with Boodoo UI</span></td>
+          <td><code>npm run build</code></td>
+        </tr>
       </tbody>
     </table>
   </div>
+</section>
+
+<section class="mb-5">
+  <h2 class="fw-bold" id="registry-commands"><span>Component Registry, Built-in Templates &amp; Examples</span></h2>
+  <p><span>In addition to scaffolding new projects, <code>create-boodoo</code> acts as the CLI for the <a href="/registry/">Boodoo Component Registry</a> and also exposes all built-in <code>templates/</code> and <code>examples/</code> directly:</span></p>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th><span>Command</span></th>
+          <th><span>Description</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>npx create-boodoo list</code> (alias: <code>ls</code>)</td>
+          <td><span>List published registry components along with built-in <code>template:&lt;id&gt;</code> and <code>example:&lt;category&gt;/&lt;name&gt;</code> entries. Supports <code>--layer</code> and <code>--stack</code> filters.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo search &lt;query&gt;</code></td>
+          <td><span>Search registry components, built-in templates, and built-in examples by keyword.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo add &lt;name&gt;[@version]</code></td>
+          <td><span>Install a registry component, built-in template (<code>template:&lt;id&gt;</code>), or built-in example (<code>example:&lt;category&gt;/&lt;name&gt;</code>). Supports <code>--variant &lt;name&gt;</code> and <code>--stack &lt;stack&gt;</code>.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo register</code></td>
+          <td><span>Create a publisher account and store your session token in <code>~/.boodoorc</code>.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo login</code></td>
+          <td><span>Sign in to an existing publisher account.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo whoami</code></td>
+          <td><span>Display the currently authenticated publisher profile.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo publish</code></td>
+          <td><span>Publish or update the component defined by <code>./registry.json</code>.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="highlight">
+    <pre><code># Browse everything (registry + built-in templates &amp; examples)
+npx create-boodoo list
+npx create-boodoo ls --layer molecule --stack react
+npx create-boodoo search dashboard
+
+# Install a registry component (default, pinned version, or specific stack)
+npx create-boodoo add pricing-table
+npx create-boodoo add pricing-table@1.2.0 --stack vue
+
+# Install a specific variant (or omit --variant to pick interactively, including "all")
+npx create-boodoo add pricing-table --variant compact
+npx create-boodoo add pricing-table --variant all
+
+# Install a built-in UI template or example directly
+npx create-boodoo add template:account/dashboard
+npx create-boodoo add example:auth/login</code></pre>
+  </div>
+  <p class="mt-2"><span>See the <a href="/registry/cli/">CLI Registry Commands</a> page for authentication, <code>registry.json</code> publishing, and custom <code>BOODOO_REGISTRY_URL</code> configuration.</span></p>
 </section>
 
 <section class="mb-5">
@@ -184,7 +283,7 @@ npm run dev</code></pre>
   <p><span>When you run <code>npx create-boodoo</code> without flags, the CLI guides you through four prompts:</span></p>
   <ol>
     <li><span><strong>Project name:</strong> Enter a folder name (defaults to <code>my-boodoo-app</code>).</span></li>
-    <li><span><strong>Template [1-15]:</strong> Pick any template from <code>1</code> to <code>15</code> (defaults to <code>1</code>).</span></li>
+    <li><span><strong>Template [1-20]:</strong> Pick any template from <code>1</code> to <code>20</code> (defaults to <code>1</code>).</span></li>
     <li><span><strong>Language [1-2]:</strong> Choose <code>1) JavaScript (JS)</code> or <code>2) TypeScript (TS)</code> (Angular defaults to TypeScript).</span></li>
     <li><span><strong>AI developer rules [y/N]:</strong> Optionally generate <code>.cursor/rules/boodoo.mdc</code> and <code>CLAUDE.md</code>.</span></li>
   </ol>
@@ -206,6 +305,12 @@ npx create-boodoo my-vue-app -t vue --ts
 # Vite + Svelte (JavaScript)
 npx create-boodoo my-svelte-app -t svelte --js
 
+# SvelteKit (TypeScript)
+npx create-boodoo my-sveltekit-app -t sveltekit --ts
+
+# Astro (TypeScript)
+npx create-boodoo my-astro-site -t astro --ts
+
 # Vite + SolidJS (TypeScript)
 npx create-boodoo my-solid-app -t solid --ts
 
@@ -214,6 +319,15 @@ npx create-boodoo my-ng-app -t angular --ts
 
 # Electron Desktop App (TypeScript)
 npx create-boodoo my-desktop-app -t electron --ts
+
+# Tauri Desktop App (TypeScript)
+npx create-boodoo my-tauri-app -t tauri --ts
+
+# Capacitor Mobile App (TypeScript)
+npx create-boodoo my-cap-app -t capacitor --ts
+
+# Chrome Extension (TypeScript)
+npx create-boodoo my-extension -t chrome-extension --ts
 
 # React Native Mobile with Expo (TypeScript)
 npx create-boodoo my-mobile-app -t expo --ts

@@ -71,11 +71,15 @@ npx create-boodoo search auth login</code></pre>
 </section>
 
 <section class="docs-section">
-  <h3><span>Adding Components</span></h3>
-  <p><span>Pin a version with <code>@version</code> and limit copied files to a single stack with <code>--stack</code>.</span></p>
+  <h3><span>Adding Components, Variants, Templates &amp; Examples</span></h3>
+  <p><span>Pin a version with <code>@version</code>, limit copied files to a single stack with <code>--stack</code>, or select a component variant with <code>--variant</code> (including <code>all</code>). You can also install built-in <code>template:&lt;id&gt;</code> and <code>example:&lt;category&gt;/&lt;name&gt;</code> entries directly.</span></p>
   <pre><code>npx create-boodoo add pricing-table
 npx create-boodoo add pricing-table@1.2.0
-npx create-boodoo add pricing-table --stack vue</code></pre>
+npx create-boodoo add pricing-table --stack vue
+npx create-boodoo add pricing-table --variant compact
+npx create-boodoo add pricing-table --variant all
+npx create-boodoo add template:account/dashboard
+npx create-boodoo add example:auth/login</code></pre>
 </section>
 
 <section class="docs-section">

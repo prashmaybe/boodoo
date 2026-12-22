@@ -15,10 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added `--variant <name>` flag and interactive variant picker (with an `all` option) to `npx create-boodoo add`.
   - Components without `variants` continue to install their default `files` directly.
   - Added explicit error handling when an invalid variant name/selection is passed (both for components with `variants` and components without `variants`).
+- **Built-in Templates & Examples in `create-boodoo`**:
+  - Exposed all Boodoo `templates/` (`template:<id>`) and `examples/` (`example:<category>/<name>`) in `create-boodoo list`, `search`, and `add`.
 
 ### Changed
-- **Documentation (`registry/public/how-to.html`)**:
+- **Documentation (`registry/public/how-to.html`, `site/src/getting-started/create-boodoo.html`, `site/src/registry/cli.html`)**:
   - Documented `--variant` CLI usage, interactive variant selection, and the optional `variants` field in the sample `registry.json` manifest.
+  - Expanded the `create-boodoo` CLI docs to cover all 20 project templates, `--platform`, registry commands, component variants, and built-in `template:` / `example:` installs with examples.
 - **Release Bump**: Bumped package version to `1.4.5`.
 
 ---

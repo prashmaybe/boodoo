@@ -1,8 +1,209 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
-import { URLSearchParams } from 'node:url';
+import { fileURLToPath, URLSearchParams } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const BOODOO_RAW_BASE = 'https://raw.githubusercontent.com/prashmaybe/boodoo/main';
+
+const BUILTIN_EXAMPLES = [
+  {
+    name: 'example:layouts/dashboard',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Responsive dashboard layout example',
+    files: ['examples/layouts/dashboard/index.html', 'examples/layouts/dashboard/README.md'],
+  },
+  {
+    name: 'example:react/accordion',
+    layer: 'example',
+    stacks: ['react'],
+    description: 'React accordion example',
+    files: ['examples/react/accordion/AccordionExample.jsx', 'examples/react/accordion/README.md'],
+  },
+  {
+    name: 'example:react/modal',
+    layer: 'example',
+    stacks: ['react'],
+    description: 'React modal example',
+    files: ['examples/react/modal/ModalExample.jsx', 'examples/react/modal/README.md'],
+  },
+  {
+    name: 'example:react-native/button',
+    layer: 'example',
+    stacks: ['react-native'],
+    description: 'React Native button example',
+    files: [
+      'examples/react-native/button/ButtonExample.js',
+      'examples/react-native/button/README.md',
+    ],
+  },
+  {
+    name: 'example:react-native/card',
+    layer: 'example',
+    stacks: ['react-native'],
+    description: 'React Native card example',
+    files: ['examples/react-native/card/CardExample.js', 'examples/react-native/card/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/bottom-sheet',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS bottom sheet example',
+    files: [
+      'examples/vanilla-js/bottom-sheet/index.html',
+      'examples/vanilla-js/bottom-sheet/README.md',
+    ],
+  },
+  {
+    name: 'example:vanilla-js/combobox',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS combobox example',
+    files: ['examples/vanilla-js/combobox/index.html', 'examples/vanilla-js/combobox/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/command-palette',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS command palette example',
+    files: [
+      'examples/vanilla-js/command-palette/index.html',
+      'examples/vanilla-js/command-palette/README.md',
+    ],
+  },
+  {
+    name: 'example:vanilla-js/data-table',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS data table example',
+    files: [
+      'examples/vanilla-js/data-table/index.html',
+      'examples/vanilla-js/data-table/README.md',
+    ],
+  },
+  {
+    name: 'example:vanilla-js/dropdown',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS dropdown example',
+    files: ['examples/vanilla-js/dropdown/index.html', 'examples/vanilla-js/dropdown/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/dropzone',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS dropzone example',
+    files: ['examples/vanilla-js/dropzone/index.html', 'examples/vanilla-js/dropzone/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/form-validation',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS form validation example',
+    files: [
+      'examples/vanilla-js/form-validation/index.html',
+      'examples/vanilla-js/form-validation/README.md',
+    ],
+  },
+  {
+    name: 'example:vanilla-js/modal',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS modal example',
+    files: ['examples/vanilla-js/modal/index.html', 'examples/vanilla-js/modal/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/navbar',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS navbar example',
+    files: ['examples/vanilla-js/navbar/index.html', 'examples/vanilla-js/navbar/README.md'],
+  },
+  {
+    name: 'example:vanilla-js/toast',
+    layer: 'example',
+    stacks: ['html'],
+    description: 'Vanilla JS toast example',
+    files: ['examples/vanilla-js/toast/index.html', 'examples/vanilla-js/toast/README.md'],
+  },
+  {
+    name: 'example:vue/dropdown',
+    layer: 'example',
+    stacks: ['vue'],
+    description: 'Vue dropdown example',
+    files: ['examples/vue/dropdown/DropdownExample.vue', 'examples/vue/dropdown/README.md'],
+  },
+  {
+    name: 'example:vue/modal',
+    layer: 'example',
+    stacks: ['vue'],
+    description: 'Vue modal example',
+    files: ['examples/vue/modal/ModalExample.vue', 'examples/vue/modal/README.md'],
+  },
+];
+
+function getBuiltinTemplates() {
+  const indexPath = path.resolve(__dirname, '../templates/index.json');
+  if (!fs.existsSync(indexPath)) return [];
+  try {
+    const data = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    return (data.templates || []).map((t) => ({
+      name: `template:${t.id}`,
+      id: t.id,
+      layer: 'template',
+      category: t.category,
+      stacks: t.platforms || ['html', 'react', 'vue'],
+      description: t.description || t.name,
+      repoPath: `templates/${t.path}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function getBuiltinItems() {
+  return [...getBuiltinTemplates(), ...BUILTIN_EXAMPLES];
+}
+
+async function installBuiltinItem(item, requestedStack) {
+  let files = [];
+  if (item.layer === 'template') {
+    const allowedStacks = requestedStack ? [requestedStack] : item.stacks;
+    const stackFileMap = {
+      html: 'html/index.html',
+      react: 'react/App.jsx',
+      vue: 'vue/App.vue',
+    };
+    files = allowedStacks
+      .filter((s) => stackFileMap[s])
+      .map((s) => ({
+        path: `${item.repoPath}/${stackFileMap[s]}`,
+        stack: s,
+      }));
+  } else {
+    files = (item.files || []).map((f) => ({ path: f }));
+  }
+
+  if (files.length === 0) {
+    throw new Error(`No files found for stack "${requestedStack || 'any'}" in ${item.name}.`);
+  }
+
+  for (const file of files) {
+    const rawUrl = `${BOODOO_RAW_BASE}/${file.path.replace(/^\/+/, '')}`;
+    const res = await fetch(rawUrl);
+    if (!res.ok) {
+      throw new Error(`Failed to fetch ${rawUrl} (${res.status})`);
+    }
+    const content = await res.text();
+    const dest = path.resolve(process.cwd(), file.path);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, content, 'utf8');
+    console.log(`\x1b[32mâœ” Added ${path.relative(process.cwd(), dest)} (${item.name})\x1b[0m`);
+  }
+}
 
 const REGISTRY_URL = (process.env.BOODOO_REGISTRY_URL || 'https://api.boodooframework.com').replace(
   /\/+$/,
@@ -84,7 +285,7 @@ export async function handleRegistryCommand(cmd, args) {
         body: JSON.stringify({ username, email, githubHandle, password }),
       });
       writeRc({ ...readRc(), token: data.token, username: data.user.username });
-      console.log(`\x1b[32m✔ Registered and logged in as ${data.user.username}\x1b[0m`);
+      console.log(`\x1b[32mâœ” Registered and logged in as ${data.user.username}\x1b[0m`);
       return;
     }
 
@@ -96,7 +297,7 @@ export async function handleRegistryCommand(cmd, args) {
         body: JSON.stringify({ username, password }),
       });
       writeRc({ ...readRc(), token: data.token, username: data.user.username });
-      console.log(`\x1b[32m✔ Logged in as ${data.user.username}\x1b[0m`);
+      console.log(`\x1b[32mâœ” Logged in as ${data.user.username}\x1b[0m`);
       return;
     }
 
@@ -109,7 +310,7 @@ export async function handleRegistryCommand(cmd, args) {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log(
-        `${data.user.username} (${data.user.email}) — github: @${data.user.githubHandle}`
+        `${data.user.username} (${data.user.email}) â€” github: @${data.user.githubHandle}`
       );
       return;
     }
@@ -129,7 +330,7 @@ export async function handleRegistryCommand(cmd, args) {
         headers: { Authorization: `Bearer ${token}` },
         body: JSON.stringify(manifest),
       });
-      console.log(`\x1b[32m✔ ${data.message}\x1b[0m`);
+      console.log(`\x1b[32mâœ” ${data.message}\x1b[0m`);
       return;
     }
 
@@ -147,6 +348,11 @@ export async function handleRegistryCommand(cmd, args) {
       let requestedVariant = variantIdx !== -1 ? args[variantIdx + 1] : null;
 
       const versionQs = requestedVersion ? `?version=${encodeURIComponent(requestedVersion)}` : '';
+      const builtinMatch = getBuiltinItems().find((item) => item.name === name);
+      if (builtinMatch) {
+        await installBuiltinItem(builtinMatch, requestedStack);
+        return;
+      }
       const component = await apiRequest(`/api/components/${encodeURIComponent(name)}${versionQs}`);
 
       const repoUrl = component.repository.replace(/\/+$/, '');
@@ -179,10 +385,10 @@ export async function handleRegistryCommand(cmd, args) {
       if (variantKeys.length > 0 && !requestedVariant) {
         console.log(`\nAvailable variants for ${component.name}:`);
         variantKeys.forEach((key, idx) => {
-          const desc = variantMap[key]?.description ? ` — ${variantMap[key].description}` : '';
+          const desc = variantMap[key]?.description ? ` â€” ${variantMap[key].description}` : '';
           console.log(`  ${idx + 1}. ${key}${desc}`);
         });
-        console.log(`  ${variantKeys.length + 1}. all — Install all variants`);
+        console.log(`  ${variantKeys.length + 1}. all â€” Install all variants`);
         const choice = await ask(`Choose variant [1-${variantKeys.length + 1}] (default: 1)`);
         const num = Number.parseInt(choice, 10);
         if (!choice) {
@@ -235,7 +441,7 @@ export async function handleRegistryCommand(cmd, args) {
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, content, 'utf8');
         console.log(
-          `\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
+          `\x1b[32mâœ” Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
         );
       }
       return;
@@ -246,36 +452,89 @@ export async function handleRegistryCommand(cmd, args) {
       const params = new URLSearchParams();
       const layerIdx = args.indexOf('--layer');
       const stackIdx = args.indexOf('--stack');
-      if (layerIdx !== -1 && args[layerIdx + 1]) params.set('layer', args[layerIdx + 1]);
-      if (stackIdx !== -1 && args[stackIdx + 1]) params.set('stack', args[stackIdx + 1]);
+      const layerFilter = layerIdx !== -1 ? args[layerIdx + 1] : null;
+      const stackFilter = stackIdx !== -1 ? args[stackIdx + 1] : null;
+      if (layerFilter) params.set('layer', layerFilter);
+      if (stackFilter) params.set('stack', stackFilter);
       const qs = params.toString() ? `?${params.toString()}` : '';
-      const data = await apiRequest(`/api/components${qs}`);
-      if (!data.items || data.items.length === 0) {
+
+      let items = [];
+      try {
+        const data = await apiRequest(`/api/components${qs}`);
+        items = data.items || [];
+      } catch {
+        items = [];
+      }
+
+      const builtins = getBuiltinItems().filter((item) => {
+        if (layerFilter && item.layer !== layerFilter) return false;
+        if (stackFilter && !item.stacks.includes(stackFilter)) return false;
+        return true;
+      });
+
+      if (items.length === 0 && builtins.length === 0) {
         console.log('No components found in the registry.');
         return;
       }
-      const total = data.pagination?.total ?? data.items.length;
-      console.log(`Available components (${total}):`);
-      for (const item of data.items) {
-        console.log(
-          `- ${item.name}@${item.version} [${item.layer}] (${(item.stacks || []).join(', ')}) — ${item.description}`
-        );
+
+      if (items.length > 0) {
+        console.log(`Registry components (${items.length}):`);
+        for (const item of items) {
+          console.log(
+            `- ${item.name}@${item.version} [${item.layer}] (${(item.stacks || []).join(', ')}) â€” ${item.description}`
+          );
+        }
+      }
+
+      const templates = builtins.filter((b) => b.layer === 'template');
+      if (templates.length > 0) {
+        console.log(`\nBuilt-in templates (${templates.length}):`);
+        for (const t of templates) {
+          console.log(`- ${t.name} [template] (${t.stacks.join(', ')}) â€” ${t.description}`);
+        }
+      }
+
+      const examples = builtins.filter((b) => b.layer === 'example');
+      if (examples.length > 0) {
+        console.log(`\nBuilt-in examples (${examples.length}):`);
+        for (const e of examples) {
+          console.log(`- ${e.name} [example] (${e.stacks.join(', ')}) â€” ${e.description}`);
+        }
       }
       return;
     }
 
     case 'search': {
       const query = args.join(' ').trim();
+      const qLower = query.toLowerCase();
       const qs = query ? `?q=${encodeURIComponent(query)}` : '';
-      const data = await apiRequest(`/api/components${qs}`);
-      if (!data.items || data.items.length === 0) {
+      let items = [];
+      try {
+        const data = await apiRequest(`/api/components${qs}`);
+        items = data.items || [];
+      } catch {
+        items = [];
+      }
+
+      const matchingBuiltins = getBuiltinItems().filter(
+        (b) =>
+          !qLower ||
+          b.name.toLowerCase().includes(qLower) ||
+          b.description.toLowerCase().includes(qLower) ||
+          b.stacks.some((s) => s.toLowerCase().includes(qLower))
+      );
+
+      if (items.length === 0 && matchingBuiltins.length === 0) {
         console.log('No matching components found.');
         return;
       }
-      for (const item of data.items) {
+      for (const item of items) {
         console.log(
-          `- ${item.name}@${item.version} [${item.layer}] (${item.stacks.join(', ')}) — ${item.description}`
+          `- ${item.name}@${item.version} [${item.layer}] (${item.stacks.join(', ')}) â€” ${item.description}`
         );
+      }
+      for (const b of matchingBuiltins) {
+        console.log(`- ${b.name} [${b.layer}] (${b.stacks.join(', ')}) â€” ${b.description}`);
       }
       return;
     }

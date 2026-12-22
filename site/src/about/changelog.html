@@ -56,7 +56,7 @@ order: 7
     <div class="stat-item p-1">
       <div class="stat-icon"><i class="hi-stack" aria-hidden="true"></i></div>
       <div>
-        <div class="stat-value"><span>37 Milestones</span></div>
+        <div class="stat-value"><span>38 Milestones</span></div>
         <div class="stat-label"><span>Published Releases</span></div>
       </div>
     </div>
@@ -64,6 +64,41 @@ order: 7
 </div>
 
 <ul class="timeline changelog-timeline mt-4">
+
+  <!-- Version 1.4.5 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-5">
+            <span>v1.4.5</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 22, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.5"
+            target="_blank" rel="noopener">
+            <span>v1.4.5</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
+          <span>Registry Variants, Built-in Templates &amp; Examples</span>
+        </h3>
+        <ul class="mb-2">
+          <li><strong>Registry Variant Support:</strong> Added optional <code>variants</code> map to the <code>Component</code> schema, validator, and API routes (<code>POST /</code>, <code>GET /:slug/install</code>).</li>
+          <li><strong>CLI Variant Picker &amp; Validation:</strong> Added <code>--variant &lt;name&gt;</code> and interactive selection (including <code>all</code>) to <code>npx create-boodoo add</code>, with explicit errors for invalid variants and default installation when no variants are defined.</li>
+          <li><strong>Built-in Templates &amp; Examples:</strong> Exposed all Boodoo <code>templates/</code> (<code>template:&lt;id&gt;</code>) and <code>examples/</code> (<code>example:&lt;category&gt;/&lt;name&gt;</code>) in <code>create-boodoo list</code>, <code>search</code>, and <code>add</code>.</li>
+          <li><strong>Docs &amp; Release Bump:</strong> Updated <code>registry/public/how-to.html</code>, expanded <code>create-boodoo</code> CLI docs (20 templates, <code>--platform</code>, registry commands, variants, built-in templates &amp; examples), updated <code>CHANGELOG.md</code> and <code>site/data/versions.json</code>, and bumped version to <code>1.4.5</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </li>
 
   <!-- Version 1.4.4 -->
   <li class="timeline-item">
@@ -74,7 +109,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-4">
             <span>v1.4.4</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -86,8 +120,8 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.4.4 Release &mdash; JSON Navigation, Docs Parity &amp; Component Auto-Init Fixes</span>
         </h3>
         <p><span>boodoo <strong>v1.4.4</strong> unifies top navigation, header actions, and the version switcher under
@@ -159,8 +193,8 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.4.3 Release &mdash; Component Registry, 1:1 React Parity &amp; CLI Presets</span>
         </h3>
         <p><span>boodoo <strong>v1.4.3</strong> introduces the community Component Registry and API, achieves 1:1
@@ -223,8 +257,8 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.4.2 Release &mdash; SaaS Components, AI Rules &amp; MVP Readiness</span>
         </h3>
         <p><span>boodoo <strong>v1.4.2</strong> adds SaaS components with HTML auto-init, React data display
@@ -278,8 +312,8 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-primary-subtle text-primary"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.4.1 Release &mdash; 20 Production UI Templates &amp; CLI Scaffolding</span>
         </h3>
         <p><span>boodoo <strong>v1.4.1</strong> introduces 20 production-oriented UI templates across 5 categories with
@@ -482,8 +516,8 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-success-subtle text-success"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.5 Release &mdash; Markdown XSS Hardening, Svelte &amp; Solid Package Distribution,
             DatePicker Timezone &amp; DataTable Virtual Selection</span>
         </h3>
@@ -672,8 +706,8 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-success-subtle text-success"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.2 Release &mdash; MCP Path Traversal Security, Vue Combobox Ref Fix &amp; Release
             Pipeline</span>
         </h3>
@@ -740,8 +774,8 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-success-subtle text-success"><span>Patch Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.1 Release &mdash; AI &amp; LLM Developer Compatibility Suite, RTL Support &amp; Dialog
             Background Scroll Lock</span>
         </h3>
@@ -817,8 +851,8 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
-          <span class="badge bg-success-subtle text-success"><span>Minor Release</span></span>
+        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-primary-subtle text-primary"><span>Minor Release</span></span>
           <span>Version 1.3.0 Release &mdash; React Overlays Portal Bundler Fix, Dialog Focus Stability &amp;
             Distribution Synchronization</span>
         </h3>
@@ -1291,7 +1325,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>November 1, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.4"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1300,7 +1334,7 @@ order: 7
       <div class="timeline-body">
         <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature &amp; Maintenance</span></span>
-          <span>Version 1.2.4 Release — Official Haticons Suite, Modular Test Suites, 100% Code Coverage &amp; Metro
+          <span>Version 1.2.4 Release â€” Official Haticons Suite, Modular Test Suites, 100% Code Coverage &amp; Metro
             Bundler Fix</span>
         </h3>
         <p><span>boodoo <strong>v1.2.4</strong> adopts Haticons as the official 569+ icon suite across website, docs,
@@ -1414,7 +1448,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 30, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.3"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1423,7 +1457,7 @@ order: 7
       <div class="timeline-body">
         <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature &amp; Maintenance</span></span>
-          <span>Version 1.2.3 Release — Modular LESS &amp; Mobile Density</span>
+          <span>Version 1.2.3 Release â€” Modular LESS &amp; Mobile Density</span>
         </h3>
         <p><span>boodoo <strong>v1.2.3</strong> modularizes the LESS source architecture with 1:1 SCSS parity, refines
             mobile React Native spacing with dynamic density customization, enforces zero inline styles, and adds
@@ -1469,7 +1503,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 24, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.2"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1531,7 +1565,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 21, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.1"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1581,7 +1615,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 19, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.0"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1628,7 +1662,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 19, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.9"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1688,7 +1722,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 18, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.8"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1735,7 +1769,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 18, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.7"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1783,7 +1817,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 18, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.6"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1838,7 +1872,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 17, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.5"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1883,7 +1917,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 16, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.4"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1939,7 +1973,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 16, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.3"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -1958,7 +1992,7 @@ order: 7
               dependencies:</span>
             <ul class="mt-1">
               <li><span><strong>Typography</strong> (<code>typography.js</code>): <code>Text</code> (with Paper
-                  variants, RNE UI <code>h1</code>–<code>h4</code>, UI Kitten categories), <code>Heading</code>.</span>
+                  variants, RNE UI <code>h1</code>â€“<code>h4</code>, UI Kitten categories), <code>Heading</code>.</span>
               </li>
               <li><span><strong>Layout</strong> (<code>layout.js</code>): <code>Box</code>, <code>HStack</code>,
                   <code>XStack</code>, <code>VStack</code>, <code>YStack</code>, <code>Center</code>,
@@ -2031,7 +2065,7 @@ order: 7
               (<code>#f7f8fb</code>) remain distinct across media queries and
               <code>[data-boodoo-theme="dark"]</code>.</span></li>
           <li><span><strong>Runtime CSS Variable Theming</strong>: <code>.text-primary</code>, <code>.text-muted</code>,
-              <code>a</code>, <code>h1</code>–<code>h6</code>, solid <code>.btn-primary</code>, avatar, badge, nav, and
+              <code>a</code>, <code>h1</code>â€“<code>h6</code>, solid <code>.btn-primary</code>, avatar, badge, nav, and
               card clickable hover states now dynamically consume CSS custom properties.</span></li>
           <li><span><strong>Sticky Helpers Flexibility</strong>: <code>.sticky-top</code>, <code>.sticky-bottom</code>,
               and <code>.sticky-lg-top</code> now respect <code>var(--boodoo-zindex-sticky, 1020)</code>.</span></li>
@@ -2056,7 +2090,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 16, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.2"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2140,7 +2174,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 13, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.1"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2174,7 +2208,7 @@ order: 7
 
   <!-- Version 1.1.0 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>•</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â€¢</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2185,7 +2219,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 11, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.0"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2226,7 +2260,7 @@ order: 7
 
   <!-- Version 1.0.9 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2237,7 +2271,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>October 6, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.9"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2269,7 +2303,7 @@ order: 7
 
   <!-- Version 1.0.8 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2280,7 +2314,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 30, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.8"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2327,7 +2361,7 @@ order: 7
 
   <!-- Version 1.0.7 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2339,7 +2373,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 30, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.7"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2391,7 +2425,7 @@ order: 7
 
   <!-- Version 1.0.6 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>•</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â€¢</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2402,7 +2436,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 27, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.6"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2461,7 +2495,7 @@ order: 7
 
   <!-- Version 1.0.5 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2472,7 +2506,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 26, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.5"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2531,7 +2565,7 @@ order: 7
 
   <!-- Version 1.0.4 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2542,7 +2576,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 26, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.4"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2618,7 +2652,7 @@ order: 7
 
   <!-- Version 1.0.3 -->
   <li class="timeline-item">
-    <div class="timeline-badge timeline-badge-secondary"><span>●</span></div>
+    <div class="timeline-badge timeline-badge-secondary"><span>â—</span></div>
     <div class="timeline-content">
       <div
         class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
@@ -2629,7 +2663,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>September 19, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.3"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2720,7 +2754,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>August 25, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.2"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2752,7 +2786,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>August 25, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.1"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
@@ -2786,7 +2820,7 @@ order: 7
         </div>
         <div class="d-flex align-items-center gap-1 text-muted small">
           <i class="hi-calendar" aria-hidden="true"></i><span>August 25, 2026</span>
-          <span class="footer-dot">·</span>
+          <span class="footer-dot">Â·</span>
           <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.0"
             target="_blank" rel="noopener"><span>Release Notes</span></a>
         </div>
