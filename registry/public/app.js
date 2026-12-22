@@ -139,7 +139,11 @@ function buildCoreComponentCard(item) {
   const body = createEl('div', 'card-body p-1 d-flex flex-column gap-0.5');
 
   const header = createEl('div', 'd-flex justify-content-between align-items-start gap-0.5');
-  const titleLink = createEl('a', 'fs-lg fw-semibold text-decoration-none', item.title || item.name);
+  const titleLink = createEl(
+    'a',
+    'fs-lg fw-semibold text-decoration-none',
+    item.title || item.name
+  );
   titleLink.href = item.docsUrl;
   titleLink.target = '_blank';
   titleLink.rel = 'noopener';
@@ -227,7 +231,11 @@ function buildComponentCard(item) {
     'd-flex justify-content-between align-items-center pt-0.5 gap-0.5'
   );
   footer.appendChild(
-    createEl('span', 'text-muted fs-xs', `v${item.version || '1.0.0'} · ${item.downloads || 0} installs`)
+    createEl(
+      'span',
+      'text-muted fs-xs',
+      `v${item.version || '1.0.0'} · ${item.downloads || 0} installs`
+    )
   );
   const footerLinks = createEl('div', 'd-flex align-items-center gap-0.5');
   const detailsLink = createEl('a', 'fs-xs fw-semibold', 'Preview / Install');

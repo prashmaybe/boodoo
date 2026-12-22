@@ -23,9 +23,10 @@ function buildMongoUri(): string {
   const credentials = user
     ? `${encodeURIComponent(user)}:${encodeURIComponent(password || '')}@`
     : '';
-  const query = authMechanism && authMechanism !== 'DEFAULT'
-    ? `?authMechanism=${encodeURIComponent(authMechanism)}`
-    : '';
+  const query =
+    authMechanism && authMechanism !== 'DEFAULT'
+      ? `?authMechanism=${encodeURIComponent(authMechanism)}`
+      : '';
 
   return `mongodb://${credentials}${host}:${port}/${dbName}${query}`;
 }

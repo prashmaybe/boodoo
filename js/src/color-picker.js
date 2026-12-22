@@ -110,14 +110,17 @@ export class ColorPicker extends BaseComponent {
     const lower = String(color || '').toLowerCase();
     const norm = this._normalizeHex6(lower).toLowerCase();
     this._existingSwatches.forEach((btn) => {
-      const btnColor = String(btn.dataset.color || btn.getAttribute('data-color') || '').toLowerCase();
+      const btnColor = String(
+        btn.dataset.color || btn.getAttribute('data-color') || ''
+      ).toLowerCase();
       const match = btnColor === lower || this._normalizeHex6(btnColor).toLowerCase() === norm;
       btn.classList.toggle('selected', match);
       btn.setAttribute('aria-pressed', String(match));
     });
     if (this._panel) {
       this._panel.querySelectorAll('.color-picker-swatch').forEach((btn) => {
-        const pressed = (btn.getAttribute('aria-label') || '').toLowerCase() === `select color ${lower}`;
+        const pressed =
+          (btn.getAttribute('aria-label') || '').toLowerCase() === `select color ${lower}`;
         btn.setAttribute('aria-pressed', String(pressed));
       });
     }
