@@ -70,12 +70,13 @@ npx create-boodoo my-app
 
 | Flag | Description |
 | --- | --- |
-| `--template, -t <name>` | Skip the interactive prompt and scaffold a specific template |
+| `--template, -t <name>` | Skip the interactive prompt and scaffold a specific template (or built-in UI template ID) |
+| `--platform, -p <name>` | Target platform (e.g., `html`, `react`, `vue`) for built-in UI templates |
 | `--ts`, `--typescript` | Generate a TypeScript project |
 | `--js`, `--javascript` | Generate a JavaScript project |
-| `--ai`, `--with-ai` | Include `.cursor/rules/boodoo.mdc` AI developer rules |
+| `--ai`, `--with-ai` | Include `.cursor/rules/boodoo.mdc` and `CLAUDE.md` AI developer rules |
 
-### Available Templates
+### Available Templates (20)
 
 - `html` (`sass`, `html5`) — HTML5 + Sass starter
 - `vite` (`vanilla`) — Vite + Vanilla JS/TS
@@ -88,6 +89,15 @@ npx create-boodoo my-app
 - `rnw` (`react-native-web`) — React Native for Web
 - `expo` (`rn`, `react-native`, `mobile`) — Expo / React Native mobile app
 - `admin` (`dashboard`, `react-admin`, `admin-dashboard`) — Admin Dashboard
+- `vite-react` (`react-spa`) — Vite + React SPA
+- `vue` (`vue3`, `vite-vue`) — Vite + Vue 3
+- `svelte` (`vite-svelte`) — Vite + Svelte
+- `solid` (`solidjs`, `vite-solid`) — Vite + SolidJS
+- `astro` — Astro site
+- `sveltekit` — SvelteKit full-stack app
+- `tauri` — Tauri desktop app
+- `capacitor` — Capacitor mobile app
+- `chrome-extension` (`extension`) — Chrome Extension starter
 
 ### Examples
 
@@ -109,7 +119,15 @@ npx create-boodoo my-mobile-app -t expo
 Browse, search, and install community and official Boodoo components from the [**Component Registry**](https://boodooframework.com/registry/):
 
 ```bash
+# List and search registry components, built-in templates, and examples
+npx create-boodoo list
+npx create-boodoo search dashboard
+
+# Install a registry component, specific variant (or all), built-in template, or example
 npx create-boodoo add <component-name>
+npx create-boodoo add <component-name> --variant <name|all>
+npx create-boodoo add template:account/dashboard
+npx create-boodoo add example:auth/login
 ```
 
 - **Frontend (`registry/`)**: Static HTML/CSS/JS catalog that fetches data from the API via `window.__ENV__.BOODOO_API_URL`.
