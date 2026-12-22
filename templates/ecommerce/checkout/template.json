@@ -5,5 +5,5 @@
   "description": "Checkout flow with shipping address form and order summary.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.0"
+  "boodooVersion": "^1.4.5"
 }

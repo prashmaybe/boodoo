@@ -318,6 +318,11 @@ function getUnifiedItems(apiItems) {
   return [...byName.values(), ...coreItems.map((c) => ({ ...c, source: 'core' }))];
 }
 
+function updateClearButtonVisibility(hasFilters) {
+  if (!clearBtn) return;
+  clearBtn.classList.toggle('d-none', !hasFilters);
+}
+
 function applyClientFilters() {
   if (!form || !grid) return;
   const fd = new FormData(form);
@@ -325,6 +330,7 @@ function applyClientFilters() {
   const layer = String(fd.get('layer') || '');
   const stack = String(fd.get('stack') || '');
   updateActivePill(layer);
+  updateClearButtonVisibility(Boolean(q || layer || stack || activeSource));
 
   const unified = getUnifiedItems(cachedApiItems);
   const filtered = unified.filter((item) => matchesFilters(item, q, layer, stack));
@@ -457,7 +463,7 @@ function renderDetail(item) {
   const metaRow = createEl('div', 'row g-1 mb-2');
   const metaItems = [
     ['Installs', String(item.downloads || 0)],
-    ['Boodoo Version', item.boodooVersion || '>=1.4.4'],
+    ['Boodoo Version', item.boodooVersion || '>=1.4.5'],
     ['Author', item.author?.name || item.author?.github || 'Unknown'],
     ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
   ];
@@ -557,7 +563,7 @@ function findLocalComponent(name) {
     return {
       ...core,
       version: 'core',
-      boodooVersion: '>=1.4.4',
+      boodooVersion: '>=1.4.5',
       downloads: 0,
       author: { name: 'Boodoo Framework', github: 'prashmaybe' },
       files: [],

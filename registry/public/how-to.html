@@ -120,10 +120,13 @@
               </p>
               <pre class="reg-code-block mb-1"><code>npx create-boodoo add auth-login-card
 npx create-boodoo add auth-login-card --stack react
+npx create-boodoo add profile-card --variant overlay
 npx create-boodoo search navbar</code></pre>
               <p class="text-muted fs-xs mb-0">
                 The CLI queries <code>/api/components/:name</code> and downloads the raw files from
-                the component's public GitHub repository.
+                the component's public GitHub repository. If a component declares
+                <code>variants</code>, you'll be prompted to choose one (or pass
+                <code>--variant</code>).
               </p>
             </div>
           </div>
@@ -180,7 +183,8 @@ npx create-boodoo publish</code></pre>
               <p class="text-muted fs-sm mb-1">
                 Required fields include kebab-case <code>name</code>, semver <code>version</code>,
                 <code>layer</code>, <code>stacks</code>, <code>repository</code>, and
-                <code>files</code>.
+                <code>files</code>. Optionally include <code>variants</code> so users can pick a
+                variant in the CLI.
               </p>
               <pre class="reg-code-block"><code>{
   "name": "auth-login-card",
@@ -193,7 +197,13 @@ npx create-boodoo publish</code></pre>
     "html/auth-login-card.html",
     "react/AuthLoginCard.tsx",
     "react-native/AuthLoginCard.tsx"
-  ]
+  ],
+  "variants": {
+    "default": {
+      "description": "Standard card layout",
+      "files": ["html/auth-login-card.html", "react/AuthLoginCard.tsx"]
+    }
+  }
 }</code></pre>
             </div>
           </div>

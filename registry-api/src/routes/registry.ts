@@ -120,6 +120,7 @@ registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
     minBoodooVersion: versionDoc.minBoodooVersion,
     maxBoodooVersion: versionDoc.maxBoodooVersion,
     platforms: versionDoc.platforms,
+    variants: component.variants,
     schemaJson: versionDoc.schemaJson,
     files: versionDoc.files,
   });
@@ -156,6 +157,7 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
     keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
     repoUrl: payload.repoUrl,
     platforms: payload.platforms,
+    variants: payload.variants,
     latestVersion: payload.version,
     versionCount: 1,
     status: 'live',

@@ -137,12 +137,14 @@ export async function handleRegistryCommand(cmd, args) {
       const rawTarget = args[0];
       if (!rawTarget) {
         throw new Error(
-          'Usage: npx create-boodoo add <component-name>[@version] [--stack <stack>]'
+          'Usage: npx create-boodoo add <component-name>[@version] [--stack <stack>] [--variant <variant>]'
         );
       }
       const [name, requestedVersion] = rawTarget.split('@');
       const stackIdx = args.indexOf('--stack');
       const requestedStack = stackIdx !== -1 ? args[stackIdx + 1] : null;
+      const variantIdx = args.indexOf('--variant');
+      let requestedVariant = variantIdx !== -1 ? args[variantIdx + 1] : null;
 
       const versionQs = requestedVersion ? `?version=${encodeURIComponent(requestedVersion)}` : '';
       const component = await apiRequest(`/api/components/${encodeURIComponent(name)}${versionQs}`);
@@ -166,13 +168,59 @@ export async function handleRegistryCommand(cmd, args) {
         }
       }
 
-      const files = requestedStack
+      const variantMap =
+        component.variants && typeof component.variants === 'object' ? component.variants : null;
+      const variantKeys = variantMap ? Object.keys(variantMap) : [];
+      if (variantKeys.length === 0 && requestedVariant && requestedVariant !== 'default') {
+        throw new Error(
+          `Component "${component.name}@${component.version}" does not define variants (only "default" is available).`
+        );
+      }
+      if (variantKeys.length > 0 && !requestedVariant) {
+        console.log(`\nAvailable variants for ${component.name}:`);
+        variantKeys.forEach((key, idx) => {
+          const desc = variantMap[key]?.description ? ` — ${variantMap[key].description}` : '';
+          console.log(`  ${idx + 1}. ${key}${desc}`);
+        });
+        console.log(`  ${variantKeys.length + 1}. all — Install all variants`);
+        const choice = await ask(`Choose variant [1-${variantKeys.length + 1}] (default: 1)`);
+        const num = Number.parseInt(choice, 10);
+        if (!choice) {
+          requestedVariant = variantKeys[0];
+        } else if (!Number.isNaN(num) && num >= 1 && num <= variantKeys.length) {
+          requestedVariant = variantKeys[num - 1];
+        } else if (!Number.isNaN(num) && num === variantKeys.length + 1) {
+          requestedVariant = 'all';
+        } else if (choice === 'all' || variantKeys.includes(choice)) {
+          requestedVariant = choice;
+        } else {
+          throw new Error(
+            `Invalid variant selection "${choice}" for ${component.name}@${component.version}. Available: ${variantKeys.join(', ')}, all`
+          );
+        }
+      }
+
+      let files = requestedStack
         ? component.files.filter((f) => f.stack === requestedStack)
         : component.files;
 
+      if (variantMap && requestedVariant && requestedVariant !== 'all') {
+        const variantSpec = variantMap[requestedVariant];
+        if (!variantSpec || !Array.isArray(variantSpec.files)) {
+          throw new Error(
+            `Unknown variant "${requestedVariant}" for ${component.name}@${component.version}. Available: ${variantKeys.join(', ')}`
+          );
+        }
+        const allowed = new Set(variantSpec.files.map((p) => p.replace(/^\/+/, '')));
+        files = files.filter((f) => {
+          const filePath = typeof f === 'string' ? f : f.path;
+          return allowed.has(String(filePath).replace(/^\/+/, ''));
+        });
+      }
+
       if (files.length === 0) {
         throw new Error(
-          `No files found for stack "${requestedStack}" in ${component.name}@${component.version}.`
+          `No files found for stack "${requestedStack || 'any'}"${requestedVariant ? ` / variant "${requestedVariant}"` : ''} in ${component.name}@${component.version}.`
         );
       }
 

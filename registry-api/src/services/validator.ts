@@ -9,6 +9,7 @@ export interface PublishPayload {
   minBoodooVersion: string;
   maxBoodooVersion: string;
   platforms: string[];
+  variants?: Record<string, { description?: string; files: string[] }>;
   dependencies?: Record<string, string>;
   files?: Record<string, string>;
   schemaJson?: Record<string, unknown>;

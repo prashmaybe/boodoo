@@ -641,3 +641,29 @@ main {
   border-color: var(--boodoo-primary);
   color: #ffffff;
 }
+
+/* Form controls (search input & filter dropdowns) in dark mode */
+.form-control,
+.form-select {
+  background-color: var(--reg-card-bg);
+  color: var(--reg-text);
+  border-color: var(--reg-border);
+}
+
+.form-control::placeholder {
+  color: var(--reg-muted);
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--reg-card-bg);
+  color: var(--reg-text);
+  border-color: var(--boodoo-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.form-select option {
+  background-color: var(--reg-card-bg);
+  color: var(--reg-text);
+}
