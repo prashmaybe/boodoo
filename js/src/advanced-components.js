@@ -268,8 +268,13 @@ export class ColorPicker extends BaseComponent {
         c &&
         (c.toLowerCase() === color.toLowerCase() ||
           this._normalizeHex6(c).toLowerCase() === normColor);
-      s.classList.toggle('active', Boolean(match));
-      s.classList.toggle('selected', Boolean(match));
+      if (match) {
+        s.classList.add('active');
+        s.classList.add('selected');
+      } else {
+        s.classList.remove('active');
+        s.classList.remove('selected');
+      }
       s.setAttribute('aria-pressed', String(Boolean(match)));
     });
 
