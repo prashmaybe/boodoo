@@ -25,12 +25,12 @@
       "examples": ["examples/react/accordion"]
     },
     {
-      "name": "Advanced Components",
-      "category": "component",
+      "name": "Activity Feed",
+      "category": "data-display",
       "frameworks": ["css"],
-      "cssClasses": [".advanced-components"],
+      "cssClasses": [".activity-feed"],
       "jsExport": null,
-      "documentation": "https://boodooframework.com/docs/components/advanced-components.html",
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#activity-feed",
       "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
@@ -55,6 +55,26 @@
       "examples": []
     },
     {
+      "name": "Android (Material You)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-android"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#android",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "Audio Player",
+      "category": "media",
+      "frameworks": ["css"],
+      "cssClasses": [".audio-player"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#audio-player",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Avatar",
       "category": "data-display",
       "frameworks": ["css", "vue", "react-native"],
@@ -70,7 +90,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".back-to-top"],
       "jsExport": "BackToTop",
-      "documentation": "https://boodooframework.com/docs/components/back-to-top.html",
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#back-to-top",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -95,6 +115,16 @@
       "examples": []
     },
     {
+      "name": "Bento Grid",
+      "category": "layout",
+      "frameworks": ["css"],
+      "cssClasses": [".bento-grid"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/bento-grid.html",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Bottom Sheet",
       "category": "overlay",
       "frameworks": ["vanilla-js", "react-native"],
@@ -111,6 +141,16 @@
       "cssClasses": [".breadcrumb"],
       "jsExport": null,
       "documentation": "https://boodooframework.com/docs/components/breadcrumb.html",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "Breadcrumb Dropdown",
+      "category": "navigation",
+      "frameworks": ["css"],
+      "cssClasses": [".breadcrumb-dropdown"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#breadcrumb-dropdown",
       "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
@@ -165,6 +205,16 @@
       "examples": []
     },
     {
+      "name": "Chat Bubble",
+      "category": "ai",
+      "frameworks": ["css"],
+      "cssClasses": [".chat-bubble"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#chat-bubble",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Chip",
       "category": "component",
       "frameworks": ["css", "react-native"],
@@ -195,6 +245,16 @@
       "examples": []
     },
     {
+      "name": "Code Copy Box",
+      "category": "utility",
+      "frameworks": ["css"],
+      "cssClasses": [".code-copy-box"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#code-copy-box",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Collapse",
       "category": "disclosure",
       "frameworks": ["css", "vanilla-js"],
@@ -210,7 +270,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".color-picker"],
       "jsExport": "ColorPicker",
-      "documentation": "https://boodooframework.com/docs/components/color-picker.html",
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#color-picker",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -280,8 +340,18 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".dialog-fullscreen"],
       "jsExport": "DialogFullscreen",
-      "documentation": "https://boodooframework.com/docs/components/dialog-fullscreen.html",
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#dialog-fullscreen",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "Diff Viewer",
+      "category": "data-display",
+      "frameworks": ["css"],
+      "cssClasses": [".diff-viewer"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#diff-viewer",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
     {
@@ -331,22 +401,12 @@
       "examples": []
     },
     {
-      "name": "Extended Components",
-      "category": "component",
-      "frameworks": ["css"],
-      "cssClasses": [".extended-components"],
-      "jsExport": null,
-      "documentation": "https://boodooframework.com/docs/components/extended-components.html",
-      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
-      "examples": []
-    },
-    {
       "name": "FABDock",
       "category": "component",
       "frameworks": ["vanilla-js"],
       "cssClasses": [".fabdock"],
       "jsExport": "FABDock",
-      "documentation": "https://boodooframework.com/docs/components/fabdock.html",
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#fab-dock",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -356,7 +416,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".filter-bar"],
       "jsExport": "FilterBar",
-      "documentation": "https://boodooframework.com/docs/components/filter-bar.html",
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#filter-bar",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -366,7 +426,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".floating-bar"],
       "jsExport": "FloatingBar",
-      "documentation": "https://boodooframework.com/docs/components/floating-bar.html",
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#floating-bar",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -406,8 +466,38 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".image-compare"],
       "jsExport": "ImageCompare",
-      "documentation": "https://boodooframework.com/docs/components/image-compare.html",
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#image-compare",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "iOS (HIG)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-ios"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#ios",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "iPadOS (Sidebar & Split View)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-ipados"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#ipados",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "Kanban Board",
+      "category": "layout",
+      "frameworks": ["css"],
+      "cssClasses": [".kanban-board"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#kanban-board",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
     {
@@ -441,12 +531,32 @@
       "examples": []
     },
     {
+      "name": "Linux (GNOME Adwaita)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-linux"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#linux",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "List Group",
       "category": "component",
       "frameworks": ["css"],
       "cssClasses": [".list-group"],
       "jsExport": null,
       "documentation": "https://boodooframework.com/docs/components/list-group.html",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
+      "name": "macOS Sonoma (Aqua)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-macos"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#macos",
       "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
@@ -458,6 +568,16 @@
       "jsExport": "Markdown",
       "documentation": "https://boodooframework.com/docs/components/markdown.html",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "Mega Menu",
+      "category": "navigation",
+      "frameworks": ["css"],
+      "cssClasses": [".mega-menu"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#mega-menu",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
     {
@@ -493,26 +613,6 @@
         "WCAG 2.2 AA compliant"
       ],
       "examples": ["examples/vanilla-js/modal", "examples/react/modal", "examples/vue/modal"]
-    },
-    {
-      "name": "Modern Components",
-      "category": "component",
-      "frameworks": ["css"],
-      "cssClasses": [".modern-components"],
-      "jsExport": null,
-      "documentation": "https://boodooframework.com/docs/components/modern-components.html",
-      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
-      "examples": []
-    },
-    {
-      "name": "Native",
-      "category": "component",
-      "frameworks": ["css", "react-native"],
-      "cssClasses": [".native"],
-      "jsExport": null,
-      "documentation": "https://boodooframework.com/docs/components/native.html",
-      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
-      "examples": []
     },
     {
       "name": "Nav",
@@ -572,6 +672,16 @@
       "jsExport": "PasswordMeter",
       "documentation": "https://boodooframework.com/docs/components/password-meter.html",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "Photon (Electron Desktop)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-photon"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#photon",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
     {
@@ -675,6 +785,16 @@
       "examples": []
     },
     {
+      "name": "Sparkline",
+      "category": "data-display",
+      "frameworks": ["css"],
+      "cssClasses": [".sparkline"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#sparkline",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Speed Dial",
       "category": "layout",
       "frameworks": ["css", "vanilla-js", "react-native"],
@@ -705,6 +825,16 @@
       "examples": []
     },
     {
+      "name": "Stat Widget",
+      "category": "data-display",
+      "frameworks": ["css"],
+      "cssClasses": [".stat-widget"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/stat-widget.html",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
+      "examples": []
+    },
+    {
       "name": "Stepper",
       "category": "navigation",
       "frameworks": ["css", "vanilla-js", "react-native"],
@@ -722,6 +852,16 @@
       "jsExport": "Tab",
       "documentation": "https://boodooframework.com/docs/components/tab.html",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "Tag Input",
+      "category": "form",
+      "frameworks": ["css"],
+      "cssClasses": [".tag-input"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/modern-components.html#tag-input",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     },
     {
@@ -770,7 +910,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".tour"],
       "jsExport": "Tour",
-      "documentation": "https://boodooframework.com/docs/components/tour.html",
+      "documentation": "https://boodooframework.com/docs/components/extended-components.html#tour",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -780,7 +920,7 @@
       "frameworks": ["vanilla-js"],
       "cssClasses": [".transfer-list"],
       "jsExport": "TransferList",
-      "documentation": "https://boodooframework.com/docs/components/transfer-list.html",
+      "documentation": "https://boodooframework.com/docs/components/advanced-components.html#transfer-list",
       "features": ["vanilla ES module", "dispose() lifecycle"],
       "examples": []
     },
@@ -812,6 +952,16 @@
       "jsExport": "VirtualList",
       "documentation": "https://boodooframework.com/docs/components/virtual-list.html",
       "features": ["vanilla ES module", "dispose() lifecycle"],
+      "examples": []
+    },
+    {
+      "name": "Windows 11 (Fluent Design)",
+      "category": "native",
+      "frameworks": ["css"],
+      "cssClasses": [".native-windows"],
+      "jsExport": null,
+      "documentation": "https://boodooframework.com/docs/components/native.html#windows",
+      "features": ["CSS custom properties", "dark mode", "WCAG 2.2 AA"],
       "examples": []
     }
   ]

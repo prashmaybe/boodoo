@@ -75,10 +75,18 @@ const form = document.getElementById('filter-form');
 const grid = document.getElementById('results-grid');
 const resultCount = document.getElementById('result-count');
 const statTotal = document.getElementById('stat-total');
+const statCore = document.getElementById('stat-core');
 const statStatus = document.getElementById('stat-status');
+
+if (statCore && Array.isArray(window.BOODOO_CORE_CATALOG)) {
+  statCore.textContent = String(window.BOODOO_CORE_CATALOG.length);
+}
 const layerSelect = document.getElementById('layer-select');
 const clearBtn = document.getElementById('clear-filters');
 const pillButtons = document.querySelectorAll('.reg-pill[data-layer]');
+const sourcePillButtons = document.querySelectorAll('.reg-pill[data-source]');
+let activeSource = '';
+let cachedApiItems = [];
 
 const API_BASE = (
   window.__ENV__?.BOODOO_API_URL ||
@@ -117,20 +125,90 @@ function renderEmpty(message) {
   grid.appendChild(col);
 }
 
+function updateActiveSourcePill(sourceValue) {
+  activeSource = sourceValue || '';
+  sourcePillButtons.forEach((pill) => {
+    const isActive = (pill.getAttribute('data-source') || '') === activeSource;
+    pill.classList.toggle('is-active', isActive);
+    pill.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+function buildCoreComponentCard(item) {
+  const card = createEl('div', 'reg-card');
+  const body = createEl('div', 'card-body p-1 d-flex flex-column gap-0.5');
+
+  const header = createEl('div', 'd-flex justify-content-between align-items-start gap-0.5');
+  const titleLink = createEl(
+    'a',
+    'fs-lg fw-semibold text-decoration-none',
+    item.title || item.name
+  );
+  titleLink.href = item.docsUrl;
+  titleLink.target = '_blank';
+  titleLink.rel = 'noopener';
+  header.appendChild(titleLink);
+  const badges = createEl('div', 'd-flex align-items-center gap-0.5');
+  badges.appendChild(createEl('span', 'badge bg-info-subtle text-info', 'Core'));
+  badges.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
+  header.appendChild(badges);
+  body.appendChild(header);
+
+  body.appendChild(
+    createEl('p', 'text-muted fs-sm mb-0', item.description || 'Built into BooDoo Core.')
+  );
+
+  const stacksRow = createEl('div', 'd-flex flex-wrap gap-0.5 mt-0.5');
+  for (const s of item.stacks || []) {
+    stacksRow.appendChild(createEl('span', 'badge bg-secondary-subtle', s));
+  }
+  body.appendChild(stacksRow);
+
+  const footer = createEl(
+    'div',
+    'd-flex justify-content-between align-items-center pt-0.5 gap-0.5 mt-auto'
+  );
+  footer.appendChild(createEl('span', 'text-muted fs-xs', 'Included in boodoo core'));
+  const docsLink = createEl('a', 'btn btn-sm btn-outline-primary', 'View Docs');
+  docsLink.href = item.docsUrl;
+  docsLink.target = '_blank';
+  docsLink.rel = 'noopener';
+  footer.appendChild(docsLink);
+  body.appendChild(footer);
+
+  card.appendChild(body);
+  return card;
+}
+
 function buildComponentCard(item) {
-  const card = createEl('div', 'reg-card h-100');
-  const body = createEl('div', 'card-body p-1 d-flex flex-column gap-0.5 h-100');
+  if (item.source === 'core') {
+    return buildCoreComponentCard(item);
+  }
+  const card = createEl('div', 'reg-card');
+  const body = createEl('div', 'card-body p-1 d-flex flex-column gap-0.5');
 
   const header = createEl('div', 'd-flex justify-content-between align-items-start gap-0.5');
   const titleLink = createEl('a', 'fs-lg fw-semibold text-decoration-none', item.name);
   titleLink.href = `/registry/component.html?name=${encodeURIComponent(item.name)}`;
   header.appendChild(titleLink);
-  header.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
+  const badges = createEl('div', 'd-flex align-items-center gap-0.5');
+  badges.appendChild(createEl('span', 'badge bg-success-subtle text-success', 'Registry'));
+  badges.appendChild(createEl('span', 'badge bg-primary-subtle text-primary', item.layer));
+  header.appendChild(badges);
   body.appendChild(header);
 
   body.appendChild(
     createEl('p', 'text-muted fs-sm mb-0', item.description || 'No description provided.')
   );
+
+  if (Array.isArray(item.composes) && item.composes.length > 0) {
+    const composesRow = createEl('div', 'd-flex flex-wrap align-items-center gap-0.5');
+    composesRow.appendChild(createEl('span', 'text-muted fs-xs', 'Composes:'));
+    for (const coreName of item.composes) {
+      composesRow.appendChild(createEl('span', 'badge bg-info-subtle text-info', coreName));
+    }
+    body.appendChild(composesRow);
+  }
 
   const stacksRow = createEl('div', 'd-flex flex-wrap gap-0.5 mt-0.5');
   for (const s of item.stacks || []) {
@@ -153,10 +231,14 @@ function buildComponentCard(item) {
     'd-flex justify-content-between align-items-center pt-0.5 gap-0.5'
   );
   footer.appendChild(
-    createEl('span', 'text-muted fs-xs', `v${item.version} · ${item.downloads || 0} installs`)
+    createEl(
+      'span',
+      'text-muted fs-xs',
+      `v${item.version || '1.0.0'} · ${item.downloads || 0} installs`
+    )
   );
   const footerLinks = createEl('div', 'd-flex align-items-center gap-0.5');
-  const detailsLink = createEl('a', 'fs-xs fw-semibold', 'Details');
+  const detailsLink = createEl('a', 'fs-xs fw-semibold', 'Preview / Install');
   detailsLink.href = `/registry/component.html?name=${encodeURIComponent(item.name)}`;
   footerLinks.appendChild(detailsLink);
   if (item.repository) {
@@ -207,6 +289,48 @@ async function checkHealth() {
   }
 }
 
+function matchesFilters(item, q, layer, stack) {
+  if (activeSource && item.source !== activeSource) return false;
+  if (layer && item.layer !== layer) return false;
+  if (stack && !(item.stacks || []).includes(stack)) return false;
+  if (q) {
+    const needle = q.toLowerCase();
+    const haystack = [
+      item.name,
+      item.title || '',
+      item.description || '',
+      ...(item.keywords || []),
+      ...(item.composes || []),
+    ]
+      .join(' ')
+      .toLowerCase();
+    if (!haystack.includes(needle)) return false;
+  }
+  return true;
+}
+
+function getUnifiedItems(apiItems) {
+  const byName = new Map();
+  for (const item of apiItems || []) {
+    byName.set(item.name, { ...item, source: 'registry' });
+  }
+  const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
+  return [...byName.values(), ...coreItems.map((c) => ({ ...c, source: 'core' }))];
+}
+
+function applyClientFilters() {
+  if (!form || !grid) return;
+  const fd = new FormData(form);
+  const q = String(fd.get('q') || '').trim();
+  const layer = String(fd.get('layer') || '');
+  const stack = String(fd.get('stack') || '');
+  updateActivePill(layer);
+
+  const unified = getUnifiedItems(cachedApiItems);
+  const filtered = unified.filter((item) => matchesFilters(item, q, layer, stack));
+  renderComponents(filtered);
+}
+
 async function loadComponents() {
   if (!form || !grid) return;
   const params = new URLSearchParams(new FormData(form));
@@ -218,13 +342,12 @@ async function loadComponents() {
     const res = await fetch(`${API_BASE}/api/components?${params.toString()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    renderComponents(data.items || []);
+    cachedApiItems = data.items || [];
   } catch {
+    cachedApiItems = [];
     if (statTotal) statTotal.textContent = '—';
-    renderEmpty(
-      'Unable to load components. Please check that https://api.boodooframework.com is reachable.'
-    );
   }
+  applyClientFilters();
 }
 
 if (form) {
@@ -236,6 +359,7 @@ if (form) {
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       form.reset();
+      updateActiveSourcePill('');
       updateActivePill('');
       loadComponents();
     });
@@ -245,7 +369,14 @@ if (form) {
     pill.addEventListener('click', () => {
       const layer = pill.getAttribute('data-layer') || '';
       if (layerSelect) layerSelect.value = layer;
-      loadComponents();
+      applyClientFilters();
+    });
+  });
+
+  sourcePillButtons.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      updateActiveSourcePill(pill.getAttribute('data-source') || '');
+      applyClientFilters();
     });
   });
 
@@ -326,7 +457,7 @@ function renderDetail(item) {
   const metaRow = createEl('div', 'row g-1 mb-2');
   const metaItems = [
     ['Installs', String(item.downloads || 0)],
-    ['Boodoo Version', item.boodooVersion || '>=1.0.0'],
+    ['Boodoo Version', item.boodooVersion || '>=1.4.4'],
     ['Author', item.author?.name || item.author?.github || 'Unknown'],
     ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
   ];
@@ -419,6 +550,23 @@ function renderDetail(item) {
   }
 }
 
+function findLocalComponent(name) {
+  const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
+  const core = coreItems.find((c) => c.name === name);
+  if (core) {
+    return {
+      ...core,
+      version: 'core',
+      boodooVersion: '>=1.4.4',
+      downloads: 0,
+      author: { name: 'Boodoo Framework', github: 'prashmaybe' },
+      files: [],
+      versions: [],
+    };
+  }
+  return null;
+}
+
 async function loadComponentDetail() {
   if (!detailRoot) return;
   const params = new URLSearchParams(window.location.search);
@@ -433,16 +581,22 @@ async function loadComponentDetail() {
   try {
     const qs = version ? `?version=${encodeURIComponent(version)}` : '';
     const res = await fetch(`${API_BASE}/api/components/${encodeURIComponent(name)}${qs}`);
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      renderDetailError(errData.error || `Component "${name}" could not be found.`);
+    if (res.ok) {
+      const data = await res.json();
+      renderDetail(data);
       return;
     }
-    const data = await res.json();
-    renderDetail(data);
   } catch {
-    renderDetailError('Unable to reach the registry API. Please ensure the server is running.');
+    // Fall through to local catalog fallback below
   }
+
+  const localItem = findLocalComponent(name);
+  if (localItem) {
+    renderDetail(localItem);
+    return;
+  }
+
+  renderDetailError(`Component "${name}" could not be found.`);
 }
 
 if (detailRoot) {
@@ -484,31 +638,72 @@ document.addEventListener('click', (event) => {
 async function loadHomeCarousels() {
   if (!popularCarousel && !newCarousel) return;
   checkHealth();
+  let apiItems = [];
+  let apiTotal = 0;
   try {
     const res = await fetch(`${API_BASE}/api/components?limit=50`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const items = data.items || [];
-    if (statTotal) {
-      statTotal.textContent = String(data.pagination?.total ?? items.length);
+    if (res.ok) {
+      const data = await res.json();
+      apiItems = data.items || [];
+      apiTotal = data.pagination?.total ?? apiItems.length;
     }
-
-    const popular = [...items].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 12);
-
-    const newest = [...items]
-      .sort(
-        (a, b) =>
-          new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0)
-      )
-      .slice(0, 12);
-
-    renderCarousel(popularCarousel, popular, 'No popular components yet.');
-    renderCarousel(newCarousel, newest, 'No new components yet.');
   } catch {
-    if (statTotal) statTotal.textContent = '—';
-    renderCarousel(popularCarousel, [], 'Unable to load popular components.');
-    renderCarousel(newCarousel, [], 'Unable to load new components.');
+    // Fall through to local registry compositions below
   }
+
+  const coreDownloadCounts = {};
+  try {
+    const coreRes = await fetch(`${API_BASE}/api/registry/core/downloads`);
+    if (coreRes.ok) {
+      const coreData = await coreRes.json();
+      if (coreData && typeof coreData.downloads === 'object') {
+        Object.assign(coreDownloadCounts, coreData.downloads);
+      }
+    }
+  } catch {
+    // Offline or endpoint not yet deployed — default to 0
+  }
+
+  const byName = new Map();
+  for (const item of apiItems) {
+    byName.set(item.name, { ...item, source: item.source || 'registry' });
+  }
+  const coreItems = Array.isArray(window.BOODOO_CORE_CATALOG) ? window.BOODOO_CORE_CATALOG : [];
+  for (const core of coreItems) {
+    const trackedDownloads = coreDownloadCounts[core.name] || 0;
+    if (!byName.has(core.name)) {
+      byName.set(core.name, {
+        ...core,
+        source: 'core',
+        downloads: trackedDownloads || core.downloads || 0,
+      });
+    } else {
+      const existing = byName.get(core.name);
+      byName.set(core.name, {
+        ...core,
+        ...existing,
+        source: 'core',
+        downloads: Math.max(existing.downloads || 0, trackedDownloads, core.downloads || 0),
+      });
+    }
+  }
+
+  const items = [...byName.values()];
+  if (statTotal) {
+    statTotal.textContent = String(Math.max(apiTotal, apiItems.length));
+  }
+
+  const popular = [...items].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 12);
+
+  const newest = [...items]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt || b.updatedAt || 0) - new Date(a.createdAt || a.updatedAt || 0)
+    )
+    .slice(0, 12);
+
+  renderCarousel(popularCarousel, popular, 'No popular components yet.');
+  renderCarousel(newCarousel, newest, 'No new components yet.');
 }
 
 if (popularCarousel || newCarousel) {

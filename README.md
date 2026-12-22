@@ -166,7 +166,7 @@ Most legacy UI frameworks were built long before AI coding assistants existed. D
 Boodoo is built from the ground up for seamless compatibility with AI coding assistants (ChatGPT, Claude, Gemini, Cursor, Copilot, Windsurf, Cline):
 
 - **Machine-Readable LLM Specifications** — Domain-root [/llms.txt](https://boodooframework.com/llms.txt) (summary & documentation index) and [/llms-full.txt](https://boodooframework.com/llms-full.txt) (comprehensive technical spec & guardrails).
-- **Machine-Readable Component Catalogue** — Structured [docs/ai/component-index.json](https://boodooframework.com/docs/ai/component-index.json) detailing all 50+ components, classes, and supported platforms.
+- **Machine-Readable Component Catalogue** — Structured [docs/ai/component-index.json](https://boodooframework.com/docs/ai/component-index.json) detailing all 92 components, classes, and supported platforms.
 - **Official Model Context Protocol (MCP) Server** — Native stdio JSON-RPC MCP server (mcp/server.mjs) enabling AI agents to search components, inspect documentation, query tokens, and retrieve runnable code.
 - **Native IDE Agent Rules** — Pre-configured instruction rules across Cursor (.cursor/rules/boodoo.mdc), GitHub Copilot (.github/copilot-instructions.md), Claude (CLAUDE.md), Gemini (GEMINI.md), Windsurf (.windsurfrules), and Cline (.clinerules).
 - **Runnable AI Examples Library** — Fully runnable code samples in examples/ for Vanilla JS, React, Vue 3, React Native, and responsive dashboard layouts.
@@ -180,7 +180,7 @@ All distribution assets are tested, minified, and verified on every release buil
 
 | Asset | Minified | Gzip | Brotli | Description |
 | :--- | :---: | :---: | :---: | :--- |
-| `boodoo.min.css` | 560.5 KB | 78.7 KB | 53.4 KB | Full framework (all 50+ components + utilities) |
+| `boodoo.min.css` | 560.5 KB | 78.7 KB | 53.4 KB | Full framework (all 92 components + utilities) |
 | `boodoo-utilities.min.css` | 197.6 KB | 23.2 KB | 12.6 KB | 150+ responsive atomic utility classes only |
 | `boodoo-grid.min.css` | 18.7 KB | 2.4 KB | 1.6 KB | Flexbox grid + CSS Grid containers only |
 | `boodoo-reboot.min.css` | 11.7 KB | 3.2 KB | 2.8 KB | Modern CSS reset & base typography |

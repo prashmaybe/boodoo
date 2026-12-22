@@ -8,7 +8,30 @@ import { registryRouter } from './routes/registry';
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/boodoo_registry';
+
+function buildMongoUri(): string {
+  if (process.env.MONGODB_URI) {
+    return process.env.MONGODB_URI;
+  }
+  const host = process.env.MONGO_HOST || '127.0.0.1';
+  const port = process.env.MONGO_PORT || '27017';
+  const dbName = process.env.MONGO_DBNAME || 'boodoo_registry';
+  const user = process.env.MONGO_USER;
+  const password = process.env.MONGO_PASSWORD;
+  const authMechanism = process.env.MONGO_AUTH_MECHANISM;
+
+  const credentials = user
+    ? `${encodeURIComponent(user)}:${encodeURIComponent(password || '')}@`
+    : '';
+  const query =
+    authMechanism && authMechanism !== 'DEFAULT'
+      ? `?authMechanism=${encodeURIComponent(authMechanism)}`
+      : '';
+
+  return `mongodb://${credentials}${host}:${port}/${dbName}${query}`;
+}
+
+const MONGODB_URI = buildMongoUri();
 const DEFAULT_CORS_ORIGINS = ['https://boodooframework.com', 'http://localhost:4100'];
 const CORS_ORIGINS = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',')

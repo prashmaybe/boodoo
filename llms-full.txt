@@ -176,7 +176,7 @@ npx boodoo list
 
 ---
 
-## 4. UI Component Library Reference (50+ Components)
+## 4. UI Component Library Reference (92 Components)
 
 | Component | Key Classes | Description |
 |---|---|---|

@@ -150,25 +150,31 @@
 
       <!-- Stats strip -->
       <section class="row g-1 mb-2" aria-label="Registry statistics">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4 col-lg">
+          <div class="reg-stat-card">
+            <p class="text-muted fs-xs mb-0">Core Components</p>
+            <p id="stat-core" class="fs-xl fw-bold mb-0">92</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
           <div class="reg-stat-card">
             <p class="text-muted fs-xs mb-0">Indexed Components</p>
             <p id="stat-total" class="fs-xl fw-bold mb-0">—</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4 col-lg">
           <div class="reg-stat-card">
             <p class="text-muted fs-xs mb-0">Atomic Layers</p>
             <p class="fs-xl fw-bold mb-0">7</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4 col-lg">
           <div class="reg-stat-card">
             <p class="text-muted fs-xs mb-0">Supported Stacks</p>
             <p class="fs-xl fw-bold mb-0">8</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4 col-lg">
           <div class="reg-stat-card">
             <p class="text-muted fs-xs mb-0">Registry API</p>
             <p id="stat-status" class="fs-xl fw-bold mb-0">Checking...</p>
@@ -285,6 +291,7 @@
       </div>
     </footer>
 
+    <script src="/registry/core-catalog.js"></script>
     <script src="/registry/app.js"></script>
   </body>
 </html>

@@ -371,6 +371,15 @@ export async function handleAdd(cmdArgs = args) {
       );
     }
     console.log('');
+    // Best-effort download counter tracking (non-blocking, silent when offline)
+    if (process.env.BOODOO_NO_TELEMETRY !== '1' && typeof fetch === 'function') {
+      const registryUrl = (
+        process.env.BOODOO_REGISTRY_URL || 'https://api.boodooframework.com'
+      ).replace(/\/+$/, '');
+      fetch(`${registryUrl}/api/registry/core/${encodeURIComponent(result.name)}/download`, {
+        method: 'POST',
+      }).catch(() => {});
+    }
     return result;
   } catch (err) {
     console.error(`\x1b[31mError: ${err.message}\x1b[0m`);

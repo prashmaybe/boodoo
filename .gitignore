@@ -12,3 +12,5 @@ scratch/
 *.css.map
 test-out*
 registry/.env
+registry/public/env.js
+registry-api/.env

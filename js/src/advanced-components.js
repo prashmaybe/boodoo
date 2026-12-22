@@ -3,7 +3,7 @@
 // Includes: FilterBar, TransferList, ColorPicker, BackToTop
 // =====================================================================
 
-import { BaseComponent } from './base-component.js';
+import { BaseComponent, initDataApi } from './base-component.js';
 import { triggerEvent } from './util.js';
 
 /**
@@ -224,28 +224,58 @@ export class ColorPicker extends BaseComponent {
       }
     });
 
-    const hexInput = this._element.querySelector('.color-hex-input');
-    if (hexInput) {
-      hexInput.addEventListener('input', () => {
-        const val = hexInput.value.trim();
+    this._hexInput = this._element.querySelector(
+      '.color-picker-hex, .color-hex-input, input[type="text"]'
+    );
+    this._nativeInput = this._element.querySelector('.color-picker-native, input[type="color"]');
+
+    if (this._hexInput) {
+      this._hexInput.addEventListener('input', () => {
+        const val = this._hexInput.value.trim();
         if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(val)) {
-          this.setValue(val, false);
+          this.setValue(val, 'hex');
+        }
+      });
+    }
+
+    if (this._nativeInput) {
+      this._nativeInput.addEventListener('input', () => {
+        const val = this._nativeInput.value.trim();
+        if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(val)) {
+          this.setValue(val, 'native');
         }
       });
     }
   }
 
-  setValue(color, updateInput = true) {
+  _normalizeHex6(hex) {
+    const trimmed = String(hex || '').trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed;
+    if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
+      return '#' + trimmed[1] + trimmed[1] + trimmed[2] + trimmed[2] + trimmed[3] + trimmed[3];
+    }
+    return trimmed;
+  }
+
+  setValue(color, source = null) {
     this._value = color;
+    const normColor = this._normalizeHex6(color).toLowerCase();
 
     const swatches = this._element.querySelectorAll('.color-swatch');
     swatches.forEach((s) => {
       const c = s.getAttribute('data-color') || s.style.backgroundColor;
-      if (c && c.toLowerCase() === color.toLowerCase()) {
+      const match =
+        c &&
+        (c.toLowerCase() === color.toLowerCase() ||
+          this._normalizeHex6(c).toLowerCase() === normColor);
+      if (match) {
         s.classList.add('active');
+        s.classList.add('selected');
       } else {
         s.classList.remove('active');
+        s.classList.remove('selected');
       }
+      s.setAttribute('aria-pressed', String(Boolean(match)));
     });
 
     const preview = this._element.querySelector('.color-preview');
@@ -253,9 +283,11 @@ export class ColorPicker extends BaseComponent {
       preview.style.backgroundColor = color;
     }
 
-    if (updateInput) {
-      const hexInput = this._element.querySelector('.color-hex-input');
-      if (hexInput) hexInput.value = color;
+    if (source !== 'hex' && source !== false && this._hexInput) {
+      this._hexInput.value = color;
+    }
+    if (source !== 'native' && source !== false && this._nativeInput) {
+      this._nativeInput.value = this._normalizeHex6(color);
     }
 
     triggerEvent(this._element, 'change.boodoo.color', { color });
@@ -327,3 +359,6 @@ export class BackToTop extends BaseComponent {
     super.dispose();
   }
 }
+
+initDataApi(ColorPicker, '[data-boodoo="color-picker"]');
+initDataApi(BackToTop, '[data-boodoo="back-to-top"]');

@@ -111,6 +111,18 @@
           </button>
         </div>
 
+        <div class="reg-pill-row mb-1" role="group" aria-label="Filter by resource type">
+          <button type="button" class="reg-pill is-active" data-source="" aria-pressed="true">
+            All Resources
+          </button>
+          <button type="button" class="reg-pill" data-source="registry" aria-pressed="false">
+            Registry Components
+          </button>
+          <button type="button" class="reg-pill" data-source="core" aria-pressed="false">
+            Core BooDoo
+          </button>
+        </div>
+
         <div class="reg-pill-row mb-1" role="group" aria-label="Quick filter by atomic layer">
           <button type="button" class="reg-pill is-active" data-layer="" aria-pressed="true">
             All
@@ -212,6 +224,7 @@
       </div>
     </footer>
 
+    <script src="/registry/core-catalog.js"></script>
     <script src="/registry/app.js"></script>
   </body>
 </html>
