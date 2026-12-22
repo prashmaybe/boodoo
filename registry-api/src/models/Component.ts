@@ -2,6 +2,11 @@ import mongoose, { Schema, Document, Types } from 'mongoose';
 
 export type SupportedPlatform = 'html' | 'js' | 'react' | 'vue' | 'react-native';
 
+export interface IComponentVariant {
+  description?: string;
+  files: string[];
+}
+
 export interface IComponent extends Document {
   slug: string;
   creatorId: Types.ObjectId;
@@ -11,6 +16,7 @@ export interface IComponent extends Document {
   keywords: string[];
   repoUrl: string;
   platforms: SupportedPlatform[];
+  variants?: Record<string, IComponentVariant>;
   latestVersion: string;
   versionCount: number;
   status: 'live' | 'removed';
@@ -31,6 +37,10 @@ const ComponentSchema = new Schema<IComponent>(
       type: [String],
       enum: ['html', 'js', 'react', 'vue', 'react-native'],
       required: true,
+    },
+    variants: {
+      type: Schema.Types.Mixed,
+      default: undefined,
     },
     latestVersion: { type: String, required: true },
     versionCount: { type: Number, default: 1 },
