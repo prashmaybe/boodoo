@@ -212,17 +212,19 @@ const REGISTRY_URL = (process.env.BOODOO_REGISTRY_URL || 'https://api.boodoofram
 const RC_PATH = path.join(os.homedir(), '.boodoorc');
 
 function ask(question, hidden = false) {
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  return new Promise((resolve) => {
-    if (!hidden) {
+  if (!hidden) {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    return new Promise((resolve) => {
       rl.question(`${question}: `, (answer) => {
         rl.close();
         resolve(answer.trim());
       });
-      return;
-    }
+    });
+  }
+  return new Promise((resolve) => {
     process.stdout.write(`${question}: `);
     const stdin = process.stdin;
+    stdin.resume();
     stdin.setRawMode?.(true);
     let value = '';
     const onData = (char) => {
@@ -230,10 +232,12 @@ function ask(question, hidden = false) {
       if (str === '\r' || str === '\n') {
         stdin.setRawMode?.(false);
         stdin.removeListener('data', onData);
+        stdin.pause();
         process.stdout.write('\n');
-        rl.close();
         resolve(value.trim());
       } else if (str === '\u0003') {
+        stdin.setRawMode?.(false);
+        stdin.pause();
         process.exit(1);
       } else if (str === '\u007f' || str === '\b') {
         value = value.slice(0, -1);
@@ -268,36 +272,222 @@ async function apiRequest(endpoint, options = {}) {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(body.error || `Request failed (${res.status})`);
+    if (res.status === 401 && !body.error && !body.message) {
+      throw new Error('Invalid email or password.');
+    }
+    let msg = body.error || body.message || `Request failed (${res.status})`;
+    if (body.checkReport) {
+      if (Array.isArray(body.checkReport)) {
+        const lines = body.checkReport.map((item) => {
+          if (item && item.warning) {
+            return `  \x1b[33m⚠ ${item.name}: ${item.message}\x1b[0m`;
+          }
+          if (item && item.passed) {
+            return `  \x1b[32m✔ ${item.name}: ${item.message}\x1b[0m`;
+          }
+          return `  \x1b[31m✖ ${item?.name || 'check'}: ${item?.message || 'Failed'}\x1b[0m`;
+        });
+        msg += `\n${lines.join('\n')}`;
+      } else {
+        const reportStr =
+          typeof body.checkReport === 'string'
+            ? body.checkReport
+            : JSON.stringify(body.checkReport, null, 2);
+        msg += `\n${reportStr}`;
+      }
+    }
+    throw new Error(msg);
   }
   return body;
+}
+
+function getAuthToken(args = []) {
+  const tokenIdx = args.indexOf('--token');
+  if (tokenIdx !== -1 && args[tokenIdx + 1]) {
+    return args[tokenIdx + 1];
+  }
+  if (process.env.BOODOO_TOKEN) {
+    return process.env.BOODOO_TOKEN;
+  }
+  return readRc().token || null;
+}
+
+function compareSemver(a, b) {
+  const pa = String(a).split('-')[0].split('.').map(Number);
+  const pb = String(b).split('-')[0].split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    const da = pa[i] || 0;
+    const db = pb[i] || 0;
+    if (da !== db) return da < db ? -1 : 1;
+  }
+  return 0;
+}
+
+function getLocalBoodooVersion() {
+  const pkgPath = path.resolve(process.cwd(), 'package.json');
+  if (!fs.existsSync(pkgPath)) return null;
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    const raw =
+      pkg.dependencies?.boodoo || pkg.devDependencies?.boodoo || pkg.peerDependencies?.boodoo;
+    if (!raw) return null;
+    const match = String(raw).match(/\d+\.\d+\.\d+/);
+    return match ? match[0] : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadManifestAndPayload() {
+  const manifestPath = path.resolve(process.cwd(), 'registry.json');
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error(
+      'No registry.json found in the current directory. Run `create-boodoo init` to create one.'
+    );
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const payload = { ...manifest };
+  if (Array.isArray(manifest.files)) {
+    const filesMap = {};
+    for (const relPath of manifest.files) {
+      const entryPath = typeof relPath === 'string' ? relPath : relPath.path;
+      const fullPath = path.resolve(process.cwd(), entryPath);
+      if (!fs.existsSync(fullPath)) {
+        throw new Error(`File listed in registry.json not found: ${entryPath}`);
+      }
+      filesMap[entryPath] = fs.readFileSync(fullPath, 'utf8');
+    }
+    payload.files = filesMap;
+  }
+  return { manifest, payload };
+}
+
+async function validateManifestPayload(manifest) {
+  const minVer = manifest.minBoodooVersion;
+  const maxVer = manifest.maxBoodooVersion;
+  if (minVer && maxVer && compareSemver(minVer, maxVer) > 0) {
+    throw new Error(
+      `Invalid boodoo version range: minBoodooVersion (${minVer}) is greater than maxBoodooVersion (${maxVer}).`
+    );
+  }
+  const declaredVersions = [minVer, maxVer].filter(Boolean);
+  if (declaredVersions.length > 0) {
+    try {
+      const npmRes = await fetch('https://registry.npmjs.org/boodoo');
+      if (!npmRes.ok) {
+        console.warn(
+          `\x1b[33m⚠ Could not verify boodoo versions on npm (HTTP ${npmRes.status}). Continuing...\x1b[0m`
+        );
+      } else {
+        const npmData = await npmRes.json();
+        const available = new Set(Object.keys(npmData.versions || {}));
+        const latest = npmData['dist-tags']?.latest;
+        const invalid = declaredVersions.filter((v) => !available.has(v));
+        if (invalid.length > 0) {
+          throw new Error(
+            `Declared boodoo version(s) not found on npm: ${invalid.join(', ')}.${latest ? ` Latest available: ${latest}` : ''}`
+          );
+        }
+        console.log(
+          `\x1b[32m✔ boodoo-version-availability: Verified ${declaredVersions.join(' - ')} exist on npm.\x1b[0m`
+        );
+      }
+    } catch (err) {
+      if (err.message?.startsWith('Declared boodoo version(s) not found')) {
+        throw err;
+      }
+      console.warn(
+        `\x1b[33m⚠ Could not verify boodoo versions on npm (${err.message}). Continuing...\x1b[0m`
+      );
+    }
+  }
 }
 
 export async function handleRegistryCommand(cmd, args) {
   switch (cmd) {
     case 'register': {
-      const username = await ask('Username');
+      const { token, username: currentUser } = readRc();
+      if (token) {
+        throw new Error(
+          `Already logged in${currentUser ? ` as ${currentUser}` : ''}. Run \`create-boodoo logout\` first.`
+        );
+      }
+      const handle = await ask('Username (handle)');
+      const displayName = await ask('Display name');
       const email = await ask('Email');
-      const githubHandle = await ask('GitHub handle');
+      const githubHandle = await ask('GitHub handle (optional)');
       const password = await ask('Password (min 8 chars)', true);
       const data = await apiRequest('/api/auth/register', {
         method: 'POST',
-        body: JSON.stringify({ username, email, githubHandle, password }),
+        body: JSON.stringify({
+          handle,
+          displayName,
+          email,
+          password,
+          ...(githubHandle ? { githubHandle } : {}),
+        }),
       });
-      writeRc({ ...readRc(), token: data.token, username: data.user.username });
-      console.log(`\x1b[32mâœ” Registered and logged in as ${data.user.username}\x1b[0m`);
+      const user = data.creator || data.user || {};
+      const registeredUser = user.handle || user.username || handle;
+      writeRc({ ...readRc(), token: data.token, username: registeredUser });
+      console.log(`\x1b[32m✔ Registered and logged in as ${registeredUser}\x1b[0m`);
       return;
     }
 
     case 'login': {
-      const username = await ask('Username or Email');
+      const { token, username: currentUser } = readRc();
+      if (token) {
+        throw new Error(
+          `Already logged in${currentUser ? ` as ${currentUser}` : ''}. Run \`create-boodoo logout\` first.`
+        );
+      }
+      const email = await ask('Email');
       const password = await ask('Password', true);
       const data = await apiRequest('/api/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
       });
-      writeRc({ ...readRc(), token: data.token, username: data.user.username });
-      console.log(`\x1b[32mâœ” Logged in as ${data.user.username}\x1b[0m`);
+      const user = data.creator || data.user || {};
+      const loggedInUser = user.handle || user.username || user.email || email;
+      writeRc({ ...readRc(), token: data.token, username: loggedInUser });
+      console.log(`\x1b[32m✔ Logged in as ${loggedInUser}\x1b[0m`);
+      return;
+    }
+
+    case 'logout': {
+      const rc = readRc();
+      if (!rc.token) {
+        console.log('Not currently logged in.');
+        return;
+      }
+      delete rc.token;
+      delete rc.username;
+      writeRc(rc);
+      console.log('\x1b[32m✔ Logged out.\x1b[0m');
+      return;
+    }
+
+    case 'forgot-password': {
+      const email = await ask('Email');
+      const data = await apiRequest('/api/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+      });
+      console.log(`\x1b[32m✔ ${data.message || 'Password reset requested.'}\x1b[0m`);
+      if (data.resetToken) {
+        console.log(`\x1b[33mReset token (dev only): ${data.resetToken}\x1b[0m`);
+      }
+      return;
+    }
+
+    case 'reset-password': {
+      const token = await ask('Reset token');
+      const newPassword = await ask('New password (min 8 chars)', true);
+      const data = await apiRequest('/api/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ token, newPassword }),
+      });
+      console.log(`\x1b[32m✔ ${data.message || 'Password reset successfully.'}\x1b[0m`);
       return;
     }
 
@@ -306,31 +496,190 @@ export async function handleRegistryCommand(cmd, args) {
       if (!token) {
         throw new Error('Not logged in. Run `npx create-boodoo login` first.');
       }
-      const data = await apiRequest('/api/auth/whoami', {
+      const data = await apiRequest('/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` },
       });
+      const user = data.creator || data.user || {};
+      const name = user.handle || user.username || 'unknown';
+      const github = user.githubHandle ? ` — github: @${user.githubHandle}` : '';
+      console.log(`${name} (${user.email || 'no email'})${github}`);
+      return;
+    }
+
+    case 'init': {
+      const manifestPath = path.resolve(process.cwd(), 'registry.json');
+      const force = args.includes('--force');
+      if (fs.existsSync(manifestPath) && !force) {
+        throw new Error(
+          'registry.json already exists in this directory. Use --force to overwrite.'
+        );
+      }
+      const dirName = path
+        .basename(process.cwd())
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, '-');
+      const template = {
+        slug: dirName || 'my-component',
+        title: dirName
+          ? dirName.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+          : 'My Component',
+        version: '1.0.0',
+        minBoodooVersion: '1.0.0',
+        maxBoodooVersion: '1.4.7',
+        description: 'Describe your Boodoo component here.',
+        category: 'general',
+        platforms: ['html'],
+        repoUrl: 'https://github.com/your-username/your-repo',
+        files: [],
+      };
+      fs.writeFileSync(manifestPath, JSON.stringify(template, null, 2) + '\n', 'utf8');
       console.log(
-        `${data.user.username} (${data.user.email}) â€” github: @${data.user.githubHandle}`
+        `\x1b[32m✔ Created ${path.relative(process.cwd(), manifestPath) || 'registry.json'}\x1b[0m`
       );
       return;
     }
 
+    case 'validate': {
+      const { manifest, payload } = loadManifestAndPayload();
+      await validateManifestPayload(manifest);
+      const slug = payload.slug || payload.name;
+      const version = payload.version;
+      const repoUrl = payload.repoUrl || payload.repository;
+      const platforms = payload.platforms || payload.stacks || [];
+      const errors = [];
+      if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+        errors.push('Invalid or missing slug.');
+      if (!version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z-.]+)?$/.test(version))
+        errors.push('Invalid or missing semver version.');
+      if (!repoUrl || !/^https:\/\/(github|gitlab)\.com\/[^/]+\/[^/]+/.test(repoUrl))
+        errors.push('Invalid or missing public GitHub/GitLab repoUrl.');
+      if (!Array.isArray(platforms) || platforms.length === 0)
+        errors.push('At least one platform is required (html, js, react, vue, react-native).');
+      if (errors.length > 0) {
+        throw new Error(
+          `Validation failed:\n${errors.map((e) => `  \x1b[31m✖ ${e}\x1b[0m`).join('\n')}`
+        );
+      }
+      console.log(`\x1b[32m✔ registry.json is valid (${slug}@${version})\x1b[0m`);
+      return;
+    }
+
     case 'publish': {
-      const { token } = readRc();
+      const dryRun = args.includes('--dry-run');
+      const token = getAuthToken(args);
+      if (!dryRun && !token) {
+        throw new Error('Not logged in. Run `create-boodoo login` or set BOODOO_TOKEN.');
+      }
+      const { manifest, payload } = loadManifestAndPayload();
+      await validateManifestPayload(manifest);
+      if (dryRun) {
+        console.log(
+          `\x1b[32m✔ Dry run complete for ${payload.slug || payload.name}@${payload.version} (${Object.keys(payload.files || {}).length} file(s))\x1b[0m`
+        );
+        return;
+      }
+
+      const slug = payload.slug || payload.name;
+      let data;
+      try {
+        data = await apiRequest('/api/registry', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        if (slug && /already exists/i.test(err.message || '')) {
+          console.log(
+            `\x1b[33m⚠ Component "${slug}" already exists. Publishing new version ${payload.version}...\x1b[0m`
+          );
+          data = await apiRequest(`/api/registry/${encodeURIComponent(slug)}/versions`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          throw err;
+        }
+      }
+      console.log(
+        `\x1b[32m✔ ${data.message || `Published ${data.component?.slug || slug}@${data.version?.version || manifest.version}`}\x1b[0m`
+      );
+      return;
+    }
+
+    case 'unpublish':
+    case 'delete': {
+      const slug = args.find((a) => !a.startsWith('-'));
+      if (!slug) {
+        throw new Error('Usage: create-boodoo unpublish <slug>');
+      }
+      const token = getAuthToken(args);
       if (!token) {
-        throw new Error('Not logged in. Run `npx create-boodoo login` first.');
+        throw new Error('Not logged in. Run `create-boodoo login` or set BOODOO_TOKEN.');
       }
-      const manifestPath = path.resolve(process.cwd(), 'registry.json');
-      if (!fs.existsSync(manifestPath)) {
-        throw new Error('No registry.json found in the current directory.');
-      }
-      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      const data = await apiRequest('/api/registry', {
-        method: 'POST',
+      await apiRequest(`/api/registry/${encodeURIComponent(slug)}`, {
+        method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
-        body: JSON.stringify(manifest),
       });
-      console.log(`\x1b[32mâœ” ${data.message}\x1b[0m`);
+      console.log(`\x1b[32m✔ Unpublished "${slug}"\x1b[0m`);
+      return;
+    }
+
+    case 'info':
+    case 'view': {
+      const slug = args.find((a) => !a.startsWith('-'));
+      if (!slug) {
+        throw new Error('Usage: create-boodoo info <slug>');
+      }
+      const data = await apiRequest(`/api/registry/${encodeURIComponent(slug)}`);
+      const c = data.component || data;
+      const versions = Array.isArray(data.versions) ? data.versions : [];
+      const latest = versions[0];
+      console.log(`\n${c.title || c.slug} (${c.slug}@${c.latestVersion || c.version})`);
+      if (c.description) console.log(`  ${c.description}`);
+      if (latest?.minBoodooVersion || latest?.maxBoodooVersion) {
+        console.log(
+          `  Boodoo:    ${latest.minBoodooVersion || '?'} – ${latest.maxBoodooVersion || '?'}`
+        );
+      }
+      console.log(`  Platforms: ${(c.platforms || c.stacks || []).join(', ') || '—'}`);
+      if (c.repoUrl || c.repository) console.log(`  Repo:      ${c.repoUrl || c.repository}`);
+      if (c.creatorId?.handle) console.log(`  Author:    @${c.creatorId.handle}`);
+      if (versions.length > 0) {
+        console.log(`  Versions:  ${versions.map((v) => v.version).join(', ')}`);
+      }
+      if (latest?.files && typeof latest.files === 'object') {
+        const fileList = Array.isArray(latest.files) ? latest.files : Object.keys(latest.files);
+        if (fileList.length > 0) {
+          console.log(`  Files:     ${fileList.join(', ')}`);
+        }
+      }
+      console.log('');
+      return;
+    }
+
+    case 'help': {
+      console.log(`
+Boodoo Registry CLI Commands:
+  create-boodoo register              Register a new creator account
+  create-boodoo login                 Log in with email and password
+  create-boodoo logout                Log out and clear saved token
+  create-boodoo forgot-password       Request a password reset token
+  create-boodoo reset-password        Reset password using a reset token
+  create-boodoo whoami                Show currently logged-in creator
+  create-boodoo init [--force]        Create a starter registry.json
+  create-boodoo validate              Validate registry.json & boodoo versions
+  create-boodoo publish [--dry-run]   Publish component or new version
+  create-boodoo unpublish <slug>      Unpublish a component you own
+  create-boodoo info <slug>           Inspect component metadata & versions
+  create-boodoo add <slug>[@ver]      Install a component (--stack, --variant)
+  create-boodoo list                  List registry & built-in components
+  create-boodoo search <query>        Search registry components
+
+Options:
+  --token <token>                     Auth token override (or BOODOO_TOKEN env)
+  --dry-run                           Validate without publishing
+`);
       return;
     }
 
@@ -353,12 +702,82 @@ export async function handleRegistryCommand(cmd, args) {
         await installBuiltinItem(builtinMatch, requestedStack);
         return;
       }
+
+      // Match plain core component slugs (e.g. "modal", "card", "button") against built-in examples
+      const slugLower = name.toLowerCase();
+      const coreMatches = BUILTIN_EXAMPLES.filter((item) => {
+        const base = item.name.split('/').pop()?.toLowerCase();
+        if (base !== slugLower) return false;
+        if (requestedStack && !item.stacks.includes(requestedStack)) return false;
+        return true;
+      });
+      if (coreMatches.length > 0) {
+        for (const match of coreMatches) {
+          await installBuiltinItem(match, requestedStack);
+        }
+        return;
+      }
       const componentResp = await apiRequest(
-        `/api/registry/${encodeURIComponent(name)}${versionQs}`
+        `/api/registry/${encodeURIComponent(name)}/install${versionQs}`
       );
       const component = componentResp.component || componentResp;
 
-      const repoUrl = component.repository.replace(/\/+$/, '');
+      // Warn if local project's boodoo version is outside declared range
+      const localVer = getLocalBoodooVersion();
+      if (localVer) {
+        const minVer = component.minBoodooVersion;
+        const maxVer = component.maxBoodooVersion;
+        if (
+          (minVer && compareSemver(localVer, minVer) < 0) ||
+          (maxVer && compareSemver(localVer, maxVer) > 0)
+        ) {
+          console.warn(
+            `\x1b[33m⚠ Warning: Your project uses boodoo ${localVer}, but ${component.slug || name}@${component.version} declares support for ${minVer || '?'} – ${maxVer || '?'}.\x1b[0m`
+          );
+        }
+      }
+
+      // New API returns files as { path: content } directly
+      if (
+        component.files &&
+        !Array.isArray(component.files) &&
+        typeof component.files === 'object'
+      ) {
+        const variantMap =
+          component.variants && typeof component.variants === 'object' ? component.variants : null;
+        let allowedPaths = null;
+        if (variantMap && requestedVariant && requestedVariant !== 'all') {
+          const spec = variantMap[requestedVariant];
+          if (!spec || !Array.isArray(spec.files)) {
+            throw new Error(
+              `Unknown variant "${requestedVariant}". Available: ${Object.keys(variantMap).join(', ')}`
+            );
+          }
+          allowedPaths = new Set(spec.files.map((p) => String(p).replace(/^\/+/, '')));
+        }
+        const entries = Object.entries(component.files).filter(([relPath]) => {
+          const normalized = relPath.replace(/^\/+/, '');
+          if (allowedPaths && !allowedPaths.has(normalized)) return false;
+          if (requestedStack && !normalized.startsWith(`${requestedStack}/`)) return false;
+          return true;
+        });
+        if (entries.length === 0) {
+          throw new Error(
+            `No files found for stack "${requestedStack || 'any'}"${requestedVariant ? ` / variant "${requestedVariant}"` : ''} in ${component.slug || name}@${component.version}.`
+          );
+        }
+        for (const [relPath, content] of entries) {
+          const dest = path.resolve(process.cwd(), relPath);
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.writeFileSync(dest, String(content), 'utf8');
+          console.log(
+            `\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.slug || name}@${component.version})\x1b[0m`
+          );
+        }
+        return;
+      }
+
+      const repoUrl = (component.repository || component.repoUrl || '').replace(/\/+$/, '');
       let rawBase = component.rawBaseUrl ? component.rawBaseUrl.replace(/\/+$/, '') : '';
       if (!rawBase) {
         const ghMatch = repoUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)$/);

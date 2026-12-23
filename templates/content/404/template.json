@@ -5,5 +5,5 @@
   "description": "Clean 404 error page with back-to-home action.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.6"
+  "boodooVersion": "^1.4.7"
 }

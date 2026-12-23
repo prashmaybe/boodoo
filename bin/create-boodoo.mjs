@@ -3387,19 +3387,30 @@ export async function main() {
   const registryCmds = new Set([
     'register',
     'login',
+    'logout',
+    'forgot-password',
+    'reset-password',
     'whoami',
+    'init',
+    'validate',
     'publish',
+    'unpublish',
+    'delete',
+    'info',
+    'view',
     'add',
     'search',
     'list',
     'ls',
+    'help',
   ]);
   if (rawArgs[0] && registryCmds.has(rawArgs[0])) {
     try {
       await handleRegistryCommand(rawArgs[0], rawArgs.slice(1));
     } catch (err) {
       console.error(`\x1b[31mError: ${err.message}\x1b[0m`);
-      process.exit(1);
+      process.exitCode = 1;
+      return;
     }
     return;
   }

@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
-import { Component } from '../models/Component';
+import { Component, normalizeLayer } from '../models/Component';
 import { ComponentVersion } from '../models/ComponentVersion';
 import { CoreDownload } from '../models/CoreDownload';
 import { requireAuth, isAdmin, AuthRequest } from '../middleware/auth';
@@ -55,20 +55,24 @@ registryRouter.get('/core/downloads', async (_req: Request, res: Response) => {
 
 // Increment CLI download count for a core Boodoo component
 registryRouter.post('/core/:slug/download', async (req: Request, res: Response) => {
-  const slug = String(req.params.slug)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9-]/g, '');
-  if (!slug) {
-    res.status(400).json({ error: 'Invalid component slug' });
-    return;
+  try {
+    const slug = String(req.params.slug)
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9-]/g, '');
+    if (!slug) {
+      res.status(400).json({ error: 'Invalid component slug' });
+      return;
+    }
+    const updated = await CoreDownload.findOneAndUpdate(
+      { slug },
+      { $inc: { downloads: 1 }, $set: { lastDownloadedAt: new Date() } },
+      { upsert: true, new: true }
+    );
+    res.json({ slug: updated.slug, downloads: updated.downloads });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
   }
-  const updated = await CoreDownload.findOneAndUpdate(
-    { slug },
-    { $inc: { downloads: 1 }, $set: { lastDownloadedAt: new Date() } },
-    { upsert: true, new: true }
-  );
-  res.json({ slug: updated.slug, downloads: updated.downloads });
 });
 
 // Component detail page + version history
@@ -92,38 +96,41 @@ registryRouter.get('/:slug', async (req: Request, res: Response) => {
 
 // Install endpoint for create-boodoo CLI
 registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
-  const slug = String(req.params.slug).toLowerCase();
-  const requestedVersion = req.query.version as string | undefined;
+  try {
+    const slug = String(req.params.slug).toLowerCase();
 
-  const component = await Component.findOne({ slug, status: 'live' });
-  if (!component) {
-    res.status(404).json({ error: 'Component not found' });
-    return;
+    const component = await Component.findOne({ slug, status: 'live' });
+    if (!component) {
+      res.status(404).json({ error: 'Component not found' });
+      return;
+    }
+    const targetVersion =
+      typeof req.query.version === 'string' && req.query.version.trim()
+        ? req.query.version.trim()
+        : component.latestVersion;
+    const versionDoc = await ComponentVersion.findOne({
+      componentId: component._id,
+      version: { $eq: String(targetVersion) },
+      checkStatus: 'passed',
+    });
+    if (!versionDoc) {
+      res.status(404).json({ error: `Version ${targetVersion} not found for ${slug}` });
+      return;
+    }
+    res.json({
+      slug: component.slug,
+      version: versionDoc.version,
+      repoUrl: component.repoUrl,
+      minBoodooVersion: versionDoc.minBoodooVersion,
+      maxBoodooVersion: versionDoc.maxBoodooVersion,
+      platforms: versionDoc.platforms,
+      variants: component.variants,
+      schemaJson: versionDoc.schemaJson,
+      files: versionDoc.files,
+    });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
   }
-  const targetVersion =
-    typeof req.query.version === 'string' && req.query.version.trim()
-      ? req.query.version.trim()
-      : component.latestVersion;
-  const versionDoc = await ComponentVersion.findOne({
-    componentId: component._id,
-    version: { $eq: String(targetVersion) },
-    checkStatus: 'passed',
-  });
-  if (!versionDoc) {
-    res.status(404).json({ error: `Version ${targetVersion} not found for ${slug}` });
-    return;
-  }
-  res.json({
-    slug: component.slug,
-    version: versionDoc.version,
-    repoUrl: component.repoUrl,
-    minBoodooVersion: versionDoc.minBoodooVersion,
-    maxBoodooVersion: versionDoc.maxBoodooVersion,
-    platforms: versionDoc.platforms,
-    variants: component.variants,
-    schemaJson: versionDoc.schemaJson,
-    files: versionDoc.files,
-  });
 });
 
 // Publish a new component (runs automated checks before going live)
@@ -153,7 +160,7 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
     creatorId: req.creatorId,
     title: payload.title || slug,
     description: payload.description || '',
-    category: payload.category || 'general',
+    category: normalizeLayer(payload.layer || payload.category),
     keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
     repoUrl: payload.repoUrl,
     platforms: payload.platforms,
@@ -233,6 +240,9 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
   component.latestVersion = payload.version;
   component.versionCount += 1;
   component.platforms = payload.platforms;
+  if (payload.layer || payload.category) {
+    component.category = normalizeLayer(payload.layer || payload.category);
+  }
   await component.save();
 
   res.status(201).json({

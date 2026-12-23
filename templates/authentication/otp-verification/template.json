@@ -5,5 +5,5 @@
   "description": "6-digit one-time passcode verification form with resend action.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.6"
+  "boodooVersion": "^1.4.7"
 }

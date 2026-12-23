@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.7] - 2026-12-23
+
+### Fixed
+- **Registry API Security & Reliability (`registry-api/`)**:
+  - Added server-side token verification for Google (`tokeninfo` / `userinfo`) and GitHub (`/user` + `/user/emails`) in `POST /oauth/:provider`.
+  - Refused hardcoded `JWT_SECRET` dev fallback when `NODE_ENV === 'production'`.
+  - Added `try/catch` error handling across `registry`, `creators`, and `auth` routes, plus JSON `404` and global error handlers in `server.ts`.
+  - Enforced 8-character minimum password length on `POST /register` and resolved OAuth handle collisions.
+  - Removed unused `requestedVersion` variable in `GET /:slug/install`.
+- **Registry Layer Validation (`registry-api/`, `registry/public/app.js`)**:
+  - Enforced the 7 canonical Boodoo registry layers (`atom`, `molecule`, `organism`, `page-template`, `multi-page-template`, `email-template`, `other`) and replaced `'general'`/`'community'` fallbacks with `'other'`.
+- **Registry Component Detail Repo Link (`registry/public/app.js`)**:
+  - Mapped `repoUrl` to `repository` in `normalizeRegistryItem()` so GitHub repository links render on catalog cards and `component.html`.
+
+### Changed
+- Bumped package and metadata versions to `1.4.7`.
+
+---
+
 ## [1.4.6] - 2026-12-23
 
 ### Fixed

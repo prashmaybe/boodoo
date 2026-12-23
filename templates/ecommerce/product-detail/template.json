@@ -5,5 +5,5 @@
   "description": "Product detail view with image gallery, variant/size selector, quantity, and reviews.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "split"],
-  "boodooVersion": "^1.4.6"
+  "boodooVersion": "^1.4.7"
 }

@@ -5,5 +5,5 @@
   "description": "Long-form article reader layout with author metadata and readable typography.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.6"
+  "boodooVersion": "^1.4.7"
 }
