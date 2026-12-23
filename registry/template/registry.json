@@ -6,7 +6,7 @@
   "layer": "organism",
   "stacks": ["html", "react", "react-native"],
   "repository": "https://github.com/your-username/boodoo-auth-login-card",
-  "boodooVersion": ">=1.4.6",
+  "boodooVersion": ">=1.4.7",
   "license": "MIT",
   "keywords": ["auth", "login", "form", "card"],
   "dependencies": {},

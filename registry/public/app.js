@@ -164,9 +164,24 @@ function buildCoreComponentCard(item) {
   }
   body.appendChild(stacksRow);
 
+  const coreSlug = (item.slug || item.name || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const installCmd = item.installCmd || (coreSlug ? `npx create-boodoo add ${coreSlug}` : 'npm install boodoo');
+  const cmdBox = createEl('div', 'reg-cmd-box mt-auto');
+  cmdBox.appendChild(createEl('code', '', installCmd));
+  const copyBtn = createEl('button', 'reg-copy-btn', 'Copy');
+  copyBtn.type = 'button';
+  copyBtn.setAttribute('data-copy', installCmd);
+  copyBtn.setAttribute('aria-label', `Copy install command for ${item.name}`);
+  cmdBox.appendChild(copyBtn);
+  body.appendChild(cmdBox);
+
   const footer = createEl(
     'div',
-    'd-flex justify-content-between align-items-center pt-0.5 gap-0.5 mt-auto'
+    'd-flex justify-content-between align-items-center pt-0.5 gap-0.5'
   );
   footer.appendChild(createEl('span', 'text-muted fs-xs', 'Included in boodoo core'));
   const docsLink = createEl('a', 'btn btn-sm btn-outline-primary', 'View Docs');
@@ -344,19 +359,63 @@ function normalizeRegistryItem(doc, versionDocs) {
     : [];
   const latestVerDoc = Array.isArray(versionDocs) && versionDocs.length > 0 ? versionDocs[0] : null;
   const creator = doc.creatorId && typeof doc.creatorId === 'object' ? doc.creatorId : null;
+  const minVer = doc.minBoodooVersion || latestVerDoc?.minBoodooVersion || '';
+  const maxVer = doc.maxBoodooVersion || latestVerDoc?.maxBoodooVersion || '';
+  const boodooVersion =
+    doc.boodooVersion ||
+    (minVer && maxVer
+      ? `${minVer} – ${maxVer}`
+      : minVer
+        ? `>= ${minVer}`
+        : maxVer
+          ? `<= ${maxVer}`
+          : '');
+  let rawFiles = [];
+  if (Array.isArray(doc.files) && doc.files.length > 0) {
+    rawFiles = doc.files;
+  } else if (latestVerDoc?.files && typeof latestVerDoc.files === 'object') {
+    rawFiles = Array.isArray(latestVerDoc.files)
+      ? latestVerDoc.files
+      : Object.keys(latestVerDoc.files);
+  }
+  const normalizedFiles = rawFiles.map((f) => {
+    if (typeof f === 'string') {
+      const seg = f.includes('/') ? f.split('/')[0] : '';
+      return { path: f, stack: seg || '—', target: '' };
+    }
+    return {
+      path: f.path || '',
+      stack: f.stack || (f.path && f.path.includes('/') ? f.path.split('/')[0] : '—'),
+      target: f.target || '',
+    };
+  });
+  const VALID_LAYERS = new Set([
+    'atom',
+    'molecule',
+    'organism',
+    'page-template',
+    'multi-page-template',
+    'email-template',
+    'other',
+  ]);
+  const rawLayer = String(doc.layer || doc.category || '')
+    .trim()
+    .toLowerCase();
+  const normalizedLayer = VALID_LAYERS.has(rawLayer) ? rawLayer : 'other';
   return {
     ...doc,
     name: doc.name || doc.slug,
-    layer: doc.layer || doc.category || 'community',
+    layer: normalizedLayer,
     stacks: doc.stacks || doc.platforms || [],
     version: doc.version || doc.latestVersion || '0.0.0',
     downloads: typeof doc.downloads === 'number' ? doc.downloads : 0,
-    boodooVersion: doc.boodooVersion || latestVerDoc?.minBoodooVersion || '',
+    repository: doc.repository || doc.repoUrl || '',
+    boodooVersion,
     author:
       doc.author ||
       (creator ? { name: creator.displayName || creator.handle, github: creator.handle } : null),
     versions: versions.length > 0 ? versions : doc.versions || [],
-    files: Array.isArray(doc.files) ? doc.files : [],
+    files: normalizedFiles,
   };
 }
 
@@ -486,7 +545,7 @@ function renderDetail(item) {
   const metaRow = createEl('div', 'row g-1 mb-2');
   const metaItems = [
     ['Installs', String(item.downloads || 0)],
-    ['Boodoo Version', item.boodooVersion || '>=1.4.6'],
+    ['Boodoo Version', item.boodooVersion || '>=1.4.7'],
     ['Author', item.author?.name || item.author?.github || 'Unknown'],
     ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
   ];
@@ -529,6 +588,41 @@ function renderDetail(item) {
   kwCol.appendChild(kwCard);
   infoGrid.appendChild(kwCol);
   detailRoot.appendChild(infoGrid);
+
+  // Variants section
+  const variantMap =
+    item.variants && typeof item.variants === 'object' ? item.variants : null;
+  const variantKeys = variantMap ? Object.keys(variantMap) : [];
+  if (variantKeys.length > 0) {
+    const variantsSection = createEl('div', 'mb-2');
+    variantsSection.appendChild(createEl('h2', 'fs-xl fw-bold mb-0.5', 'Variants'));
+    const variantsGrid = createEl('div', 'row g-1');
+    for (const vKey of variantKeys) {
+      const spec = variantMap[vKey] || {};
+      const col = createEl('div', 'col-12 col-md-6');
+      const vCard = createEl('div', 'reg-card p-1 d-flex flex-column gap-0.5');
+      const vHeader = createEl('div', 'd-flex align-items-center justify-content-between gap-0.5');
+      vHeader.appendChild(createEl('h3', 'fs-base fw-semibold mb-0', vKey));
+      vHeader.appendChild(createEl('span', 'badge bg-secondary-subtle', 'variant'));
+      vCard.appendChild(vHeader);
+      if (spec.description) {
+        vCard.appendChild(createEl('p', 'text-muted fs-sm mb-0', spec.description));
+      }
+      const vCmd = `npx create-boodoo add ${item.name} --variant ${vKey}`;
+      const vCmdBox = createEl('div', 'reg-cmd-box mt-auto');
+      vCmdBox.appendChild(createEl('code', '', vCmd));
+      const vCopyBtn = createEl('button', 'reg-copy-btn', 'Copy');
+      vCopyBtn.type = 'button';
+      vCopyBtn.setAttribute('data-copy', vCmd);
+      vCopyBtn.setAttribute('aria-label', `Copy install command for ${item.name} ${vKey} variant`);
+      vCmdBox.appendChild(vCopyBtn);
+      vCard.appendChild(vCmdBox);
+      col.appendChild(vCard);
+      variantsGrid.appendChild(col);
+    }
+    variantsSection.appendChild(variantsGrid);
+    detailRoot.appendChild(variantsSection);
+  }
 
   // Files table
   const filesSection = createEl('div', 'mb-2');
@@ -586,7 +680,7 @@ function findLocalComponent(name) {
     return {
       ...core,
       version: 'core',
-      boodooVersion: '>=1.4.6',
+      boodooVersion: '>=1.4.7',
       downloads: 0,
       author: { name: 'Boodoo Framework', github: 'prashmaybe' },
       files: [],

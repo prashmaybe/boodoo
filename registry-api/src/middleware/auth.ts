@@ -7,9 +7,12 @@ export interface AuthRequest extends Request {
   role?: CreatorRole;
 }
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-boodoo-registry-secret';
+const JWT_SECRET = process.env.JWT_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'dev-boodoo-registry-secret');
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production.');
+}
 
-export function signToken(creatorId: string, role: CreatorRole = 'user'): string {
+export function signToken(creatorId: string, role: CreatorRole = 'creator'): string {
   return jwt.sign({ sub: creatorId, role }, JWT_SECRET, { expiresIn: '7d' });
 }
 

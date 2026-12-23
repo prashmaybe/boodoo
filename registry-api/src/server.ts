@@ -55,6 +55,15 @@ app.use('/api/auth', authRouter);
 app.use('/api/creators', creatorsRouter);
 app.use('/api/registry', registryRouter);
 
+app.use((_req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error('Unhandled error:', err);
+  res.status(500).json({ error: 'Internal server error' });
+});
+
 async function start() {
   await mongoose.connect(MONGODB_URI);
   console.log('Connected to MongoDB');
