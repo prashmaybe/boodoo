@@ -207,3 +207,9 @@ Every version update PR must bump the Service Worker cache version in `site/sw.j
 1. **Synchronized Cache Name**: Update `const CACHE_NAME = 'boodoo-cache-v<version>'` in `site/sw.js` to match the new release version in `package.json` on every version bump.
 2. **Stale Asset Prevention**: The `activate` handler deletes all caches whose name does not match `CACHE_NAME`, ensuring returning visitors and docs pages never stay stuck on stale cached JS/CSS bundles.
 3. **Network-First for Code & Docs**: Keep `site/sw.js` using network-first for `localhost`/`127.0.0.1` and `.html`/`.js`/`.css` requests (falling back to cache offline).
+
+## Release Title Consistency Rule
+All GitHub Releases and release tags must follow a single consistent title format:
+
+1. **Standard Format**: Git tag names and GitHub release titles must strictly use `v<major>.<minor>.<patch>` (e.g., `v1.4.5`, `v1.4.6`). Do not add extra prefixes (like `Boodoo ` or `Release `), suffixes, or subtitles to the release title.
+2. **Changelog Alignment**: Place descriptive release subtitles inside the release body and `site/src/about/changelog.html`, never in the GitHub release title itself.
