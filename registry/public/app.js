@@ -342,8 +342,7 @@ function normalizeRegistryItem(doc, versionDocs) {
   const versions = Array.isArray(versionDocs)
     ? versionDocs.map((v) => (typeof v === 'string' ? v : v.version)).filter(Boolean)
     : [];
-  const latestVerDoc =
-    Array.isArray(versionDocs) && versionDocs.length > 0 ? versionDocs[0] : null;
+  const latestVerDoc = Array.isArray(versionDocs) && versionDocs.length > 0 ? versionDocs[0] : null;
   const creator = doc.creatorId && typeof doc.creatorId === 'object' ? doc.creatorId : null;
   return {
     ...doc,

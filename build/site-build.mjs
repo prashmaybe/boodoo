@@ -113,7 +113,13 @@ export function getComponentCount() {
 // DRY helper to inject dynamic version, bundle sizes, component count, CDN assets, and archive download URLs
 export function injectTemplateTokens(
   content,
-  { version = VERSION, sizes = null, cdnUrls = null, archiveUrls = null, componentCount = null } = {}
+  {
+    version = VERSION,
+    sizes = null,
+    cdnUrls = null,
+    archiveUrls = null,
+    componentCount = null,
+  } = {}
 ) {
   if (typeof content !== 'string') return '';
   const currentSizes = sizes || getDistSizes();

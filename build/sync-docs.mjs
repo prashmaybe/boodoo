@@ -40,17 +40,28 @@ function syncFile(relPath, transforms) {
   return false;
 }
 
-const syncCdnVersion = (text) =>
-  text.replace(/boodoo@\d+\.\d+\.\d+/g, `boodoo@${version}`);
+const syncCdnVersion = (text) => text.replace(/boodoo@\d+\.\d+\.\d+/g, `boodoo@${version}`);
 
 const syncComponentCount = (text) =>
   text
     .replace(/\b\d+\+?\s+Accessible Components\b/g, `${componentCount} Accessible Components`)
-    .replace(/\b\d+\+?\s+pre-styled accessible UI components\b/g, `${componentCount} pre-styled accessible UI components`)
-    .replace(/\b\d+\+?\s+Components & 150\+ Utilities\b/g, `${componentCount} Components & 150+ Utilities`)
+    .replace(
+      /\b\d+\+?\s+pre-styled accessible UI components\b/g,
+      `${componentCount} pre-styled accessible UI components`
+    )
+    .replace(
+      /\b\d+\+?\s+Components & 150\+ Utilities\b/g,
+      `${componentCount} Components & 150+ Utilities`
+    )
     .replace(/— \d+\+?\s+accessible components\b/g, `— ${componentCount} accessible components`)
-    .replace(/## 🧩 Components & Primitives \(\d+\+?\)/g, `## 🧩 Components & Primitives (${componentCount})`)
-    .replace(/## 4\. UI Component Library Reference \(\d+\+? Components\)/g, `## 4. UI Component Library Reference (${componentCount} Components)`);
+    .replace(
+      /## 🧩 Components & Primitives \(\d+\+?\)/g,
+      `## 🧩 Components & Primitives (${componentCount})`
+    )
+    .replace(
+      /## 4\. UI Component Library Reference \(\d+\+? Components\)/g,
+      `## 4. UI Component Library Reference (${componentCount} Components)`
+    );
 
 let changed = 0;
 if (syncFile('README.md', [syncCdnVersion, syncComponentCount])) changed++;
