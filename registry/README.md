@@ -41,10 +41,10 @@ npm run dev
 - `POST /api/auth/register` — Create a publisher account
 - `POST /api/auth/login` — Authenticate and receive a CLI Bearer token
 - `GET /api/auth/whoami` — Verify current authenticated publisher
-- `GET /api/components` — Search/filter components (`?layer=`, `?stack=`, `?q=`, `?page=`, `?limit=`)
-- `GET /api/components/:name` — Fetch component `registry.json` metadata (used by `create-boodoo add <name>`)
-- `POST /api/components/publish` — Publish or update a component (requires `Authorization: Bearer <token>`)
-- `DELETE /api/components/:name` — Unpublish a component (owner only)
+- `GET /api/registry` — Search/filter components (`?q=`, `?platform=`, `?category=`, `?sort=`)
+- `GET /api/registry/:slug` — Fetch component `registry.json` metadata & versions (used by `create-boodoo add <name>`)
+- `POST /api/registry` — Publish a new component (requires `Authorization: Bearer <token>`)
+- `DELETE /api/registry/:slug` — Unpublish a component (owner only)
 
 ---
 
@@ -105,10 +105,10 @@ boodoo-auth-login-card/
    ```bash
    npx create-boodoo publish
    ```
-   The CLI reads `registry.json` and sends it to `POST /api/components/publish` with your Bearer token.
+   The CLI reads `registry.json` and sends it to `POST /api/registry` with your Bearer token.
 
 ### Installing a Component (Consumer Flow)
 ```bash
 npx create-boodoo add auth-login-card
 ```
-`create-boodoo` queries `GET /api/components/auth-login-card`, resolves the `repository` and `files` array, and fetches the raw files for the user's selected stack directly from GitHub.
+`create-boodoo` queries `GET /api/registry/auth-login-card`, resolves the `repository` and `files` array, and fetches the raw files for the user's selected stack directly from GitHub.

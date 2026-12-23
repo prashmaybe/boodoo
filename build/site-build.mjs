@@ -95,13 +95,35 @@ export function getArchiveCdnUrls(version) {
   };
 }
 
-// DRY helper to inject dynamic version, bundle sizes, CDN assets, and archive download URLs
+// Single source of truth for component count from docs/ai/component-index.json
+export function getComponentCount() {
+  const indexPath = path.join(root, 'docs', 'ai', 'component-index.json');
+  if (fs.existsSync(indexPath)) {
+    try {
+      const data = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+      if (Array.isArray(data.components)) return String(data.components.length);
+      if (typeof data.totalComponents === 'number') return String(data.totalComponents);
+    } catch {
+      // fall back below
+    }
+  }
+  return '92';
+}
+
+// DRY helper to inject dynamic version, bundle sizes, component count, CDN assets, and archive download URLs
 export function injectTemplateTokens(
   content,
-  { version = VERSION, sizes = null, cdnUrls = null, archiveUrls = null } = {}
+  {
+    version = VERSION,
+    sizes = null,
+    cdnUrls = null,
+    archiveUrls = null,
+    componentCount = null,
+  } = {}
 ) {
   if (typeof content !== 'string') return '';
   const currentSizes = sizes || getDistSizes();
+  const currentComponentCount = componentCount || getComponentCount();
   const currentCdn =
     cdnUrls ||
     (fs.existsSync(path.join(root, 'site', 'data', 'cdn-urls.json'))
@@ -112,6 +134,7 @@ export function injectTemplateTokens(
   return content
     .replaceAll('{{version}}', version)
     .replaceAll('{{year}}', String(new Date().getFullYear()))
+    .replaceAll('{{componentCount}}', currentComponentCount)
     .replaceAll('{{cssRawKb}}', currentSizes.cssRaw)
     .replaceAll('{{cssMinKb}}', currentSizes.cssMin)
     .replaceAll('{{cssGzKb}}', currentSizes.cssGz)

@@ -7,6 +7,7 @@ import { creatorsRouter } from './routes/creators';
 import { registryRouter } from './routes/registry';
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT || 4000);
 
 function buildMongoUri(): string {
@@ -43,7 +44,11 @@ app.use(cors({ origin: CORS_ORIGINS }));
 app.use(express.json({ limit: '5mb' }));
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'boodoo-registry-api' });
+  res.json({
+    status: 'ok',
+    service: 'boodoo-registry-api',
+    dbState: mongoose.connection.readyState,
+  });
 });
 
 app.use('/api/auth', authRouter);

@@ -51,10 +51,10 @@ export const registryJsonSchema = z.object({
       'Repository must be a public HTTPS URL (GitHub, GitLab, Bitbucket, Codeberg, etc.)'
     ),
   rawBaseUrl: z.string().url().optional(),
-  boodooVersion: z.string().default('>=1.4.5'),
+  boodooVersion: z.string().default('>=1.4.6'),
   license: z.string().default('MIT'),
   keywords: z.array(z.string().min(1).max(32)).max(10).default([]),
-  dependencies: z.record(z.string()).default({}),
+  dependencies: z.record(z.string(), z.string()).default({}),
   files: z.array(registryFileSchema).min(1, 'At least one component file is required'),
   previewUrl: z.string().url().optional(),
   author: z.object({

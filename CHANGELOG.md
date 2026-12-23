@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.6] - 2026-12-23
+
+### Fixed
+- **Registry API Proxy & Health (`registry-api/src/server.ts`)**:
+  - Enabled `app.set('trust proxy', 1)` so `express-rate-limit` accurately identifies clients behind a reverse proxy without throwing `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`.
+  - Added `dbState: mongoose.connection.readyState` to `GET /health` so the registry frontend displays accurate database status (`Online` / `DB Offline`).
+- **Registry Endpoint Alignment (`registry/public/app.js`, `bin/registry-cli.mjs`, `registry/README.md`, `registry/public/faq.html`, `registry/public/how-to.html`)**:
+  - Updated all frontend, CLI, and documentation calls from deprecated `/api/components` to the mounted `/api/registry` routes.
+  - Added `normalizeRegistryItem()` in `registry/public/app.js` to map `registry-api` response fields (`slug`, `category`, `platforms`, `latestVersion`, `creatorId`) consistently across list, carousel, and detail views.
+
+### Changed
+- **Dynamic Version & Component Count (`build/site-build.mjs`, `build/sync-docs.mjs`)**:
+  - Added `getComponentCount()` in `build/site-build.mjs` reading from `docs/ai/component-index.json` and exposed `{{componentCount}}` in `injectTemplateTokens()`.
+  - Added `build/sync-docs.mjs` to automatically sync `version` from `package.json` and `componentCount` into `README.md`, `site/llms.txt`, and `site/llms-full.txt`.
+  - Updated stale `50+` component counts to `92` across `README.md`, `site/src/about/production-readiness.html`, and `site/llms-full.txt`, and replaced hardcoded `1.4.5` CDN URLs in `site/src/getting-started/rtl.html` with `{{version}}`.
+  - Bumped package and metadata versions to `1.4.6` across `package.json`, `docs/ai/component-index.json`, `mcp/server.mjs`, `registry/public/app.js`, `registry/components.json`, `registry/template/registry.json`, `site/archives/archives.json`, `site/data/cdn-urls.json`, `site/data/versions.json`, and `site/sw.js`.
+
+---
+
 ## [1.4.5] - 2026-12-22
 
 ### Added
@@ -22,7 +41,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Documentation (`registry/public/how-to.html`, `site/src/getting-started/create-boodoo.html`, `site/src/registry/cli.html`)**:
   - Documented `--variant` CLI usage, interactive variant selection, and the optional `variants` field in the sample `registry.json` manifest.
   - Expanded the `create-boodoo` CLI docs to cover all 20 project templates, `--platform`, registry commands, component variants, and built-in `template:` / `example:` installs with examples.
-- **Release Bump**: Bumped package version to `1.4.5`.
 
 ---
 
@@ -52,7 +70,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Scoped `registry/tsconfig.json` to `src/index.ts` and removed unused legacy backend files (`src/middleware`, `src/models`, `src/routes`) from the frontend `registry/` package.
   - Simplified registry footer links, removed API health links, and removed `registry/detail.html` and its references.
   - Fixed `npm audit` vulnerabilities in root and `registry/`.
-- **Release Bump**: Bumped package version to `1.4.4`.
 
 ### Fixed
 - **Component & CSS Fixes**:
@@ -97,7 +114,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Haticons Upgrade**: Upgraded `haticons` dependency version.
 - **Documentation, Archives & Sitemap**: Updated dropdown, lightbox, empty-state, and component docs, styles, archives, and sitemap.
-- **Release Bump**: Bumped package version to `1.4.3`.
 
 ### Fixed
 - **Switch Off-State Nozzle**: Made the switch off-state nozzle visible in both SCSS and LESS.

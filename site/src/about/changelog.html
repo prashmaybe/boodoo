@@ -65,6 +65,41 @@ order: 7
 
 <ul class="timeline changelog-timeline mt-4">
 
+  <!-- Version 1.4.6 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-6">
+            <span>v1.4.6</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 23, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.6"
+            target="_blank" rel="noopener">
+            <span>v1.4.6</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
+          <span>Registry API Alignment &amp; Dynamic Release Metadata</span>
+        </h3>
+        <ul class="mb-2">
+          <li><strong>Registry API Proxy &amp; Health:</strong> Enabled <code>app.set('trust proxy', 1)</code> for <code>express-rate-limit</code> and exposed <code>dbState</code> in <code>GET /health</code>.</li>
+          <li><strong>Endpoint Alignment:</strong> Updated the registry frontend, <code>create-boodoo</code> CLI, and docs from <code>/api/components</code> to <code>/api/registry</code>, with response normalization via <code>normalizeRegistryItem()</code>.</li>
+          <li><strong>Dynamic Version &amp; Component Count:</strong> Added <code>getComponentCount()</code> / <code>{{componentCount}}</code> in <code>build/site-build.mjs</code> and created <code>build/sync-docs.mjs</code> to sync <code>README.md</code>, <code>site/llms.txt</code>, and <code>site/llms-full.txt</code>.</li>
+          <li><strong>Release Bump:</strong> Updated stale <code>50+</code> counts to <code>92</code>, replaced hardcoded CDN versions with <code>{{version}}</code> in <code>rtl.html</code>, and bumped version to <code>1.4.6</code> across all manifests and docs.</li>
+        </ul>
+      </div>
+    </div>
+  </li>
+
   <!-- Version 1.4.5 -->
   <li class="timeline-item">
     <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
@@ -74,7 +109,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-5">
             <span>v1.4.5</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">

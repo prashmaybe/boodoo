@@ -5,5 +5,5 @@
   "description": "Password reset request form with email validation and confirmation state.",
   "platforms": ["html", "react", "vue"],
   "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.5"
+  "boodooVersion": "^1.4.6"
 }

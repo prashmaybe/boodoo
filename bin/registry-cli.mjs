@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
@@ -325,7 +325,7 @@ export async function handleRegistryCommand(cmd, args) {
         throw new Error('No registry.json found in the current directory.');
       }
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      const data = await apiRequest('/api/components/publish', {
+      const data = await apiRequest('/api/registry', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: JSON.stringify(manifest),
@@ -353,7 +353,10 @@ export async function handleRegistryCommand(cmd, args) {
         await installBuiltinItem(builtinMatch, requestedStack);
         return;
       }
-      const component = await apiRequest(`/api/components/${encodeURIComponent(name)}${versionQs}`);
+      const componentResp = await apiRequest(
+        `/api/registry/${encodeURIComponent(name)}${versionQs}`
+      );
+      const component = componentResp.component || componentResp;
 
       const repoUrl = component.repository.replace(/\/+$/, '');
       let rawBase = component.rawBaseUrl ? component.rawBaseUrl.replace(/\/+$/, '') : '';
@@ -460,8 +463,8 @@ export async function handleRegistryCommand(cmd, args) {
 
       let items = [];
       try {
-        const data = await apiRequest(`/api/components${qs}`);
-        items = data.items || [];
+        const data = await apiRequest(`/api/registry${qs}`);
+        items = data.components || data.items || [];
       } catch {
         items = [];
       }
@@ -510,8 +513,8 @@ export async function handleRegistryCommand(cmd, args) {
       const qs = query ? `?q=${encodeURIComponent(query)}` : '';
       let items = [];
       try {
-        const data = await apiRequest(`/api/components${qs}`);
-        items = data.items || [];
+        const data = await apiRequest(`/api/registry${qs}`);
+        items = data.components || data.items || [];
       } catch {
         items = [];
       }
