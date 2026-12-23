@@ -517,7 +517,7 @@ export async function handleRegistryCommand(cmd, args) {
           : 'My Component',
         version: '1.0.0',
         minBoodooVersion: '1.0.0',
-        maxBoodooVersion: '1.4.6',
+        maxBoodooVersion: '1.4.7',
         description: 'Describe your Boodoo component here.',
         category: 'general',
         platforms: ['html'],

@@ -3,7 +3,14 @@
   "name": "Cart & Checkout",
   "category": "ecommerce",
   "description": "Checkout flow with shipping address form and order summary.",
-  "platforms": ["html", "react", "vue"],
-  "variations": ["minimal", "dark"],
-  "boodooVersion": "^1.4.6"
+  "platforms": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "variations": [
+    "minimal",
+    "dark"
+  ],
+  "boodooVersion": "^1.4.7"
 }
