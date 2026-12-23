@@ -34,6 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
   const isCodeOrDoc =
     event.request.headers.get('accept')?.includes('text/html') ||
@@ -55,8 +57,9 @@ self.addEventListener('fetch', (event) => {
           caches.match(event.request).then((cachedResponse) => {
             if (cachedResponse) return cachedResponse;
             if (event.request.headers.get('accept')?.includes('text/html')) {
-              return caches.match('/404.html');
+              return caches.match('/404.html').then((fallback) => fallback || Response.error());
             }
+            return Response.error();
           })
         )
     );
@@ -80,8 +83,9 @@ self.addEventListener('fetch', (event) => {
       }).catch(() => {
         // Fallback for offline page requests
         if (event.request.headers.get('accept')?.includes('text/html')) {
-          return caches.match('/404.html');
+          return caches.match('/404.html').then((fallback) => fallback || Response.error());
         }
+        return Response.error();
       });
     })
   );

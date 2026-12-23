@@ -123,7 +123,7 @@ npx create-boodoo add auth-login-card --stack react
 npx create-boodoo add profile-card --variant overlay
 npx create-boodoo search navbar</code></pre>
               <p class="text-muted fs-xs mb-0">
-                The CLI queries <code>/api/components/:name</code> and downloads the raw files from
+                The CLI queries <code>/api/registry/:slug</code> and downloads the raw files from
                 the component's public GitHub repository. If a component declares
                 <code>variants</code>, you'll be prompted to choose one (or pass
                 <code>--variant</code>).
@@ -299,27 +299,28 @@ npx create-boodoo publish</code></pre>
                 <td>Service &amp; MongoDB connection health check</td>
               </tr>
               <tr>
-                <td><code>GET /api/components</code></td>
+                <td><code>GET /api/registry</code></td>
                 <td>Public</td>
                 <td>
-                  Search/filter components (<code>?layer=</code>, <code>?stack=</code>,
-                  <code>?q=</code>, <code>?page=</code>, <code>?limit=</code>)
+                  Search/filter components (<code>?q=</code>, <code>?platform=</code>,
+                  <code>?category=</code>, <code>?sort=</code>)
                 </td>
               </tr>
               <tr>
-                <td><code>GET /api/components/:name</code></td>
+                <td><code>GET /api/registry/:slug</code></td>
                 <td>Public</td>
                 <td>
-                  Fetch component metadata (used by <code>create-boodoo add &lt;name&gt;</code>)
+                  Fetch component metadata &amp; versions (used by
+                  <code>create-boodoo add &lt;name&gt;</code>)
                 </td>
               </tr>
               <tr>
-                <td><code>POST /api/components/publish</code></td>
+                <td><code>POST /api/registry</code></td>
                 <td>Bearer</td>
-                <td>Publish or update a component you own</td>
+                <td>Publish a new component (owner only)</td>
               </tr>
               <tr>
-                <td><code>DELETE /api/components/:name</code></td>
+                <td><code>DELETE /api/registry/:slug</code></td>
                 <td>Bearer</td>
                 <td>Unpublish a component (owner only)</td>
               </tr>

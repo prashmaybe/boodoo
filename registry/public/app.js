@@ -337,6 +337,30 @@ function applyClientFilters() {
   renderComponents(filtered);
 }
 
+function normalizeRegistryItem(doc, versionDocs) {
+  if (!doc) return null;
+  const versions = Array.isArray(versionDocs)
+    ? versionDocs.map((v) => (typeof v === 'string' ? v : v.version)).filter(Boolean)
+    : [];
+  const latestVerDoc =
+    Array.isArray(versionDocs) && versionDocs.length > 0 ? versionDocs[0] : null;
+  const creator = doc.creatorId && typeof doc.creatorId === 'object' ? doc.creatorId : null;
+  return {
+    ...doc,
+    name: doc.name || doc.slug,
+    layer: doc.layer || doc.category || 'community',
+    stacks: doc.stacks || doc.platforms || [],
+    version: doc.version || doc.latestVersion || '0.0.0',
+    downloads: typeof doc.downloads === 'number' ? doc.downloads : 0,
+    boodooVersion: doc.boodooVersion || latestVerDoc?.minBoodooVersion || '',
+    author:
+      doc.author ||
+      (creator ? { name: creator.displayName || creator.handle, github: creator.handle } : null),
+    versions: versions.length > 0 ? versions : doc.versions || [],
+    files: Array.isArray(doc.files) ? doc.files : [],
+  };
+}
+
 async function loadComponents() {
   if (!form || !grid) return;
   const params = new URLSearchParams(new FormData(form));
@@ -345,10 +369,10 @@ async function loadComponents() {
   }
   updateActivePill(params.get('layer') || '');
   try {
-    const res = await fetch(`${API_BASE}/api/components?${params.toString()}`);
+    const res = await fetch(`${API_BASE}/api/registry?${params.toString()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    cachedApiItems = data.items || [];
+    cachedApiItems = (data.components || []).map((c) => normalizeRegistryItem(c));
   } catch {
     cachedApiItems = [];
     if (statTotal) statTotal.textContent = '—';
@@ -585,12 +609,13 @@ async function loadComponentDetail() {
   }
 
   try {
-    const qs = version ? `?version=${encodeURIComponent(version)}` : '';
-    const res = await fetch(`${API_BASE}/api/components/${encodeURIComponent(name)}${qs}`);
+    const res = await fetch(`${API_BASE}/api/registry/${encodeURIComponent(name)}`);
     if (res.ok) {
       const data = await res.json();
-      renderDetail(data);
-      return;
+      if (data.component) {
+        renderDetail(normalizeRegistryItem(data.component, data.versions));
+        return;
+      }
     }
   } catch {
     // Fall through to local catalog fallback below
@@ -647,11 +672,11 @@ async function loadHomeCarousels() {
   let apiItems = [];
   let apiTotal = 0;
   try {
-    const res = await fetch(`${API_BASE}/api/components?limit=50`);
+    const res = await fetch(`${API_BASE}/api/registry`);
     if (res.ok) {
       const data = await res.json();
-      apiItems = data.items || [];
-      apiTotal = data.pagination?.total ?? apiItems.length;
+      apiItems = (data.components || []).map((c) => normalizeRegistryItem(c));
+      apiTotal = data.count ?? apiItems.length;
     }
   } catch {
     // Fall through to local registry compositions below

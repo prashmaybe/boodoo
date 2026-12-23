@@ -6,11 +6,11 @@
 
 # boodoo
 
-**Next-Gen Native CSS Primitives · Universal Design Tokens · 50+ Accessible Components**
+**Next-Gen Native CSS Primitives · Universal Design Tokens · 92 Accessible Components**
 
 *One design system. Multiple platforms. No unnecessary lock-in.*
 
-A modern, high-performance UI framework engineered for scalable web, mobile, and desktop applications. Delivers 50+ pre-styled accessible UI components, 150+ responsive utilities, pure vanilla zero-runtime-dependency JavaScript, and cross-platform native mobile & desktop support with zero build overhead.
+A modern, high-performance UI framework engineered for scalable web, mobile, and desktop applications. Delivers 92 pre-styled accessible UI components, 150+ responsive utilities, pure vanilla zero-runtime-dependency JavaScript, and cross-platform native mobile & desktop support with zero build overhead.
 
 <p align="center">
   <a href="https://github.com/prashmaybe/boodoo/actions/workflows/ci.yml"><img src="https://github.com/prashmaybe/boodoo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -154,7 +154,7 @@ Most legacy UI frameworks were built long before AI coding assistants existed. D
 - **Next-Gen Modern CSS Native Primitives** — First-class support for CSS Anchor Positioning (`anchor()`), Scroll-Driven Animations (`animation-timeline: scroll() / view()`), Container Queries (`@container`), HTML5 `<dialog>` & `[popover]` with `@starting-style` transitions, and CSS `:has()` parent selectors.
 - **Zero External Runtime Dependencies** — 100% vanilla ES modules, ultra-lean footprint, and zero third-party dependencies (no jQuery, no Popper.js, zero runtime bloat).
 - **Universal Cross-Platform Architecture** — One unified token engine powering Web (CSS, Sass, Less), React (`boodoo/react`), Vue 3 (`boodoo/vue`), React Native mobile (`boodoo/react-native` with 100% pure native `StyleSheet` & zero inline styles), and Desktop (Electron & Tauri window drag regions).
-- **Complete UI Arsenal (50+ Components & 150+ Utilities)** — From zero-dependency responsive data charts, AI prompt bubbles, and command palettes to bottom sheets, docking pane splitters, and floating action docks.
+- **Complete UI Arsenal (92 Components & 150+ Utilities)** — From zero-dependency responsive data charts, AI prompt bubbles, and command palettes to bottom sheets, docking pane splitters, and floating action docks.
 - **Built-in WAI-ARIA Accessibility Engine** — Screen reader live region announcements (`a11y.announce`), keyboard roving tabindex coordinator (`a11y.setRovingTabindex`), and accessible focus trapping (`a11y.createFocusTrap`).
 
 ---
@@ -172,7 +172,7 @@ Most legacy UI frameworks were built long before AI coding assistants existed. D
 - **Cross-Platform Mobile & Desktop** — Pure native components (`boodoo/react-native`), React Native Paper MD3 theme presets (`boodoo/paper`), Universal Tokens (`boodoo/tokens`), and desktop window drag regions.
 - **Mobile-First Architecture** — Responsive flexbox grid from 320px to 1400px+, plus 2D CSS Grid utility suite.
 - **Zero-Dependency Native Charts** — Ultra-lightweight canvas visualizations inspired by Chart.js (Bar, Line, Donut, Pie) with high-DPI scaling, interactive tooltips, and theme token bindings — plus pure React Native mobile charts.
-- **Rich Components** — 50+ accessible components including Zero-Dependency Charts, Stat / Metric Widgets, Activity Feed & Notifications, Mega Menu, Fullscreen Dialogs, Guided Tours, Combobox, Splitter, Speed Dial, Lightbox, Command Palette (`Ctrl+K`), Bottom Sheet, Stepper, Toasts, and Floating Action Buttons (FAB Dock).
+- **Rich Components** — 92 accessible components including Zero-Dependency Charts, Stat / Metric Widgets, Activity Feed & Notifications, Mega Menu, Fullscreen Dialogs, Guided Tours, Combobox, Splitter, Speed Dial, Lightbox, Command Palette (`Ctrl+K`), Bottom Sheet, Stepper, Toasts, and Floating Action Buttons (FAB Dock).
 - **Source-First Authoring** — Author in **Sass** (primary) or **Less**; retheme dynamically via runtime CSS custom properties.
 - **Accessible & Touch-Friendly** — `role="dialog"`, `aria-modal="true"`, focus-visible rings, `prefers-reduced-motion`, and 44px minimum touch targets.
 - **Multiple Delivery Methods** — High-speed CDN, npm package, Sass/Less source, or precompiled minified CSS.
@@ -320,7 +320,7 @@ npx boodoo list --json
 
 ---
 
-## 🧩 Components & Primitives (50+)
+## 🧩 Components & Primitives (92)
 
 Every component is fully accessible (WCAG 2.2 AA target), responsive, and supports both zero-dependency declarative `data-*` attributes and programmatic JavaScript APIs. Click any component below to view live interactive documentation, accessibility specifications, and copy-paste code snippets:
 
