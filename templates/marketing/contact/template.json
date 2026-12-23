@@ -3,7 +3,14 @@
   "name": "Contact",
   "category": "marketing",
   "description": "Contact page with validated inquiry form, office details, and response-time badge.",
-  "platforms": ["html", "react", "vue"],
-  "variations": ["minimal", "split"],
-  "boodooVersion": "^1.4.5"
+  "platforms": [
+    "html",
+    "react",
+    "vue"
+  ],
+  "variations": [
+    "minimal",
+    "split"
+  ],
+  "boodooVersion": "^1.4.6"
 }
