@@ -86,15 +86,23 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Registry API Alignment &amp; Dynamic Release Metadata</span>
         </h3>
         <ul class="mb-2">
-          <li><strong>Registry API Proxy &amp; Health:</strong> Enabled <code>app.set('trust proxy', 1)</code> for <code>express-rate-limit</code> and exposed <code>dbState</code> in <code>GET /health</code>.</li>
-          <li><strong>Endpoint Alignment:</strong> Updated the registry frontend, <code>create-boodoo</code> CLI, and docs from <code>/api/components</code> to <code>/api/registry</code>, with response normalization via <code>normalizeRegistryItem()</code>.</li>
-          <li><strong>Dynamic Version &amp; Component Count:</strong> Added <code>getComponentCount()</code> / <code>{{componentCount}}</code> in <code>build/site-build.mjs</code> and created <code>build/sync-docs.mjs</code> to sync <code>README.md</code>, <code>site/llms.txt</code>, and <code>site/llms-full.txt</code>.</li>
-          <li><strong>Release Bump:</strong> Updated stale <code>50+</code> counts to <code>92</code>, replaced hardcoded CDN versions with <code>{{version}}</code> in <code>rtl.html</code>, and bumped version to <code>1.4.6</code> across all manifests and docs.</li>
+          <li><strong>Registry API Proxy &amp; Health:</strong> Enabled <code>app.set('trust proxy', 1)</code> for
+            <code>express-rate-limit</code> and exposed <code>dbState</code> in <code>GET /health</code>.</li>
+          <li><strong>Endpoint Alignment:</strong> Updated the registry frontend, <code>create-boodoo</code> CLI, and
+            docs from <code>/api/components</code> to <code>/api/registry</code>, with response normalization via
+            <code>normalizeRegistryItem()</code>.</li>
+          <li><strong>Dynamic Version &amp; Component Count:</strong> Added <code>getComponentCount()</code> /
+            <code>{{componentCount}}</code> in <code>build/site-build.mjs</code> and created
+            <code>build/sync-docs.mjs</code> to sync <code>README.md</code>, <code>site/llms.txt</code>, and
+            <code>site/llms-full.txt</code>.</li>
+          <li><strong>Release Bump:</strong> Updated stale <code>50+</code> counts to <code>92</code>, replaced
+            hardcoded CDN versions with <code>{{version}}</code> in <code>rtl.html</code>, and bumped version to
+            <code>1.4.6</code> across all manifests and docs.</li>
         </ul>
       </div>
     </div>
@@ -120,15 +128,25 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Registry Variants, Built-in Templates &amp; Examples</span>
         </h3>
         <ul class="mb-2">
-          <li><strong>Registry Variant Support:</strong> Added optional <code>variants</code> map to the <code>Component</code> schema, validator, and API routes (<code>POST /</code>, <code>GET /:slug/install</code>).</li>
-          <li><strong>CLI Variant Picker &amp; Validation:</strong> Added <code>--variant &lt;name&gt;</code> and interactive selection (including <code>all</code>) to <code>npx create-boodoo add</code>, with explicit errors for invalid variants and default installation when no variants are defined.</li>
-          <li><strong>Built-in Templates &amp; Examples:</strong> Exposed all Boodoo <code>templates/</code> (<code>template:&lt;id&gt;</code>) and <code>examples/</code> (<code>example:&lt;category&gt;/&lt;name&gt;</code>) in <code>create-boodoo list</code>, <code>search</code>, and <code>add</code>.</li>
-          <li><strong>Docs &amp; Release Bump:</strong> Updated <code>registry/public/how-to.html</code>, expanded <code>create-boodoo</code> CLI docs (20 templates, <code>--platform</code>, registry commands, variants, built-in templates &amp; examples), updated <code>CHANGELOG.md</code> and <code>site/data/versions.json</code>, and bumped version to <code>1.4.5</code>.</li>
+          <li><strong>Registry Variant Support:</strong> Added optional <code>variants</code> map to the
+            <code>Component</code> schema, validator, and API routes (<code>POST /</code>,
+            <code>GET /:slug/install</code>).</li>
+          <li><strong>CLI Variant Picker &amp; Validation:</strong> Added <code>--variant &lt;name&gt;</code> and
+            interactive selection (including <code>all</code>) to <code>npx create-boodoo add</code>, with explicit
+            errors for invalid variants and default installation when no variants are defined.</li>
+          <li><strong>Built-in Templates &amp; Examples:</strong> Exposed all Boodoo <code>templates/</code>
+            (<code>template:&lt;id&gt;</code>) and <code>examples/</code>
+            (<code>example:&lt;category&gt;/&lt;name&gt;</code>) in <code>create-boodoo list</code>,
+            <code>search</code>, and <code>add</code>.</li>
+          <li><strong>Docs &amp; Release Bump:</strong> Updated <code>registry/public/how-to.html</code>, expanded
+            <code>create-boodoo</code> CLI docs (20 templates, <code>--platform</code>, registry commands, variants,
+            built-in templates &amp; examples), updated <code>CHANGELOG.md</code> and
+            <code>site/data/versions.json</code>, and bumped version to <code>1.4.5</code>.</li>
         </ul>
       </div>
     </div>
@@ -154,7 +172,7 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.4.4 Release &mdash; JSON Navigation, Docs Parity &amp; Component Auto-Init Fixes</span>
         </h3>
@@ -227,7 +245,7 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.4.3 Release &mdash; Component Registry, 1:1 React Parity &amp; CLI Presets</span>
         </h3>
@@ -238,12 +256,14 @@ order: 7
         <ul class="mb-2">
           <li><span><strong>Component Registry &amp; API</strong>: Added <code>registry-api/</code>
               (Node/TS/MongoDB) and the frontend-only <code>registry/</code> site with detail pages, theme toggle,
-              carousels, starter seed script (18 repos), documentation, homepage index, and aligned Boodoo branding.</span></li>
+              carousels, starter seed script (18 repos), documentation, homepage index, and aligned Boodoo
+              branding.</span></li>
           <li><span><strong>1:1 HTML/JS &amp; React Parity</strong>: Added <code>ApiKeyField</code> and
               <code>Sidebar</code> React components and updated <code>docs-nav.json</code> to include all 77
               components.</span></li>
           <li><span><strong>Component Enhancements</strong>: Enhanced <code>DataTable</code>, <code>DatePicker</code>,
-              <code>CommandPalette</code>, and <code>MarkdownEditor</code> with docs and visual regression coverage.</span></li>
+              <code>CommandPalette</code>, and <code>MarkdownEditor</code> with docs and visual regression
+              coverage.</span></li>
           <li><span><strong>CLI Presets &amp; AI Rules</strong>: Added <code>astro</code>, <code>sveltekit</code>,
               <code>tauri</code>, <code>capacitor</code>, and <code>chrome-extension</code> presets, shipped AI/IDE
               rules in the package, and added <code>boodoo rules</code>.</span></li>
@@ -261,7 +281,8 @@ order: 7
         </ul>
         <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
         <ul class="mb-0">
-          <li><span><strong>Switch Off-State Nozzle</strong>: Made off-state nozzle visible in SCSS and LESS.</span></li>
+          <li><span><strong>Switch Off-State Nozzle</strong>: Made off-state nozzle visible in SCSS and LESS.</span>
+          </li>
           <li><span><strong>Bento Grid &amp; Tap Target</strong>: Balanced bento grid docs and scoped the 44px tap
               target to mobile/tablet breakpoints.</span></li>
           <li><span><strong>Mobile Navigation</strong>: Fixed mobile nav hamburger icon and placement on docs and
@@ -291,7 +312,7 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.4.2 Release &mdash; SaaS Components, AI Rules &amp; MVP Readiness</span>
         </h3>
@@ -346,7 +367,7 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.4.1 Release &mdash; 20 Production UI Templates &amp; CLI Scaffolding</span>
         </h3>
@@ -391,7 +412,7 @@ order: 7
         </div>
       </div>
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-primary-subtle text-primary"><span>Minor Release</span></span>
           <span>Version 1.4.0 Release &mdash; TimePicker, Sortable, MentionInput, FormValidator &amp; OKLCH</span>
         </h3>
@@ -550,7 +571,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.5 Release &mdash; Markdown XSS Hardening, Svelte &amp; Solid Package Distribution,
             DatePicker Timezone &amp; DataTable Virtual Selection</span>
@@ -611,7 +632,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.3.4 Release &mdash; Performance Primitives, Multi-Framework Adapters (React, Vue, Solid,
             Svelte), Theme Studio &amp; PWA Support</span>
@@ -676,7 +697,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.3.3 Release &mdash; DatePicker Component, DataTable Virtualization, Vue 3 Component Suite
             &amp; Figma Tokens Sync</span>
@@ -740,7 +761,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.2 Release &mdash; MCP Path Traversal Security, Vue Combobox Ref Fix &amp; Release
             Pipeline</span>
@@ -808,7 +829,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
           <span>Version 1.3.1 Release &mdash; AI &amp; LLM Developer Compatibility Suite, RTL Support &amp; Dialog
             Background Scroll Lock</span>
@@ -885,7 +906,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-primary-subtle text-primary"><span>Minor Release</span></span>
           <span>Version 1.3.0 Release &mdash; React Overlays Portal Bundler Fix, Dialog Focus Stability &amp;
             Distribution Synchronization</span>
@@ -943,7 +964,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature &amp; Tooling Release</span></span>
           <span>Version 1.2.9 Release &mdash; React Native Expo Snack Showcase, Google Analytics &amp; Community
             Standards</span>
@@ -1012,7 +1033,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Reliability &amp; Compatibility Release</span></span>
           <span>Version 1.2.8 Release &mdash; React Native Grid &amp; Gap Alignment, Vue Async Sync &amp; Release
             Engineering</span>
@@ -1072,7 +1093,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Maintenance Release</span></span>
           <span>Version 1.2.7 Release &mdash; Documentation Portal, UI Polish &amp; Starter Scaffolder Alignment</span>
         </h3>
@@ -1115,7 +1136,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature Release</span></span>
           <span>Version 1.2.6 Release &mdash; DOM React Components Suite, Scoped Styles, Controlled Tables &amp;
             Combobox</span>
@@ -1207,7 +1228,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Performance &amp; Reliability</span></span>
           <span>Version 1.2.5 Release &mdash; esbuild Pipeline, API Parity, Production Readiness &amp; Lifecycle
             Hardening</span>
@@ -1366,7 +1387,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature &amp; Maintenance</span></span>
           <span>Version 1.2.4 Release â€” Official Haticons Suite, Modular Test Suites, 100% Code Coverage &amp; Metro
             Bundler Fix</span>
@@ -1489,7 +1510,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature &amp; Maintenance</span></span>
           <span>Version 1.2.3 Release â€” Modular LESS &amp; Mobile Density</span>
         </h3>
@@ -1544,7 +1565,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Release</span></span>
           <span>Global Search Modal, Migration Guides, Benchmark Verification &amp; Docs Optimization</span>
         </h3>
@@ -1606,7 +1627,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Zero-Dependency Native Charts, Consistent Brand Assets, NPM Health Score &amp; CodePen Guard</span>
         </h3>
@@ -1656,7 +1677,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Modular Subpath CSS Exports, Dynamic Alert Theming &amp; Package Hygiene</span>
         </h3>
@@ -1703,7 +1724,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Advanced Component Pack: Chat &amp; AI Streams, Filter Bar, Kanban Board, Bento Grid, Transfer List,
             Audio Player, Color Picker &amp; Back to Top</span>
@@ -1763,7 +1784,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Extended Component Pack: Metric Stat Widgets, Activity Feeds, Mega Menu, FAB Dock, Fullscreen Dialogs
             &amp; Product Tours</span>
@@ -1810,7 +1831,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Modern UI Component Suite: Tag Input, Floating Action Bar, Image Comparison Slider &amp; Diff
             Viewer</span>
@@ -1858,7 +1879,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Headless Vue 3 / Nuxt Composables, CI Automation, Native CSS Primitives &amp; Global Ripple
             Delegation</span>
@@ -1913,7 +1934,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Feature</span></span>
           <span>Headless React Hooks, WAI-ARIA Screen-Reader Accessibility Suite &amp; Competitive Architectural
             Matrix</span>
@@ -1958,7 +1979,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-danger-subtle text-danger"><span>Security</span></span>
           <span>Zero-Dependency HTML Sanitization, Dependabot Resolutions &amp; TypeScript Declaration Surface</span>
         </h3>
@@ -2014,7 +2035,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Modular React Native UI Suite, Enterprise Layout Chrome, Auto Grids &amp; Role Badges</span>
         </h3>
@@ -2026,7 +2047,8 @@ order: 7
               dependencies:</span>
             <ul class="mt-1">
               <li><span><strong>Typography</strong> (<code>typography.js</code>): <code>Text</code> (with Paper
-                  variants, RNE UI <code>h1</code>â€“<code>h4</code>, UI Kitten categories), <code>Heading</code>.</span>
+                  variants, RNE UI <code>h1</code>â€“<code>h4</code>, UI Kitten categories),
+                  <code>Heading</code>.</span>
               </li>
               <li><span><strong>Layout</strong> (<code>layout.js</code>): <code>Box</code>, <code>HStack</code>,
                   <code>XStack</code>, <code>VStack</code>, <code>YStack</code>, <code>Center</code>,
@@ -2087,7 +2109,7 @@ order: 7
               demos, CSS for styling overrides, HTML for component markup).</span></li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Fixed</span></span>
           <span>Standards Compliance, Theme Inversion &amp; CSS Variable Theming</span>
         </h3>
@@ -2099,7 +2121,8 @@ order: 7
               (<code>#f7f8fb</code>) remain distinct across media queries and
               <code>[data-boodoo-theme="dark"]</code>.</span></li>
           <li><span><strong>Runtime CSS Variable Theming</strong>: <code>.text-primary</code>, <code>.text-muted</code>,
-              <code>a</code>, <code>h1</code>â€“<code>h6</code>, solid <code>.btn-primary</code>, avatar, badge, nav, and
+              <code>a</code>, <code>h1</code>â€“<code>h6</code>, solid <code>.btn-primary</code>, avatar, badge, nav,
+              and
               card clickable hover states now dynamically consume CSS custom properties.</span></li>
           <li><span><strong>Sticky Helpers Flexibility</strong>: <code>.sticky-top</code>, <code>.sticky-bottom</code>,
               and <code>.sticky-lg-top</code> now respect <code>var(--boodoo-zindex-sticky, 1020)</code>.</span></li>
@@ -2131,7 +2154,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Brand-New Components: Dock, KPI Stat Card, and AI Prompt Interface</span>
         </h3>
@@ -2150,7 +2173,7 @@ order: 7
               slot.</span></li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Full SCSS &amp; LESS Parity, Navigation Auto-Focus, and Framework Tests</span>
         </h3>
@@ -2167,7 +2190,7 @@ order: 7
               SCSS/LESS parity.</span></li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-warning d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-warning d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-warning-subtle text-warning"><span>Fixed</span></span>
           <span>Spacing Scale Normalization &amp; Runtime CSS Variable Architecture</span>
         </h3>
@@ -2215,7 +2238,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>React Native Mobile Suite &amp; Full Migration Center</span>
         </h3>
@@ -2260,7 +2283,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Motion Utilities, Banner Component &amp; Architecture Enhancements</span>
         </h3>
@@ -2279,7 +2302,7 @@ order: 7
               <code>npx create-boodoo</code> CLI with real-time version badges.</span></li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-primary d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-primary-subtle text-primary"><span>Improved</span></span>
           <span>Standards &amp; Cleanliness</span>
         </h3>
@@ -2312,7 +2335,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Multi-Platform Expansion (Angular, Cordova, PhoneGap, Meteor, Photon, React Native)</span>
         </h3>
@@ -2355,7 +2378,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Electron Desktop Integration &amp; Tooling</span>
         </h3>
@@ -2372,7 +2395,7 @@ order: 7
                 href="../getting-started/browser-support.html"><span>Browser Support</span></a>.</span></li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Performance</span></span>
           <span>Performance, Caching &amp; PageSpeed Optimizations</span>
         </h3>
@@ -2414,7 +2437,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Components</span>
         </h3>
@@ -2477,7 +2500,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Components</span>
         </h3>
@@ -2495,7 +2518,7 @@ order: 7
           </li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-danger-subtle text-danger"><span>Fixed</span></span>
           <span>Bug Fixes &amp; Stability</span>
         </h3>
@@ -2547,7 +2570,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Components</span>
         </h3>
@@ -2579,7 +2602,7 @@ order: 7
           </li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-danger-subtle text-danger"><span>Fixed</span></span>
           <span>Bug Fixes &amp; Stability</span>
         </h3>
@@ -2617,7 +2640,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Components</span>
         </h3>
@@ -2668,7 +2691,7 @@ order: 7
           </li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-danger d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-danger-subtle text-danger"><span>Fixed</span></span>
           <span>Bug Fixes &amp; Stability</span>
         </h3>
@@ -2704,7 +2727,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Components</span>
         </h3>
@@ -2743,7 +2766,7 @@ order: 7
           </li>
         </ul>
 
-        <h3 class="h6 text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Changed</span></span>
           <span>Enhancements &amp; Standards Compliance</span>
         </h3>
@@ -2795,7 +2818,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>New Features &amp; Documentation</span>
         </h3>
@@ -2827,7 +2850,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Tooling &amp; Brand Assets</span>
         </h3>
@@ -2861,7 +2884,7 @@ order: 7
       </div>
 
       <div class="timeline-body">
-        <h3 class="h6 text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
+        <h3 class="text-uppercase fw-bold text-success d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-success-subtle text-success"><span>Added</span></span>
           <span>Foundation &amp; Architecture</span>
         </h3>
