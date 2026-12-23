@@ -3,7 +3,9 @@ import { renderPasswordResetEmail } from '../templates/mail/password-reset';
 
 const SMTP_HOST = process.env.SMTP_HOST || 'mail.pebblebenders.com';
 const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
-const SMTP_SECURE = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : SMTP_PORT === 465;
+const SMTP_SECURE = process.env.SMTP_SECURE
+  ? process.env.SMTP_SECURE === 'true'
+  : SMTP_PORT === 465;
 const SMTP_USER = process.env.SMTP_USER || 'boodoo@pebblebenders.com';
 const SMTP_PASS = process.env.SMTP_PASS || '';
 const SMTP_FROM = process.env.SMTP_FROM || `Boodoo Registry <${SMTP_USER}>`;

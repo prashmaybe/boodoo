@@ -3,14 +3,7 @@
   "name": "FAQ",
   "category": "content",
   "description": "Frequently asked questions with expandable accordion items.",
-  "platforms": [
-    "html",
-    "react",
-    "vue"
-  ],
-  "variations": [
-    "minimal",
-    "dark"
-  ],
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark"],
   "boodooVersion": "^1.4.7"
 }

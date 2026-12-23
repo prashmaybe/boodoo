@@ -169,7 +169,8 @@ function buildCoreComponentCard(item) {
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-  const installCmd = item.installCmd || (coreSlug ? `npx create-boodoo add ${coreSlug}` : 'npm install boodoo');
+  const installCmd =
+    item.installCmd || (coreSlug ? `npx create-boodoo add ${coreSlug}` : 'npm install boodoo');
   const cmdBox = createEl('div', 'reg-cmd-box mt-auto');
   cmdBox.appendChild(createEl('code', '', installCmd));
   const copyBtn = createEl('button', 'reg-copy-btn', 'Copy');
@@ -590,8 +591,7 @@ function renderDetail(item) {
   detailRoot.appendChild(infoGrid);
 
   // Variants section
-  const variantMap =
-    item.variants && typeof item.variants === 'object' ? item.variants : null;
+  const variantMap = item.variants && typeof item.variants === 'object' ? item.variants : null;
   const variantKeys = variantMap ? Object.keys(variantMap) : [];
   if (variantKeys.length > 0) {
     const variantsSection = createEl('div', 'mb-2');

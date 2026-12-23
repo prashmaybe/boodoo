@@ -3,16 +3,7 @@
   "name": "Login",
   "category": "authentication",
   "description": "Responsive login interface with email/password, social sign-in, and remember-me options.",
-  "platforms": [
-    "html",
-    "react",
-    "vue"
-  ],
-  "variations": [
-    "minimal",
-    "dark",
-    "split",
-    "creative"
-  ],
+  "platforms": ["html", "react", "vue"],
+  "variations": ["minimal", "dark", "split", "creative"],
   "boodooVersion": "^1.4.7"
 }

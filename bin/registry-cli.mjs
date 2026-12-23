@@ -328,7 +328,8 @@ function getLocalBoodooVersion() {
   if (!fs.existsSync(pkgPath)) return null;
   try {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-    const raw = pkg.dependencies?.boodoo || pkg.devDependencies?.boodoo || pkg.peerDependencies?.boodoo;
+    const raw =
+      pkg.dependencies?.boodoo || pkg.devDependencies?.boodoo || pkg.peerDependencies?.boodoo;
     if (!raw) return null;
     const match = String(raw).match(/\d+\.\d+\.\d+/);
     return match ? match[0] : null;
@@ -340,7 +341,9 @@ function getLocalBoodooVersion() {
 function loadManifestAndPayload() {
   const manifestPath = path.resolve(process.cwd(), 'registry.json');
   if (!fs.existsSync(manifestPath)) {
-    throw new Error('No registry.json found in the current directory. Run `create-boodoo init` to create one.');
+    throw new Error(
+      'No registry.json found in the current directory. Run `create-boodoo init` to create one.'
+    );
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const payload = { ...manifest };
@@ -507,9 +510,14 @@ export async function handleRegistryCommand(cmd, args) {
       const manifestPath = path.resolve(process.cwd(), 'registry.json');
       const force = args.includes('--force');
       if (fs.existsSync(manifestPath) && !force) {
-        throw new Error('registry.json already exists in this directory. Use --force to overwrite.');
+        throw new Error(
+          'registry.json already exists in this directory. Use --force to overwrite.'
+        );
       }
-      const dirName = path.basename(process.cwd()).toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const dirName = path
+        .basename(process.cwd())
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, '-');
       const template = {
         slug: dirName || 'my-component',
         title: dirName
@@ -525,7 +533,9 @@ export async function handleRegistryCommand(cmd, args) {
         files: [],
       };
       fs.writeFileSync(manifestPath, JSON.stringify(template, null, 2) + '\n', 'utf8');
-      console.log(`\x1b[32m✔ Created ${path.relative(process.cwd(), manifestPath) || 'registry.json'}\x1b[0m`);
+      console.log(
+        `\x1b[32m✔ Created ${path.relative(process.cwd(), manifestPath) || 'registry.json'}\x1b[0m`
+      );
       return;
     }
 
@@ -537,7 +547,8 @@ export async function handleRegistryCommand(cmd, args) {
       const repoUrl = payload.repoUrl || payload.repository;
       const platforms = payload.platforms || payload.stacks || [];
       const errors = [];
-      if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) errors.push('Invalid or missing slug.');
+      if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+        errors.push('Invalid or missing slug.');
       if (!version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z-.]+)?$/.test(version))
         errors.push('Invalid or missing semver version.');
       if (!repoUrl || !/^https:\/\/(github|gitlab)\.com\/[^/]+\/[^/]+/.test(repoUrl))
@@ -545,7 +556,9 @@ export async function handleRegistryCommand(cmd, args) {
       if (!Array.isArray(platforms) || platforms.length === 0)
         errors.push('At least one platform is required (html, js, react, vue, react-native).');
       if (errors.length > 0) {
-        throw new Error(`Validation failed:\n${errors.map((e) => `  \x1b[31m✖ ${e}\x1b[0m`).join('\n')}`);
+        throw new Error(
+          `Validation failed:\n${errors.map((e) => `  \x1b[31m✖ ${e}\x1b[0m`).join('\n')}`
+        );
       }
       console.log(`\x1b[32m✔ registry.json is valid (${slug}@${version})\x1b[0m`);
       return;
@@ -725,7 +738,11 @@ Options:
       }
 
       // New API returns files as { path: content } directly
-      if (component.files && !Array.isArray(component.files) && typeof component.files === 'object') {
+      if (
+        component.files &&
+        !Array.isArray(component.files) &&
+        typeof component.files === 'object'
+      ) {
         const variantMap =
           component.variants && typeof component.variants === 'object' ? component.variants : null;
         let allowedPaths = null;

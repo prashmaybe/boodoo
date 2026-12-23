@@ -145,9 +145,7 @@ async function verifyGoogleProfile(
   return null;
 }
 
-async function verifyGithubProfile(
-  accessToken?: string
-): Promise<{
+async function verifyGithubProfile(accessToken?: string): Promise<{
   providerId: string;
   email: string;
   displayName: string;
@@ -207,7 +205,10 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
   try {
     const verified =
       provider === 'google'
-        ? await verifyGoogleProfile(idToken ? String(idToken) : undefined, accessToken ? String(accessToken) : undefined)
+        ? await verifyGoogleProfile(
+            idToken ? String(idToken) : undefined,
+            accessToken ? String(accessToken) : undefined
+          )
         : await verifyGithubProfile(accessToken ? String(accessToken) : undefined);
 
     if (!verified) {
@@ -217,7 +218,8 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
 
     let creator = await Creator.findOne({ email: verified.email });
     if (!creator) {
-      const rawHandle = handle || ('handle' in verified ? verified.handle : '') || verified.email.split('@')[0];
+      const rawHandle =
+        handle || ('handle' in verified ? verified.handle : '') || verified.email.split('@')[0];
       const baseHandle =
         String(rawHandle)
           .toLowerCase()
