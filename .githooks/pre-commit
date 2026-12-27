@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+echo "[pre-commit] Running ESLint..."
+npm run lint
+
+echo "[pre-commit] Checking Prettier formatting..."
+npm run format
