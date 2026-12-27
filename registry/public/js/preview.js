@@ -141,7 +141,10 @@ export function buildPreviewSection(item) {
   controls.appendChild(vpGroup);
 
   if (!safeUrl) {
-    const themeBtn = createEl('button', 'btn btn-sm btn-outline-secondary d-inline-flex align-items-center');
+    const themeBtn = createEl(
+      'button',
+      'btn btn-sm btn-outline-secondary d-inline-flex align-items-center'
+    );
     themeBtn.type = 'button';
     themeBtn.title = 'Toggle preview theme';
     themeBtn.setAttribute('aria-label', 'Toggle preview theme');
@@ -157,7 +160,10 @@ export function buildPreviewSection(item) {
     controls.appendChild(themeBtn);
   }
 
-  const reloadBtn = createEl('button', 'btn btn-sm btn-outline-secondary d-inline-flex align-items-center');
+  const reloadBtn = createEl(
+    'button',
+    'btn btn-sm btn-outline-secondary d-inline-flex align-items-center'
+  );
   reloadBtn.type = 'button';
   reloadBtn.title = 'Reload preview';
   reloadBtn.setAttribute('aria-label', 'Reload preview');
@@ -175,7 +181,10 @@ export function buildPreviewSection(item) {
   controls.appendChild(reloadBtn);
 
   if (safeUrl) {
-    const openLink = createEl('a', 'btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-0.5');
+    const openLink = createEl(
+      'a',
+      'btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-0.5'
+    );
     openLink.href = safeUrl;
     openLink.target = '_blank';
     openLink.rel = 'noopener noreferrer';

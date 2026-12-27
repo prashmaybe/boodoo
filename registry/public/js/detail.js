@@ -148,7 +148,10 @@ export function initDetailPage() {
         const spec = variantMap[vKey] || {};
         const col = createEl('div', 'col-12 col-md-6');
         const vCard = createEl('div', 'reg-card p-1 d-flex flex-column gap-0.5');
-        const vHeader = createEl('div', 'd-flex align-items-center justify-content-between gap-0.5');
+        const vHeader = createEl(
+          'div',
+          'd-flex align-items-center justify-content-between gap-0.5'
+        );
         vHeader.appendChild(createEl('h3', 'fs-base fw-semibold mb-0', vKey));
         vHeader.appendChild(createEl('span', 'badge bg-secondary-subtle', 'variant'));
         vCard.appendChild(vHeader);
@@ -161,7 +164,10 @@ export function initDetailPage() {
         const vCopyBtn = createEl('button', 'reg-copy-btn', 'Copy');
         vCopyBtn.type = 'button';
         vCopyBtn.setAttribute('data-copy', vCmd);
-        vCopyBtn.setAttribute('aria-label', `Copy install command for ${item.name} ${vKey} variant`);
+        vCopyBtn.setAttribute(
+          'aria-label',
+          `Copy install command for ${item.name} ${vKey} variant`
+        );
         vCmdBox.appendChild(vCopyBtn);
         vCard.appendChild(vCmdBox);
         col.appendChild(vCard);
