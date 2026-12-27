@@ -161,7 +161,7 @@
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"bin/boodoo.mjs\" --test-coverage-include=\"bin/create-boodoo.mjs\" --test-coverage-include=\"tokens/index.js\" --test-coverage-include=\"react-native/paper.js\" tests/framework.test.mjs",
     "lint": "eslint js bin build tokens react vue react-native svelte solid",
     "format": "prettier --check .",
-    "prepare": "node -e \"if (require('fs').existsSync('.git')) require('child_process').execSync('git config core.hooksPath .githooks', { stdio: 'inherit' })\"",
+    "hooks:install": "git config core.hooksPath .githooks",
     "prepublishOnly": "npm test",
     "build": "npm run css && npm run js",
     "css": "npm run css:main && npm run css:react && npm run css:grid && npm run css:reboot && npm run css:utilities && npm run css:anim && npm run css:less",
