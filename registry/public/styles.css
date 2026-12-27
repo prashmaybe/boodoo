@@ -667,3 +667,37 @@ main {
   background-color: var(--reg-card-bg);
   color: var(--reg-text);
 }
+
+/* Inline component live preview (minimal layout rules; controls use Boodoo .card/.btn/.btn-group) */
+.reg-preview-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.reg-preview-frame-wrap {
+  width: 100%;
+  background-color: var(--boodoo-card-bg);
+  border: 1px solid var(--boodoo-border-subtle);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: max-width 0.25s ease;
+}
+
+.reg-preview-frame-wrap.is-desktop {
+  max-width: 100%;
+}
+
+.reg-preview-frame-wrap.is-tablet {
+  max-width: 768px;
+}
+
+.reg-preview-frame-wrap.is-mobile {
+  max-width: 375px;
+}
+
+.reg-preview-iframe {
+  display: block;
+  width: 100%;
+  height: 480px;
+  border: 0;
+}
