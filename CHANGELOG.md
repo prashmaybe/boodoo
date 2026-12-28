@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.8] - 2026-12-28
+
+### Added
+- **Registry Live Preview & Modular Frontend (`registry/public/js/`)**:
+  - Added toggleable live preview (`preview.js`) and modularized registry frontend JavaScript into `api.js`, `cards.js`, `carousels.js`, `catalog.js`, `detail.js`, `dom.js`, and `preview.js` (#94).
+- **Pre-commit Hook (`.githooks/pre-commit`)**:
+  - Added a pre-commit hook running ESLint and Prettier checks, and renamed `prepare` to `hooks:install` so `npm pack` output stays clean (#94).
+
+### Fixed
+- **`.random-delay` Sass Parse Error (`scss/_utilities.scss`, `less/_utilities.less`, `tests/css-tokens.test.mjs`)**:
+  - Replaced `unquote("random(0s, 1s)")` / `~"random(0s, 1s)"` with `var(--boodoo-random-delay, 0s)` across SCSS and LESS and updated the CSS tokens parity test assertion.
+
+### Changed
+- Bumped `mongodb` dependency (#93).
+- Added missing `v1.4.7` entry to `site/src/about/changelog.html` and synced package and metadata versions to `1.4.8`.
+
+---
+
 ## [1.4.7] - 2026-12-23
 
 ### Fixed
