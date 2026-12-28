@@ -44,34 +44,38 @@ export class Dropzone extends BaseComponent {
   }
 
   _bindEvents() {
-    ['dragenter', 'dragover'].forEach((name) => {
-      this._element.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        this._element.classList.add('dragover');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((name) => {
-      this._element.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        this._element.classList.remove('dragover');
-      });
-    });
-
-    this._element.addEventListener('drop', (e) => {
+    this._onDragEnter = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this._element.classList.add('dragover');
+    };
+    this._onDragLeave = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this._element.classList.remove('dragover');
+    };
+    this._onDrop = (e) => {
       const dt = e.dataTransfer;
       if (dt && dt.files && dt.files.length) {
         this.addFiles(dt.files);
       }
-    });
-
-    this._input.addEventListener('change', () => {
+    };
+    this._onChange = () => {
       if (this._input.files && this._input.files.length) {
         this.addFiles(this._input.files);
       }
+    };
+
+    ['dragenter', 'dragover'].forEach((name) => {
+      this._element.addEventListener(name, this._onDragEnter);
     });
+
+    ['dragleave', 'drop'].forEach((name) => {
+      this._element.addEventListener(name, this._onDragLeave);
+    });
+
+    this._element.addEventListener('drop', this._onDrop);
+    this._input.addEventListener('change', this._onChange);
   }
 
   addFiles(fileList) {
@@ -209,6 +213,23 @@ export class Dropzone extends BaseComponent {
     }
     this._files = [];
     if (this._input) this._input.value = '';
+  }
+
+  dispose() {
+    this.clear();
+    if (this._element) {
+      ['dragenter', 'dragover'].forEach((name) => {
+        this._element.removeEventListener(name, this._onDragEnter);
+      });
+      ['dragleave', 'drop'].forEach((name) => {
+        this._element.removeEventListener(name, this._onDragLeave);
+      });
+      this._element.removeEventListener('drop', this._onDrop);
+    }
+    if (this._input) {
+      this._input.removeEventListener('change', this._onChange);
+    }
+    super.dispose();
   }
 }
 

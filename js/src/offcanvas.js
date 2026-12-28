@@ -2,6 +2,7 @@
 // Slide-in panel (top/end/bottom/start) with backdrop.
 
 import { BaseComponent } from './base-component.js';
+import { createFocusTrap } from './a11y.js';
 import {
   getElementFromSelector,
   triggerEvent,
@@ -22,6 +23,7 @@ export class Offcanvas extends BaseComponent {
   constructor(target, config = {}) {
     super(target, config);
     this._backdrop = null;
+    this._releaseFocusTrap = null;
   }
 
   static toggleVia(source) {
@@ -53,10 +55,9 @@ export class Offcanvas extends BaseComponent {
 
     this._createBackdrop();
     this._addKeydownListener();
+    this._releaseFocusTrap = createFocusTrap(this._element);
     this._showTimeout = setTimeout(() => {
       if (!this._element) return;
-      const focusable = this._element.querySelector('input, button, [tabindex]');
-      if (focusable) focusable.focus();
       triggerEvent(this._element, 'boodoo.shown.offcanvas');
     }, 120);
   }
@@ -66,6 +67,10 @@ export class Offcanvas extends BaseComponent {
     if (!triggerEvent(this._element, 'boodoo.hide.offcanvas')) return;
     this._isShown = false;
     this._removeKeydownListener();
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
 
     this._element.classList.add('hiding');
     this._element.classList.remove('show');
@@ -124,6 +129,10 @@ export class Offcanvas extends BaseComponent {
       this._showTimeout = null;
     }
     this._removeKeydownListener();
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._removeBackdrop();
     if (this._element) {
       this._element.classList.remove('show', 'showing', 'hiding');

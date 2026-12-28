@@ -4,6 +4,7 @@
 // =====================================================================
 
 import { BaseComponent } from './base-component.js';
+import { createFocusTrap } from './a11y.js';
 import { triggerEvent } from './util.js';
 
 export class DialogFullscreen extends BaseComponent {
@@ -40,6 +41,7 @@ export class DialogFullscreen extends BaseComponent {
       '[data-boodoo-dismiss="dialog-fullscreen"], .btn-close'
     );
     this._onKeyDown = this._onKeyDown.bind(this);
+    this._releaseFocusTrap = null;
 
     this._bindEvents();
   }
@@ -73,12 +75,17 @@ export class DialogFullscreen extends BaseComponent {
     if (typeof document !== 'undefined' && document.body) {
       document.body.style.overflow = 'hidden';
     }
+    this._releaseFocusTrap = createFocusTrap(this._element);
     triggerEvent(this._element, 'boodoo.shown.dialogfullscreen');
   }
 
   hide() {
     if (!this._isOpen) return;
     this._isOpen = false;
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._element.classList.remove('show');
     this._element.style.display = 'none';
     this._element.setAttribute('aria-hidden', 'true');
@@ -97,6 +104,10 @@ export class DialogFullscreen extends BaseComponent {
   }
 
   dispose() {
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     if (typeof document !== 'undefined') {
       document.removeEventListener('keydown', this._onKeyDown);
       if (this._isOpen && document.body) {

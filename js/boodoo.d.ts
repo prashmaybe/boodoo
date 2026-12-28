@@ -324,6 +324,9 @@ export interface BoodooGlobal {
   MarkdownEditor: typeof MarkdownEditor;
   Gestures: typeof Gestures;
   Icon: typeof Icon;
+  ApiKeyField: typeof ApiKeyField;
+  NotificationCenter: typeof NotificationCenter;
+  UsageMeter: typeof UsageMeter;
   foldAccents: (str: string) => string;
   clipboard: any;
   theme: any;

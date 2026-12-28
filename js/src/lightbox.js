@@ -4,6 +4,7 @@
 // =====================================================================
 
 import { BaseComponent, initDataApi } from './base-component.js';
+import { createFocusTrap } from './a11y.js';
 import { triggerEvent } from './util.js';
 
 export class Lightbox extends BaseComponent {
@@ -16,6 +17,7 @@ export class Lightbox extends BaseComponent {
 
     this._currentIndex = 0;
     this._galleryItems = [];
+    this._releaseFocusTrap = null;
     this._initLightboxDOM();
     this._initEvents();
   }
@@ -118,6 +120,7 @@ export class Lightbox extends BaseComponent {
     this._viewer.classList.add('show');
     document.body.classList.add('lightbox-open');
     this._updateMedia();
+    this._releaseFocusTrap = createFocusTrap(this._viewer);
     triggerEvent(this._element, 'boodoo.lightbox.open');
   }
 
@@ -128,6 +131,10 @@ export class Lightbox extends BaseComponent {
   }
 
   close() {
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._viewer.classList.remove('show');
     this._viewer.classList.remove('zoomed');
     document.body.classList.remove('lightbox-open');
