@@ -701,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <title>${projectName}</title>
   <!-- Boodoo CSS -->
   <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
 </head>
 <body class="bg-light">
 

@@ -39,7 +39,7 @@ export function buildSrcdocFromFiles(fileContents, theme) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css" />
   <style>
     html, body { margin: 0; padding: 0; min-height: 100%; }
     body {
