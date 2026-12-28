@@ -3,6 +3,7 @@
 // =====================================================================
 
 import { BaseComponent, initDataApi } from './base-component.js';
+import { createFocusTrap } from './a11y.js';
 import { escapeHtml } from './util.js';
 
 export class CommandPalette extends BaseComponent {
@@ -24,6 +25,7 @@ export class CommandPalette extends BaseComponent {
     this._abortController = null;
     this._isOpen = false;
     this._selectedIndex = 0;
+    this._releaseFocusTrap = null;
     this._buildUI();
     this._bindEvents();
     if (this._config.hotkey !== false) {
@@ -227,12 +229,14 @@ export class CommandPalette extends BaseComponent {
     this._element.classList.add('show');
     this._isOpen = true;
     this._filter('');
-    setTimeout(() => {
-      if (this._input) this._input.focus();
-    }, 50);
+    this._releaseFocusTrap = createFocusTrap(this._element, { initialFocus: this._input });
   }
 
   close() {
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._element.classList.remove('show');
     this._isOpen = false;
     if (this._input) this._input.value = '';
@@ -271,6 +275,10 @@ export class CommandPalette extends BaseComponent {
   }
 
   dispose() {
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._unbindShortcut();
     if (this._onBackdropClick && this._element) {
       this._element.removeEventListener('click', this._onBackdropClick);
