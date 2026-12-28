@@ -93,7 +93,7 @@ export function initDetailPage() {
     const metaRow = createEl('div', 'row g-1 mb-2');
     const metaItems = [
       ['Installs', String(item.downloads || 0)],
-      ['Boodoo Version', item.boodooVersion || '>=1.4.7'],
+      ['Boodoo Version', item.boodooVersion || '>=1.4.8'],
       ['Author', item.author?.name || item.author?.github || 'Unknown'],
       ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
     ];
