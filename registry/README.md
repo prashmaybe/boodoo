@@ -41,8 +41,16 @@ npm run dev
 - `POST /api/auth/register` — Create a publisher account
 - `POST /api/auth/login` — Authenticate and receive a CLI Bearer token
 - `GET /api/auth/whoami` — Verify current authenticated publisher
-- `GET /api/registry` — Search/filter components (`?q=`, `?platform=`, `?category=`, `?sort=`)
+- `GET /api/registry` — Search/filter components (`?q=`, `?platform=`, `?category=`, `?sort=newest|versions|installs|rating`)
 - `GET /api/registry/:slug` — Fetch component `registry.json` metadata & versions (used by `create-boodoo add <name>`)
+- `GET /api/registry/:slug/install` — Return installable files, variants, `dependencies`, and increment install analytics
+- `GET /api/registry/:slug/reviews` — List ratings & comments for a component
+- `POST /api/registry/:slug/reviews` — Create/update caller's rating & review (auth required)
+- `DELETE /api/registry/:slug/reviews/me` — Delete caller's review (auth required)
+- `POST /api/registry/:slug/reports` — Submit a moderation report (auth required)
+- `GET /api/registry/moderation/reports` — List moderation reports (admin only)
+- `PATCH /api/registry/moderation/reports/:id` — Update report status (admin only)
+- `GET /api/creators/:handle` — Public developer profile, published components, and aggregate install stats
 - `POST /api/registry` — Publish a new component (requires `Authorization: Bearer <token>`)
 - `DELETE /api/registry/:slug` — Unpublish a component (owner only)
 
@@ -107,8 +115,11 @@ boodoo-auth-login-card/
    ```
    The CLI reads `registry.json` and sends it to `POST /api/registry` with your Bearer token.
 
-### Installing a Component (Consumer Flow)
+### Installing & Updating Components (Consumer Flow)
 ```bash
 npx create-boodoo add auth-login-card
+npx create-boodoo add auth-login-card@1.0.0
+npx create-boodoo outdated
+npx create-boodoo update auth-login-card
 ```
-`create-boodoo` queries `GET /api/registry/auth-login-card`, resolves the `repository` and `files` array, and fetches the raw files for the user's selected stack directly from GitHub.
+`create-boodoo` queries `GET /api/registry/auth-login-card`, resolves the `repository` and `files` array, and fetches the raw files for the user's selected stack directly from GitHub. `outdated` and `update` track installed versions via `.boodoo-registry.json`.

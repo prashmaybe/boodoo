@@ -67,14 +67,29 @@ export function normalizeRegistryItem(doc, versionDocs) {
     layer: normalizedLayer,
     stacks: doc.stacks || doc.platforms || [],
     version: doc.version || doc.latestVersion || '0.0.0',
-    downloads: typeof doc.downloads === 'number' ? doc.downloads : 0,
+    downloads:
+      typeof doc.installs === 'number'
+        ? doc.installs
+        : typeof doc.downloads === 'number'
+          ? doc.downloads
+          : 0,
+    installs: typeof doc.installs === 'number' ? doc.installs : 0,
+    weeklyInstalls: typeof doc.weeklyInstalls === 'number' ? doc.weeklyInstalls : 0,
+    ratingAvg: typeof doc.ratingAvg === 'number' ? doc.ratingAvg : 0,
+    ratingCount: typeof doc.ratingCount === 'number' ? doc.ratingCount : 0,
+    dependencies: Array.isArray(doc.dependencies) ? doc.dependencies : [],
     repository: doc.repository || doc.repoUrl || '',
     boodooVersion,
     author:
       doc.author ||
       (creator
-        ? { name: creator.displayName || creator.handle || 'Unknown', github: creator.handle || '' }
-        : { name: 'Unknown', github: '' }),
+        ? {
+            name: creator.displayName || creator.handle || 'Unknown',
+            github: creator.handle || '',
+            handle: creator.handle || '',
+            verified: Boolean(creator.verified),
+          }
+        : { name: 'Unknown', github: '', handle: '', verified: false }),
     files: normalizedFiles,
     versions,
   };
@@ -96,7 +111,7 @@ export function findLocalComponent(name) {
     return {
       ...core,
       version: 'core',
-      boodooVersion: '>=1.4.7',
+      boodooVersion: '>=1.4.8',
       downloads: 0,
       author: { name: 'Boodoo Framework', github: 'prashmaybe' },
       files: [],

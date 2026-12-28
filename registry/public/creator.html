@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Developer Profile — Boodoo Component Registry</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boodoo@1.4.8/dist/css/boodoo.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/haticons.min.css"
+    />
+    <link rel="stylesheet" href="/registry/styles.css" />
+  </head>
+  <body>
+    <header class="border-bottom py-0.5 mb-2">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-1">
+        <a class="fw-bold text-decoration-none fs-lg" href="/registry/">
+          <span>Boodoo Registry</span>
+        </a>
+        <nav class="d-flex flex-wrap gap-1">
+          <a class="text-decoration-none" href="/registry/browse.html"><span>Browse</span></a>
+          <a class="text-decoration-none" href="/registry/layers.html"><span>Layers</span></a>
+          <a class="text-decoration-none" href="/registry/how-to.html"><span>How To</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mb-4">
+      <div id="creator-profile">
+        <div class="reg-card p-2 text-center">
+          <p class="text-muted mb-0"><span>Loading developer profile...</span></p>
+        </div>
+      </div>
+    </main>
+
+    <script src="/registry/env.js"></script>
+    <script type="module" src="/registry/js/creator.js"></script>
+  </body>
+</html>

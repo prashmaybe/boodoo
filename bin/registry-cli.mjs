@@ -525,7 +525,7 @@ export async function handleRegistryCommand(cmd, args) {
           : 'My Component',
         version: '1.0.0',
         minBoodooVersion: '1.0.0',
-        maxBoodooVersion: '1.4.7',
+        maxBoodooVersion: '1.4.8',
         description: 'Describe your Boodoo component here.',
         category: 'general',
         platforms: ['html'],
@@ -958,6 +958,150 @@ Options:
       for (const b of matchingBuiltins) {
         console.log(`- ${b.name} [${b.layer}] (${b.stacks.join(', ')}) â€” ${b.description}`);
       }
+      return;
+    }
+
+    case 'outdated': {
+      const lockPath = path.resolve(process.cwd(), '.boodoo-registry.json');
+      if (!fs.existsSync(lockPath)) {
+        console.log('No .boodoo-registry.json found in the current directory.');
+        return;
+      }
+      const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+      const entries = Object.entries(lock.components || {});
+      if (entries.length === 0) {
+        console.log('No registry components recorded.');
+        return;
+      }
+      let outdatedCount = 0;
+      for (const [slug, meta] of entries) {
+        try {
+          const data = await apiRequest(`/api/registry/${encodeURIComponent(slug)}`);
+          const latest = data.component?.latestVersion || data.version;
+          const current = meta?.version || 'unknown';
+          if (latest && latest !== current) {
+            outdatedCount += 1;
+            console.log(`- ${slug}: ${current} -> ${latest}`);
+          }
+        } catch (err) {
+          console.log(`- ${slug}: failed to check (${err.message})`);
+        }
+      }
+      if (outdatedCount === 0) {
+        console.log('\x1b[32m✔ All installed registry components are up to date.\x1b[0m');
+      } else {
+        console.log(`\nRun \`npx create-boodoo update <slug>\` to upgrade.`);
+      }
+      return;
+    }
+
+    case 'update': {
+      const targetSlug = args[0]?.trim();
+      if (!targetSlug) {
+        throw new Error('Usage: npx create-boodoo update <slug>');
+      }
+      const cleanSlug = targetSlug.split('@')[0];
+      const lockPath = path.resolve(process.cwd(), '.boodoo-registry.json');
+      const lock = fs.existsSync(lockPath)
+        ? JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+        : { components: {} };
+      const current = lock.components?.[cleanSlug]?.version || null;
+      const installData = await apiRequest(
+        `/api/registry/${encodeURIComponent(cleanSlug)}/install`
+      );
+      if (current && current === installData.version) {
+        console.log(`\x1b[32m✔ ${cleanSlug} is already at latest version (${current}).\x1b[0m`);
+        return;
+      }
+      console.log(
+        `Updating ${cleanSlug}${current ? ` from ${current}` : ''} to ${installData.version}...`
+      );
+      const files = installData.files || {};
+      for (const [relPath, content] of Object.entries(files)) {
+        const dest = path.resolve(process.cwd(), relPath);
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, String(content), 'utf8');
+        console.log(`  + ${relPath}`);
+      }
+      lock.components = lock.components || {};
+      lock.components[cleanSlug] = {
+        version: installData.version,
+        updatedAt: new Date().toISOString(),
+      };
+      fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+      console.log(`\x1b[32m✔ Updated ${cleanSlug} to v${installData.version}\x1b[0m`);
+      return;
+    }
+
+    case 'outdated': {
+      const lockPath = path.resolve(process.cwd(), '.boodoo-registry.json');
+      if (!fs.existsSync(lockPath)) {
+        console.log('No .boodoo-registry.json found in the current directory.');
+        return;
+      }
+      const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+      const entries = Object.entries(lock.components || {});
+      if (entries.length === 0) {
+        console.log('No registry components recorded.');
+        return;
+      }
+      let outdatedCount = 0;
+      for (const [slug, meta] of entries) {
+        try {
+          const data = await apiRequest(`/api/registry/${encodeURIComponent(slug)}`);
+          const latest = data.component?.latestVersion || data.version;
+          const current = meta?.version || 'unknown';
+          if (latest && latest !== current) {
+            outdatedCount += 1;
+            console.log(`- ${slug}: ${current} -> ${latest}`);
+          }
+        } catch (err) {
+          console.log(`- ${slug}: failed to check (${err.message})`);
+        }
+      }
+      if (outdatedCount === 0) {
+        console.log('\x1b[32m✔ All installed registry components are up to date.\x1b[0m');
+      } else {
+        console.log(`\nRun \`npx create-boodoo update <slug>\` to upgrade.`);
+      }
+      return;
+    }
+
+    case 'update': {
+      const targetSlug = args[0]?.trim();
+      if (!targetSlug) {
+        throw new Error('Usage: npx create-boodoo update <slug>');
+      }
+      const cleanSlug = targetSlug.split('@')[0];
+      const lockPath = path.resolve(process.cwd(), '.boodoo-registry.json');
+      const lock = fs.existsSync(lockPath)
+        ? JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+        : { components: {} };
+      const current = lock.components?.[cleanSlug]?.version || null;
+      const installData = await apiRequest(
+        `/api/registry/${encodeURIComponent(cleanSlug)}/install`
+      );
+      if (current && current === installData.version) {
+        console.log(`\x1b[32m✔ ${cleanSlug} is already at latest version (${current}).\x1b[0m`);
+        return;
+      }
+      console.log(
+        `Updating ${cleanSlug}${current ? ` from ${current}` : ''} to ${installData.version}...`
+      );
+      const files = installData.files || {};
+      for (const [relPath, content] of Object.entries(files)) {
+        const dest = path.resolve(process.cwd(), relPath);
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, String(content), 'utf8');
+        console.log(`  + ${relPath}`);
+      }
+      lock.components = lock.components || {};
+      lock.components[cleanSlug] = {
+        version: installData.version,
+        updatedAt: new Date().toISOString(),
+      };
+      fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+      console.log(`\x1b[32m✔ Updated ${cleanSlug} to v${installData.version}\x1b[0m`);
       return;
     }
 

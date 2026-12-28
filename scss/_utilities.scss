@@ -330,7 +330,7 @@
 
 // 6. random()
 .random-delay {
-  animation-delay: unquote("random(0s, 1s)");
+  animation-delay: var(--boodoo-random-delay, 0s);
 }
 
 // 7. text-overflow

@@ -34,6 +34,14 @@ order: 3
           <td><span>Fetch and copy a component's source files into your current directory.</span></td>
         </tr>
         <tr>
+          <td><code>npx create-boodoo outdated</code></td>
+          <td><span>Check installed components recorded in <code>.boodoo-registry.json</code> for newer versions.</span></td>
+        </tr>
+        <tr>
+          <td><code>npx create-boodoo update &lt;slug&gt;</code></td>
+          <td><span>Upgrade a previously installed registry component to its latest version.</span></td>
+        </tr>
+        <tr>
           <td><code>npx create-boodoo register</code></td>
           <td><span>Create a new publisher account and save your session in <code>~/.boodoorc</code>.</span></td>
         </tr>
@@ -89,6 +97,22 @@ npx create-boodoo add example:auth/login</code></pre>
 npx create-boodoo login
 npx create-boodoo whoami
 npx create-boodoo publish</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Updating Installed Components</span></h3>
+  <p><span>Track installed registry components in <code>.boodoo-registry.json</code>, inspect outdated versions, and upgrade in place:</span></p>
+  <pre><code>npx create-boodoo outdated
+npx create-boodoo update pricing-table</code></pre>
+</section>
+
+<section class="docs-section">
+  <h3><span>Registry v1.4.8 Features</span></h3>
+  <ul>
+    <li><strong>Developer Profiles:</strong> Dedicated profile pages at <code>/registry/creator.html?handle=&lt;handle&gt;</code> showing bio, verified badge, total/weekly installs, and published components linked both ways.</li>
+    <li><strong>Dependencies &amp; Rollback:</strong> Component pages display declared dependencies and pinned rollback commands (<code>npx create-boodoo add &lt;name&gt;@&lt;version&gt;</code>).</li>
+    <li><strong>Ratings, Reviews &amp; Reports:</strong> Authenticated users can rate/review components (1–5) and submit moderation reports (<code>broken</code>, <code>outdated</code>, <code>unsafe</code>, <code>other</code>).</li>
+  </ul>
 </section>
 
 <section class="docs-section">

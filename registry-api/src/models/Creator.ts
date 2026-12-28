@@ -13,6 +13,7 @@ export interface ICreator extends Document {
   authProvider: AuthProvider;
   providerId?: string;
   role: CreatorRole;
+  verified: boolean;
   bio: string;
   avatarUrl: string;
   website?: string;
@@ -32,6 +33,7 @@ const CreatorSchema = new Schema<ICreator>(
     authProvider: { type: String, enum: ['email', 'google', 'github'], default: 'email' },
     providerId: { type: String },
     role: { type: String, enum: ['creator', 'admin'], default: 'creator' },
+    verified: { type: Boolean, default: false },
     bio: { type: String, default: '', maxlength: 500 },
     avatarUrl: { type: String, default: '' },
     website: { type: String, default: '' },

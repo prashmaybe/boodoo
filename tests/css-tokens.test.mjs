@@ -547,7 +547,7 @@ test('v1.3.7 16 modern CSS features parity across SCSS, utilities bundle, and LE
     'progress(',
     'light-dark(',
     'alpha(',
-    'random(',
+    'var(--boodoo-random-delay, 0s)',
     'text-overflow: fade',
     'scroll-snap-type: both proximity',
     'sibling-index()',
