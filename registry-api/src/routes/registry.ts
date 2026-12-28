@@ -3,8 +3,28 @@ import rateLimit from 'express-rate-limit';
 import { Component, normalizeLayer } from '../models/Component';
 import { ComponentVersion } from '../models/ComponentVersion';
 import { CoreDownload } from '../models/CoreDownload';
+import { Review } from '../models/Review';
+import { Report, ReportReason, ReportStatus } from '../models/Report';
 import { requireAuth, isAdmin, AuthRequest } from '../middleware/auth';
 import { runAutomatedChecks } from '../services/validator';
+
+function normalizeDependencies(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.map((d) => String(d).trim().toLowerCase()).filter(Boolean))];
+}
+
+async function recomputeRating(
+  componentId: unknown
+): Promise<{ ratingAvg: number; ratingCount: number }> {
+  const agg = await Review.aggregate([
+    { $match: { componentId } },
+    { $group: { _id: '$componentId', avg: { $avg: '$rating' }, count: { $sum: 1 } } },
+  ]);
+  const ratingAvg = agg.length ? Math.round(agg[0].avg * 10) / 10 : 0;
+  const ratingCount = agg.length ? agg[0].count : 0;
+  await Component.findByIdAndUpdate(componentId, { ratingAvg, ratingCount });
+  return { ratingAvg, ratingCount };
+}
 
 export const registryRouter = Router();
 registryRouter.use(
@@ -34,9 +54,11 @@ registryRouter.get('/', async (req: Request, res: Response) => {
   let sortSpec: Record<string, 1 | -1> = { updatedAt: -1 };
   if (sort === 'newest') sortSpec = { publishedAt: -1 };
   if (sort === 'versions') sortSpec = { versionCount: -1 };
+  if (sort === 'installs') sortSpec = { installs: -1 };
+  if (sort === 'rating') sortSpec = { ratingAvg: -1, ratingCount: -1 };
 
   const components = await Component.find(filter)
-    .populate('creatorId', 'handle displayName avatarUrl')
+    .populate('creatorId', 'handle displayName avatarUrl verified')
     .sort(sortSpec)
     .limit(100);
 
@@ -75,12 +97,59 @@ registryRouter.post('/core/:slug/download', async (req: Request, res: Response) 
   }
 });
 
+// List moderation reports (admin only)
+registryRouter.get('/moderation/reports', requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    if (!(await isAdmin(req.creatorId))) {
+      res.status(403).json({ error: 'Admin access required' });
+      return;
+    }
+    const statusParam = typeof req.query.status === 'string' ? req.query.status.trim() : 'open';
+    const filter: Record<string, unknown> = statusParam === 'all' ? {} : { status: statusParam };
+    const reports = await Report.find(filter)
+      .populate('reporterId', 'handle displayName')
+      .sort({ createdAt: -1 })
+      .limit(100);
+    res.json({ count: reports.length, reports });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// Update moderation report status (admin only)
+registryRouter.patch(
+  '/moderation/reports/:id',
+  requireAuth,
+  async (req: AuthRequest, res: Response) => {
+    try {
+      if (!(await isAdmin(req.creatorId))) {
+        res.status(403).json({ error: 'Admin access required' });
+        return;
+      }
+      const allowed: ReportStatus[] = ['open', 'reviewed', 'resolved', 'dismissed'];
+      const status = String(req.body?.status || '') as ReportStatus;
+      if (!allowed.includes(status)) {
+        res.status(400).json({ error: `Invalid status. Allowed: ${allowed.join(', ')}` });
+        return;
+      }
+      const updated = await Report.findByIdAndUpdate(req.params.id, { status }, { new: true });
+      if (!updated) {
+        res.status(404).json({ error: 'Report not found' });
+        return;
+      }
+      res.json({ report: updated });
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  }
+);
+
 // Component detail page + version history
 registryRouter.get('/:slug', async (req: Request, res: Response) => {
   const component = await Component.findOne({
     slug: String(req.params.slug).toLowerCase(),
     status: 'live',
-  }).populate('creatorId', 'handle displayName bio avatarUrl githubUrl website');
+  }).populate('creatorId', 'handle displayName bio avatarUrl githubUrl website verified');
   if (!component) {
     res.status(404).json({ error: 'Component not found' });
     return;
@@ -117,6 +186,9 @@ registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
       res.status(404).json({ error: `Version ${targetVersion} not found for ${slug}` });
       return;
     }
+    await Component.findByIdAndUpdate(component._id, {
+      $inc: { installs: 1, weeklyInstalls: 1 },
+    });
     res.json({
       slug: component.slug,
       version: versionDoc.version,
@@ -125,9 +197,117 @@ registryRouter.get('/:slug/install', async (req: Request, res: Response) => {
       maxBoodooVersion: versionDoc.maxBoodooVersion,
       platforms: versionDoc.platforms,
       variants: component.variants,
+      dependencies: versionDoc.dependencies?.length
+        ? versionDoc.dependencies
+        : component.dependencies || [],
+      changelog: versionDoc.changelog || '',
       schemaJson: versionDoc.schemaJson,
       files: versionDoc.files,
     });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// List reviews (ratings & comments) for a component
+registryRouter.get('/:slug/reviews', async (req: Request, res: Response) => {
+  try {
+    const component = await Component.findOne({
+      slug: String(req.params.slug).toLowerCase(),
+      status: 'live',
+    }).select('_id ratingAvg ratingCount');
+    if (!component) {
+      res.status(404).json({ error: 'Component not found' });
+      return;
+    }
+    const reviews = await Review.find({ componentId: component._id })
+      .populate('creatorId', 'handle displayName avatarUrl verified')
+      .sort({ updatedAt: -1 })
+      .limit(100);
+    res.json({
+      ratingAvg: component.ratingAvg || 0,
+      ratingCount: component.ratingCount || 0,
+      reviews,
+    });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// Create or update caller's review for a component
+registryRouter.post('/:slug/reviews', requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    const component = await Component.findOne({
+      slug: String(req.params.slug).toLowerCase(),
+      status: 'live',
+    }).select('_id');
+    if (!component) {
+      res.status(404).json({ error: 'Component not found' });
+      return;
+    }
+    const rating = Number(req.body?.rating);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+      res.status(400).json({ error: 'Rating must be an integer between 1 and 5' });
+      return;
+    }
+    const comment =
+      typeof req.body?.comment === 'string' ? req.body.comment.trim().slice(0, 1000) : '';
+    const review = await Review.findOneAndUpdate(
+      { componentId: component._id, creatorId: req.creatorId },
+      { rating, comment },
+      { upsert: true, new: true, runValidators: true }
+    ).populate('creatorId', 'handle displayName avatarUrl verified');
+    const summary = await recomputeRating(component._id);
+    res.status(201).json({ review, ...summary });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// Delete caller's review for a component
+registryRouter.delete('/:slug/reviews/me', requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    const component = await Component.findOne({
+      slug: String(req.params.slug).toLowerCase(),
+      status: 'live',
+    }).select('_id');
+    if (!component) {
+      res.status(404).json({ error: 'Component not found' });
+      return;
+    }
+    await Review.findOneAndDelete({ componentId: component._id, creatorId: req.creatorId });
+    const summary = await recomputeRating(component._id);
+    res.json({ deleted: true, ...summary });
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+});
+
+// Report a component for moderation review
+registryRouter.post('/:slug/reports', requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    const slug = String(req.params.slug).toLowerCase();
+    const component = await Component.findOne({ slug, status: 'live' }).select('_id slug');
+    if (!component) {
+      res.status(404).json({ error: 'Component not found' });
+      return;
+    }
+    const allowed: ReportReason[] = ['broken', 'outdated', 'unsafe', 'other'];
+    const reason = String(req.body?.reason || '') as ReportReason;
+    if (!allowed.includes(reason)) {
+      res.status(400).json({ error: `Invalid reason. Allowed: ${allowed.join(', ')}` });
+      return;
+    }
+    const details =
+      typeof req.body?.details === 'string' ? req.body.details.trim().slice(0, 1000) : '';
+    const report = await Report.create({
+      componentId: component._id,
+      slug: component.slug,
+      reporterId: req.creatorId,
+      reason,
+      details,
+    });
+    res.status(201).json({ reported: true, report });
   } catch (err) {
     res.status(500).json({ error: (err as Error).message });
   }
@@ -165,6 +345,7 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
     repoUrl: payload.repoUrl,
     platforms: payload.platforms,
     variants: payload.variants,
+    dependencies: normalizeDependencies(payload.dependencies),
     latestVersion: payload.version,
     versionCount: 1,
     status: 'live',
@@ -177,6 +358,8 @@ registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) =>
     minBoodooVersion: payload.minBoodooVersion,
     maxBoodooVersion: payload.maxBoodooVersion,
     platforms: payload.platforms,
+    dependencies: normalizeDependencies(payload.dependencies),
+    changelog: typeof payload.changelog === 'string' ? payload.changelog.trim() : '',
     schemaJson: payload.schemaJson || payload,
     files: payload.files || {},
     checkStatus: 'passed',
@@ -231,6 +414,8 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
     minBoodooVersion: payload.minBoodooVersion,
     maxBoodooVersion: payload.maxBoodooVersion,
     platforms: payload.platforms,
+    dependencies: normalizeDependencies(payload.dependencies),
+    changelog: typeof payload.changelog === 'string' ? payload.changelog.trim() : '',
     schemaJson: payload.schemaJson || payload,
     files: payload.files || {},
     checkStatus: 'passed',
@@ -240,6 +425,9 @@ registryRouter.post('/:slug/versions', requireAuth, async (req: AuthRequest, res
   component.latestVersion = payload.version;
   component.versionCount += 1;
   component.platforms = payload.platforms;
+  if (Array.isArray(payload.dependencies)) {
+    component.dependencies = normalizeDependencies(payload.dependencies);
+  }
   if (payload.layer || payload.category) {
     component.category = normalizeLayer(payload.layer || payload.category);
   }

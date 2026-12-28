@@ -24,7 +24,17 @@ creatorsRouter.get('/:handle', async (req: Request, res: Response) => {
     const components = await Component.find({ creatorId: creator._id, status: 'live' }).sort({
       updatedAt: -1,
     });
-    res.json({ creator, components });
+    const totalInstalls = components.reduce((sum, c) => sum + (c.installs || 0), 0);
+    const weeklyInstalls = components.reduce((sum, c) => sum + (c.weeklyInstalls || 0), 0);
+    res.json({
+      creator,
+      components,
+      stats: {
+        totalComponents: components.length,
+        totalInstalls,
+        weeklyInstalls,
+      },
+    });
   } catch (err) {
     res.status(500).json({ error: (err as Error).message });
   }

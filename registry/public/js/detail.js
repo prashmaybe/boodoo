@@ -1,5 +1,5 @@
 // Component detail page controller
-import { createEl } from './dom.js';
+import { API_BASE, createEl } from './dom.js';
 import { fetchComponentDetail, findLocalComponent } from './api.js';
 import { buildPreviewSection, hasPreview } from './preview.js';
 
@@ -91,17 +91,45 @@ export function initDetailPage() {
 
     // Metadata strip
     const metaRow = createEl('div', 'row g-1 mb-2');
+    const installsLabel =
+      item.weeklyInstalls > 0
+        ? `${item.installs || item.downloads || 0} (${item.weeklyInstalls}/wk)`
+        : String(item.installs || item.downloads || 0);
     const metaItems = [
-      ['Installs', String(item.downloads || 0)],
-      ['Boodoo Version', item.boodooVersion || '>=1.4.8'],
-      ['Author', item.author?.name || item.author?.github || 'Unknown'],
-      ['Updated', item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '—'],
+      { label: 'Installs', value: installsLabel },
+      { label: 'Boodoo Version', value: item.boodooVersion || '>=1.4.8' },
+      {
+        label: 'Author',
+        value: item.author?.name || item.author?.github || 'Unknown',
+        href: item.author?.handle
+          ? `/registry/creator.html?handle=${encodeURIComponent(item.author.handle)}`
+          : null,
+        verified: Boolean(item.author?.verified),
+      },
+      {
+        label: 'Rating',
+        value:
+          item.ratingCount > 0 ? `${item.ratingAvg.toFixed(1)} / 5 (${item.ratingCount})` : '—',
+      },
     ];
-    for (const [label, value] of metaItems) {
+    for (const meta of metaItems) {
       const col = createEl('div', 'col-6 col-md-3');
       const stat = createEl('div', 'reg-stat-card');
-      stat.appendChild(createEl('p', 'text-muted fs-xs mb-0', label));
-      stat.appendChild(createEl('p', 'fs-lg fw-semibold mb-0', value));
+      stat.appendChild(createEl('p', 'text-muted fs-xs mb-0', meta.label));
+      if (meta.href) {
+        const valueP = createEl('p', 'fs-lg fw-semibold mb-0');
+        const link = createEl('a', 'text-decoration-none', meta.value);
+        link.href = meta.href;
+        valueP.appendChild(link);
+        if (meta.verified) {
+          valueP.appendChild(
+            createEl('span', 'badge bg-primary-subtle text-primary ms-0.5', 'Verified')
+          );
+        }
+        stat.appendChild(valueP);
+      } else {
+        stat.appendChild(createEl('p', 'fs-lg fw-semibold mb-0', meta.value));
+      }
       col.appendChild(stat);
       metaRow.appendChild(col);
     }
@@ -205,11 +233,27 @@ export function initDetailPage() {
     filesSection.appendChild(tableWrap);
     detailRoot.appendChild(filesSection);
 
+    // Dependencies
+    if (Array.isArray(item.dependencies) && item.dependencies.length > 0) {
+      const depsCard = createEl('div', 'reg-card p-1 mb-2');
+      depsCard.appendChild(createEl('h2', 'fs-lg fw-semibold mb-0.5', 'Dependencies'));
+      const depsList = createEl('div', 'd-flex flex-wrap gap-0.5');
+      for (const dep of item.dependencies) {
+        const depLink = createEl('a', 'badge bg-info-subtle text-info text-decoration-none', dep);
+        depLink.href = `/registry/component.html?name=${encodeURIComponent(dep)}`;
+        depsList.appendChild(depLink);
+      }
+      depsCard.appendChild(depsList);
+      detailRoot.appendChild(depsCard);
+    }
+
     // Versions
     if (item.versions && item.versions.length > 0) {
-      const verSection = createEl('div', 'reg-card p-1');
-      verSection.appendChild(createEl('h2', 'fs-lg fw-semibold mb-0.5', 'Available Versions'));
-      const verList = createEl('div', 'd-flex flex-wrap gap-0.5');
+      const verSection = createEl('div', 'reg-card p-1 mb-2');
+      verSection.appendChild(
+        createEl('h2', 'fs-lg fw-semibold mb-0.5', 'Available Versions & Rollback')
+      );
+      const verList = createEl('div', 'd-flex flex-wrap gap-0.5 mb-0.5');
       for (const v of item.versions) {
         const link = createEl(
           'a',
@@ -222,8 +266,201 @@ export function initDetailPage() {
         verList.appendChild(link);
       }
       verSection.appendChild(verList);
+      const pinCmd = `npx create-boodoo add ${item.name}@${item.version}`;
+      const pinBox = createEl('div', 'reg-cmd-box');
+      pinBox.appendChild(createEl('code', '', pinCmd));
+      const pinCopy = createEl('button', 'reg-copy-btn', 'Copy');
+      pinCopy.type = 'button';
+      pinCopy.setAttribute('data-copy', pinCmd);
+      pinCopy.setAttribute('aria-label', `Copy pinned install command for ${item.name}`);
+      pinBox.appendChild(pinCopy);
+      verSection.appendChild(pinBox);
       detailRoot.appendChild(verSection);
     }
+
+    // Reviews & Ratings
+    const reviewsSection = createEl('div', 'reg-card p-1 mb-2');
+    reviewsSection.appendChild(createEl('h2', 'fs-lg fw-semibold mb-0.5', 'Ratings & Reviews'));
+    const reviewsList = createEl('div', 'mb-1');
+    reviewsList.appendChild(createEl('p', 'text-muted fs-sm mb-0', 'Loading reviews...'));
+    reviewsSection.appendChild(reviewsList);
+
+    const reviewForm = createEl('form', 'd-flex flex-column gap-0.5');
+    const ratingSelect = document.createElement('select');
+    ratingSelect.id = 'review-rating';
+    ratingSelect.name = 'rating';
+    ratingSelect.className = 'form-select form-select-sm';
+    for (let r = 5; r >= 1; r -= 1) {
+      const opt = document.createElement('option');
+      opt.value = String(r);
+      opt.textContent = `${r} / 5`;
+      ratingSelect.appendChild(opt);
+    }
+    const commentInput = document.createElement('textarea');
+    commentInput.id = 'review-comment';
+    commentInput.name = 'comment';
+    commentInput.rows = 2;
+    commentInput.className = 'form-control form-control-sm';
+    commentInput.placeholder = 'Share usage notes or feedback...';
+    const submitRow = createEl('div', 'd-flex align-items-center gap-0.5');
+    const submitReviewBtn = createEl('button', 'btn btn-primary btn-sm', 'Submit Review');
+    submitReviewBtn.type = 'submit';
+    const reviewStatus = createEl('span', 'text-muted fs-xs');
+    submitRow.appendChild(submitReviewBtn);
+    submitRow.appendChild(reviewStatus);
+    reviewForm.appendChild(ratingSelect);
+    reviewForm.appendChild(commentInput);
+    reviewForm.appendChild(submitRow);
+    reviewsSection.appendChild(reviewForm);
+    detailRoot.appendChild(reviewsSection);
+
+    async function loadReviews() {
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/registry/${encodeURIComponent(item.name)}/reviews`
+        );
+        if (!res.ok) throw new Error('unavailable');
+        const data = await res.json();
+        reviewsList.textContent = '';
+        if (!data.reviews || data.reviews.length === 0) {
+          reviewsList.appendChild(
+            createEl(
+              'p',
+              'text-muted fs-sm mb-0',
+              'No reviews yet. Be the first to rate this component.'
+            )
+          );
+          return;
+        }
+        for (const rev of data.reviews) {
+          const revCard = createEl('div', 'border-bottom py-0.5');
+          const revHead = createEl(
+            'div',
+            'd-flex justify-content-between align-items-center gap-0.5'
+          );
+          const authorHandle = rev.creatorId?.handle || '';
+          if (authorHandle) {
+            const a = createEl(
+              'a',
+              'fw-semibold text-decoration-none fs-sm',
+              rev.creatorId?.displayName || authorHandle
+            );
+            a.href = `/registry/creator.html?handle=${encodeURIComponent(authorHandle)}`;
+            revHead.appendChild(a);
+          } else {
+            revHead.appendChild(createEl('span', 'fw-semibold fs-sm', 'Anonymous'));
+          }
+          revHead.appendChild(createEl('span', 'badge bg-secondary-subtle', `${rev.rating}/5`));
+          revCard.appendChild(revHead);
+          if (rev.comment) {
+            revCard.appendChild(createEl('p', 'text-muted fs-sm mb-0', rev.comment));
+          }
+          reviewsList.appendChild(revCard);
+        }
+      } catch {
+        reviewsList.textContent = '';
+        reviewsList.appendChild(createEl('p', 'text-muted fs-sm mb-0', 'Reviews unavailable.'));
+      }
+    }
+    loadReviews();
+
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('boodoo_registry_token');
+      if (!token) {
+        reviewStatus.textContent = 'Sign in via CLI or token to submit a review.';
+        return;
+      }
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/registry/${encodeURIComponent(item.name)}/reviews`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              rating: Number(ratingSelect.value),
+              comment: commentInput.value.trim(),
+            }),
+          }
+        );
+        if (!res.ok) throw new Error('Failed to submit review');
+        commentInput.value = '';
+        reviewStatus.textContent = 'Review saved!';
+        loadReviews();
+      } catch (err) {
+        reviewStatus.textContent = err.message;
+      }
+    });
+
+    // Report component
+    const reportSection = createEl('div', 'reg-card p-1');
+    reportSection.appendChild(createEl('h2', 'fs-lg fw-semibold mb-0.5', 'Report Component'));
+    const reportForm = createEl('form', 'd-flex flex-column gap-0.5');
+    const reasonSelect = document.createElement('select');
+    reasonSelect.id = 'report-reason';
+    reasonSelect.name = 'reason';
+    reasonSelect.className = 'form-select form-select-sm';
+    for (const [val, label] of [
+      ['broken', 'Broken / Does not work'],
+      ['outdated', 'Outdated for current Boodoo'],
+      ['unsafe', 'Unsafe / Security issue'],
+      ['other', 'Other'],
+    ]) {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = label;
+      reasonSelect.appendChild(opt);
+    }
+    const detailsInput = document.createElement('input');
+    detailsInput.id = 'report-details';
+    detailsInput.name = 'details';
+    detailsInput.type = 'text';
+    detailsInput.className = 'form-control form-control-sm';
+    detailsInput.placeholder = 'Optional details for moderators...';
+    const reportBtnRow = createEl('div', 'd-flex align-items-center gap-0.5');
+    const reportBtn = createEl('button', 'btn btn-outline-danger btn-sm', 'Submit Report');
+    reportBtn.type = 'submit';
+    const reportStatus = createEl('span', 'text-muted fs-xs');
+    reportBtnRow.appendChild(reportBtn);
+    reportBtnRow.appendChild(reportStatus);
+    reportForm.appendChild(reasonSelect);
+    reportForm.appendChild(detailsInput);
+    reportForm.appendChild(reportBtnRow);
+    reportSection.appendChild(reportForm);
+    detailRoot.appendChild(reportSection);
+
+    reportForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('boodoo_registry_token');
+      if (!token) {
+        reportStatus.textContent = 'Sign in required to submit a report.';
+        return;
+      }
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/registry/${encodeURIComponent(item.name)}/reports`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              reason: reasonSelect.value,
+              details: detailsInput.value.trim(),
+            }),
+          }
+        );
+        if (!res.ok) throw new Error('Failed to submit report');
+        detailsInput.value = '';
+        reportStatus.textContent = 'Report submitted for moderation review.';
+      } catch (err) {
+        reportStatus.textContent = err.message;
+      }
+    });
   }
 
   async function loadComponentDetail() {

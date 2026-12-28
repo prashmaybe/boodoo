@@ -34,6 +34,11 @@ export interface IComponent extends Document {
   repoUrl: string;
   platforms: SupportedPlatform[];
   variants?: Record<string, IComponentVariant>;
+  dependencies: string[];
+  installs: number;
+  weeklyInstalls: number;
+  ratingAvg: number;
+  ratingCount: number;
   latestVersion: string;
   versionCount: number;
   status: 'live' | 'removed';
@@ -59,6 +64,11 @@ const ComponentSchema = new Schema<IComponent>(
       type: Schema.Types.Mixed,
       default: undefined,
     },
+    dependencies: { type: [String], default: [] },
+    installs: { type: Number, default: 0, index: true },
+    weeklyInstalls: { type: Number, default: 0 },
+    ratingAvg: { type: Number, default: 0 },
+    ratingCount: { type: Number, default: 0 },
     latestVersion: { type: String, required: true },
     versionCount: { type: Number, default: 1 },
     status: { type: String, enum: ['live', 'removed'], default: 'live', index: true },

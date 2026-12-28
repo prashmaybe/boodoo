@@ -13,6 +13,8 @@ export interface IComponentVersion extends Document {
   minBoodooVersion: string;
   maxBoodooVersion: string;
   platforms: string[];
+  dependencies: string[];
+  changelog: string;
   schemaJson: Record<string, unknown>;
   files: Record<string, string>;
   checkStatus: 'passed' | 'failed';
@@ -37,6 +39,8 @@ const ComponentVersionSchema = new Schema<IComponentVersion>(
     minBoodooVersion: { type: String, required: true },
     maxBoodooVersion: { type: String, required: true },
     platforms: { type: [String], required: true },
+    dependencies: { type: [String], default: [] },
+    changelog: { type: String, default: '' },
     schemaJson: { type: Schema.Types.Mixed, required: true },
     files: { type: Schema.Types.Mixed, default: {} },
     checkStatus: { type: String, enum: ['passed', 'failed'], required: true },
