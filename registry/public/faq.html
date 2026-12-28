@@ -185,6 +185,27 @@
           </details>
 
           <details class="reg-faq-item">
+            <summary>How do I check for updates or roll back a component?</summary>
+            <div class="reg-faq-body">
+              Use <code>npx create-boodoo outdated</code> to inspect installed components recorded
+              in <code>.boodoo-registry.json</code>, and
+              <code>npx create-boodoo update &lt;slug&gt;</code> to upgrade. To roll back, pin any
+              published version with
+              <code>npx create-boodoo add &lt;slug&gt;@&lt;version&gt;</code>.
+            </div>
+          </details>
+
+          <details class="reg-faq-item">
+            <summary>Where can I view a developer's published components?</summary>
+            <div class="reg-faq-body">
+              Every component detail page links to its author's profile at
+              <code>/registry/creator.html?handle=&lt;handle&gt;</code>, showing their bio, verified
+              badge, aggregate installs, and all published components linked back to each detail
+              page.
+            </div>
+          </details>
+
+          <details class="reg-faq-item">
             <summary>Are there API rate limits?</summary>
             <div class="reg-faq-body">
               Yes. The registry API applies a default rate limit of 300 requests per 15-minute
