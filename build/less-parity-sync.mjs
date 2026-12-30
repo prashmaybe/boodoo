@@ -120,14 +120,9 @@ fs.writeFileSync(
 );
 
 // 2. Compile base less/boodoo.less to a string via lessc
-const lesscBin = path.join(
-  root,
-  'node_modules/.bin',
-  process.platform === 'win32' ? 'lessc.cmd' : 'lessc'
-);
-const baseLessCss = execFileSync(lesscBin, [lessEntryPath], {
+const lesscScript = path.join(root, 'node_modules/less/bin/lessc');
+const baseLessCss = execFileSync(process.execPath, [lesscScript, lessEntryPath], {
   encoding: 'utf8',
-  shell: process.platform === 'win32',
   maxBuffer: 20 * 1024 * 1024,
 });
 

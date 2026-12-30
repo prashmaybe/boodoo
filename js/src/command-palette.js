@@ -6,6 +6,8 @@ import { BaseComponent, initDataApi } from './base-component.js';
 import { createFocusTrap } from './a11y.js';
 import { escapeHtml } from './util.js';
 
+let commandPaletteCounter = 0;
+
 export class CommandPalette extends BaseComponent {
   static get NAME() {
     return 'commandPalette';
@@ -35,12 +37,14 @@ export class CommandPalette extends BaseComponent {
 
   _buildUI() {
     if (!this._element.querySelector('.command-palette-input')) {
+      commandPaletteCounter += 1;
+      const inputId = `commandPaletteInput-${commandPaletteCounter}`;
       this._element.classList.add('command-palette-backdrop');
       this._element.innerHTML = `
         <div class="command-palette" role="dialog" aria-modal="true">
           <div class="command-palette-header">
             <span class="text-secondary me-2">🔍</span>
-            <input type="text" class="command-palette-input" id="commandPaletteInput" name="commandPaletteQuery" placeholder="Type a command or search..." autofocus>
+            <input type="text" class="command-palette-input" id="${inputId}" name="commandPaletteQuery" placeholder="Type a command or search..." autofocus>
           </div>
           <ul class="command-palette-results"></ul>
           <div class="command-palette-footer">
@@ -142,7 +146,7 @@ export class CommandPalette extends BaseComponent {
       this._results.innerHTML = `<li class="command-palette-loading p-1 text-center text-secondary" role="status"><span>Searching…</span></li>`;
       try {
         const remote = await this._config.source(q, signal);
-        if (signal.aborted) return;
+        if (signal.aborted || !this._results) return;
         const list = Array.isArray(remote) ? remote : [];
         this._renderResults(list);
         this._selectedIndex = 0;
@@ -150,15 +154,19 @@ export class CommandPalette extends BaseComponent {
         this._updateSelection(items);
         return;
       } catch (err) {
-        if (err && err.name === 'AbortError') return;
+        if ((err && err.name === 'AbortError') || !this._results) return;
+        this._results.innerHTML = `<li class="command-palette-error p-1 text-center text-danger" role="alert"><span>Failed to load results</span></li>`;
+        return;
       }
     }
 
     const filtered = this._items.filter((item) => {
+      if (!item) return false;
+      const title = String(item.title ?? '').toLowerCase();
       return (
-        item.title.toLowerCase().includes(q) ||
-        (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
-        (item.group && item.group.toLowerCase().includes(q))
+        title.includes(q) ||
+        (item.subtitle && String(item.subtitle).toLowerCase().includes(q)) ||
+        (item.group && String(item.group).toLowerCase().includes(q))
       );
     });
 
@@ -183,7 +191,7 @@ export class CommandPalette extends BaseComponent {
       if (item.group && item.group !== lastGroup) {
         lastGroup = item.group;
         htmlParts.push(
-          `<li class="command-palette-group px-3 py-1 fs-xs fw-semibold text-secondary text-uppercase" role="presentation"><span>${escapeHtml(item.group)}</span></li>`
+          `<li class="command-palette-group px-1 py-0.5 fs-xs fw-semibold text-secondary text-uppercase" role="presentation"><span>${escapeHtml(item.group)}</span></li>`
         );
       }
       const safeTitle = escapeHtml(item.title);
@@ -233,6 +241,10 @@ export class CommandPalette extends BaseComponent {
   }
 
   close() {
+    if (this._abortController) {
+      this._abortController.abort();
+      this._abortController = null;
+    }
     if (this._releaseFocusTrap) {
       this._releaseFocusTrap();
       this._releaseFocusTrap = null;
@@ -275,6 +287,10 @@ export class CommandPalette extends BaseComponent {
   }
 
   dispose() {
+    if (this._abortController) {
+      this._abortController.abort();
+      this._abortController = null;
+    }
     if (this._releaseFocusTrap) {
       this._releaseFocusTrap();
       this._releaseFocusTrap = null;
