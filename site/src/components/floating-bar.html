@@ -6,17 +6,18 @@ section: components
 
 <section class="docs-section">
   <h2><span>Floating Action Bar</span></h2>
-  <p>Contextual bottom-anchored or top-anchored action toolbar designed for bulk selection workflows, contextual actions,
+  <p>Contextual bottom-anchored or top-anchored action toolbar designed for bulk selection workflows, contextual
+    actions,
     and persistent user prompts.</p>
 
   <div class="bd-example">
     <div
       class="boodoo-floating-bar d-flex align-items-center justify-content-between p-1 bg-dark text-white rounded shadow-lg">
       <div>
-        <span class="badge bg-primary me-2"><span>3 items selected</span></span>
+        <span class="badge bg-primary me-0.5"><span>3 items selected</span></span>
         <span class="small text-muted"><span>Ready for batch processing</span></span>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-1">
         <button type="button" class="btn btn-sm btn-outline-light"><span>Archive</span></button>
         <button type="button" class="btn btn-sm btn-danger"><span>Delete</span></button>
       </div>
@@ -26,35 +27,35 @@ section: components
   <div class="highlight">
     <pre><code class="language-html">&lt;div class="boodoo-floating-bar d-flex align-items-center justify-content-between p-1 bg-dark text-white rounded shadow-lg"&gt;
   &lt;div&gt;
-    &lt;span class="badge bg-primary me-2"&gt;&lt;span&gt;3 items selected&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="badge bg-primary me-0.5"&gt;&lt;span&gt;3 items selected&lt;/span&gt;&lt;/span&gt;
     &lt;span class="small text-muted"&gt;&lt;span&gt;Ready for batch processing&lt;/span&gt;&lt;/span&gt;
   &lt;/div&gt;
-  &lt;div class="d-flex gap-2"&gt;
+  &lt;div class="d-flex gap-1"&gt;
     &lt;button type="button" class="btn btn-sm btn-outline-light"&gt;&lt;span&gt;Archive&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" class="btn btn-sm btn-danger"&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Badge, Button, FloatingBar } from 'boodoo/react';
+    <template class="highlight-react">import { Badge, Button, FloatingBar } from 'boodoo/react';
 
-export default function App() {
-  return (
-    &lt;FloatingBar
+      export default function App() {
+      return (
+      &lt;FloatingBar
       open
       position="bottom"
       className="d-flex align-items-center justify-content-between p-1 bg-dark text-white rounded shadow-lg"
-    &gt;
+      &gt;
       &lt;div className="d-flex align-items-center gap-1"&gt;
-        &lt;Badge variant="primary"&gt;3 items selected&lt;/Badge&gt;
-        &lt;span className="small text-muted"&gt;Ready for batch processing&lt;/span&gt;
+      &lt;Badge variant="primary"&gt;3 items selected&lt;/Badge&gt;
+      &lt;span className="small text-muted"&gt;Ready for batch processing&lt;/span&gt;
       &lt;/div&gt;
       &lt;div className="d-flex gap-1"&gt;
-        &lt;Button variant="light" outline size="sm"&gt;Archive&lt;/Button&gt;
-        &lt;Button variant="danger" size="sm"&gt;Delete&lt;/Button&gt;
+      &lt;Button variant="light" outline size="sm"&gt;Archive&lt;/Button&gt;
+      &lt;Button variant="danger" size="sm"&gt;Delete&lt;/Button&gt;
       &lt;/div&gt;
-    &lt;/FloatingBar&gt;
-  );
-}</template>
-</div>
+      &lt;/FloatingBar&gt;
+      );
+      }</template>
+  </div>
 </section>
 
 <section class="docs-section">

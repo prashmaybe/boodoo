@@ -40,21 +40,21 @@ order: 17
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { Card, Placeholder } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;Card className="demo-card-sm"&gt;
-      &lt;h5 className="card-title placeholder-glow"&gt;
-        &lt;Placeholder col={6} /&gt;
-      &lt;/h5&gt;
-      &lt;p className="card-text placeholder-glow"&gt;
-        &lt;Placeholder col={7} /&gt;
-        &lt;Placeholder col={4} /&gt;
-        &lt;Placeholder col={4} /&gt;
-        &lt;Placeholder col={6} /&gt;
-      &lt;/p&gt;
+    &lt;h5 className="card-title placeholder-glow"&gt;
+    &lt;Placeholder col={6} /&gt;
+    &lt;/h5&gt;
+    &lt;p className="card-text placeholder-glow"&gt;
+    &lt;Placeholder col={7} /&gt;
+    &lt;Placeholder col={4} /&gt;
+    &lt;Placeholder col={4} /&gt;
+    &lt;Placeholder col={6} /&gt;
+    &lt;/p&gt;
     &lt;/Card&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="width">Width</h2>
@@ -73,14 +73,14 @@ export default function App() {
 &lt;div class=&quot;placeholder placeholder-lg col-6 placeholder-wave&quot;&gt;&lt;/div&gt;</code></pre>
   <template class="highlight-react">import { Placeholder } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;div className="d-flex gap-4 align-items-center"&gt;
-      &lt;Placeholder col={6} size="lg" animation="glow" /&gt;
-      &lt;Placeholder col={6} size="lg" animation="wave" /&gt;
+    &lt;Placeholder col={6} size="lg" animation="glow" /&gt;
+    &lt;Placeholder col={6} size="lg" animation="wave" /&gt;
     &lt;/div&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="sizes">Sizes</h2>
@@ -97,23 +97,23 @@ export default function App() {
 &lt;span class=&quot;placeholder col-8 placeholder-lg&quot;&gt;&lt;/span&gt;</code></pre>
   <template class="highlight-react">import { Placeholder } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;div className="d-flex flex-column gap-2"&gt;
-      &lt;Placeholder col={8} size="xs" /&gt;
-      &lt;Placeholder col={8} size="sm" /&gt;
-      &lt;Placeholder col={8} /&gt;
-      &lt;Placeholder col={8} size="lg" /&gt;
+    &lt;Placeholder col={8} size="xs" /&gt;
+    &lt;Placeholder col={8} size="sm" /&gt;
+    &lt;Placeholder col={8} /&gt;
+    &lt;Placeholder col={8} size="lg" /&gt;
     &lt;/div&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="skeleton">Skeleton</h2>
 <p>For a full shimmer skeleton, use <code>.skeleton</code> with size/shape helpers <code>.skeleton-circle</code>,
   <code>.skeleton-text</code>.
 </p>
-<div class="bd-example d-flex gap-3">
+<div class="bd-example d-flex gap-1">
   <span class="skeleton skeleton-circle demo-skeleton-avatar"></span>
   <div class="w-75">
     <div class="skeleton skeleton-text mb-2 demo-skeleton-line-1"></div>
@@ -130,16 +130,16 @@ export default function App() {
 &lt;/div&gt;</code></pre>
   <template class="highlight-react">import { Skeleton } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;div className="d-flex gap-3"&gt;
-      &lt;Skeleton variant="circle" className="demo-skeleton-avatar" /&gt;
-      &lt;div className="w-75"&gt;
-        &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-1" /&gt;
-        &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-2" /&gt;
-        &lt;Skeleton variant="text" className="demo-skeleton-line-3" /&gt;
-      &lt;/div&gt;
+    &lt;Skeleton variant="circle" className="demo-skeleton-avatar" /&gt;
+    &lt;div className="w-75"&gt;
+    &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-1" /&gt;
+    &lt;Skeleton variant="text" className="mb-2 demo-skeleton-line-2" /&gt;
+    &lt;Skeleton variant="text" className="demo-skeleton-line-3" /&gt;
     &lt;/div&gt;
-  );
-}</template>
+    &lt;/div&gt;
+    );
+    }</template>
 </div>

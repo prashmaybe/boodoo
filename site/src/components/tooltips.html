@@ -5,22 +5,25 @@ section: components
 order: 23
 -->
 <h1>Tooltips</h1>
-<p class="lead">Documentation and examples for adding boodoo tooltips — small, interactive popups that appear on hover or
+<p class="lead">Documentation and examples for adding boodoo tooltips — small, interactive popups that appear on hover
+  or
   focus.</p>
 
 <h2 id="overview">Overview</h2>
-<p>Tooltips display a small piece of information when the user hovers, focuses, or taps an element. boodoo's tooltips are
+<p>Tooltips display a small piece of information when the user hovers, focuses, or taps an element. boodoo's tooltips
+  are
   dependency-free (no Popper), initialized from <code>data-boodoo-toggle="tooltip"</code>, and support four placements
   plus keyboard accessibility via <code>data-boodoo-trigger</code>.</p>
 
 <div class="bd-callout bd-callout-warning">
-  <p class="mb-0"><strong>Heads up:</strong> Tooltips are disabled for disabled elements. If you need tooltips on disabled buttons, wrap
-  them in a positioned parent and the tooltip goes on the wrapper.</p>
+  <p class="mb-0"><strong>Heads up:</strong> Tooltips are disabled for disabled elements. If you need tooltips on
+    disabled buttons, wrap
+    them in a positioned parent and the tooltip goes on the wrapper.</p>
 </div>
 
 <h2 id="example">Example: enable tooltips everywhere</h2>
 <p>A tooltip on a button, toggled on hover:</p>
-<div class="bd-example d-flex gap-3">
+<div class="bd-example d-flex gap-1">
   <button type="button" class="btn btn-secondary ripple" data-boodoo-toggle="tooltip" data-boodoo-placement="top"
     data-boodoo-title="Tooltip on top">Tooltip on top</button>
   <button type="button" class="btn btn-secondary" data-boodoo-toggle="tooltip" data-boodoo-placement="bottom"
@@ -38,24 +41,24 @@ order: 23
 &lt;/button&gt;</code></pre>
   <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;div className="d-flex gap-3 flex-wrap"&gt;
-      &lt;Tooltip content="Tooltip on top" placement="top"&gt;
-        &lt;Button variant="secondary"&gt;Tooltip on top&lt;/Button&gt;
-      &lt;/Tooltip&gt;
-      &lt;Tooltip content="Tooltip on bottom" placement="bottom"&gt;
-        &lt;Button variant="secondary"&gt;Tooltip on bottom&lt;/Button&gt;
-      &lt;/Tooltip&gt;
-      &lt;Tooltip content="Tooltip on start" placement="start"&gt;
-        &lt;Button variant="secondary"&gt;Tooltip on start&lt;/Button&gt;
-      &lt;/Tooltip&gt;
-      &lt;Tooltip content="Tooltip on end" placement="end"&gt;
-        &lt;Button variant="secondary"&gt;Tooltip on end&lt;/Button&gt;
-      &lt;/Tooltip&gt;
+    &lt;Tooltip content="Tooltip on top" placement="top"&gt;
+    &lt;Button variant="secondary"&gt;Tooltip on top&lt;/Button&gt;
+    &lt;/Tooltip&gt;
+    &lt;Tooltip content="Tooltip on bottom" placement="bottom"&gt;
+    &lt;Button variant="secondary"&gt;Tooltip on bottom&lt;/Button&gt;
+    &lt;/Tooltip&gt;
+    &lt;Tooltip content="Tooltip on start" placement="start"&gt;
+    &lt;Button variant="secondary"&gt;Tooltip on start&lt;/Button&gt;
+    &lt;/Tooltip&gt;
+    &lt;Tooltip content="Tooltip on end" placement="end"&gt;
+    &lt;Button variant="secondary"&gt;Tooltip on end&lt;/Button&gt;
+    &lt;/Tooltip&gt;
     &lt;/div&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="markup">Markup</h2>
@@ -83,13 +86,13 @@ export default function App() {
         data-boodoo-title="Click to show"&gt;Click&lt;/button&gt;</code></pre>
   <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;Tooltip content="Click to show" data-boodoo-trigger="click"&gt;
-      &lt;Button variant="secondary"&gt;Click&lt;/Button&gt;
+    &lt;Button variant="secondary"&gt;Click&lt;/Button&gt;
     &lt;/Tooltip&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="delay">Delay</h2>
@@ -99,13 +102,13 @@ export default function App() {
         data-boodoo-title="Delayed"&gt;Delayed tooltip&lt;/button&gt;</code></pre>
   <template class="highlight-react">import { Button, Tooltip } from 'boodoo/react';
 
-export default function App() {
-  return (
+    export default function App() {
+    return (
     &lt;Tooltip content="Delayed" data-boodoo-delay="250"&gt;
-      &lt;Button variant="secondary"&gt;Delayed tooltip&lt;/Button&gt;
+    &lt;Button variant="secondary"&gt;Delayed tooltip&lt;/Button&gt;
     &lt;/Tooltip&gt;
-  );
-}</template>
+    );
+    }</template>
 </div>
 
 <h2 id="js">JavaScript</h2>
