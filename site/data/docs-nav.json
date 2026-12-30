@@ -101,6 +101,26 @@
       {
         "route": "getting-started/create-boodoo",
         "title": "create-boodoo CLI"
+      },
+      {
+        "route": "getting-started/modern-frameworks",
+        "title": "Modern Frameworks"
+      },
+      {
+        "route": "getting-started/playground",
+        "title": "Playground"
+      },
+      {
+        "route": "getting-started/theme-studio",
+        "title": "Theme Studio"
+      },
+      {
+        "route": "getting-started/contrast-checker",
+        "title": "Contrast Checker"
+      },
+      {
+        "route": "getting-started/css-purger",
+        "title": "CSS Purger"
       }
     ]
   },
@@ -155,6 +175,10 @@
       {
         "route": "content/figures",
         "title": "Figures"
+      },
+      {
+        "route": "content/markdown",
+        "title": "Markdown"
       }
     ]
   },
@@ -204,6 +228,10 @@
       {
         "route": "forms/validation",
         "title": "Validation"
+      },
+      {
+        "route": "forms/password-meter",
+        "title": "Password Meter"
       }
     ]
   },
