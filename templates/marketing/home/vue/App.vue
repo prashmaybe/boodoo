@@ -39,7 +39,7 @@ const features = [
         <div v-for="f in features" :key="f.title" class="col-12 col-md-4">
           <div class="card">
             <div class="card-body">
-              <h2 class="h5 mb-2">{{ f.title }}</h2>
+              <h2 class="mb-2">{{ f.title }}</h2>
               <p class="text-muted mb-0">{{ f.desc }}</p>
             </div>
           </div>

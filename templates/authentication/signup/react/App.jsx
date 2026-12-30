@@ -18,7 +18,7 @@ export default function SignupTemplate({ variation = 'minimal' }) {
           <div className="card shadow-sm">
             <div className="card-body p-4">
               <header className="text-center mb-4">
-                <h1 className="h3 mb-1">Create your account</h1>
+                <h1 className="mb-1">Create your account</h1>
                 <p className="text-muted mb-0">Start building with BooDoo in seconds</p>
               </header>
               <form onSubmit={handleSubmit}>

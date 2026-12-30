@@ -611,3 +611,11 @@ export function KpiCard(props: {
   trend?: string;
   style?: any;
 }): any;
+
+export declare const NativeWindow: ComponentType<any>;
+export declare const NativeTitlebar: ComponentType<any>;
+export declare const NativeButton: ComponentType<any>;
+export declare const NativeCard: ComponentType<any>;
+export declare const NativeSidebar: ComponentType<any>;
+export declare const NativeAppBar: ComponentType<any>;
+export declare const NativeToolbar: ComponentType<any>;

@@ -19,7 +19,7 @@
 }
 
 .nav-pills .nav-link.active {
-  color: #fff;
+  color: var(--boodoo-white, #fff);
   background-color: var(--boodoo-primary);
   border-radius: var(--boodoo-border-radius);
 }
@@ -36,7 +36,7 @@
 
     &.active {
       color: var(--boodoo-primary);
-      background-color: rgba(124, 58, 237, 0.08);
+      background-color: rgba(var(--boodoo-primary-rgb), 0.08);
 
       &::before {
         content: "";

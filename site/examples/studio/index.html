@@ -21,47 +21,14 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/brand/boodoo-icon.svg">
   <link rel="stylesheet" href="../../dist/css/boodoo.min.css">
   <link rel="stylesheet" href="../../dist/css/boodoo-react.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
   <link rel="stylesheet" href="../../assets/docs.css">
-  <style>
-    .studio-viewport {
-      min-height: calc(100vh - 60px);
-    }
-
-    .studio-sidebar {
-      background-color: var(--boodoo-card-bg);
-      border-right: 1px solid var(--boodoo-border-subtle);
-      height: calc(100vh - 60px);
-      overflow-y: auto;
-    }
-
-    .studio-canvas {
-      background-color: var(--boodoo-body-alt-bg);
-      height: calc(100vh - 60px);
-      overflow-y: auto;
-    }
-
-    .preview-box {
-      background-color: var(--boodoo-card-bg);
-      border: 1px solid var(--boodoo-border-subtle);
-      border-radius: var(--boodoo-border-radius-lg);
-    }
-
-    .code-preview-pane {
-      background-color: #1e1e2e;
-      color: #cdd6f4;
-      border-radius: var(--boodoo-border-radius);
-      padding: 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      overflow-x: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
   <!-- Header Bar -->
-  <header class="navbar navbar-dark sticky-top bg-dark flex-nowrap py-1 px-2 shadow">
+  <header class="navbar navbar-dark sticky-top studio-header flex-nowrap py-1 px-2 shadow">
     <div class="d-flex align-items-center gap-2">
       <a class="navbar-brand me-0 fw-bold text-white d-flex align-items-center gap-2" href="../index.html">
         <img src="../../assets/brand/boodoo-icon.svg" alt="boodoo" height="22" width="22">

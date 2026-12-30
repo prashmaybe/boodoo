@@ -44,7 +44,7 @@
       rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
   <link rel="stylesheet" href="assets/docs.css">
   <script type="application/ld+json">
   {
@@ -65,7 +65,7 @@
       "name": "Pebble Benders",
       "url": "https://pebblebenders.com/"
     },
-    "softwareVersion": "1.3.9",
+    "softwareVersion": "1.4.9",
     "license": "https://github.com/prashmaybe/boodoo/blob/main/LICENSE"
   }
   </script>
@@ -133,32 +133,72 @@
             <li class="nav-item"><a class="nav-link" href="examples/"><span>Examples</span></a></li>
             <li class="nav-item"><a class="nav-link" href="registry/"><span>Registry</span></a></li>
           </ul>
-          <div class="d-flex align-items-center gap-2 nav-row-secondary-actions">
+          <div class="d-flex align-items-center gap-1 nav-row-secondary-actions">
             <!-- Version Switcher Dropdown -->
             <div class="dropdown d-inline-block">
               <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill py-0 px-2 fw-medium"
                 type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
-                <span>v{{version}}</span>
+                <span>v1.4.9</span>
               </button>
-              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm version-dropdown-menu">
                 <li><span class="dropdown-header">Active Release</span></li>
-                <li><a class="dropdown-item active d-flex justify-content-between align-items-center"
-                    href="docs/about/changelog.html"><span>v{{version}} (Latest)</span> <span
-                      class="badge bg-primary">Current</span></a></li>
+                <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-0.5 text-nowrap flex-column"
+                    href="docs/about/changelog.html"><span>v1.4.9 (Latest)</span> <span
+                      class="badge bg-light text-primary">Current</span></a></li>
                 <li>
                   <hr class="dropdown-divider">
                 </li>
                 <li><span class="dropdown-header">Release Archives</span></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.5"
-                    target="_blank" rel="noopener"><span>v1.3.5</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.4"
-                    target="_blank" rel="noopener"><span>v1.3.4</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.3"
-                    target="_blank" rel="noopener"><span>v1.3.3</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.2"
-                    target="_blank" rel="noopener"><span>v1.3.2</span></a></li>
-                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.1"
-                    target="_blank" rel="noopener"><span>v1.3.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.9" target="_blank" rel="noopener"><span>v1.4.9</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.8" target="_blank" rel="noopener"><span>v1.4.8</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.7" target="_blank" rel="noopener"><span>v1.4.7</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.6" target="_blank" rel="noopener"><span>v1.4.6</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.5" target="_blank" rel="noopener"><span>v1.4.5</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.4" target="_blank" rel="noopener"><span>v1.4.4</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.3" target="_blank" rel="noopener"><span>v1.4.3</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.2" target="_blank" rel="noopener"><span>v1.4.2</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.1" target="_blank" rel="noopener"><span>v1.4.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.0" target="_blank" rel="noopener"><span>v1.4.0</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.9" target="_blank" rel="noopener"><span>v1.3.9</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.8" target="_blank" rel="noopener"><span>v1.3.8</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.7" target="_blank" rel="noopener"><span>v1.3.7</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.6" target="_blank" rel="noopener"><span>v1.3.6</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.5" target="_blank" rel="noopener"><span>v1.3.5</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.4" target="_blank" rel="noopener"><span>v1.3.4</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.3" target="_blank" rel="noopener"><span>v1.3.3</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.2" target="_blank" rel="noopener"><span>v1.3.2</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.1" target="_blank" rel="noopener"><span>v1.3.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.3.0" target="_blank" rel="noopener"><span>v1.3.0</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.9" target="_blank" rel="noopener"><span>v1.2.9</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.8" target="_blank" rel="noopener"><span>v1.2.8</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.7" target="_blank" rel="noopener"><span>v1.2.7</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.6" target="_blank" rel="noopener"><span>v1.2.6</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.5" target="_blank" rel="noopener"><span>v1.2.5</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.4" target="_blank" rel="noopener"><span>v1.2.4</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.3" target="_blank" rel="noopener"><span>v1.2.3</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.2" target="_blank" rel="noopener"><span>v1.2.2</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.1" target="_blank" rel="noopener"><span>v1.2.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.2.0" target="_blank" rel="noopener"><span>v1.2.0</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.9" target="_blank" rel="noopener"><span>v1.1.9</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.8" target="_blank" rel="noopener"><span>v1.1.8</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.7" target="_blank" rel="noopener"><span>v1.1.7</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.6" target="_blank" rel="noopener"><span>v1.1.6</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.5" target="_blank" rel="noopener"><span>v1.1.5</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.4" target="_blank" rel="noopener"><span>v1.1.4</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.3" target="_blank" rel="noopener"><span>v1.1.3</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.2" target="_blank" rel="noopener"><span>v1.1.2</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.1" target="_blank" rel="noopener"><span>v1.1.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.1.0" target="_blank" rel="noopener"><span>v1.1.0</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.9" target="_blank" rel="noopener"><span>v1.0.9</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.8" target="_blank" rel="noopener"><span>v1.0.8</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.7" target="_blank" rel="noopener"><span>v1.0.7</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.6" target="_blank" rel="noopener"><span>v1.0.6</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.5" target="_blank" rel="noopener"><span>v1.0.5</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.4" target="_blank" rel="noopener"><span>v1.0.4</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.3" target="_blank" rel="noopener"><span>v1.0.3</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.2" target="_blank" rel="noopener"><span>v1.0.2</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.1" target="_blank" rel="noopener"><span>v1.0.1</span></a></li>
+                <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.0.0" target="_blank" rel="noopener"><span>v1.0.0</span></a></li>
                 <li><a class="dropdown-item" href="https://github.com/prashmaybe/boodoo/releases" target="_blank"
                     rel="noopener"><span>All Releases &rarr;</span></a></li>
               </ul>
@@ -249,7 +289,8 @@
                 <span>Copy</span>
               </button>
             </div>
-            <pre><code id="terminalCode"><span class="terminal-prompt">$</span> npm install boodoo
+            <pre
+              tabindex="0"><code id="terminalCode"><span class="terminal-prompt">$</span> npm install boodoo
 <span class="terminal-prompt">$</span> sass scss/boodoo.scss css/boodoo.css
 <span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>   <span class="terminal-comment"># 92 components · 150+ utilities</span></code></pre>
           </div>
@@ -343,7 +384,7 @@
           <div class="col-lg-6">
             <div class="card shadow-sm border-0 p-4">
               <p class="small text-muted fw-semibold mb-2">Run in your terminal</p>
-              <pre class="mb-3 p-3 rounded bg-light"><code>npx create-boodoo my-app
+              <pre tabindex="0" class="mb-3 p-3 rounded bg-light"><code>npx create-boodoo my-app
 cd my-app
 npm run dev</code></pre>
               <p class="small text-muted mb-0">Supports <code>--template react</code>, <code>--template vue</code>,
@@ -371,7 +412,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 1</span>
               <h3 class="fw-bold">Install package</h3>
               <p class="text-muted small mb-1">Add <code>boodoo</code> with zero runtime dependencies.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>npm install boodoo</code></pre>
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>npm install boodoo</code></pre>
             </div>
           </div>
           <div class="col-md-4">
@@ -379,7 +420,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 2</span>
               <h3 class="fw-bold">Import CSS in <code>main.jsx</code></h3>
               <p class="text-muted small mb-1">Load component styles and <code>--boodoo-*</code> tokens.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>import 'boodoo/css';</code></pre>
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>import 'boodoo/css';</code></pre>
             </div>
           </div>
           <div class="col-md-4">
@@ -387,7 +428,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 3</span>
               <h3 class="fw-bold">Use classes &amp; hooks</h3>
               <p class="text-muted small mb-1">Combine Boodoo classes with <code>boodoo/react</code> hooks.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>import { useDisclosure } from 'boodoo/react';
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>import { useDisclosure } from 'boodoo/react';
 &lt;button className="btn btn-primary"&gt;Go&lt;/button&gt;</code></pre>
             </div>
           </div>
@@ -515,7 +556,7 @@ npm run dev</code></pre>
                   <span>Copy MCP Config</span>
                 </button>
               </div>
-              <pre class="bg-dark text-light py-2 px-2 rounded mb-2"><code id="mcpConfigCode">{
+              <pre tabindex="0" class="bg-dark text-light py-2 px-2 rounded mb-2"><code id="mcpConfigCode">{
   "mcpServers": {
     "boodoo": {
       "command": "npx",
@@ -642,7 +683,7 @@ npm run dev</code></pre>
                       Native</span></button>
                 </div>
               </div>
-              <pre class="bg-dark text-light p-1 rounded mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
+              <pre tabindex="0" class="bg-dark text-light p-1 rounded mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
   Open Modal
 &lt;/button&gt;</code></pre>
             </div>
@@ -655,9 +696,9 @@ npm run dev</code></pre>
               <h5 class="fw-bold mb-1"><span>Migrate from Bootstrap</span></h5>
               <p class="text-muted small mb-2"><span>Convert legacy Bootstrap classes to Boodoo automatically across
                   HTML, JSX, and Vue templates:</span></p>
-              <pre
+              <pre tabindex="0"
                 class="bg-dark text-light p-1 rounded mb-2"><code>$ npx boodoo migrate ./src --from bootstrap</code></pre>
-              <div class="d-flex flex-wrap gap-2 mt-auto pt-2 border-top">
+              <div class="d-flex flex-wrap gap-1 mt-auto pt-2 border-top">
                 <a class="btn btn-sm btn-outline-primary rounded-pill" href="examples/"><span>Live Examples</span></a>
                 <a class="btn btn-sm btn-outline-secondary rounded-pill"
                   href="https://stackblitz.com/github/prashmaybe/boodoo/tree/main/examples/vanilla-js/combobox"
@@ -941,7 +982,7 @@ npm run dev</code></pre>
                       Native)</span></span>
                 </div>
               </div>
-              <pre><code><span class="terminal-comment">// Zero-bloat mobile component with Boodoo</span>
+              <pre tabindex="0"><code><span class="terminal-comment">// Zero-bloat mobile component with Boodoo</span>
 <span class="terminal-prompt">import</span> { BoodooProvider, Card, Button, Badge } <span class="terminal-prompt">from</span> <span class="terminal-success">'boodoo/react-native'</span>;
 
 <span class="terminal-prompt">export default function</span> <span class="text-warning">App</span>() {
@@ -1127,7 +1168,7 @@ npm run dev</code></pre>
                   <span class="small fw-semibold text-muted"><span>Drop into your project:</span></span>
                   <span class="small text-muted"><span>HTML snippet</span></span>
                 </div>
-                <pre class="mb-0 text-start"><code class="small text-dark">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css"&gt;
+                <pre tabindex="0" class="mb-0 text-start"><code class="small text-dark">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css"&gt;
 &lt;i class="hi-bolt text-warning icon-lg"&gt;&lt;/i&gt;</code></pre>
               </div>
 
@@ -1177,7 +1218,7 @@ npm run dev</code></pre>
                 <span>Copy snippet</span>
               </button>
             </div>
-            <pre><code id="installSnippet"><span class="terminal-comment">&lt;!-- Drop CSS &amp; JS directly in your &lt;head&gt; --&gt;</span>
+            <pre tabindex="0"><code id="installSnippet"><span class="terminal-comment">&lt;!-- Drop CSS &amp; JS directly in your &lt;head&gt; --&gt;</span>
 <span class="terminal-prompt">&lt;link href="{{cdnCssMin}}" rel="stylesheet"&gt;</span>
 <span class="terminal-prompt">&lt;script src="{{cdnJsRaw}}"&gt;&lt;/script&gt;</span></code></pre>
           </div>

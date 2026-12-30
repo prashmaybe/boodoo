@@ -37,13 +37,13 @@
     }
 
     &::-webkit-color-swatch {
-      border: 1px solid rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(var(--boodoo-black-rgb), 0.15);
       border-radius: var(--boodoo-border-radius-sm);
-      box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.2);
+      box-shadow: inset 0 0 1px rgba(var(--boodoo-black-rgb), 0.2);
     }
 
     &::-moz-color-swatch {
-      border: 1px solid rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(var(--boodoo-black-rgb), 0.15);
       border-radius: var(--boodoo-border-radius-sm);
     }
   }
@@ -62,8 +62,8 @@
     width: 2rem;
     height: 2rem;
     border-radius: var(--boodoo-border-radius-sm);
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(var(--boodoo-black-rgb), 0.12);
+    box-shadow: inset 0 0 0 1px rgba(var(--boodoo-white-rgb), 0.2);
     flex-shrink: 0;
   }
 }
@@ -99,7 +99,7 @@
   &:hover {
     transform: scale(1.15);
     z-index: 1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(var(--boodoo-black-rgb), 0.2);
   }
 
   &.active,
@@ -113,11 +113,11 @@
 
     &::after {
       content: "✓";
-      color: #fff;
+      color: var(--boodoo-white, #fff);
       font-size: 0.875rem;
       font-weight: bold;
       line-height: 1;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 2px rgba(var(--boodoo-black-rgb), 0.6);
     }
   }
 
@@ -162,10 +162,10 @@
   .color-picker-alpha {
     height: 0.75rem;
     border-radius: 9999px;
-    background-image: linear-gradient(45deg, #ccc 25%, transparent 25%),
-      linear-gradient(-45deg, #ccc 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #ccc 75%),
-      linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-image: linear-gradient(45deg, var(--boodoo-gray-300, #ccc) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--boodoo-gray-300, #ccc) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--boodoo-gray-300, #ccc) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--boodoo-gray-300, #ccc) 75%);
     background-size: 8px 8px;
     background-position: 0 0, 0 4px, 4px -4px, -4px 0;
   }

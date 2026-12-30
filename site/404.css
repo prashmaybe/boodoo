@@ -1,0 +1,84 @@
+.error-hero {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.error-card {
+  max-width: 680px;
+  width: 100%;
+  background: var(--bd-glass-bg, rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--bd-border-color, rgba(124, 58, 237, 0.15));
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-primary-rgb), 0.85);
+  text-align: center;
+}
+
+[data-boodoo-theme="dark"] .error-card {
+  background: rgba(var(--site-rgb-15-23-42), 0.85);
+  border-color: rgba(var(--site-rgb-167-139-250), 0.2);
+  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-black-rgb), 0.15);
+}
+
+.error-code {
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, var(--boodoo-primary) 0%, var(--site-color-c084fc) 50%, var(--boodoo-info) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.error-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 50rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: rgba(var(--boodoo-primary-rgb), 0.15);
+  color: var(--boodoo-primary);
+  margin-bottom: 1.5rem;
+}
+
+[data-boodoo-theme="dark"] .error-badge {
+  background: rgba(var(--site-rgb-167-139-250), 0.15);
+  color: var(--site-color-c084fc);
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.quick-link-item {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--bd-border-color, rgba(0, 0, 0, 0.08));
+  background: var(--bd-bg-card, #ffffff);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+[data-boodoo-theme="dark"] .quick-link-item {
+  background: rgba(var(--site-rgb-30-41-59), 0.7);
+  border-color: rgba(var(--boodoo-white-rgb), 0.5);
+}
+
+.quick-link-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--boodoo-primary);
+  color: var(--boodoo-primary);
+}

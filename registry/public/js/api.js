@@ -111,7 +111,7 @@ export function findLocalComponent(name) {
     return {
       ...core,
       version: 'core',
-      boodooVersion: '>=1.4.8',
+      boodooVersion: '>=1.4.9',
       downloads: 0,
       author: { name: 'Boodoo Framework', github: 'prashmaybe' },
       files: [],

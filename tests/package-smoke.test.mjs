@@ -169,11 +169,10 @@ test('Package Artifact Smoke: package.json exports mapping and built assets', as
 
   await t.test('11. Full public API parity assertion across source entry, ESM bundle, CJS bundle, and TypeScript definitions', async () => {
     const entrySrc = readFileSync(resolve(root, 'js/boodoo.js'), 'utf8');
-    const exportBlockMatch = entrySrc.match(/export\s*\{([^}]+)\};/);
-    assert.ok(exportBlockMatch, 'js/boodoo.js must have an export { ... } block');
-    const entryNamedExports = exportBlockMatch[1]
-      .split(',')
-      .map((s) => s.trim())
+    const exportBlockMatches = [...entrySrc.matchAll(/export\s*\{([^}]+)\};/g)];
+    assert.ok(exportBlockMatches.length > 0, 'js/boodoo.js must have at least one export { ... } block');
+    const entryNamedExports = exportBlockMatches
+      .flatMap((m) => m[1].split(',').map((s) => s.trim()))
       .filter(Boolean);
 
     assert.ok(entryNamedExports.length >= 45, `Expected >= 45 named exports in js/boodoo.js, got ${entryNamedExports.length}`);
@@ -227,7 +226,7 @@ test('Package Artifact Smoke: package.json exports mapping and built assets', as
     const jsFiles = [
       'hooks.js', 'theme.js', 'typography.js', 'layout.js', 'buttons.js',
       'surfaces.js', 'inputs.js', 'data-display.js', 'feedback.js',
-      'lists.js', 'navigation.js', 'overlays.js'
+      'lists.js', 'navigation.js', 'overlays.js', 'advanced.js', 'native.js'
     ];
     const exported = new Set();
     for (const file of jsFiles) {

@@ -95,13 +95,13 @@
   background: linear-gradient(135deg, $boodoo-primary, $boodoo-accent);
 }
 .gradient-success {
-  background: linear-gradient(135deg, $boodoo-success, #34d399);
+  background: linear-gradient(135deg, $boodoo-success, var(--boodoo-color-34d399, #34d399));
 }
 .gradient-info {
   background: linear-gradient(135deg, $boodoo-info, $boodoo-primary);
 }
 .gradient-warning {
-  background: linear-gradient(135deg, $boodoo-warning, #f97316);
+  background: linear-gradient(135deg, $boodoo-warning, var(--boodoo-orange, #f97316));
 }
 .gradient-danger {
   background: linear-gradient(135deg, $boodoo-danger, $boodoo-accent);
@@ -282,7 +282,7 @@
 .hover-shadow-none:hover { box-shadow: none !important; }
 .hover-shadow-sm:hover   { box-shadow: $boodoo-box-shadow-sm !important; }
 .hover-shadow:hover      { box-shadow: $boodoo-box-shadow !important; }
-.hover-shadow-md:hover   { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important; }
+.hover-shadow-md:hover   { box-shadow: 0 4px 6px -1px rgba(var(--boodoo-black-rgb), 0.1) !important; }
 .hover-shadow-lg:hover   { box-shadow: $boodoo-box-shadow-lg !important; }
 
 // Hover theme colors & backgrounds
@@ -372,11 +372,11 @@
 
 // Login & Hero Aesthetic Gradients
 .bg-login-gradient {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(91, 33, 230, 0.03) 50%, rgba(244, 63, 94, 0.06) 100%);
+  background: linear-gradient(135deg, rgba(var(--boodoo-primary-rgb), 0.08) 0%, rgba(91, 33, 230, 0.03) 50%, rgba(244, 63, 94, 0.06) 100%);
 }
 
 .bg-hero-gradient {
-  background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(var(--boodoo-primary-rgb), 0.12) 0%, rgba(var(--boodoo-white-rgb), 0) 70%);
 }
 
 // Feature Cards
@@ -390,7 +390,7 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 24px -8px rgba(var(--boodoo-black-rgb), 0.1);
     border-color: var(--boodoo-primary);
   }
 }

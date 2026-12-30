@@ -36,7 +36,7 @@
   color: var(--boodoo-body-color, #1e293b);
   border-top-left-radius: var(--boodoo-radius-xl, 1.25rem);
   border-top-right-radius: var(--boodoo-radius-xl, 1.25rem);
-  box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.15), 0 -8px 10px -6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -10px 25px -5px rgba(var(--boodoo-black-rgb), 0.15), 0 -8px 10px -6px rgba(var(--boodoo-black-rgb), 0.1);
   z-index: var(--boodoo-zindex-modal, 1050);
   display: flex;
   flex-direction: column;

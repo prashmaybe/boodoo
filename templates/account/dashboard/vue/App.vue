@@ -16,7 +16,7 @@ const metrics = [
   <div class="container py-4" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
-        <h1 class="h3 mb-1">Overview</h1>
+        <h1 class="mb-1">Overview</h1>
         <p class="text-muted mb-0">Real-time metrics and recent activity</p>
       </div>
       <button type="button" class="btn btn-primary">New Report</button>
@@ -26,14 +26,14 @@ const metrics = [
         <div class="card">
           <div class="card-body">
             <p class="text-muted small mb-1">{{ m.label }}</p>
-            <h2 class="h4 mb-0">{{ m.value }}</h2>
+            <h2 class="mb-0">{{ m.value }}</h2>
           </div>
         </div>
       </div>
     </div>
     <div class="card">
       <div class="card-body">
-        <h2 class="h5 mb-3">Recent Activity</h2>
+        <h2 class="mb-3">Recent Activity</h2>
         <div class="table-responsive">
           <table class="table">
             <thead>

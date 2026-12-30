@@ -153,8 +153,8 @@
 
     .card-header,
     .card-footer {
-      background-color: rgba($boodoo-black, 0.08);
-      border-color: rgba($boodoo-black, 0.1);
+      background-color: rgba(var(--boodoo-black-rgb), 0.08);
+      border-color: rgba(var(--boodoo-black-rgb), 0.1);
     }
   }
 }

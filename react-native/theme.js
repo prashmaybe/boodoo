@@ -84,6 +84,9 @@ export const defaultLightTheme = {
     card: colors.white,
     text: colors.dark,
     textMuted: colors.gray500,
+    textSecondary: colors.gray500,
+    muted: colors.gray400,
+    darkCard: colors.darkCard,
     border: colors.gray200,
     notification: colors.danger,
     success: colors.success,
@@ -110,6 +113,9 @@ export const defaultDarkTheme = {
     card: colors.darkCard,
     text: colors.light,
     textMuted: colors.gray400,
+    textSecondary: colors.gray400,
+    muted: colors.gray500,
+    darkCard: colors.darkCard,
     border: colors.darkBorder,
     notification: '#fb7185',
     success: '#34d399',
@@ -130,7 +136,12 @@ const BoodooThemeContext = createContext(defaultLightTheme);
 
 export function BoodooProvider({ theme = 'light', customTheme = {}, children }) {
   const activeTheme = useMemo(() => {
-    const base = theme === 'dark' ? defaultDarkTheme : defaultLightTheme;
+    const base =
+      theme && typeof theme === 'object'
+        ? theme
+        : theme === 'dark'
+          ? defaultDarkTheme
+          : defaultLightTheme;
 
     // Detect baseSpacer or customized spacing scale to adapt component spacing dynamically
     let derivedComponentSpacing = {};

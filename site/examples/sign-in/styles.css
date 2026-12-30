@@ -1,0 +1,14 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 10%, rgba(var(--boodoo-primary-rgb), 0.15) 0%, rgba(var(--site-rgb-248-250-252), 1) 60%);
+}
+
+.form-signin {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+  margin: auto;
+}

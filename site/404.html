@@ -35,94 +35,9 @@
       rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="/dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
   <link rel="stylesheet" href="/assets/docs.css">
-  <style>
-    .error-hero {
-      min-height: calc(100vh - 140px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 1rem;
-    }
-
-    .error-card {
-      max-width: 680px;
-      width: 100%;
-      background: var(--bd-glass-bg, rgba(255, 255, 255, 0.85));
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--bd-border-color, rgba(124, 58, 237, 0.15));
-      border-radius: 1.5rem;
-      padding: 3rem 2rem;
-      box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.15);
-      text-align: center;
-    }
-
-    [data-boodoo-theme="dark"] .error-card {
-      background: rgba(15, 23, 42, 0.85);
-      border-color: rgba(167, 139, 250, 0.2);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-    }
-
-    .error-code {
-      font-size: 6rem;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.05em;
-      background: linear-gradient(135deg, #7c3aed 0%, #c084fc 50%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-    }
-
-    .error-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 1rem;
-      border-radius: 50rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      background: rgba(124, 58, 237, 0.1);
-      color: #7c3aed;
-      margin-bottom: 1.5rem;
-    }
-
-    [data-boodoo-theme="dark"] .error-badge {
-      background: rgba(167, 139, 250, 0.15);
-      color: #c084fc;
-    }
-
-    .quick-links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
-      margin-top: 2rem;
-      text-align: left;
-    }
-
-    .quick-link-item {
-      padding: 0.85rem 1rem;
-      border-radius: 0.75rem;
-      border: 1px solid var(--bd-border-color, rgba(0, 0, 0, 0.08));
-      background: var(--bd-bg-card, #ffffff);
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.2s ease;
-    }
-
-    [data-boodoo-theme="dark"] .quick-link-item {
-      background: rgba(30, 41, 59, 0.7);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .quick-link-item:hover {
-      transform: translateY(-2px);
-      border-color: #7c3aed;
-      color: #7c3aed;
-    }
-  </style>
+  <link rel="stylesheet" href="404.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9PTKD1079C"></script>
   <script>
@@ -187,7 +102,7 @@
             <li class="nav-item"><a class="nav-link" href="/examples/"><span>Examples</span></a></li>
             <li class="nav-item"><a class="nav-link" href="/registry/"><span>Registry</span></a></li>
           </ul>
-          <div class="d-flex align-items-center gap-2 nav-row-secondary-actions">
+          <div class="d-flex align-items-center gap-1 nav-row-secondary-actions">
             <a class="nav-link nav-github-link d-inline-flex align-items-center gap-1 text-muted"
               href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
               <i class="hi-github" aria-hidden="true"></i>
@@ -211,7 +126,7 @@
       <div class="error-badge">
         <span>⚠️</span> <span>Resource Unavailable or Page Moved</span>
       </div>
-      <h1 class="h3 fw-bold mb-3">Oops! We couldn't find that page</h1>
+      <h1 class="fw-bold mb-3">Oops! We couldn't find that page</h1>
       <p class="text-muted mb-4">
         The link you followed may be broken, deleted, or the URL may have been typed incorrectly.
         Explore our framework documentation or head back home.

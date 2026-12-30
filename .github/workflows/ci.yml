@@ -81,32 +81,35 @@ jobs:
           npm init -y
           npm install "$GITHUB_WORKSPACE/$TARBALL"
           node -e "
-            const boodoo = require('boodoo');
-            console.log('CJS Root export verified:', typeof boodoo.Modal === 'function');
-            import('boodoo').then(esm => {
-              console.log('ESM Root export verified:', typeof esm.Modal === 'function');
-            });
-            const tokens = require('boodoo/tokens');
-            console.log('Tokens export verified:', Boolean(tokens.colors && tokens.colors.primary));
-            import('boodoo/paper').then(paper => {
-              console.log('Paper theme export verified:', Boolean(paper.boodooPaperLightTheme));
-            });
+            const assert = require('node:assert/strict');
+            (async () => {
+              const boodoo = require('boodoo');
+              assert.equal(typeof boodoo.Modal, 'function', 'CJS Modal missing');
+              const esm = await import('boodoo');
+              assert.equal(typeof esm.Modal, 'function', 'ESM Modal missing');
+              const tokens = require('boodoo/tokens');
+              assert.ok(tokens.colors && tokens.colors.primary, 'Tokens primary missing');
+              assert.ok(tokens.typography && tokens.typography.fontFamily, 'CJS typography.fontFamily missing');
+              const paper = await import('boodoo/paper');
+              assert.ok(paper.boodooPaperLightTheme, 'Paper theme missing');
+              console.log('Core CJS/ESM/tokens/paper smoke checks passed');
+            })().catch((err) => { console.error(err); process.exit(1); });
           "
           # Verify optional peer integration wrappers when peer libraries are present
           npm install react react-dom vue svelte solid-js typescript @types/react @types/react-dom
           node -e "
-            import('boodoo/react').then(r => {
-              console.log('React hooks export verified:', typeof r.useDisclosure === 'function');
-            });
-            import('boodoo/vue').then(v => {
-              console.log('Vue composables export verified:', typeof v.useDisclosure === 'function');
-            });
-            import('boodoo/svelte').then(s => {
-              console.log('Svelte stores export verified:', typeof s.createDisclosure === 'function');
-            });
-            import('boodoo/solid').then(so => {
-              console.log('Solid primitives export verified:', typeof so.createDisclosure === 'function');
-            });
+            const assert = require('node:assert/strict');
+            (async () => {
+              const r = await import('boodoo/react');
+              assert.equal(typeof r.useDisclosure, 'function', 'React useDisclosure missing');
+              const v = await import('boodoo/vue');
+              assert.equal(typeof v.useDisclosure, 'function', 'Vue useDisclosure missing');
+              const s = await import('boodoo/svelte');
+              assert.equal(typeof s.createDisclosure, 'function', 'Svelte createDisclosure missing');
+              const so = await import('boodoo/solid');
+              assert.equal(typeof so.createDisclosure, 'function', 'Solid createDisclosure missing');
+              console.log('React/Vue/Svelte/Solid wrapper smoke checks passed');
+            })().catch((err) => { console.error(err); process.exit(1); });
           "
           # Verify consumer TypeScript compilation with installed definitions
           cat << 'EOF' > test-consumer.ts

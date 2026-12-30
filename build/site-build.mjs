@@ -314,7 +314,7 @@ function escapeHtml(str) {
 // Build table of contents from headings in body
 function renderToc(body) {
   const headings = [];
-  const re = /<h([23])\s+id="([^"]+)"[^>]*>(.*?)<\/h\1>/g;
+  const re = /<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/h\1>/g;
   let m;
   while ((m = re.exec(body)) !== null) {
     headings.push({ level: Number(m[1]), id: m[2], text: stripHtml(m[3]) });
@@ -375,9 +375,9 @@ export function renderVersionSwitcher(rootPrefix = '', version = VERSION) {
                 type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
                 <span>v${escapeHtml(version)}</span>
               </button>
-              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm version-dropdown-menu">
                 <li><span class="dropdown-header">Active Release</span></li>
-                <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-1 text-nowrap"
+                <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-0.5 text-nowrap flex-column"
                     href="${rootPrefix}docs/about/changelog.html"><span>v${escapeHtml(version)} (Latest)</span> <span
                       class="badge bg-light text-primary">Current</span></a></li>
                 <li>
@@ -529,6 +529,7 @@ function syncStaticSiteNav() {
     /(<button class="theme-toggle-btn"[\s\S]*?<\/button>)([\s\S]*?)(<button class="navbar-toggler)/;
   const mobileActionsRe =
     /<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">[\s\S]*?<\/div>/;
+  const versionSwitcherRe = /<!-- Version Switcher Dropdown -->[\s\S]*?<\/div>/;
   for (const t of targets) {
     if (!fs.existsSync(t.file)) continue;
     let html = fs.readFileSync(t.file, 'utf8');
@@ -544,6 +545,9 @@ function syncStaticSiteNav() {
     }
     if (mobileActionsRe.test(html)) {
       html = html.replace(mobileActionsRe, renderHeaderActionsMobile(t.rootPrefix));
+    }
+    if (versionSwitcherRe.test(html)) {
+      html = html.replace(versionSwitcherRe, renderVersionSwitcher(t.rootPrefix, VERSION));
     }
     if (html !== orig) {
       fs.writeFileSync(t.file, html);

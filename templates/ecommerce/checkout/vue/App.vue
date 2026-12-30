@@ -16,12 +16,12 @@ function handleSubmit() {
 
 <template>
   <main class="container py-5" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
-    <h1 class="h3 mb-4">Checkout</h1>
+    <h1 class="mb-4">Checkout</h1>
     <div class="row g-4">
       <div class="col-12 col-lg-7">
         <div class="card">
           <div class="card-body p-4">
-            <h2 class="h5 mb-3">Shipping Details</h2>
+            <h2 class="mb-3">Shipping Details</h2>
             <form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="checkout-name" class="form-label">Full name</label>
@@ -55,7 +55,7 @@ function handleSubmit() {
       <div class="col-12 col-lg-5">
         <div class="card">
           <div class="card-body p-4">
-            <h2 class="h5 mb-3">Order Summary</h2>
+            <h2 class="mb-3">Order Summary</h2>
             <div class="d-flex justify-content-between mb-2">
               <span>Studio Headphones</span>
               <strong>$199</strong>

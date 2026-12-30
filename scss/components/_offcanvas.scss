@@ -78,7 +78,7 @@
   z-index: $boodoo-zindex-offcanvas-backdrop;
   width: 100vw;
   height: 100vh;
-  background-color: rgba($boodoo-black, 0.5);
+  background-color: rgba(var(--boodoo-black-rgb), 0.5);
 
   &.fade {
     opacity: 0;

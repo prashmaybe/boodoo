@@ -115,7 +115,7 @@
   --boodoo-table-border-color: #{$boodoo-gray-800};
   --boodoo-table-striped-bg: rgba(255, 255, 255, 0.05);
   --boodoo-table-hover-bg: rgba(255, 255, 255, 0.075);
-  color: #fff;
+  color: var(--boodoo-white, #fff);
 
   &.table-striped {
     --boodoo-table-striped-color: #fff;

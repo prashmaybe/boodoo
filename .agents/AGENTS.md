@@ -31,9 +31,9 @@ No `.zip` binary archive files may be committed or retained inside the project c
 ## SCSS and LESS Dual-Source Feature Parity Rule
 All features, styling primitives, theme tokens, layout utilities, and components added to Boodoo must be implemented and maintained across both SCSS (`scss/`) and LESS (`less/boodoo.less`):
 
-1. **Equal Support & Parity**: Whenever a new component, styling modifier, utility class, design token, custom property binding, or dark mode behavior is added to `scss/`, its exact functional equivalent must simultaneously be implemented in `less/boodoo.less`.
-2. **Build Validation**: The LESS distribution (`dist/css/boodoo.less.css`) must compile cleanly via `npm run css:less` on every change with zero syntax errors and zero deprecation warnings.
-3. **Automated Verification**: `tests/framework.test.mjs` must enforce parity between SCSS and LESS implementations so that regressions or omissions in either stylesheet preprocessor are caught during `npm test`.
+1. **Equal Support & Parity**: Whenever a new component, styling modifier, utility class, responsive variant, design token, custom property binding, or dark mode behavior is added to `scss/`, its exact functional equivalent must simultaneously be implemented in `less/`.
+2. **Build Validation & Auto-Sync**: The LESS distribution (`dist/css/boodoo.less.css`) must compile cleanly via `npm run css:less` (which runs `build/less-parity-sync.mjs` to keep `less/_parity.less` synced with zero missing classes) on every change with zero syntax errors and zero deprecation warnings.
+3. **Automated Zero-Gap Verification (PRs & Commits)**: `tests/regression-guards.test.mjs` enforces **zero missing class selectors** between `dist/css/boodoo.css` and `dist/css/boodoo.less.css` on every `npm test` / `npm run test:guards` run, ensuring no PR or commit can introduce a gap between SCSS and LESS.
 
 ## Dynamic CSS Custom Property Theming Rule
 Components, utility classes, hyperlinks, headings, and interactive states must bind to dynamic CSS custom properties (`var(--boodoo-...)`) rather than baking compile-time preprocessor values into the output:

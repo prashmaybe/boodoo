@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
 import { handleRegistryCommand } from './registry-cli.mjs';
 
 const pkgJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -136,7 +137,7 @@ export function parseArgs(rawArgs = []) {
 
 export function loadTemplateCatalog() {
   const catalogPath = path.resolve(
-    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+    path.dirname(fileURLToPath(import.meta.url)),
     '../templates/index.json'
   );
   if (!fs.existsSync(catalogPath)) return { categories: [], templates: [] };
@@ -156,10 +157,7 @@ export function scaffoldUiTemplate({ targetDir, templateId, platform = 'html' })
     );
   }
 
-  const templatesRoot = path.resolve(
-    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
-    '../templates'
-  );
+  const templatesRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../templates');
   const srcDir = path.join(templatesRoot, entry.path, normalizedPlatform);
   if (!fs.existsSync(srcDir)) {
     throw new Error(`Template source directory not found: ${srcDir}`);
@@ -697,11 +695,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self';">
   <title>${projectName}</title>
   <!-- Boodoo CSS -->
   <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
 </head>
 <body class="bg-light">
 
@@ -755,7 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="container-fluid">
           <div class="d-flex align-items-center justify-content-between mb-4">
             <div>
-              <h1 class="h4 fw-bold mb-1">Welcome to ${projectName}</h1>
+              <h1 class="fw-bold mb-1">Welcome to ${projectName}</h1>
               <p class="text-muted mb-0">Cross-platform desktop application built with Electron, ${isTs ? 'TypeScript' : 'JavaScript'} &amp; Boodoo UI.</p>
             </div>
             <div class="d-flex gap-2">
@@ -1021,7 +1019,10 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
-      ...(isTs ? { devDependencies: { typescript: '^5.4.2' } } : {}),
+      devDependencies: {
+        sass: '^1.77.0',
+        ...(isTs ? { typescript: '^5.4.2' } : {}),
+      },
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
 
@@ -1091,7 +1092,7 @@ function onDeviceReady(): void {
   <meta charset="utf-8">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
   <title>${projectName}</title>
-  <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
+  <link rel="stylesheet" href="../node_modules/boodoo/dist/css/boodoo.min.css">
   <style>
     body {
       padding-top: env(safe-area-inset-top);
@@ -1115,7 +1116,7 @@ function onDeviceReady(): void {
   </div>
 
   <script src="cordova.js"></script>
-  <script src="node_modules/boodoo/dist/js/boodoo.js"></script>
+  <script src="../node_modules/boodoo/dist/js/boodoo.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>`;
@@ -1660,7 +1661,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     const pkg = {
       name: projectName,
       version: '1.0.0',
-      main: 'expo-router/entry',
+      main: 'node_modules/expo/AppEntry.js',
       scripts: {
         start: 'expo start',
         android: 'expo start --android',
@@ -2873,7 +2874,7 @@ export default function App() {
 
     fs.writeFileSync(
       path.join(targetDir, 'src', `App.${ext}`),
-      `import { BoodooProvider, Button, Card, Badge, useDisclosure } from 'boodoo/react';\n\nexport default function App() {\n  const { isOpen, toggle } = useDisclosure(false);\n\n  return (\n    <BoodooProvider>\n      <main className="container py-5">\n        <div className="d-flex align-items-center gap-2 mb-3">\n          <h1 className="h2 mb-0">${projectName}</h1>\n          <Badge variant="primary">v${BOODOO_VERSION}</Badge>\n        </div>\n        <Card className="p-4">\n          <p className="text-muted mb-3">Vite + React starter powered by Boodoo React adapters.</p>\n          <Button variant="primary" onClick={toggle}>\n            {isOpen ? 'Hide Details' : 'Show Details'}\n          </Button>\n          {isOpen && (\n            <p className="mt-3 mb-0">Accessible disclosure state managed by <code>useDisclosure()</code>.</p>\n          )}\n        </Card>\n      </main>\n    </BoodooProvider>\n  );\n}\n`
+      `import { BoodooProvider, Button, Card, Badge, useDisclosure } from 'boodoo/react';\n\nexport default function App() {\n  const { isOpen, toggle } = useDisclosure(false);\n\n  return (\n    <BoodooProvider>\n      <main className="container py-5">\n        <div className="d-flex align-items-center gap-2 mb-3">\n          <h1 className="mb-0">${projectName}</h1>\n          <Badge variant="primary">v${BOODOO_VERSION}</Badge>\n        </div>\n        <Card className="p-4">\n          <p className="text-muted mb-3">Vite + React starter powered by Boodoo React adapters.</p>\n          <Button variant="primary" onClick={toggle}>\n            {isOpen ? 'Hide Details' : 'Show Details'}\n          </Button>\n          {isOpen && (\n            <p className="mt-3 mb-0">Accessible disclosure state managed by <code>useDisclosure()</code>.</p>\n          )}\n        </Card>\n      </main>\n    </BoodooProvider>\n  );\n}\n`
     );
   } else if (choice === '13') {
     // 13) Vite + Vue 3
@@ -2953,7 +2954,7 @@ export default function App() {
 
     fs.writeFileSync(
       path.join(targetDir, 'src', 'App.vue'),
-      `<script setup${isTs ? ' lang="ts"' : ''}>\nimport { BoodooButton, BoodooCard, BoodooBadge, useDisclosure } from 'boodoo/vue';\n\nconst { isOpen, toggle } = useDisclosure(false);\n</script>\n\n<template>\n  <main class="container py-5">\n    <div class="d-flex align-items-center gap-2 mb-3">\n      <h1 class="h2 mb-0">${projectName}</h1>\n      <BoodooBadge variant="primary">v${BOODOO_VERSION}</BoodooBadge>\n    </div>\n    <BoodooCard class="p-4">\n      <p class="text-muted mb-3">Vite + Vue 3 starter powered by Boodoo Vue composables &amp; SFCs.</p>\n      <BoodooButton variant="primary" @click="toggle">\n        {{ isOpen ? 'Hide Details' : 'Show Details' }}\n      </BoodooButton>\n      <p v-if="isOpen" class="mt-3 mb-0">Reactive disclosure state managed by <code>useDisclosure()</code>.</p>\n    </BoodooCard>\n  </main>\n</template>\n`
+      `<script setup${isTs ? ' lang="ts"' : ''}>\nimport { BoodooButton, BoodooCard, BoodooBadge, useDisclosure } from 'boodoo/vue';\n\nconst { isOpen, toggle } = useDisclosure(false);\n</script>\n\n<template>\n  <main class="container py-5">\n    <div class="d-flex align-items-center gap-2 mb-3">\n      <h1 class="mb-0">${projectName}</h1>\n      <BoodooBadge variant="primary">v${BOODOO_VERSION}</BoodooBadge>\n    </div>\n    <BoodooCard class="p-4">\n      <p class="text-muted mb-3">Vite + Vue 3 starter powered by Boodoo Vue composables &amp; SFCs.</p>\n      <BoodooButton variant="primary" @click="toggle">\n        {{ isOpen ? 'Hide Details' : 'Show Details' }}\n      </BoodooButton>\n      <p v-if="isOpen" class="mt-3 mb-0">Reactive disclosure state managed by <code>useDisclosure()</code>.</p>\n    </BoodooCard>\n  </main>\n</template>\n`
     );
   } else if (choice === '14') {
     // 14) Vite + Svelte
@@ -3006,7 +3007,7 @@ export default function App() {
 
     fs.writeFileSync(
       path.join(targetDir, 'src', 'App.svelte'),
-      `<script${isTs ? ' lang="ts"' : ''}>\n  import { createDisclosure } from 'boodoo/svelte';\n\n  const disclosure = createDisclosure(false);\n</script>\n\n<main class="container py-5">\n  <div class="d-flex align-items-center gap-2 mb-3">\n    <h1 class="h2 mb-0">${projectName}</h1>\n    <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n  </div>\n  <div class="card p-4">\n    <p class="text-muted mb-3">Vite + Svelte starter powered by Boodoo Svelte primitives.</p>\n    <button type="button" class="btn btn-primary" onclick={disclosure.toggle}>\n      {$disclosure ? 'Hide Details' : 'Show Details'}\n    </button>\n    {#if $disclosure}\n      <p class="mt-3 mb-0">Reactive store state managed by <code>createDisclosure()</code>.</p>\n    {/if}\n  </div>\n</main>\n`
+      `<script${isTs ? ' lang="ts"' : ''}>\n  import { createDisclosure } from 'boodoo/svelte';\n\n  const disclosure = createDisclosure(false);\n</script>\n\n<main class="container py-5">\n  <div class="d-flex align-items-center gap-2 mb-3">\n    <h1 class="mb-0">${projectName}</h1>\n    <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n  </div>\n  <div class="card p-4">\n    <p class="text-muted mb-3">Vite + Svelte starter powered by Boodoo Svelte primitives.</p>\n    <button type="button" class="btn btn-primary" onclick={disclosure.toggle}>\n      {$disclosure ? 'Hide Details' : 'Show Details'}\n    </button>\n    {#if $disclosure}\n      <p class="mt-3 mb-0">Reactive store state managed by <code>createDisclosure()</code>.</p>\n    {/if}\n  </div>\n</main>\n`
     );
   } else if (choice === '15') {
     // 15) Vite + SolidJS
@@ -3083,7 +3084,7 @@ export default function App() {
 
     fs.writeFileSync(
       path.join(targetDir, 'src', `App.${ext}`),
-      `import { createDisclosure } from 'boodoo/solid';\n\nexport default function App() {\n  const { isOpen, toggle } = createDisclosure(false);\n\n  return (\n    <main class="container py-5">\n      <div class="d-flex align-items-center gap-2 mb-3">\n        <h1 class="h2 mb-0">${projectName}</h1>\n        <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n      </div>\n      <div class="card p-4">\n        <p class="text-muted mb-3">Vite + SolidJS starter powered by Boodoo Solid primitives.</p>\n        <button type="button" class="btn btn-primary" onClick={toggle}>\n          {isOpen() ? 'Hide Details' : 'Show Details'}\n        </button>\n        {isOpen() && (\n          <p class="mt-3 mb-0">Fine-grained signal state managed by <code>createDisclosure()</code>.</p>\n        )}\n      </div>\n    </main>\n  );\n}\n`
+      `import { createDisclosure } from 'boodoo/solid';\n\nexport default function App() {\n  const { isOpen, toggle } = createDisclosure(false);\n\n  return (\n    <main class="container py-5">\n      <div class="d-flex align-items-center gap-2 mb-3">\n        <h1 class="mb-0">${projectName}</h1>\n        <span class="badge bg-primary">v${BOODOO_VERSION}</span>\n      </div>\n      <div class="card p-4">\n        <p class="text-muted mb-3">Vite + SolidJS starter powered by Boodoo Solid primitives.</p>\n        <button type="button" class="btn btn-primary" onClick={toggle}>\n          {isOpen() ? 'Hide Details' : 'Show Details'}\n        </button>\n        {isOpen() && (\n          <p class="mt-3 mb-0">Fine-grained signal state managed by <code>createDisclosure()</code>.</p>\n        )}\n      </div>\n    </main>\n  );\n}\n`
     );
   } else if (choice === '16') {
     // 16) Astro
@@ -3241,7 +3242,10 @@ export default function App() {
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
-      ...(isTs ? { devDependencies: { typescript: '^5.4.2' } } : {}),
+      devDependencies: {
+        sass: '^1.77.0',
+        ...(isTs ? { typescript: '^5.4.2' } : {}),
+      },
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
 
@@ -3289,7 +3293,7 @@ document.getElementById('toast-trigger')?.addEventListener('click', () => {
     <div class="row justify-content-center">
       <div class="col-md-6">
         <div class="card shadow-sm p-4">
-          <h2 class="h5 mb-3">Quick Component Test</h2>
+          <h2 class="mb-3">Quick Component Test</h2>
           <div class="mb-2">
             <label class="form-label" for="sample-input">Sample Input</label>
             <input type="text" class="form-control" id="sample-input" name="sample-input" placeholder="Type something...">
@@ -3330,7 +3334,7 @@ document.getElementById('toast-trigger')?.addEventListener('click', () => {
     <div class="row justify-content-center">
       <div class="col-md-6">
         <div class="card shadow-sm p-4">
-          <h2 class="h5 mb-3">Quick Component Test</h2>
+          <h2 class="mb-3">Quick Component Test</h2>
           <div class="mb-2">
             <label class="form-label" for="sample-input">Sample Input</label>
             <input type="text" class="form-control" id="sample-input" name="sample-input" placeholder="Type something...">
@@ -3591,7 +3595,15 @@ export async function main() {
 
 // Only invoke main when run directly as CLI
 /* node:coverage disable */
-if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(process.argv[1]);
+  } catch {
+    return import.meta.url.endsWith(path.basename(process.argv[1]));
+  }
+})();
+if (isMain) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);

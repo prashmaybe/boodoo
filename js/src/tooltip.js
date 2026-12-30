@@ -168,7 +168,9 @@ class AbstractTrigger extends BaseComponent {
       if (this._originalTitle && this._element && !this._element.hasAttribute('title')) {
         this._element.setAttribute('title', this._originalTitle);
       }
-      triggerEvent(this._element, 'boodoo.hidden.' + this.constructor.NAME);
+      if (this._element) {
+        triggerEvent(this._element, 'boodoo.hidden.' + this.constructor.NAME);
+      }
     });
   }
 

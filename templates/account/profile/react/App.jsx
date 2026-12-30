@@ -10,7 +10,7 @@ export default function ProfileTemplate({ variation = 'minimal' }) {
               <div className="d-flex align-items-center gap-3">
                 <span className="avatar avatar-lg bg-primary text-white">AM</span>
                 <div>
-                  <h1 className="h4 mb-1">Alex Morgan</h1>
+                  <h1 className="mb-1">Alex Morgan</h1>
                   <p className="text-muted mb-0">Product Designer · San Francisco, CA</p>
                 </div>
               </div>
@@ -21,7 +21,7 @@ export default function ProfileTemplate({ variation = 'minimal' }) {
           </div>
           <div className="card">
             <div className="card-body">
-              <h2 className="h5 mb-2">About</h2>
+              <h2 className="mb-2">About</h2>
               <p className="text-muted mb-0">
                 Designing accessible, fast, and token-driven interfaces with BooDoo Framework.
               </p>

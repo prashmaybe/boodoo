@@ -28,8 +28,8 @@ test('package.json, CHANGELOG.md, and site/src/about/changelog.html stay version
     `site/src/about/changelog.html must contain v${pkg.version}`
   );
   assert.ok(
-    changelogHtml.includes('id="v1-4-7"'),
-    'site/src/about/changelog.html must retain v1.4.7 entry'
+    changelogHtml.includes('id="v1-4-8"'),
+    'site/src/about/changelog.html must retain v1.4.8 entry'
   );
 });
 

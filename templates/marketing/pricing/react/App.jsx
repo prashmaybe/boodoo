@@ -28,7 +28,7 @@ export default function PricingTemplate({ variation = 'minimal' }) {
   return (
     <main className="container py-5" data-boodoo-theme={variation === 'dark' ? 'dark' : undefined}>
       <header className="text-center mb-5">
-        <h1 className="h2 mb-2">Simple, transparent pricing</h1>
+        <h1 className="mb-2">Simple, transparent pricing</h1>
         <p className="text-muted mb-0">Start free and scale as your team grows.</p>
       </header>
       <div className="row g-4">
@@ -39,8 +39,8 @@ export default function PricingTemplate({ variation = 'minimal' }) {
                 {plan.featured && (
                   <span className="badge bg-primary align-self-start mb-2">Popular</span>
                 )}
-                <h2 className="h5 mb-1">{plan.name}</h2>
-                <p className="h2 mb-3">{plan.price}</p>
+                <h2 className="mb-1">{plan.name}</h2>
+                <p className="mb-3">{plan.price}</p>
                 <p className="text-muted mb-4">{plan.desc}</p>
                 <button
                   type="button"

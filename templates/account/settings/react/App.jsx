@@ -15,7 +15,7 @@ export default function SettingsTemplate({ variation = 'minimal' }) {
       <div className="row justify-content-center">
         <div className="col-12 col-lg-8">
           <header className="mb-4">
-            <h1 className="h3 mb-1">Account Settings</h1>
+            <h1 className="mb-1">Account Settings</h1>
             <p className="text-muted mb-0">Manage your profile and notification preferences</p>
           </header>
           <div className="card">

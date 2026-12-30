@@ -20,7 +20,7 @@ function handleSubmit() {
         <div class="card shadow-sm">
           <div class="card-body p-4">
             <header class="text-center mb-4">
-              <h1 class="h3 mb-1">Verify your email</h1>
+              <h1 class="mb-1">Verify your email</h1>
               <p class="text-muted mb-0">Enter the 6-digit code sent to your inbox</p>
             </header>
             <form @submit.prevent="handleSubmit">

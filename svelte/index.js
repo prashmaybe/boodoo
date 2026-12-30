@@ -7,7 +7,10 @@ export function foldAccents(str) {
   if (!str) return '';
   return String(str)
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[øØ]/g, 'o')
+    .replace(/[æÆ]/g, 'ae')
+    .toLowerCase();
 }
 
 export function highlightMatches(text, query) {
@@ -90,18 +93,25 @@ export function disclosure(node, options = {}) {
 }
 
 export function tooltip(node, options = {}) {
-  const content = typeof options === 'string' ? options : options.content || '';
-  if (!content) return;
+  const apply = (opts) => {
+    const text = typeof opts === 'string' ? opts : opts?.content || '';
+    if (text) {
+      node.setAttribute('title', text);
+      node.setAttribute('data-boodoo-tooltip', 'true');
+    } else {
+      node.removeAttribute('title');
+      node.removeAttribute('data-boodoo-tooltip');
+    }
+  };
 
-  node.setAttribute('title', content);
-  node.setAttribute('data-boodoo-tooltip', 'true');
+  apply(options);
 
   return {
     update(newContent) {
-      const text = typeof newContent === 'string' ? newContent : newContent?.content || '';
-      node.setAttribute('title', text);
+      apply(newContent);
     },
     destroy() {
+      node.removeAttribute('title');
       node.removeAttribute('data-boodoo-tooltip');
     },
   };

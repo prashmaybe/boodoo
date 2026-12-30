@@ -18,7 +18,7 @@ const stats = [
 <template>
   <main class="container py-5" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
     <header class="text-center mb-5">
-      <h1 class="h2 mb-2">Built for modern product teams</h1>
+      <h1 class="mb-2">Built for modern product teams</h1>
       <p class="lead text-muted mb-0">
         We help developers ship accessible, consistent interfaces without framework lock-in.
       </p>
@@ -27,7 +27,7 @@ const stats = [
       <div v-for="s in stats" :key="s.title" class="col-12 col-md-4">
         <div class="card">
           <div class="card-body">
-            <h2 class="h5 mb-1">{{ s.title }}</h2>
+            <h2 class="mb-1">{{ s.title }}</h2>
             <p class="text-muted mb-0">{{ s.desc }}</p>
           </div>
         </div>

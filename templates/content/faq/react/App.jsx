@@ -17,13 +17,13 @@ export default function FaqTemplate({ variation = 'minimal' }) {
       <div className="row justify-content-center">
         <div className="col-12 col-lg-8">
           <header className="text-center mb-5">
-            <h1 className="h2 mb-2">Frequently Asked Questions</h1>
+            <h1 className="mb-2">Frequently Asked Questions</h1>
             <p className="text-muted mb-0">Everything you need to know about BooDoo</p>
           </header>
           {FAQS.map((item) => (
             <div key={item.q} className="card mb-3">
               <div className="card-body">
-                <h2 className="h6 mb-2">{item.q}</h2>
+                <h2 className="mb-2">{item.q}</h2>
                 <p className="text-muted small mb-0">{item.a}</p>
               </div>
             </div>

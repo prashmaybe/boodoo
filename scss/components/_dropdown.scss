@@ -317,12 +317,12 @@
   color: $boodoo-white;
 
   .dropdown-item {
-    color: rgba($boodoo-white, 0.75);
+    color: rgba(var(--boodoo-white-rgb), 0.75);
 
     &:hover,
     &:focus {
       color: $boodoo-white;
-      background-color: rgba($boodoo-white, 0.1);
+      background-color: rgba(var(--boodoo-white-rgb), 0.1);
     }
 
     &.active {
@@ -332,7 +332,7 @@
   }
 
   .dropdown-header {
-    color: rgba($boodoo-white, 0.5);
+    color: rgba(var(--boodoo-white-rgb), 0.5);
   }
 
   .dropdown-divider {

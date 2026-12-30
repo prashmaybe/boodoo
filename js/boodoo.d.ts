@@ -276,6 +276,7 @@ export interface BoodooGlobal {
     show(message: string, options?: ToastOptions): Toast;
     success(message: string, options?: ToastOptions): Toast;
     danger(message: string, options?: ToastOptions): Toast;
+    error(message: string, options?: ToastOptions): Toast;
     warning(message: string, options?: ToastOptions): Toast;
     info(message: string, options?: ToastOptions): Toast;
   };
@@ -324,10 +325,12 @@ export interface BoodooGlobal {
   MarkdownEditor: typeof MarkdownEditor;
   Gestures: typeof Gestures;
   Icon: typeof Icon;
-  ApiKeyField: typeof ApiKeyField;
-  NotificationCenter: typeof NotificationCenter;
-  UsageMeter: typeof UsageMeter;
-  foldAccents: (str: string) => string;
+  TimePicker: typeof TimePicker;
+  Sortable: typeof Sortable;
+  MentionInput: typeof MentionInput;
+  FormValidator: typeof FormValidator;
+  ViewTransition: typeof ViewTransition;
+  startViewTransition: typeof startViewTransition;
   clipboard: any;
   theme: any;
   rtl: any;
@@ -433,16 +436,19 @@ export {
   FormValidator,
   ViewTransition,
   startViewTransition,
+  ApiKeyField,
+  NotificationCenter,
+  UsageMeter,
 };
 
-export class ApiKeyField {
+declare class ApiKeyField {
   constructor(element: Element, config?: { value?: string; masked?: boolean });
   toggleVisibility(): void;
   copy(): Promise<void>;
   dispose(): void;
 }
 
-export class NotificationCenter {
+declare class NotificationCenter {
   constructor(element: Element);
   toggle(): void;
   open(): void;
@@ -451,7 +457,7 @@ export class NotificationCenter {
   dispose(): void;
 }
 
-export class UsageMeter {
+declare class UsageMeter {
   constructor(element: Element, config?: { used?: number; limit?: number });
   update(used: number, limit: number): void;
   dispose(): void;

@@ -32,7 +32,7 @@ export function exportFigmaTokens() {
         type: 'fontFamilies',
       },
     },
-    version: '1.3.4',
+    version: '1.4.9',
   };
 
   // Convert Colors

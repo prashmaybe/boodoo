@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.9] - 2026-12-30
+
+### Fixed
+- **Registry API OAuth Security (`registry-api/src/routes/auth.ts`)**:
+  - Made `GOOGLE_CLIENT_ID` audience verification mandatory for Google ID tokens and enforced `email_verified` on both `idToken` and `accessToken` (`userinfo`) verification paths before account lookup/linking.
+  - Replaced raw `res.status(500).json({ error: (err as Error).message })` responses with server-side logging and generic `{ error: 'Internal server error' }` responses.
+- **Accessibility & Contrast (`site/`)**:
+  - Achieved 0 color-contrast violations across light and dark visual snapshots on home and studio pages.
+  - Restored literal alphas in CSS and used non-inverting tokens for dark mode contrast overrides.
+  - Added `tabindex` to scrollable `<pre>` blocks and improved dark mode contrast for badges, table code elements, muted text, and outline buttons.
+- **TypeScript Declarations (`js/boodoo.d.ts`)**:
+  - Removed duplicate `ApiKeyField`, `NotificationCenter`, and `UsageMeter` exports and switched to `declare class`.
+- **Docs Sizing Examples (`site/src/utilities/sizing.html`)**:
+  - Added `demo-container-h10` to the height utility example wrapper so `h-25`, `h-50`, `h-75`, and `h-100` render relative to an explicit parent height.
+
+### Changed
+- **Dynamic Theme Tokens (`scss/`, `less/`, `react-native/`)**:
+  - Converted static color literals to configurable CSS custom properties across core theme and native styles.
+- **Site, Templates & Bundle Sync (`site/`, `templates/`, `scss/`, `less/`, `README.md`)**:
+  - Extracted embedded site CSS and centralized site color tokens.
+  - Updated breadcrumb styles (`_breadcrumb.scss` / `_breadcrumb.less`), docs pages (`layout.html`, `index.html`, `button-group`, `toasts`, `floating-bar`, `avatar`, `placeholder`, `tooltips`, `images`, `elevation`, `ratio`, `overflow`, `templates`, `saas-components`), and Prettier formatting across templates and CLI.
+  - Updated `README.md` bundle sizes, `site/archives/archives.json`, `CHANGELOG.md`, and `site/src/about/changelog.html` for `1.4.9`.
+
+---
+
 ## [1.4.8] - 2026-12-28
 
 ### Added
@@ -638,7 +663,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Official Haticons Suite Adoption (`site/`, `scss/_helpers.scss`, `less/_helpers.less`, `README.md`)**:
   - Adopted Haticons as the official icon toolkit companion for Boodoo, providing 569+ pixel-crafted, high-fidelity vector icons with zero external runtime dependencies.
-  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
+  - Embedded official Haticons stylesheet CDN (`https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css`) and font preloads across documentation layout, landing page, and starters.
   - Enhanced SCSS (`scss/_helpers.scss`) and LESS (`less/_helpers.less`) with automatic styling support for `hi-*` font icon classes (`line-height: 1`, `font-style: normal`) via `.icon` prefix and child selectors.
   - Added `.alert-icon` flex layout and vertical centering parity in LESS (`less/components/_alerts.less`) mirroring SCSS.
 - **Dedicated Icons Documentation & Interactive Explorer (`site/src/content/icons.html`, `site/docs/content/icons.html`)**:

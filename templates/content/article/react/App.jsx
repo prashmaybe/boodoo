@@ -7,7 +7,7 @@ export default function ArticleTemplate({ variation = 'minimal' }) {
         <article className="col-12 col-lg-8">
           <header className="mb-4">
             <span className="badge bg-primary mb-2">Engineering</span>
-            <h1 className="h2 mb-2">Dynamic Theming with CSS Custom Properties</h1>
+            <h1 className="mb-2">Dynamic Theming with CSS Custom Properties</h1>
             <p className="text-muted small mb-0">By Alex Morgan · 5 min read</p>
           </header>
           <p className="lead mb-3">

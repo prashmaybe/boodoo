@@ -87,7 +87,7 @@
 
       &:hover {
         background-color: var(--boodoo-primary, #7c3aed);
-        color: #ffffff;
+        color: var(--boodoo-white, #ffffff);
         border-color: var(--boodoo-primary, #7c3aed);
       }
 
@@ -163,7 +163,7 @@
 
       &.selected {
         background-color: var(--boodoo-primary, #7c3aed) !important;
-        color: #ffffff !important;
+        color: var(--boodoo-white, #ffffff) !important;
         font-weight: 600;
       }
 
@@ -171,7 +171,7 @@
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
         background-color: var(--boodoo-primary, #7c3aed);
-        color: #ffffff;
+        color: var(--boodoo-white, #ffffff);
       }
 
       &.range-in {
@@ -184,7 +184,7 @@
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
         background-color: var(--boodoo-primary, #7c3aed);
-        color: #ffffff;
+        color: var(--boodoo-white, #ffffff);
       }
 
       &:disabled,
@@ -267,4 +267,8 @@
       border-color: var(--boodoo-border-color, #2d335e);
     }
   }
+}
+
+.date-picker-row {
+  display: contents;
 }

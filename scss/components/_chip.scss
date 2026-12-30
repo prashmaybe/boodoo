@@ -52,7 +52,7 @@
 
     &:hover {
       opacity: 1;
-      background-color: rgba(0, 0, 0, 0.15);
+      background-color: rgba(var(--boodoo-black-rgb), 0.15);
     }
   }
 

@@ -4,7 +4,10 @@
 
 import { OTP } from './otp.js';
 import { Rating } from './rating.js';
+import { Modal } from './modal.js';
 import { theme } from './theme.js';
+
+let bdOtpIdCounter = 0;
 
 export function registerCustomElements() {
   if (typeof customElements === 'undefined') return;
@@ -19,6 +22,13 @@ export function registerCustomElements() {
         this.innerHTML = this.innerHTML || '<span>🌓 Toggle Theme</span>';
         this._onClick = () => theme.toggle();
         this.addEventListener('click', this._onClick);
+      }
+      disconnectedCallback() {
+        if (this._onClick) {
+          this.removeEventListener('click', this._onClick);
+          this._onClick = null;
+        }
+        this._initialized = false;
       }
     }
     customElements.define('bd-theme-toggle', BdThemeToggle);
@@ -36,14 +46,25 @@ export function registerCustomElements() {
           return;
         }
         this._initialized = true;
+        const prefix = this.id || `bd-otp-${++bdOtpIdCounter}`;
         const length = parseInt(this.getAttribute('length') || '4', 10);
-        let inputs = '';
-        for (let i = 0; i < length; i++) {
-          inputs += `<input type="text" class="form-otp-input" id="otpInput${i + 1}" name="otpDigit${i + 1}">`;
-        }
         this.className = 'form-otp';
-        this.innerHTML = inputs;
+        this.textContent = '';
+        for (let i = 0; i < length; i++) {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'form-otp-input';
+          input.id = `${prefix}-digit-${i + 1}`;
+          input.name = `otpDigit${i + 1}`;
+          this.appendChild(input);
+        }
         OTP.getOrCreateInstance(this);
+      }
+      disconnectedCallback() {
+        const instance = OTP.getInstance(this);
+        if (instance && typeof instance.dispose === 'function') {
+          instance.dispose();
+        }
       }
     }
     customElements.define('bd-otp', BdOtp);
@@ -72,6 +93,12 @@ export function registerCustomElements() {
         this.innerHTML = stars;
         Rating.getOrCreateInstance(this);
       }
+      disconnectedCallback() {
+        const instance = Rating.getInstance(this);
+        if (instance && typeof instance.dispose === 'function') {
+          instance.dispose();
+        }
+      }
     }
     customElements.define('bd-rating', BdRating);
   }
@@ -83,13 +110,20 @@ export function registerCustomElements() {
         this.setAttribute('role', 'dialog');
         this.setAttribute('aria-modal', 'true');
       }
+      disconnectedCallback() {
+        const instance = Modal.getInstance(this);
+        if (instance && typeof instance.dispose === 'function') {
+          instance.dispose();
+        }
+      }
       show() {
-        this.classList.add('show');
-        this.style.display = 'block';
+        Modal.getOrCreateInstance(this).show();
       }
       hide() {
-        this.classList.remove('show');
-        this.style.display = 'none';
+        const instance = Modal.getInstance(this);
+        if (instance) {
+          instance.hide();
+        }
       }
     }
     customElements.define('bd-modal', BdModal);

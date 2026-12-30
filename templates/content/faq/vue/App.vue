@@ -22,12 +22,12 @@ const faqs = [
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
         <header class="text-center mb-5">
-          <h1 class="h2 mb-2">Frequently Asked Questions</h1>
+          <h1 class="mb-2">Frequently Asked Questions</h1>
           <p class="text-muted mb-0">Everything you need to know about BooDoo</p>
         </header>
         <div v-for="item in faqs" :key="item.q" class="card mb-3">
           <div class="card-body">
-            <h2 class="h6 mb-2">{{ item.q }}</h2>
+            <h2 class="mb-2">{{ item.q }}</h2>
             <p class="text-muted small mb-0">{{ item.a }}</p>
           </div>
         </div>

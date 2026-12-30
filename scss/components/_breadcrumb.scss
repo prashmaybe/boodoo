@@ -27,7 +27,7 @@
       color: var(--boodoo-body-secondary-color);
     }
 
-    + .breadcrumb-item {
+    +.breadcrumb-item {
       padding-left: 0.5rem;
 
       &::before {
@@ -44,13 +44,14 @@
 .breadcrumb-icon {
   --boodoo-breadcrumb-divider: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3e%3cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%2396a0bd'/%3e%3c/svg%3e");
 
-  .breadcrumb-item + .breadcrumb-item::before {
+  .breadcrumb-item+.breadcrumb-item::before {
     content: "";
     width: 0.5rem;
     height: 0.5rem;
     align-self: center;
     background: var(--boodoo-breadcrumb-divider) no-repeat center / contain;
     float: none;
+    margin-right: 0.5rem;
   }
 }
 

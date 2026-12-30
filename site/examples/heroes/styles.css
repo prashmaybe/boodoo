@@ -1,0 +1,22 @@
+.hero-split-mockup {
+  background: linear-gradient(135deg, rgba(var(--boodoo-primary-rgb), 0.2) 0%, rgba(var(--site-rgb-236-72-153), 0.2) 100%);
+  border: 1px solid var(--boodoo-border-subtle);
+  border-radius: 1.5rem;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--boodoo-shadow-glow);
+}
+
+.hero-dark-preview {
+  background: radial-gradient(circle at 60% 40%, rgba(var(--boodoo-primary-rgb), 0.35) 0%, rgba(var(--site-rgb-15-23-42), 0.8) 70%);
+  border: 1px solid rgba(var(--boodoo-white-rgb), 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 40px -10px rgba(var(--boodoo-black-rgb), 0.5), inset 0 1px 0 rgba(var(--boodoo-white-rgb), 0.15);
+  transition: transform 0.3s ease;
+}
+
+.hero-dark-preview:hover {
+  transform: translateY(-4px);
+}

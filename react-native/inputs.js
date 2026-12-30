@@ -712,7 +712,7 @@ ToggleButton.Row = function ToggleButtonRow({ value, onValueChange, children, st
  */
 export function OtpInput({
   length = 4,
-  value = '',
+  value,
   onChangeOtp,
   onComplete,
   secureTextEntry = false,
@@ -812,7 +812,7 @@ export const PinInput = OtpInput;
  * Interactive or read-only star score selector.
  */
 export function Rating({
-  value = 0,
+  value,
   max = 5,
   onChange,
   readonly = false,
@@ -824,7 +824,7 @@ export function Rating({
   ...props
 }) {
   const theme = useTheme();
-  const [internalVal, setInternalVal] = useState(value);
+  const [internalVal, setInternalVal] = useState(value ?? 0);
   const currentVal = value !== undefined ? value : internalVal;
   const activeColor = color || '#f59e0b';
   const emptyColor = inactiveColor || (theme.dark ? 'rgba(255,255,255,0.2)' : '#dedfec');

@@ -11,7 +11,7 @@ export default function DashboardTemplate({ variation = 'minimal' }) {
     <div className="container py-4" data-boodoo-theme={variation === 'dark' ? 'dark' : undefined}>
       <header className="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 className="h3 mb-1">Overview</h1>
+          <h1 className="mb-1">Overview</h1>
           <p className="text-muted mb-0">Real-time metrics and recent activity</p>
         </div>
         <button type="button" className="btn btn-primary">
@@ -24,7 +24,7 @@ export default function DashboardTemplate({ variation = 'minimal' }) {
             <div className="card">
               <div className="card-body">
                 <p className="text-muted small mb-1">{m.label}</p>
-                <h2 className="h4 mb-0">{m.value}</h2>
+                <h2 className="mb-0">{m.value}</h2>
               </div>
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function DashboardTemplate({ variation = 'minimal' }) {
       </div>
       <div className="card">
         <div className="card-body">
-          <h2 className="h5 mb-3">Recent Activity</h2>
+          <h2 className="mb-3">Recent Activity</h2>
           <div className="table-responsive">
             <table className="table">
               <thead>

@@ -26,8 +26,8 @@ function handleAdd() {
       </div>
       <div class="col-12 col-md-6">
         <span class="badge bg-success mb-2">In Stock</span>
-        <h1 class="h2 mb-2">Studio Headphones</h1>
-        <p class="h3 text-primary mb-3">$199</p>
+        <h1 class="mb-2">Studio Headphones</h1>
+        <p class="text-primary mb-3">$199</p>
         <p class="text-muted mb-4">
           Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear cushions.
         </p>

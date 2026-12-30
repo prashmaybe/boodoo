@@ -23,7 +23,7 @@
   .lightbox-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(10, 10, 20, 0.92);
+    background: rgba(var(--boodoo-color-10-10-20-rgb, 10, 10, 20), 0.92);
   }
 
   .lightbox-toolbar {
@@ -34,14 +34,14 @@
     display: flex;
     justify-content: space-between;
     z-index: 10;
-    color: #fff;
+    color: var(--boodoo-white, #fff);
   }
 
   .lightbox-btn,
   .lightbox-nav {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(var(--boodoo-white-rgb), 0.15);
     border: none;
-    color: #fff;
+    color: var(--boodoo-white, #fff);
     border-radius: 50%;
     cursor: pointer;
   }

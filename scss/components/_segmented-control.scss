@@ -60,7 +60,7 @@
   &[aria-selected="true"] {
     background-color: var(--boodoo-card-bg, #ffffff);
     color: var(--boodoo-primary, #7c3aed);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(var(--boodoo-black-rgb), 0.1), 0 1px 2px rgba(var(--boodoo-black-rgb), 0.06);
     font-weight: 600;
   }
 
@@ -81,14 +81,14 @@
     color: var(--boodoo-gray-300, #cbd5e1);
 
     &:hover {
-      color: #ffffff;
+      color: var(--boodoo-white, #ffffff);
     }
 
     &.active,
     &[aria-selected="true"] {
       background-color: var(--boodoo-gray-700, #334155);
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      color: var(--boodoo-white, #ffffff);
+      box-shadow: 0 1px 3px rgba(var(--boodoo-black-rgb), 0.4);
     }
   }
 }

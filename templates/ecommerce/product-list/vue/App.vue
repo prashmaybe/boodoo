@@ -44,7 +44,7 @@ const sorted = computed(() => {
   <main class="container py-5" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
-        <h1 class="h3 mb-1">Catalog</h1>
+        <h1 class="mb-1">Catalog</h1>
         <p class="text-muted mb-0">Explore our latest collection</p>
       </div>
       <div>
@@ -61,10 +61,10 @@ const sorted = computed(() => {
         <div class="card">
           <div class="card-body d-flex flex-column">
             <span class="badge bg-secondary align-self-start mb-2">{{ p.category }}</span>
-            <h2 class="h5 mb-1">{{ p.name }}</h2>
+            <h2 class="mb-1">{{ p.name }}</h2>
             <p class="text-muted small mb-3">{{ p.desc }}</p>
             <div class="d-flex justify-content-between align-items-center mt-auto">
-              <strong class="h5 mb-0">${{ p.price }}</strong>
+              <strong class="mb-0">${{ p.price }}</strong>
               <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
             </div>
           </div>

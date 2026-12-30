@@ -1,0 +1,5 @@
+.dashboard-sidebar {
+  min-height: calc(100vh - 48px);
+  background-color: var(--boodoo-card-bg);
+  border-right: 1px solid var(--boodoo-border-subtle);
+}

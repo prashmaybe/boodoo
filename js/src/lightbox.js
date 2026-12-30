@@ -102,9 +102,13 @@ export class Lightbox extends BaseComponent {
       this._element.getAttribute('data-boodoo-gallery') ||
       this._element.getAttribute('data-gallery');
     if (galleryName) {
+      const escapedGallery =
+        typeof globalThis.CSS !== 'undefined' && typeof globalThis.CSS.escape === 'function'
+          ? globalThis.CSS.escape(galleryName)
+          : galleryName.replace(/["\\]/g, '\\$&');
       this._galleryItems = Array.from(
         document.querySelectorAll(
-          `[data-boodoo-gallery="${galleryName}"], [data-gallery="${galleryName}"]`
+          `[data-boodoo-gallery="${escapedGallery}"], [data-gallery="${escapedGallery}"]`
         )
       );
       this._currentIndex = this._galleryItems.indexOf(this._element);
@@ -168,7 +172,8 @@ export class Lightbox extends BaseComponent {
       item.getAttribute('title') ||
       '';
 
-    this._activeImg.src = src;
+    const safeSrc = /^(?:https?:|\/(?![/\\])|data:image\/)/i.test(src.trim()) ? src.trim() : '';
+    this._activeImg.src = safeSrc;
     this._caption.textContent = captionText;
     this._caption.style.display = captionText ? 'block' : 'none';
 

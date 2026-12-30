@@ -13,7 +13,7 @@ export default function AboutTemplate({ variation = 'minimal' }) {
   return (
     <main className="container py-5" data-boodoo-theme={variation === 'dark' ? 'dark' : undefined}>
       <header className="text-center mb-5">
-        <h1 className="h2 mb-2">Built for modern product teams</h1>
+        <h1 className="mb-2">Built for modern product teams</h1>
         <p className="lead text-muted mb-0">
           We help developers ship accessible, consistent interfaces without framework lock-in.
         </p>
@@ -23,7 +23,7 @@ export default function AboutTemplate({ variation = 'minimal' }) {
           <div key={s.title} className="col-12 col-md-4">
             <div className="card">
               <div className="card-body">
-                <h2 className="h5 mb-1">{s.title}</h2>
+                <h2 className="mb-1">{s.title}</h2>
                 <p className="text-muted mb-0">{s.desc}</p>
               </div>
             </div>

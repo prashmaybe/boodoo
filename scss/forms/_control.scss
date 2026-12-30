@@ -136,17 +136,17 @@ input[list] {
 // Form control dark (on dark backgrounds)
 .form-control-dark {
   color: $boodoo-white;
-  background-color: rgba($boodoo-white, 0.1);
-  border-color: rgba($boodoo-white, 0.3);
+  background-color: rgba(var(--boodoo-white-rgb), 0.1);
+  border-color: rgba(var(--boodoo-white-rgb), 0.3);
 
   &::placeholder {
-    color: rgba($boodoo-white, 0.6);
+    color: rgba(var(--boodoo-white-rgb), 0.6);
   }
 
   &:focus {
     color: $boodoo-white;
-    background-color: rgba($boodoo-white, 0.15);
+    background-color: rgba(var(--boodoo-white-rgb), 0.15);
     border-color: $boodoo-white;
-    box-shadow: 0 0 0 0.25rem rgba($boodoo-white, 0.15);
+    box-shadow: 0 0 0 0.25rem rgba(var(--boodoo-white-rgb), 0.15);
   }
 }

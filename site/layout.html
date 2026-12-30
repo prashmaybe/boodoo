@@ -41,7 +41,7 @@
       rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="{{rootPrefix}}dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
   <link rel="stylesheet" href="{{rootPrefix}}assets/docs.css">
   <script type="application/ld+json">
   {
@@ -128,7 +128,7 @@
       <div class="container">
         <div class="collapse navbar-collapse" id="docsNav">
           {{topNav}}
-          <div class="d-flex align-items-center gap-2 nav-row-secondary-actions">
+          <div class="d-flex align-items-center gap-1 nav-row-secondary-actions">
             {{versionSwitcher}}
             <a class="nav-link nav-github-link d-inline-flex align-items-center gap-1 text-muted"
               href="https://github.com/prashmaybe/boodoo" target="_blank" rel="noopener">
@@ -146,7 +146,7 @@
     <div class="row">
       <aside class="col-lg-3 col-xl-2">
         <button
-          class="btn btn-outline-primary btn-sm w-100 d-lg-none mb-3 d-flex align-items-center justify-content-between docs-menu-toggle"
+          class="btn btn-outline-primary btn-sm w-100 d-lg-none d-flex align-items-center justify-content-between docs-menu-toggle"
           type="button" data-boodoo-toggle="collapse" data-boodoo-target="#docsSidebarCollapse" aria-expanded="false"
           aria-controls="docsSidebarCollapse">
           <span class="d-flex align-items-center gap-2">
@@ -319,7 +319,7 @@
         var isJsOnly = /^\s*(const|let|var|function|import|document\.|window\.|boodoo\.)/.test(rawCode) && !/<[a-z][\s\S]*>/i.test(rawCode);
 
         // Official high-speed CDN URLs hosted for boodoo CSS and JS
-        var cdnCss = 'https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css;https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+        var cdnCss = 'https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css;https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
         var cdnJs = 'https://cdn.jsdelivr.net/npm/boodoo/dist/js/boodoo.min.js';
 
         var htmlPayload = '';

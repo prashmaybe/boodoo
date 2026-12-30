@@ -21,8 +21,8 @@ export default function ProductDetailTemplate({ variation = 'minimal' }) {
         </div>
         <div className="col-12 col-md-6">
           <span className="badge bg-success mb-2">In Stock</span>
-          <h1 className="h2 mb-2">Studio Headphones</h1>
-          <p className="h3 text-primary mb-3">$199</p>
+          <h1 className="mb-2">Studio Headphones</h1>
+          <p className="text-primary mb-3">$199</p>
           <p className="text-muted mb-4">
             Active noise cancellation, 40-hour battery life, and ultra-soft memory foam ear
             cushions.

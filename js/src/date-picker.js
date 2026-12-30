@@ -352,9 +352,9 @@ export class DatePicker extends BaseComponent {
       });
     }
 
-    // Chunk cells into rows of 7 with role="row" and style="display: contents;"
+    // Chunk cells into rows of 7 with role="row"
     for (let i = 0; i < cellsData.length; i += 7) {
-      html += `<div role="row" class="date-picker-row" style="display: contents;">`;
+      html += `<div role="row" class="date-picker-row">`;
       for (let j = 0; j < 7 && i + j < cellsData.length; j++) {
         html += cellsData[i + j].html;
       }
@@ -392,39 +392,42 @@ export class DatePicker extends BaseComponent {
       });
     });
 
-    // Arrow key navigation inside calendar grid
-    this._popup.addEventListener('keydown', (e) => {
-      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key))
-        return;
-      const focusedCell = this._popup.querySelector('.date-picker-cell:focus');
-      if (!focusedCell || !focusedCell.hasAttribute('data-date')) return;
+    // Arrow key navigation inside calendar grid (bind once to prevent stacking on render)
+    if (!this._onPopupKeyDown) {
+      this._onPopupKeyDown = (e) => {
+        if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key))
+          return;
+        const focusedCell = this._popup?.querySelector('.date-picker-cell:focus');
+        if (!focusedCell || !focusedCell.hasAttribute('data-date')) return;
 
-      const activeDate = parseLocalDate(focusedCell.getAttribute('data-date'));
-      if (!activeDate) return;
+        const activeDate = parseLocalDate(focusedCell.getAttribute('data-date'));
+        if (!activeDate) return;
 
-      e.preventDefault();
-      let nextDate = new Date(activeDate);
-      if (e.key === 'ArrowLeft') nextDate.setDate(nextDate.getDate() - 1);
-      else if (e.key === 'ArrowRight') nextDate.setDate(nextDate.getDate() + 1);
-      else if (e.key === 'ArrowUp') nextDate.setDate(nextDate.getDate() - 7);
-      else if (e.key === 'ArrowDown') nextDate.setDate(nextDate.getDate() + 7);
-      else if (e.key === 'Home') nextDate.setDate(1);
-      else if (e.key === 'End') {
-        nextDate.setMonth(nextDate.getMonth() + 1, 0);
-      }
+        e.preventDefault();
+        let nextDate = new Date(activeDate);
+        if (e.key === 'ArrowLeft') nextDate.setDate(nextDate.getDate() - 1);
+        else if (e.key === 'ArrowRight') nextDate.setDate(nextDate.getDate() + 1);
+        else if (e.key === 'ArrowUp') nextDate.setDate(nextDate.getDate() - 7);
+        else if (e.key === 'ArrowDown') nextDate.setDate(nextDate.getDate() + 7);
+        else if (e.key === 'Home') nextDate.setDate(1);
+        else if (e.key === 'End') {
+          nextDate.setMonth(nextDate.getMonth() + 1, 0);
+        }
 
-      if (
-        nextDate.getMonth() !== this._viewDate.getMonth() ||
-        nextDate.getFullYear() !== this._viewDate.getFullYear()
-      ) {
-        this._viewDate = new Date(nextDate);
-        this.render();
-      }
+        if (
+          nextDate.getMonth() !== this._viewDate.getMonth() ||
+          nextDate.getFullYear() !== this._viewDate.getFullYear()
+        ) {
+          this._viewDate = new Date(nextDate);
+          this.render();
+        }
 
-      const targetStr = this._formatDate(nextDate);
-      const targetBtn = this._popup.querySelector(`.date-picker-cell[data-date="${targetStr}"]`);
-      if (targetBtn) targetBtn.focus();
-    });
+        const targetStr = this._formatDate(nextDate);
+        const targetBtn = this._popup?.querySelector(`.date-picker-cell[data-date="${targetStr}"]`);
+        if (targetBtn) targetBtn.focus();
+      };
+      this._popup.addEventListener('keydown', this._onPopupKeyDown);
+    }
   }
 
   dispose() {
@@ -439,6 +442,14 @@ export class DatePicker extends BaseComponent {
     if (this._input && this._onInputClick) {
       this._input.removeEventListener('click', this._onInputClick);
       this._input = null;
+    }
+    if (this._element && this._onKeyDown) {
+      this._element.removeEventListener('keydown', this._onKeyDown);
+      this._onKeyDown = null;
+    }
+    if (this._popup && this._onPopupKeyDown) {
+      this._popup.removeEventListener('keydown', this._onPopupKeyDown);
+      this._onPopupKeyDown = null;
     }
     if (this._popup && this._popup.parentNode) {
       this._popup.parentNode.removeChild(this._popup);

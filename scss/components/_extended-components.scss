@@ -49,27 +49,27 @@
       width: 2.5rem;
       height: 2.5rem;
       border-radius: var(--boodoo-border-radius, 0.5rem);
-      background-color: rgba(124, 58, 237, 0.1);
+      background-color: rgba(var(--boodoo-primary-rgb), 0.1);
       color: var(--boodoo-primary, #7c3aed);
       font-size: 1.25rem;
 
       &.stat-icon-success {
-        background-color: rgba(28, 158, 80, 0.1);
+        background-color: rgba(var(--boodoo-success-rgb, 28, 158, 80), 0.1);
         color: var(--boodoo-success, #1c9e50);
       }
 
       &.stat-icon-danger {
-        background-color: rgba(225, 29, 72, 0.1);
+        background-color: rgba(var(--boodoo-danger-rgb, 225, 29, 72), 0.1);
         color: var(--boodoo-danger, #e11d48);
       }
 
       &.stat-icon-info {
-        background-color: rgba(14, 165, 233, 0.1);
+        background-color: rgba(var(--boodoo-color-14-165-233-rgb, 14, 165, 233), 0.1);
         color: var(--boodoo-info, #0ea5e9);
       }
 
       &.stat-icon-warning {
-        background-color: rgba(245, 158, 11, 0.1);
+        background-color: rgba(var(--boodoo-color-245-158-11-rgb, 245, 158, 11), 0.1);
         color: var(--boodoo-warning, #f59e0b);
       }
     }
@@ -133,7 +133,7 @@
     }
 
     &.unread {
-      background-color: rgba(124, 58, 237, 0.04);
+      background-color: rgba(var(--boodoo-primary-rgb), 0.04);
       border-left: 3px solid var(--boodoo-primary, #7c3aed);
     }
 
@@ -318,7 +318,7 @@
     height: 3.5rem;
     border-radius: var(--boodoo-border-radius-pill, 50rem);
     background-color: var(--boodoo-primary, #7c3aed);
-    color: #ffffff;
+    color: var(--boodoo-white, #ffffff);
     border: none;
     box-shadow: var(--boodoo-box-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.2));
     cursor: pointer;
@@ -483,7 +483,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     border-radius: var(--boodoo-border-radius-pill, 50rem);
-    background-color: rgba(124, 58, 237, 0.1);
+    background-color: rgba(var(--boodoo-primary-rgb), 0.1);
     color: var(--boodoo-primary, #7c3aed);
     margin-bottom: 0.5rem;
   }

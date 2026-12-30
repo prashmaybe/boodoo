@@ -61,6 +61,7 @@ export class Modal extends BaseComponent {
 
   _showModal() {
     const el = this._element;
+    if (!el) return;
     el.style.display = 'block';
     void reflow(el);
     el.classList.add('show');
@@ -69,6 +70,7 @@ export class Modal extends BaseComponent {
     this._preventScrollBinds = this._handleScroll();
     const duration = getTransitionDuration(el);
     emulateTransitionEnd(el, duration).then(() => {
+      if (!this._element) return;
       this._isShown = true;
       this._isTransitioning = false;
       const focusable = this._element.querySelectorAll(focusableSelector);
@@ -122,7 +124,7 @@ export class Modal extends BaseComponent {
       this._preventScrollBinds();
       this._preventScrollBinds = null;
     }
-    this._removeBackdrop();
+    this._removeBackdrop(true);
     if (this._element) {
       this._element.classList.remove('show');
       this._element.style.display = 'none';
@@ -155,11 +157,15 @@ export class Modal extends BaseComponent {
     });
   }
 
-  _removeBackdrop() {
+  _removeBackdrop(immediate = false) {
     if (this._backdrop) {
       const backdrop = this._backdrop;
       backdrop.classList.remove('show');
-      setTimeout(() => backdrop.parentNode && backdrop.parentNode.removeChild(backdrop), 200);
+      if (immediate) {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      } else {
+        setTimeout(() => backdrop.parentNode && backdrop.parentNode.removeChild(backdrop), 200);
+      }
       this._backdrop = null;
     }
   }
@@ -173,7 +179,10 @@ export class Modal extends BaseComponent {
   }
 
   _removeKeydownListener() {
-    if (this._bindKeydown) document.removeEventListener('keydown', this._bindKeydown);
+    if (this._bindKeydown) {
+      document.removeEventListener('keydown', this._bindKeydown);
+      this._bindKeydown = null;
+    }
   }
 
   _traverseTab(event) {
