@@ -3239,3 +3239,29 @@ svg {
 [data-boodoo-theme="dark"] .hero-desc-sm {
   color: var(--site-color-dedfec) !important;
 }
+
+[data-boodoo-theme="dark"] .search-btn-shortcut > kbd {
+  color: var(--site-color-e2e8f0) !important;
+  background-color: var(--site-color-1e1e2e) !important;
+}
+
+[data-boodoo-theme="dark"] #floatingDemo {
+  color: var(--site-color-f8fafc) !important;
+  background-color: var(--site-color-1e1e2e) !important;
+}
+
+[data-boodoo-theme="dark"] .form-floating > label[for="floatingDemo"] {
+  color: var(--site-color-e2e8f0) !important;
+  background-color: transparent !important;
+}
+
+[data-boodoo-theme="dark"] .bg-success-subtle.text-success.badge,
+[data-boodoo-theme="dark"] .bg-success-subtle.text-success.badge > span {
+  color: var(--site-color-86efac) !important;
+  background-color: var(--site-color-052e16) !important;
+}
+
+[data-boodoo-theme="dark"] .bg-success.badge,
+[data-boodoo-theme="dark"] .bg-success.badge > span {
+  color: var(--site-color-052e16) !important;
+}
