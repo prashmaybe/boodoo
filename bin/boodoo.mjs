@@ -400,7 +400,8 @@ export async function handleAdd(cmdArgs = args) {
 export async function handleMigrate(cmdArgs = args) {
   const fromFlag = cmdArgs.find((a) => a.startsWith('--from='));
   const source = fromFlag ? fromFlag.split('=')[1] : 'bootstrap';
-  const targetPath = cmdArgs[1] && !cmdArgs[1].startsWith('--') ? cmdArgs[1] : '.';
+  const positional = cmdArgs.slice(1).find((a) => !a.startsWith('--'));
+  const targetPath = positional || '.';
 
   console.log(`\n\x1b[35m🔄 Boodoo Automated CSS Migration Codemod\x1b[0m`);
   console.log(`Migrating files from: \x1b[36m${source}\x1b[0m at \x1b[33m${targetPath}\x1b[0m\n`);
