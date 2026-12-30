@@ -436,16 +436,19 @@ export {
   FormValidator,
   ViewTransition,
   startViewTransition,
+  ApiKeyField,
+  NotificationCenter,
+  UsageMeter,
 };
 
-export class ApiKeyField {
+declare class ApiKeyField {
   constructor(element: Element, config?: { value?: string; masked?: boolean });
   toggleVisibility(): void;
   copy(): Promise<void>;
   dispose(): void;
 }
 
-export class NotificationCenter {
+declare class NotificationCenter {
   constructor(element: Element);
   toggle(): void;
   open(): void;
@@ -454,7 +457,7 @@ export class NotificationCenter {
   dispose(): void;
 }
 
-export class UsageMeter {
+declare class UsageMeter {
   constructor(element: Element, config?: { used?: number; limit?: number });
   update(used: number, limit: number): void;
   dispose(): void;
