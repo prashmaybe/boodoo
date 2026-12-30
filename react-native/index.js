@@ -80,7 +80,9 @@ export {
   OtpInput,
   PinInput,
   Rating,
+  RatingInput,
   StarRating,
+  ColorSwatchPicker,
   ChipInput,
   TagInput,
 } from './inputs.js';
@@ -101,6 +103,7 @@ export {
   TimelineItem,
   StepIndicator,
   StepperWizard,
+  KpiCard,
 } from './data-display.js';
 
 // Feedback & Status

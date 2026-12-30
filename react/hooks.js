@@ -182,7 +182,7 @@ export function useCombobox(options = {}) {
       const match = items.find((it) => it.value === controlledValue);
       setQuery(match ? match.label : '');
     }
-  }, [isControlled, controlledValue, items]);
+  }, [isControlled, controlledValue]);
 
   const filteredItems = useMemo(() => {
     if (!query) return items;
