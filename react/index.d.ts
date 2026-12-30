@@ -716,3 +716,20 @@ export declare const ListGroup: typeof List;
 export declare const ListGroupItem: typeof ListItem;
 export declare const Range: typeof Slider;
 export declare const TimePicker: typeof TimePickerInput;
+
+export declare const ChatBubble: React.FC<Record<string, any>>;
+export declare const AIStream: React.FC<Record<string, any>>;
+export declare const FilterPill: React.FC<Record<string, any>>;
+export declare const FilterBar: React.FC<Record<string, any>>;
+export declare const KanbanBoard: React.FC<Record<string, any>>;
+export declare const KanbanColumn: React.FC<Record<string, any>>;
+export declare const KanbanCard: React.FC<Record<string, any>>;
+export declare const BackToTop: React.FC<Record<string, any>>;
+
+export declare const NativeWindow: React.FC<Record<string, any>>;
+export declare const NativeTitlebar: React.FC<Record<string, any>>;
+export declare const NativeButton: React.FC<Record<string, any>>;
+export declare const NativeCard: React.FC<Record<string, any>>;
+export declare const NativeSidebar: React.FC<Record<string, any>>;
+export declare const NativeAppBar: React.FC<Record<string, any>>;
+export declare const NativeToolbar: React.FC<Record<string, any>>;
