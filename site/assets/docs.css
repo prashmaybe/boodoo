@@ -3187,6 +3187,7 @@ svg {
 
 .form-floating > label[for="floatingDemo"] {
   color: var(--site-color-374151) !important;
+  opacity: 1 !important;
 }
 
 [data-boodoo-theme="dark"] .btn-link,
@@ -3217,18 +3218,48 @@ svg {
 }
 
 .bg-success,
-.bg-success > span {
-  color: var(--site-color-052e16) !important;
-}
-
-[data-boodoo-theme="dark"] .bg-success-subtle,
-[data-boodoo-theme="dark"] .bg-success-subtle > span {
-  color: var(--site-color-86efac) !important;
-}
-
+.bg-success > span,
+.bg-success.badge,
+.bg-success.badge > span,
 [data-boodoo-theme="dark"] .bg-success,
-[data-boodoo-theme="dark"] .bg-success > span {
-  color: var(--site-color-052e16) !important;
+[data-boodoo-theme="dark"] .bg-success > span,
+[data-boodoo-theme="dark"] .bg-success.badge,
+[data-boodoo-theme="dark"] .bg-success.badge > span {
+  background-color: var(--site-color-166534) !important;
+  color: var(--boodoo-white) !important;
+}
+
+.text-info.card-title {
+  color: #0369a1 !important;
+}
+
+.material-pillar > .card-body > .card-title {
+  color: #b45309 !important;
+}
+
+.btn-link,
+.btn-link > span {
+  color: var(--site-color-5b21b6) !important;
+}
+
+.terminal-header .btn-link,
+.terminal-header .btn-link > span,
+.bg-dark .btn-link,
+.bg-dark .btn-link > span,
+.code-window .btn-link,
+.code-window .btn-link > span,
+.preview-dark .btn-link,
+.preview-dark .btn-link > span {
+  color: var(--site-color-c4b5fd) !important;
+}
+
+.terminal-header .ms-2 > span,
+.terminal-card .ms-2 > span,
+.code-preview .ms-2 > span,
+.bg-dark .ms-2 > span,
+.code-window .ms-2 > span,
+.preview-dark .ms-2 > span {
+  color: var(--site-color-e2e8f0) !important;
 }
 
 [data-boodoo-theme="dark"] td code {
@@ -3261,7 +3292,4 @@ svg {
   background-color: var(--site-color-052e16) !important;
 }
 
-[data-boodoo-theme="dark"] .bg-success.badge,
-[data-boodoo-theme="dark"] .bg-success.badge > span {
-  color: var(--site-color-052e16) !important;
-}
+
