@@ -39,11 +39,11 @@
 .progress-bar-striped {
   background-image: linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.15) 25%,
+    rgba(var(--boodoo-white-rgb), 0.15) 25%,
     transparent 25%,
     transparent 50%,
-    rgba(255, 255, 255, 0.15) 50%,
-    rgba(255, 255, 255, 0.15) 75%,
+    rgba(var(--boodoo-white-rgb), 0.15) 50%,
+    rgba(var(--boodoo-white-rgb), 0.15) 75%,
     transparent 75%,
     transparent
   );
@@ -167,9 +167,9 @@
   // Segmented / Dashed Notch Ring (Image 2 & 4 rightmost)
   &.progress-segmented {
     -webkit-mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))),
-      repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
+      repeating-conic-gradient(from 0deg, var(--boodoo-black, #000) 0deg 12deg, transparent 12deg 18deg);
     mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))),
-      repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
+      repeating-conic-gradient(from 0deg, var(--boodoo-black, #000) 0deg 12deg, transparent 12deg 18deg);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
 
@@ -290,7 +290,7 @@
     border-radius: 50%;
     background: conic-gradient(
       var(--circle-bar-color) calc(var(--circle-value) * 1%),
-      var(--circle-bg, #222f3e) 0deg
+      var(--boodoo-progress-circle-bg, var(--circle-bg, #222f3e)) 0deg
     );
 
     .progress-number {

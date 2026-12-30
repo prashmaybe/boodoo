@@ -1645,7 +1645,7 @@
 .color-picker-popover .color-picker-alpha {
   height: 0.75rem;
   border-radius: 9999px;
-  background-image: linear-gradient(45deg, var(--boodoo-gray-300, #ccc) 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%);
+  background-image: linear-gradient(45deg, var(--boodoo-gray-300, #ccc) 25%, transparent 25%), linear-gradient(-45deg, var(--boodoo-gray-300, #ccc) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--boodoo-gray-300, #ccc) 75%), linear-gradient(-45deg, transparent 75%, var(--boodoo-gray-300, #ccc) 75%);
   background-size: 8px 8px;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0;
 }
@@ -3667,7 +3667,7 @@ body.lightbox-open {
 }
 
 .progress-bar-striped {
-  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+  background-image: linear-gradient(45deg, rgba(var(--boodoo-white-rgb), 0.15) 25%, transparent 25%, transparent 50%, rgba(var(--boodoo-white-rgb), 0.15) 50%, rgba(var(--boodoo-white-rgb), 0.15) 75%, transparent 75%, transparent);
   background-size: 1rem 1rem;
 }
 
@@ -3809,8 +3809,8 @@ body.lightbox-open {
 
 .progress-circle.progress-segmented,
 .progress-radial.progress-segmented {
-  -webkit-mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
-  mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
+  -webkit-mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, var(--boodoo-black, #000) 0deg 12deg, transparent 12deg 18deg);
+  mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, var(--boodoo-black, #000) 0deg 12deg, transparent 12deg 18deg);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -3972,7 +3972,7 @@ body.lightbox-open {
 .progress-circle.progress-pie-contrast,
 .progress-radial.progress-pie-contrast {
   border-radius: 50%;
-  background: conic-gradient(var(--circle-bar-color) calc(var(--circle-value) * 1%), var(--circle-bg, #222f3e) 0deg);
+  background: conic-gradient(var(--circle-bar-color) calc(var(--circle-value) * 1%), var(--boodoo-progress-circle-bg, var(--circle-bg, #222f3e)) 0deg);
 }
 
 .progress-circle.progress-pie-contrast .progress-number,

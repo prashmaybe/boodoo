@@ -282,7 +282,7 @@
 .hover-shadow-none:hover { box-shadow: none !important; }
 .hover-shadow-sm:hover   { box-shadow: $boodoo-box-shadow-sm !important; }
 .hover-shadow:hover      { box-shadow: $boodoo-box-shadow !important; }
-.hover-shadow-md:hover   { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important; }
+.hover-shadow-md:hover   { box-shadow: 0 4px 6px -1px rgba(var(--boodoo-black-rgb), 0.1) !important; }
 .hover-shadow-lg:hover   { box-shadow: $boodoo-box-shadow-lg !important; }
 
 // Hover theme colors & backgrounds
