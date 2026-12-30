@@ -529,6 +529,7 @@ function syncStaticSiteNav() {
     /(<button class="theme-toggle-btn"[\s\S]*?<\/button>)([\s\S]*?)(<button class="navbar-toggler)/;
   const mobileActionsRe =
     /<div class="d-flex d-sm-none align-items-center gap-2 pt-2 border-top w-100 mt-2">[\s\S]*?<\/div>/;
+  const versionSwitcherRe = /<!-- Version Switcher Dropdown -->[\s\S]*?<\/div>/;
   for (const t of targets) {
     if (!fs.existsSync(t.file)) continue;
     let html = fs.readFileSync(t.file, 'utf8');
@@ -544,6 +545,9 @@ function syncStaticSiteNav() {
     }
     if (mobileActionsRe.test(html)) {
       html = html.replace(mobileActionsRe, renderHeaderActionsMobile(t.rootPrefix));
+    }
+    if (versionSwitcherRe.test(html)) {
+      html = html.replace(versionSwitcherRe, renderVersionSwitcher(t.rootPrefix, VERSION));
     }
     if (html !== orig) {
       fs.writeFileSync(t.file, html);
