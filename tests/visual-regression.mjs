@@ -85,11 +85,15 @@ try {
 const a11yReport = [];
 
 for (const p of pages) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: 'reduce',
+  });
   const page = await context.newPage();
   await page.goto(p.url, { waitUntil: 'networkidle' });
   if (p.theme === 'dark') {
     await page.evaluate(() => document.documentElement.setAttribute('data-boodoo-theme', 'dark'));
+    await page.waitForTimeout(100);
   }
 
   // Keyboard navigation & focus management check
