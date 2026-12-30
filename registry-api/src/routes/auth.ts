@@ -56,7 +56,8 @@ authRouter.post('/register', async (req: Request, res: Response) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -92,7 +93,8 @@ authRouter.post('/login', async (req: Request, res: Response) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -114,8 +116,9 @@ async function verifyGoogleProfile(
       aud?: string;
     };
     const expectedAud = process.env.GOOGLE_CLIENT_ID;
-    if (expectedAud && data.aud !== expectedAud) return null;
+    if (!expectedAud || data.aud !== expectedAud) return null;
     if (!data.sub || !data.email) return null;
+    if (data.email_verified !== true && data.email_verified !== 'true') return null;
     return {
       providerId: data.sub,
       email: data.email.toLowerCase(),
@@ -131,10 +134,12 @@ async function verifyGoogleProfile(
     const data = (await resp.json()) as {
       sub?: string;
       email?: string;
+      email_verified?: string | boolean;
       name?: string;
       picture?: string;
     };
     if (!data.sub || !data.email) return null;
+    if (data.email_verified !== true && data.email_verified !== 'true') return null;
     return {
       providerId: data.sub,
       email: data.email.toLowerCase(),
@@ -251,7 +256,8 @@ authRouter.post('/oauth/:provider', async (req: Request, res: Response) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -264,7 +270,8 @@ authRouter.get('/me', requireAuth, async (req: AuthRequest, res: Response) => {
     }
     res.json({ creator });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -300,7 +307,8 @@ authRouter.post('/forgot-password', async (req: Request, res: Response) => {
     }
     res.json({ message });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -332,6 +340,7 @@ authRouter.post('/reset-password', async (req: Request, res: Response) => {
 
     res.json({ message: 'Password has been reset successfully. You can now log in.' });
   } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    console.error('[auth]', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
