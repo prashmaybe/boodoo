@@ -52,10 +52,28 @@
       overflow-y: auto;
     }
 
+    [data-boodoo-theme="dark"] .studio-canvas .btn-outline-secondary {
+      color: #e2e8f0;
+      border-color: rgba(226, 232, 240, 0.5);
+    }
+
+    [data-boodoo-theme="dark"] .studio-canvas .btn-outline-primary {
+      color: #c4b5fd;
+      border-color: #c4b5fd;
+    }
+
     .studio-canvas {
       background-color: var(--boodoo-body-alt-bg);
       height: calc(100vh - 60px);
       overflow-y: auto;
+    }
+
+    .studio-canvas .text-muted {
+      color: var(--boodoo-gray-700, #4b5563);
+    }
+
+    [data-boodoo-theme="dark"] .studio-canvas .text-muted {
+      color: var(--boodoo-gray-600, #dedfec);
     }
 
     .preview-box {
