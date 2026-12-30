@@ -3809,8 +3809,8 @@ body.lightbox-open {
 
 .progress-circle.progress-segmented,
 .progress-radial.progress-segmented {
-  -webkit-mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), #000 calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
-  mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), #000 calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
+  -webkit-mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
+  mask-image: radial-gradient(transparent calc(50% - var(--circle-thickness)), var(--boodoo-color-000, #000) calc(50% - var(--circle-thickness))), repeating-conic-gradient(from 0deg, #000 0deg 12deg, transparent 12deg 18deg);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -3934,12 +3934,12 @@ body.lightbox-open {
 
 .progress-circle.progress-circle-teal,
 .progress-radial.progress-circle-teal {
-  --circle-bar-color: #0d9488;
+  --circle-bar-color: var(--boodoo-color-0d9488, #0d9488);
 }
 
 .progress-circle.progress-circle-inset,
 .progress-radial.progress-circle-inset {
-  --circle-inner-bg: #222f3e;
+  --circle-inner-bg: var(--boodoo-color-222f3e, #222f3e);
   --circle-bg: transparent;
 }
 
@@ -3956,7 +3956,7 @@ body.lightbox-open {
 
 .progress-circle.progress-circle-inset.progress-circle-inset-purple,
 .progress-radial.progress-circle-inset.progress-circle-inset-purple {
-  --circle-bar-color: #8b5cf6;
+  --circle-bar-color: var(--boodoo-color-8b5cf6, #8b5cf6);
 }
 
 .progress-circle.progress-circle-inset.progress-circle-inset-orange,
@@ -3966,7 +3966,7 @@ body.lightbox-open {
 
 .progress-circle.progress-circle-inset.progress-circle-inset-blue,
 .progress-radial.progress-circle-inset.progress-circle-inset-blue {
-  --circle-bar-color: #0ea5e9;
+  --circle-bar-color: var(--boodoo-color-0ea5e9, #0ea5e9);
 }
 
 .progress-circle.progress-pie-contrast,
@@ -4009,7 +4009,7 @@ body.lightbox-open {
 
 .progress-circle-tasks {
   --task-ring-size: 15rem;
-  --task-ring-color: #14b8a6;
+  --task-ring-color: var(--boodoo-color-14b8a6, #14b8a6);
   --task-ring-bg: var(--boodoo-gray-700, #334155);
   position: relative;
   width: var(--task-ring-size);
@@ -4094,14 +4094,14 @@ body.lightbox-open {
   background-color: var(--boodoo-gray-900, #0f172a);
   border-color: var(--task-ring-color);
   color: var(--task-ring-color);
-  box-shadow: 0 0 8px rgba(20, 184, 166, 0.4);
+  box-shadow: 0 0 8px rgba(var(--boodoo-color-20-184-166-rgb, 20, 184, 166), 0.4);
 }
 
 .progress-circle-tasks .task-node.in-progress {
   border-color: var(--boodoo-warning, #f59e0b);
   color: var(--boodoo-warning, #f59e0b);
   background-color: var(--boodoo-gray-900, #0f172a);
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 8px rgba(var(--boodoo-color-245-158-11-rgb, 245, 158, 11), 0.4);
 }
 
 .rating-readonly .rating-star {
@@ -4511,7 +4511,7 @@ body.lightbox-open {
 [data-boodoo-theme=dark] .stepper-chevron .process-step.step-success,
 [data-boodoo-theme=dark] .stepper-chevron .step-chevron.completed,
 [data-boodoo-theme=dark] .stepper-chevron .step-chevron.step-success {
-  background-color: #16a34a;
+  background-color: var(--boodoo-color-16a34a, #16a34a);
   color: var(--boodoo-white, #ffffff);
 }
 
@@ -4522,7 +4522,7 @@ body.lightbox-open {
 [data-boodoo-theme=dark] .stepper-chevron .process-step.step-active,
 [data-boodoo-theme=dark] .stepper-chevron .step-chevron.active,
 [data-boodoo-theme=dark] .stepper-chevron .step-chevron.step-active {
-  background-color: #0284c7;
+  background-color: var(--boodoo-color-0284c7, #0284c7);
   color: var(--boodoo-white, #ffffff);
 }
 
@@ -5057,7 +5057,7 @@ body.lightbox-open {
 }
 
 .gradient-success {
-  background: linear-gradient(135deg, #1c9e50, #34d399);
+  background: linear-gradient(135deg, #1c9e50, var(--boodoo-color-34d399, #34d399));
 }
 
 .gradient-info {
@@ -19109,7 +19109,7 @@ body.lightbox-open {
 }
 
 .gradient-success {
-  background: linear-gradient(135deg, #1c9e50, #34d399);
+  background: linear-gradient(135deg, #1c9e50, var(--boodoo-color-34d399, #34d399));
 }
 
 .gradient-info {

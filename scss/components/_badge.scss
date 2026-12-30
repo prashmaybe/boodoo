@@ -88,9 +88,9 @@
 }
 
 .badge-role-security {
-  background-color: rgba(244, 63, 94, 0.12);
+  background-color: rgba(var(--boodoo-color-244-63-94-rgb, 244, 63, 94), 0.12);
   color: var(--boodoo-accent, #f43f5e);
-  border: 1px solid rgba(244, 63, 94, 0.25);
+  border: 1px solid rgba(var(--boodoo-color-244-63-94-rgb, 244, 63, 94), 0.25);
 }
 
 // Pill shape

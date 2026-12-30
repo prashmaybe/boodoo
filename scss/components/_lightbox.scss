@@ -29,7 +29,7 @@ body.lightbox-open {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(10, 10, 20, 0.92);
+    background-color: rgba(var(--boodoo-color-10-10-20-rgb, 10, 10, 20), 0.92);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }

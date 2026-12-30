@@ -277,7 +277,7 @@
 }
 
 .gradient-success {
-  background: linear-gradient(135deg, $boodoo-success, #34d399);
+  background: linear-gradient(135deg, $boodoo-success, var(--boodoo-color-34d399, #34d399));
 }
 
 .gradient-info {

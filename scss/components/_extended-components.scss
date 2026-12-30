@@ -64,12 +64,12 @@
       }
 
       &.stat-icon-info {
-        background-color: rgba(14, 165, 233, 0.1);
+        background-color: rgba(var(--boodoo-color-14-165-233-rgb, 14, 165, 233), 0.1);
         color: var(--boodoo-info, #0ea5e9);
       }
 
       &.stat-icon-warning {
-        background-color: rgba(245, 158, 11, 0.1);
+        background-color: rgba(var(--boodoo-color-245-158-11-rgb, 245, 158, 11), 0.1);
         color: var(--boodoo-warning, #f59e0b);
       }
     }

@@ -297,13 +297,13 @@
 
       &.completed,
       &.step-success {
-        background-color: #16a34a;
+        background-color: var(--boodoo-color-16a34a, #16a34a);
         color: var(--boodoo-white, #ffffff);
       }
 
       &.active,
       &.step-active {
-        background-color: #0284c7;
+        background-color: var(--boodoo-color-0284c7, #0284c7);
         color: var(--boodoo-white, #ffffff);
       }
 
