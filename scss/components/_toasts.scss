@@ -91,7 +91,7 @@
     .toast-header {
       color: inherit;
       background-color: transparent;
-      border-bottom-color: rgba(255, 255, 255, 0.2);
+      border-bottom-color: rgba(var(--boodoo-white-rgb), 0.2);
     }
   }
 }

@@ -195,7 +195,7 @@
     --boodoo-sidebar-active-color: #ffffff;
 
     .sidebar-link.active {
-      color: #ffffff;
+      color: var(--boodoo-white, #ffffff);
     }
   }
 }

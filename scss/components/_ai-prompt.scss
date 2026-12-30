@@ -9,12 +9,12 @@
   background-color: var(--boodoo-card-bg, #ffffff);
   border: 1px solid var(--boodoo-border-color, #dfe3ee);
   border-radius: var(--boodoo-border-radius-lg, 0.75rem);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(var(--boodoo-black-rgb), 0.05);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:focus-within {
     border-color: var(--boodoo-primary, #7c3aed);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    box-shadow: 0 0 0 3px rgba(var(--boodoo-primary-rgb), 0.15);
   }
 }
 
@@ -69,7 +69,7 @@
     align-self: flex-end;
     margin-left: auto;
     background-color: var(--boodoo-primary, #7c3aed);
-    color: #ffffff;
+    color: var(--boodoo-white, #ffffff);
     border-bottom-right-radius: 0.25rem;
   }
 
@@ -80,6 +80,6 @@
     color: var(--boodoo-body-color, #29314d);
     border: 1px solid var(--boodoo-border-color, #dfe3ee);
     border-bottom-left-radius: 0.25rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 2px rgba(var(--boodoo-black-rgb), 0.05);
   }
 }

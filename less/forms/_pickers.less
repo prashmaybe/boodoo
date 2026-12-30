@@ -68,7 +68,7 @@
   &:hover {
     transform: scale(1.15);
     z-index: 1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 6px rgba(var(--boodoo-black-rgb), 0.2);
   }
 
   &.active,
@@ -82,11 +82,11 @@
 
     &::after {
       content: "✓";
-      color: #fff;
+      color: var(--boodoo-white, #fff);
       font-size: 0.875rem;
       font-weight: bold;
       line-height: 1;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 2px rgba(var(--boodoo-black-rgb), 0.6);
     }
   }
 

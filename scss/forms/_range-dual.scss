@@ -24,7 +24,7 @@
       border-radius: 50%;
       background-color: var(--boodoo-primary);
       border: 2px solid var(--boodoo-white);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 1px 3px rgba(var(--boodoo-black-rgb), 0.3);
       cursor: pointer;
     }
 
@@ -35,7 +35,7 @@
       border-radius: 50%;
       background-color: var(--boodoo-primary);
       border: 2px solid var(--boodoo-white);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 1px 3px rgba(var(--boodoo-black-rgb), 0.3);
       cursor: pointer;
     }
   }

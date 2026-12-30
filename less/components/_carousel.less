@@ -86,7 +86,7 @@
   justify-content: center;
   width: 15%;
   padding: 0;
-  color: #ffffff;
+  color: var(--boodoo-white, #ffffff);
   text-align: center;
   background: none;
   border: 0;
@@ -99,7 +99,7 @@
 .carousel-control-prev:focus,
 .carousel-control-next:hover,
 .carousel-control-next:focus {
-  color: #ffffff;
+  color: var(--boodoo-white, #ffffff);
   text-decoration: none;
   outline: 0;
   opacity: 0.9;
@@ -156,7 +156,7 @@
   margin-left: 3px;
   text-indent: -999px;
   cursor: pointer;
-  background-color: #ffffff;
+  background-color: var(--boodoo-white, #ffffff);
   background-clip: padding-box;
   border: 0;
   border-top: 10px solid transparent;
@@ -177,9 +177,9 @@
   z-index: 1;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
-  color: #ffffff;
+  color: var(--boodoo-white, #ffffff);
   text-align: center;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 2px rgba(var(--boodoo-black-rgb), 0.6);
 }
 
 .carousel-dark .carousel-control-prev .carousel-control-icon,
@@ -188,12 +188,12 @@
 }
 
 .carousel-dark .carousel-indicators button {
-  background-color: #000000;
+  background-color: var(--boodoo-black, #000000);
 }
 
 .carousel-dark .carousel-caption {
-  color: #000000;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+  color: var(--boodoo-black, #000000);
+  text-shadow: 0 1px 2px rgba(var(--boodoo-white-rgb), 0.6);
 }
 
 .carousel-touch {

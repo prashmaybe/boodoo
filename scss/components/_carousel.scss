@@ -181,7 +181,7 @@
   padding-bottom: 1.25rem;
   color: $boodoo-white;
   text-align: center;
-  text-shadow: 0 1px 2px rgba($boodoo-black, 0.6);
+  text-shadow: 0 1px 2px rgba(var(--boodoo-black-rgb), 0.6);
 }
 
 // Dark variant
@@ -197,7 +197,7 @@
 
   .carousel-caption {
     color: $boodoo-black;
-    text-shadow: 0 1px 2px rgba($boodoo-white, 0.6);
+    text-shadow: 0 1px 2px rgba(var(--boodoo-white-rgb), 0.6);
   }
 }
 

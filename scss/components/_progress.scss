@@ -215,7 +215,7 @@
       height: 10px;
       border-radius: 50%;
       background-color: var(--circle-bar-color);
-      box-shadow: 0 0 0 2px #fff;
+      box-shadow: 0 0 0 2px var(--boodoo-white, #fff);
       top: 0;
       left: 50%;
       transform-origin: 0 calc(var(--circle-size) * 0.5);
@@ -264,7 +264,7 @@
     --circle-bg: transparent;
 
     .progress-number {
-      color: #ffffff;
+      color: var(--boodoo-white, #ffffff);
       font-weight: 700;
     }
 
@@ -277,7 +277,7 @@
     }
 
     &.progress-circle-inset-orange {
-      --circle-bar-color: #f97316;
+      --circle-bar-color: var(--boodoo-orange, #f97316);
     }
 
     &.progress-circle-inset-blue {
@@ -294,7 +294,7 @@
     );
 
     .progress-number {
-      color: #ffffff;
+      color: var(--boodoo-white, #ffffff);
     }
   }
 }
@@ -338,7 +338,7 @@
 .progress-circle-tasks {
   --task-ring-size: 15rem;
   --task-ring-color: #14b8a6;
-  --task-ring-bg: #334155;
+  --task-ring-bg: var(--boodoo-gray-700, #334155);
 
   position: relative;
   width: var(--task-ring-size);
@@ -373,14 +373,14 @@
     .task-ring-title {
       font-size: 1.25rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--boodoo-white, #ffffff);
       margin-bottom: 0.25rem;
     }
 
     .task-ring-status {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #f59e0b;
+      color: var(--boodoo-warning, #f59e0b);
       margin-bottom: 0.5rem;
     }
 
@@ -413,24 +413,24 @@
     justify-content: center;
     font-size: 0.75rem;
     font-weight: bold;
-    color: #ffffff;
-    background-color: #1e293b;
+    color: var(--boodoo-white, #ffffff);
+    background-color: var(--boodoo-gray-800, #1e293b);
     border: 2px solid var(--task-ring-bg);
     transform: translate(-50%, -50%);
     z-index: 3;
     transition: all 0.2s ease;
 
     &.completed {
-      background-color: #0f172a;
+      background-color: var(--boodoo-gray-900, #0f172a);
       border-color: var(--task-ring-color);
       color: var(--task-ring-color);
       box-shadow: 0 0 8px rgba(20, 184, 166, 0.4);
     }
 
     &.in-progress {
-      border-color: #f59e0b;
-      color: #f59e0b;
-      background-color: #0f172a;
+      border-color: var(--boodoo-warning, #f59e0b);
+      color: var(--boodoo-warning, #f59e0b);
+      background-color: var(--boodoo-gray-900, #0f172a);
       box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
     }
   }

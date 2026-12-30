@@ -44,7 +44,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--boodoo-border-radius-sm, 0.375rem);
-  background-color: rgba(124, 58, 237, 0.1);
+  background-color: rgba(var(--boodoo-primary-rgb), 0.1);
   color: var(--boodoo-primary, #7c3aed);
 }
 
@@ -75,12 +75,12 @@
   line-height: 1;
 
   &.kpi-trend-up {
-    background-color: rgba(28, 158, 80, 0.12);
+    background-color: rgba(var(--boodoo-success-rgb, 28, 158, 80), 0.12);
     color: var(--boodoo-success, #1c9e50);
   }
 
   &.kpi-trend-down {
-    background-color: rgba(225, 29, 72, 0.12);
+    background-color: rgba(var(--boodoo-danger-rgb, 225, 29, 72), 0.12);
     color: var(--boodoo-danger, #e11d48);
   }
 

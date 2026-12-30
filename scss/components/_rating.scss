@@ -17,7 +17,7 @@
 
   &.filled,
   &.active {
-    color: #f59e0b; // Amber star
+    color: var(--boodoo-warning, #f59e0b); // Amber star
   }
 
   &:hover {

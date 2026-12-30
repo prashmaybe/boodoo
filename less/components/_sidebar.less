@@ -55,12 +55,12 @@
     transition: all 0.15s ease;
 
     &:hover {
-      background-color: rgba(124, 58, 237, 0.08);
+      background-color: rgba(var(--boodoo-primary-rgb), 0.08);
       color: var(--boodoo-primary, #7c3aed);
     }
 
     &.active {
-      background-color: rgba(124, 58, 237, 0.12);
+      background-color: rgba(var(--boodoo-primary-rgb), 0.12);
       color: var(--boodoo-primary, #7c3aed);
       font-weight: 600;
     }
@@ -96,12 +96,12 @@
 
   &.sidebar-dark {
     background-color: #11143d;
-    color: #cbd5e1;
-    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--boodoo-gray-300, #cbd5e1);
+    border-color: rgba(var(--boodoo-white-rgb), 0.1);
 
     .sidebar-link.active {
       background-color: var(--boodoo-primary, #7c3aed);
-      color: #fff;
+      color: var(--boodoo-white, #fff);
     }
   }
 }

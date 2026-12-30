@@ -7,7 +7,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(var(--boodoo-black-rgb), 0.5);
   backdrop-filter: blur(4px);
   z-index: var(--boodoo-zindex-modal-backdrop);
   display: flex;
@@ -99,7 +99,7 @@
 
     .command-palette-item-shortcut,
     .command-palette-item-subtitle {
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(var(--boodoo-white-rgb), 0.8);
     }
   }
 }
