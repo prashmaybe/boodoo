@@ -27,8 +27,8 @@
 }
 
 [data-boodoo-theme="dark"] .studio-canvas .btn-outline-secondary {
-  color: var(--boodoo-gray-200);
-  border-color: rgba(var(--site-rgb-226-232-240), 0.5);
+  color: #e2e8f0;
+  border-color: rgba(226, 232, 240, 0.5);
 }
 
 [data-boodoo-theme="dark"] .studio-canvas .btn-outline-primary {

@@ -1,5 +1,7 @@
 /* Centralized site color tokens (overrides & non-framework accents) */
 :root {
+  --site-color-e2e8f0: #e2e8f0;
+  --site-color-f8fafc: #f8fafc;
   --site-color-052e16: #052e16;
   --site-color-059669: #059669;
   --site-color-060813: #060813;
@@ -83,6 +85,8 @@
 
 /* boodoo docs site styles (complements the framework classes) */
 :root {
+  --site-color-e2e8f0: #e2e8f0;
+  --site-color-f8fafc: #f8fafc;
   --boodoo-primary: #7c3aed;
   --boodoo-primary-hover: #6d28d9;
   --boodoo-primary-light: #8b5cf6;
@@ -3148,7 +3152,7 @@ svg {
 
 [data-boodoo-theme="dark"] .btn-outline-secondary,
 [data-boodoo-theme="dark"] .btn-outline-secondary > span {
-  color: var(--boodoo-gray-200) !important;
+  color: var(--site-color-e2e8f0) !important;
   border-color: rgba(var(--site-rgb-226-232-240), 0.5) !important;
 }
 
@@ -3194,11 +3198,11 @@ svg {
 [data-boodoo-theme="dark"] button[data-mcp-client] > span,
 [data-boodoo-theme="dark"] button[data-platform],
 [data-boodoo-theme="dark"] button[data-platform] > span {
-  color: var(--boodoo-gray-50) !important;
+  color: var(--site-color-f8fafc) !important;
 }
 
 [data-boodoo-theme="dark"] .form-floating > label[for="floatingDemo"] {
-  color: var(--boodoo-gray-200) !important;
+  color: var(--site-color-e2e8f0) !important;
 }
 
 [data-boodoo-theme="dark"] .badge-outline-info,

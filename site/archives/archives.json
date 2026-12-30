@@ -1,6 +1,6 @@
 {
   "version": "1.4.9",
-  "generatedAt": "2026-12-30T08:26:30.819Z",
+  "generatedAt": "2026-12-30T08:33:59.474Z",
   "cdnBase": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives",
   "frameworkZip": "boodoo-v1.4.9.zip",
   "frameworkZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-v1.4.9.zip",
@@ -10,7 +10,7 @@
   "latestZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-latest.zip",
   "examplesZip": "boodoo-examples-v1.4.9.zip",
   "examplesZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-examples-v1.4.9.zip",
-  "examplesZipSizeKb": 52,
+  "examplesZipSizeKb": 54,
   "starters": [
     {
       "id": "react-vite",
