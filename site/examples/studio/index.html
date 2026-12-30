@@ -24,6 +24,23 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
   <link rel="stylesheet" href="../../assets/docs.css">
   <style>
+    .studio-header {
+      background-color: #11143d;
+      color: #ffffff;
+    }
+
+    .studio-header .btn-outline-light {
+      color: #f7f8fb;
+      border-color: rgba(247, 248, 251, 0.5);
+    }
+
+    .studio-header .btn-outline-light.active,
+    .studio-header .btn-outline-light:hover {
+      background-color: #f7f8fb;
+      color: #11143d;
+      border-color: #f7f8fb;
+    }
+
     .studio-viewport {
       min-height: calc(100vh - 60px);
     }
@@ -61,7 +78,7 @@
 
 <body>
   <!-- Header Bar -->
-  <header class="navbar navbar-dark sticky-top bg-dark flex-nowrap py-1 px-2 shadow">
+  <header class="navbar navbar-dark sticky-top studio-header flex-nowrap py-1 px-2 shadow">
     <div class="d-flex align-items-center gap-2">
       <a class="navbar-brand me-0 fw-bold text-white d-flex align-items-center gap-2" href="../index.html">
         <img src="../../assets/brand/boodoo-icon.svg" alt="boodoo" height="22" width="22">

@@ -289,7 +289,7 @@
                 <span>Copy</span>
               </button>
             </div>
-            <pre><code id="terminalCode"><span class="terminal-prompt">$</span> npm install boodoo
+            <pre tabindex="0"><code id="terminalCode"><span class="terminal-prompt">$</span> npm install boodoo
 <span class="terminal-prompt">$</span> sass scss/boodoo.scss css/boodoo.css
 <span class="terminal-success">✔ Bundled {{cssMinKb}} kB → boodoo.min.css</span>   <span class="terminal-comment"># 92 components · 150+ utilities</span></code></pre>
           </div>
@@ -383,7 +383,7 @@
           <div class="col-lg-6">
             <div class="card shadow-sm border-0 p-4">
               <p class="small text-muted fw-semibold mb-2">Run in your terminal</p>
-              <pre class="mb-3 p-3 rounded bg-light"><code>npx create-boodoo my-app
+              <pre tabindex="0" class="mb-3 p-3 rounded bg-light"><code>npx create-boodoo my-app
 cd my-app
 npm run dev</code></pre>
               <p class="small text-muted mb-0">Supports <code>--template react</code>, <code>--template vue</code>,
@@ -411,7 +411,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 1</span>
               <h3 class="fw-bold">Install package</h3>
               <p class="text-muted small mb-1">Add <code>boodoo</code> with zero runtime dependencies.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>npm install boodoo</code></pre>
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>npm install boodoo</code></pre>
             </div>
           </div>
           <div class="col-md-4">
@@ -419,7 +419,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 2</span>
               <h3 class="fw-bold">Import CSS in <code>main.jsx</code></h3>
               <p class="text-muted small mb-1">Load component styles and <code>--boodoo-*</code> tokens.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>import 'boodoo/css';</code></pre>
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>import 'boodoo/css';</code></pre>
             </div>
           </div>
           <div class="col-md-4">
@@ -427,7 +427,7 @@ npm run dev</code></pre>
               <span class="badge badge-soft-primary mb-1 align-self-start">Step 3</span>
               <h3 class="fw-bold">Use classes &amp; hooks</h3>
               <p class="text-muted small mb-1">Combine Boodoo classes with <code>boodoo/react</code> hooks.</p>
-              <pre class="mb-0 p-1 rounded bg-light small"><code>import { useDisclosure } from 'boodoo/react';
+              <pre tabindex="0" class="mb-0 p-1 rounded bg-light small"><code>import { useDisclosure } from 'boodoo/react';
 &lt;button className="btn btn-primary"&gt;Go&lt;/button&gt;</code></pre>
             </div>
           </div>
@@ -555,7 +555,7 @@ npm run dev</code></pre>
                   <span>Copy MCP Config</span>
                 </button>
               </div>
-              <pre class="bg-dark text-light py-2 px-2 rounded mb-2"><code id="mcpConfigCode">{
+              <pre tabindex="0" class="bg-dark text-light py-2 px-2 rounded mb-2"><code id="mcpConfigCode">{
   "mcpServers": {
     "boodoo": {
       "command": "npx",
@@ -682,7 +682,7 @@ npm run dev</code></pre>
                       Native</span></button>
                 </div>
               </div>
-              <pre class="bg-dark text-light p-1 rounded mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
+              <pre tabindex="0" class="bg-dark text-light p-1 rounded mb-0 flex-grow-1"><code id="platformCodeSnippet">&lt;button class="btn btn-primary" data-boodoo-toggle="modal" data-boodoo-target="#demoModal"&gt;
   Open Modal
 &lt;/button&gt;</code></pre>
             </div>
@@ -695,7 +695,7 @@ npm run dev</code></pre>
               <h5 class="fw-bold mb-1"><span>Migrate from Bootstrap</span></h5>
               <p class="text-muted small mb-2"><span>Convert legacy Bootstrap classes to Boodoo automatically across
                   HTML, JSX, and Vue templates:</span></p>
-              <pre
+              <pre tabindex="0"
                 class="bg-dark text-light p-1 rounded mb-2"><code>$ npx boodoo migrate ./src --from bootstrap</code></pre>
               <div class="d-flex flex-wrap gap-2 mt-auto pt-2 border-top">
                 <a class="btn btn-sm btn-outline-primary rounded-pill" href="examples/"><span>Live Examples</span></a>
@@ -981,7 +981,7 @@ npm run dev</code></pre>
                       Native)</span></span>
                 </div>
               </div>
-              <pre><code><span class="terminal-comment">// Zero-bloat mobile component with Boodoo</span>
+              <pre tabindex="0"><code><span class="terminal-comment">// Zero-bloat mobile component with Boodoo</span>
 <span class="terminal-prompt">import</span> { BoodooProvider, Card, Button, Badge } <span class="terminal-prompt">from</span> <span class="terminal-success">'boodoo/react-native'</span>;
 
 <span class="terminal-prompt">export default function</span> <span class="text-warning">App</span>() {
@@ -1167,7 +1167,7 @@ npm run dev</code></pre>
                   <span class="small fw-semibold text-muted"><span>Drop into your project:</span></span>
                   <span class="small text-muted"><span>HTML snippet</span></span>
                 </div>
-                <pre class="mb-0 text-start"><code class="small text-dark">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css"&gt;
+                <pre tabindex="0" class="mb-0 text-start"><code class="small text-dark">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css"&gt;
 &lt;i class="hi-bolt text-warning icon-lg"&gt;&lt;/i&gt;</code></pre>
               </div>
 
@@ -1217,7 +1217,7 @@ npm run dev</code></pre>
                 <span>Copy snippet</span>
               </button>
             </div>
-            <pre><code id="installSnippet"><span class="terminal-comment">&lt;!-- Drop CSS &amp; JS directly in your &lt;head&gt; --&gt;</span>
+            <pre tabindex="0"><code id="installSnippet"><span class="terminal-comment">&lt;!-- Drop CSS &amp; JS directly in your &lt;head&gt; --&gt;</span>
 <span class="terminal-prompt">&lt;link href="{{cdnCssMin}}" rel="stylesheet"&gt;</span>
 <span class="terminal-prompt">&lt;script src="{{cdnJsRaw}}"&gt;&lt;/script&gt;</span></code></pre>
           </div>
