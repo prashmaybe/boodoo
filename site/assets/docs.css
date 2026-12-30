@@ -184,6 +184,11 @@
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 }
 
+.version-dropdown-menu {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
 [data-boodoo-theme="dark"] .dropdown-item {
   color: var(--boodoo-text-main);
 }

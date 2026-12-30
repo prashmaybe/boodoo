@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
 import { handleRegistryCommand } from './registry-cli.mjs';
 
 const pkgJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -136,7 +137,7 @@ export function parseArgs(rawArgs = []) {
 
 export function loadTemplateCatalog() {
   const catalogPath = path.resolve(
-    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+    path.dirname(fileURLToPath(import.meta.url)),
     '../templates/index.json'
   );
   if (!fs.existsSync(catalogPath)) return { categories: [], templates: [] };
@@ -156,10 +157,7 @@ export function scaffoldUiTemplate({ targetDir, templateId, platform = 'html' })
     );
   }
 
-  const templatesRoot = path.resolve(
-    path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
-    '../templates'
-  );
+  const templatesRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../templates');
   const srcDir = path.join(templatesRoot, entry.path, normalizedPlatform);
   if (!fs.existsSync(srcDir)) {
     throw new Error(`Template source directory not found: ${srcDir}`);
@@ -701,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <title>${projectName}</title>
   <!-- Boodoo CSS -->
   <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css">
 </head>
 <body class="bg-light">
 

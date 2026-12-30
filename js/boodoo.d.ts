@@ -276,6 +276,7 @@ export interface BoodooGlobal {
     show(message: string, options?: ToastOptions): Toast;
     success(message: string, options?: ToastOptions): Toast;
     danger(message: string, options?: ToastOptions): Toast;
+    error(message: string, options?: ToastOptions): Toast;
     warning(message: string, options?: ToastOptions): Toast;
     info(message: string, options?: ToastOptions): Toast;
   };
@@ -324,10 +325,12 @@ export interface BoodooGlobal {
   MarkdownEditor: typeof MarkdownEditor;
   Gestures: typeof Gestures;
   Icon: typeof Icon;
-  ApiKeyField: typeof ApiKeyField;
-  NotificationCenter: typeof NotificationCenter;
-  UsageMeter: typeof UsageMeter;
-  foldAccents: (str: string) => string;
+  TimePicker: typeof TimePicker;
+  Sortable: typeof Sortable;
+  MentionInput: typeof MentionInput;
+  FormValidator: typeof FormValidator;
+  ViewTransition: typeof ViewTransition;
+  startViewTransition: typeof startViewTransition;
   clipboard: any;
   theme: any;
   rtl: any;

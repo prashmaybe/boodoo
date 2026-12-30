@@ -25,7 +25,7 @@ test('no empty @layer is declared in dist CSS', () => {
 
 test('spacing scale implements consistent expansive rem values', () => {
   const mainCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.css'), 'utf8');
-  
+
   // .mt-1: 1.25rem (20px)
   assert.match(mainCss, /\.mt-1\s*\{[^}]*margin-top:\s*1\.25rem/);
   // .mt-2: 2.25rem (36px)
@@ -167,7 +167,7 @@ test('tokens consistency between tokens.json, tokens/index.js, and CSS scale', a
 
 test('contrast and accessible touch targets verification', () => {
   const mainCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.css'), 'utf8');
-  
+
   // Verify focus ring styling exists
   assert.ok(mainCss.includes('--boodoo-focus-ring'), 'Focus rings must be defined for accessibility');
   assert.ok(mainCss.includes('prefers-reduced-motion'), 'prefers-reduced-motion must be handled');
@@ -381,7 +381,7 @@ test('Extended v1.1.8 CSS class compilation and SCSS/LESS token integration', ()
 });
 
 
-test('Advanced v1.1.9 CSS class compilation and SCSS/LESS token integration', () => {
+test('Advanced v1.4.9 CSS class compilation and SCSS/LESS token integration', () => {
   const css = readFileSync(resolve(rootDir, 'dist/css/boodoo.css'), 'utf8');
   const minCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.min.css'), 'utf8');
   const lessCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.less.css'), 'utf8');

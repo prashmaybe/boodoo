@@ -182,41 +182,41 @@ order: 15
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Badge, DataTable } from 'boodoo/react';
+    <template class="highlight-react">import { Badge, DataTable } from 'boodoo/react';
 
-const COLUMNS = [
-  { key: 'name', label: 'User', sortable: true },
-  { key: 'role', label: 'Role', sortable: true },
-  {
-    key: 'status',
-    label: 'Status',
-    sortable: true,
-    render: (value) =&gt; (
+      const COLUMNS = [
+      { key: 'name', label: 'User', sortable: true },
+      { key: 'role', label: 'Role', sortable: true },
+      {
+      key: 'status',
+      label: 'Status',
+      sortable: true,
+      render: (value) =&gt; (
       &lt;Badge variant={value === 'Active' ? 'success' : 'warning'} soft&gt;
-        {value}
+      {value}
       &lt;/Badge&gt;
-    ),
-  },
-  { key: 'spend', label: 'Spend', sortable: true },
-];
+      ),
+      },
+      { key: 'spend', label: 'Spend', sortable: true },
+      ];
 
-const USERS = [
-  { id: 1, name: 'Jane Doe', role: 'Lead Architect', status: 'Active', spend: '$4,250.00' },
-  { id: 2, name: 'Alex Smith', role: 'Product Designer', status: 'Pending', spend: '$1,120.00' },
-  { id: 3, name: 'Marcus Roy', role: 'Full Stack Dev', status: 'Active', spend: '$2,890.00' },
-];
+      const USERS = [
+      { id: 1, name: 'Jane Doe', role: 'Lead Architect', status: 'Active', spend: '$4,250.00' },
+      { id: 2, name: 'Alex Smith', role: 'Product Designer', status: 'Pending', spend: '$1,120.00' },
+      { id: 3, name: 'Marcus Roy', role: 'Full Stack Dev', status: 'Active', spend: '$2,890.00' },
+      ];
 
-export default function App() {
-  return (
-    &lt;DataTable
+      export default function App() {
+      return (
+      &lt;DataTable
       columns={COLUMNS}
       data={USERS}
       searchable
       id="users-datatable"
-    /&gt;
-  );
-}</template>
-</div>
+      /&gt;
+      );
+      }</template>
+  </div>
 </section>
 
 <section class="docs-section">
@@ -227,7 +227,9 @@ export default function App() {
 
 <section class="docs-section">
   <h2><span>High-Performance DOM Virtualization (10,000+ Rows)</span></h2>
-  <p class="lead"><span>New in v1.3.3, DataTable provides built-in windowed DOM virtualization via <code>table.virtualize()</code>, capable of rendering large datasets with buttery-smooth scrolling and minimal memory footprint.</span></p>
+  <p class="lead"><span>New in v1.4.9, DataTable provides built-in windowed DOM virtualization via
+      <code>table.virtualize()</code>, capable of rendering large datasets with buttery-smooth scrolling and minimal
+      memory footprint.</span></p>
 
   <div class="highlight">
     <pre><code class="language-javascript">import { DataTable } from 'boodoo';

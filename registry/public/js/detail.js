@@ -97,7 +97,7 @@ export function initDetailPage() {
         : String(item.installs || item.downloads || 0);
     const metaItems = [
       { label: 'Installs', value: installsLabel },
-      { label: 'Boodoo Version', value: item.boodooVersion || '>=1.4.8' },
+      { label: 'Boodoo Version', value: item.boodooVersion || '>=1.4.9' },
       {
         label: 'Author',
         value: item.author?.name || item.author?.github || 'Unknown',

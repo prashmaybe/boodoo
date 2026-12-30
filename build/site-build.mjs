@@ -375,7 +375,7 @@ export function renderVersionSwitcher(rootPrefix = '', version = VERSION) {
                 type="button" data-boodoo-toggle="dropdown" aria-expanded="false" title="Version Switcher">
                 <span>v${escapeHtml(version)}</span>
               </button>
-              <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm version-dropdown-menu">
                 <li><span class="dropdown-header">Active Release</span></li>
                 <li><a class="dropdown-item active d-flex justify-content-between align-items-center gap-1 text-nowrap"
                     href="${rootPrefix}docs/about/changelog.html"><span>v${escapeHtml(version)} (Latest)</span> <span

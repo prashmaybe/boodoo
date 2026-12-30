@@ -254,8 +254,8 @@ const BOOTSTRAP_TO_BOODOO = [
 
 const TAILWIND_TO_BOODOO = [
   // Flexbox & Grid
-  { regex: /\bflex flex-col\b/g, replace: 'flex-column' },
-  { regex: /\bflex flex-row\b/g, replace: 'flex-row' },
+  { regex: /\bflex flex-col\b/g, replace: 'd-flex flex-column' },
+  { regex: /\bflex flex-row\b/g, replace: 'd-flex flex-row' },
   { regex: /\bitems-center\b/g, replace: 'align-items-center' },
   { regex: /\bitems-start\b/g, replace: 'align-items-start' },
   { regex: /\bitems-end\b/g, replace: 'align-items-end' },
@@ -335,14 +335,24 @@ export function addComponent(componentName, targetDir = process.cwd()) {
     }
   }
 
-  // Copy JS if present
+  // Copy JS and its relative local imports recursively
   if (entry.js) {
-    const srcJs = path.join(root, entry.js);
-    if (fs.existsSync(srcJs)) {
-      const destJs = path.join(outComponentsDir, path.basename(entry.js));
-      fs.copyFileSync(srcJs, destJs);
+    const visitedJs = new Set();
+    const copyJsWithDeps = (absSrc) => {
+      if (visitedJs.has(absSrc) || !fs.existsSync(absSrc)) return;
+      visitedJs.add(absSrc);
+      const destJs = path.join(outComponentsDir, path.basename(absSrc));
+      fs.copyFileSync(absSrc, destJs);
       addedFiles.push(path.relative(targetDir, destJs));
-    }
+      const content = fs.readFileSync(absSrc, 'utf8');
+      for (const m of content.matchAll(
+        /(?:import|export)\s+(?:[^'"]*?from\s+)?['"](\.[^'"]+)['"]/g
+      )) {
+        const depSrc = path.resolve(path.dirname(absSrc), m[1]);
+        copyJsWithDeps(depSrc);
+      }
+    };
+    copyJsWithDeps(path.join(root, entry.js));
   }
 
   return { name: normName, files: addedFiles, reactHook: entry.react || null };
@@ -555,9 +565,18 @@ export async function runCli(cmd = command, cmdArgs = args) {
   }
 }
 
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  }
+}
+
 // Only execute directly when run as CLI
 /* node:coverage disable */
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isDirectExecution()) {
   runCli().catch((err) => {
     console.error(err);
     process.exit(1);

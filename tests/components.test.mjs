@@ -27,11 +27,11 @@ test('Modal focus management, Data API, and dispose() lifecycle verification', a
     }
     querySelector() { return null; }
     querySelectorAll() { return []; }
-    addEventListener() {}
-    removeEventListener() {}
+    addEventListener() { }
+    removeEventListener() { }
     getAttribute() { return null; }
-    setAttribute() {}
-    removeAttribute() {}
+    setAttribute() { }
+    removeAttribute() { }
   }
 
   const el = new FakeElement('modal-1');
@@ -107,7 +107,7 @@ test('XSS sanitization regression tests across Toast, ChipInput, and CommandPale
   class MockChipContainer {
     constructor() {
       this.attributes = [];
-      this.classList = { add() {}, remove() {}, contains() { return false; } };
+      this.classList = { add() { }, remove() { }, contains() { return false; } };
       this.children = [];
     }
     querySelector() { return null; }
@@ -121,7 +121,7 @@ test('XSS sanitization regression tests across Toast, ChipInput, and CommandPale
   const addChipSrc = ChipInput.prototype.addChip.toString();
   assert.ok(
     addChipSrc.includes('labelSpan.textContent = text') ||
-      addChipSrc.includes('labelSpan.textContent = cleanText'),
+    addChipSrc.includes('labelSpan.textContent = cleanText'),
     'addChip must assign text via textContent'
   );
   assert.ok(!addChipSrc.includes('innerHTML = `<span>${text}</span>'), 'addChip must not interpolate raw user text into innerHTML');
@@ -230,8 +230,8 @@ test('Modern JS components (FloatingBar, ImageCompare, PasswordMeter) verificati
     }
     querySelector() { return null; }
     querySelectorAll() { return []; }
-    addEventListener() {}
-    removeEventListener() {}
+    addEventListener() { }
+    removeEventListener() { }
     dispatchEvent() { return true; }
     setAttribute(k, v) { this.attributes[k] = v; }
     getAttribute(k) { return this.attributes[k] || null; }
@@ -275,8 +275,8 @@ test('Extended v1.1.8 components (FABDock, DialogFullscreen, Tour) verification'
     }
     querySelector() { return null; }
     querySelectorAll() { return []; }
-    addEventListener() {}
-    removeEventListener() {}
+    addEventListener() { }
+    removeEventListener() { }
     dispatchEvent() { return true; }
     setAttribute(k, v) { this.attributes[k] = v; }
     getAttribute(k) { return this.attributes[k] || null; }
@@ -322,7 +322,7 @@ test('Extended v1.1.8 components (FABDock, DialogFullscreen, Tour) verification'
 });
 
 
-test('Advanced v1.1.9 JavaScript components and full lifecycle execution', async () => {
+test('Advanced v1.4.9 JavaScript components and full lifecycle execution', async () => {
   const { FilterBar, TransferList, ColorPicker, BackToTop } = await import(pathToFileURL(resolve(rootDir, 'js/src/advanced-components.js')).href);
 
   assert.equal(FilterBar.NAME, 'filter-bar');
@@ -517,7 +517,7 @@ test('Advanced v1.1.9 JavaScript components and full lifecycle execution', async
 
   // Test searchInput Enter keydown
   searchInput.value = 'test search';
-  const enterEvt = { key: 'Enter', preventDefault() {} };
+  const enterEvt = { key: 'Enter', preventDefault() { } };
   searchInput.listeners['keydown'].forEach(fn => fn(enterEvt));
   assert.ok(searchEventFired, 'Enter on searchInput must fire search.boodoo.filter');
 
@@ -752,7 +752,7 @@ test('Advanced v1.1.9 JavaScript components and full lifecycle execution', async
   // Click to top
   let scrollTopFired = false;
   bttBtn.addEventListener('scrolltop.boodoo', () => { scrollTopFired = true; });
-  const clickBttEvt = { preventDefault() {}, type: 'click' };
+  const clickBttEvt = { preventDefault() { }, type: 'click' };
   bttBtn.listeners['click'].forEach(fn => fn(clickBttEvt));
   assert.ok(scrollTopFired, 'Clicking BackToTop must fire scrolltop.boodoo event');
   assert.deepEqual(scrolledTo, { top: 0, behavior: 'smooth' });
@@ -773,18 +773,18 @@ test('Native zero-dependency Chart component functionality, rendering, and lifec
 
   // Mock canvas and 2D context
   const mockContext = {
-    clearRect: () => {},
-    beginPath: () => {},
-    moveTo: () => {},
-    lineTo: () => {},
-    stroke: () => {},
-    fill: () => {},
-    rect: () => {},
-    arc: () => {},
-    closePath: () => {},
-    setTransform: () => {},
-    scale: () => {},
-    fillText: () => {},
+    clearRect: () => { },
+    beginPath: () => { },
+    moveTo: () => { },
+    lineTo: () => { },
+    stroke: () => { },
+    fill: () => { },
+    rect: () => { },
+    arc: () => { },
+    closePath: () => { },
+    setTransform: () => { },
+    scale: () => { },
+    fillText: () => { },
   };
 
   class MockChartCanvas {
@@ -794,8 +794,8 @@ test('Native zero-dependency Chart component functionality, rendering, and lifec
       this.height = 200;
       this.style = {};
       this.classList = {
-        add: () => {},
-        remove: () => {},
+        add: () => { },
+        remove: () => { },
         contains: () => false,
       };
       this.listeners = {};
@@ -827,8 +827,8 @@ test('Native zero-dependency Chart component functionality, rendering, and lifec
       this.tagName = 'DIV';
       this.style = {};
       this.classList = {
-        add: () => {},
-        remove: () => {},
+        add: () => { },
+        remove: () => { },
         contains: () => false,
       };
       this.attributes = {};
@@ -977,8 +977,8 @@ test('Native zero-dependency Chart component functionality, rendering, and lifec
 test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction correctness, and accessibility', async () => {
   const origDoc = globalThis.document;
   if (!globalThis.document) globalThis.document = {};
-  if (!globalThis.document.addEventListener) globalThis.document.addEventListener = () => {};
-  if (!globalThis.document.removeEventListener) globalThis.document.removeEventListener = () => {};
+  if (!globalThis.document.addEventListener) globalThis.document.addEventListener = () => { };
+  if (!globalThis.document.removeEventListener) globalThis.document.removeEventListener = () => { };
   if (!globalThis.document.querySelector) globalThis.document.querySelector = () => null;
   if (!globalThis.document.querySelectorAll) globalThis.document.querySelectorAll = () => [];
 
@@ -994,7 +994,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   // 1. Carousel dispose clears interval
   let mockCarouselListeners = {};
   const mockCarouselEl = {
-    classList: { contains: () => false, add() {}, remove() {} },
+    classList: { contains: () => false, add() { }, remove() { } },
     getAttribute: () => null,
     hasAttribute: () => false,
     querySelector: () => null,
@@ -1044,8 +1044,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   row2.nextElementSibling = detail2;
 
   const mockTh = {
-    classList: { remove() {}, add() {} },
-    addEventListener() {},
+    classList: { remove() { }, add() { } },
+    addEventListener() { },
     parentElement: null
   };
   mockTh.parentElement = { children: [mockTh] };
@@ -1070,8 +1070,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       }
       return [];
     },
-    addEventListener() {},
-    removeEventListener() {},
+    addEventListener() { },
+    removeEventListener() { },
     dispatchEvent() { return true; }
   };
 
@@ -1116,7 +1116,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
 
   let bsListeners = {};
   const mockBsEl = {
-    classList: { contains: () => false, add() {}, remove() {} },
+    classList: { contains: () => false, add() { }, remove() { } },
     querySelector: () => null,
     addEventListener: (evt, fn) => { bsListeners[evt] = fn; },
     removeEventListener: (evt) => { delete bsListeners[evt]; },
@@ -1172,8 +1172,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     removeAttribute: (k) => { delete mockTipAttrs[k]; },
     hasAttribute: (k) => k in mockTipAttrs,
     title: 'Native Tooltip Label',
-    addEventListener() {},
-    removeEventListener() {}
+    addEventListener() { },
+    removeEventListener() { }
   };
   const tooltip = new Tooltip(mockTipEl);
   assert.equal(tooltip._originalTitle, 'Native Tooltip Label');
@@ -1196,7 +1196,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     getAttribute: (k) => attrs[k] || null,
     addEventListener: (evt, fn) => { attrs['on_' + evt] = fn; },
     removeEventListener: (evt) => { delete attrs['on_' + evt]; },
-    focus() {}
+    focus() { }
   }));
 
   const ratingAttrs = { 'data-rating-value': '2' };
@@ -1206,8 +1206,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     classList: { contains: () => false },
     hasAttribute: (k) => k in ratingAttrs,
     querySelectorAll: () => starElements,
-    addEventListener() {},
-    removeEventListener() {},
+    addEventListener() { },
+    removeEventListener() { },
     dispatchEvent: () => true
   };
 
@@ -1221,7 +1221,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
 
   const keydownFn = starAttrs[1]['on_keydown'];
   assert.equal(typeof keydownFn, 'function', 'Star must have keydown listener for keyboard navigation');
-  keydownFn({ key: 'ArrowRight', preventDefault() {} });
+  keydownFn({ key: 'ArrowRight', preventDefault() { } });
   assert.equal(rating.getValue(), 3, 'ArrowRight must advance rating value');
   assert.equal(starAttrs[2]['aria-checked'], 'true');
 
@@ -1266,10 +1266,10 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   // Verify DatePicker grid rows, role="row", and roving tabindex strategy
   const mockDpInput = {
     matches: () => true,
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     value: '',
-    parentElement: { appendChild: () => {} },
+    parentElement: { appendChild: () => { } },
   };
   const mockDpEl = {
     matches: () => true,
@@ -1277,9 +1277,9 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     getAttribute: () => null,
     querySelector: (sel) => (sel === 'input' ? mockDpInput : null),
     querySelectorAll: () => [],
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    appendChild: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
+    appendChild: () => { },
   };
   const dpInstance = new DatePicker(mockDpEl);
   dpInstance.render();
@@ -1298,8 +1298,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     matches: () => false,
     querySelector: () => null,
     querySelectorAll: () => [],
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   const dtGetRowId = new VirtualDataTable(dtGetRowIdWrap, {
@@ -1321,16 +1321,16 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
     matches: (sel) => sel === 'table',
     querySelectorAll: () => [],
     querySelector: () => null,
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   const dtWrap = {
     matches: (sel) => sel !== 'table',
     querySelector: (sel) => (sel === 'table' ? dtTableEl : null),
     querySelectorAll: () => [],
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   const dtObj = new VirtualDataTable(dtWrap);
@@ -1347,8 +1347,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       const tr = {
         hasAttribute: () => false,
         getAttribute: () => null,
-        setAttribute: () => {},
-        classList: { toggle: () => {} },
+        setAttribute: () => { },
+        classList: { toggle: () => { } },
         querySelector: () => ({ checked: false }),
       };
       return tr;
@@ -1358,8 +1358,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   // Sort items
   const mockHeader = {
     classList: {
-      remove: () => {},
-      add: () => {},
+      remove: () => { },
+      add: () => { },
     },
     parentElement: { children: [] },
   };
@@ -1367,12 +1367,12 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   dtObj._table = {
     querySelector: () => ({
       querySelectorAll: () => [],
-      appendChild: () => {},
-      replaceChildren: () => {},
+      appendChild: () => { },
+      replaceChildren: () => { },
     }),
     querySelectorAll: () => [],
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   dtObj.sortBy(mockHeader);
@@ -1388,7 +1388,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       hasAttribute: (attr) => attr === 'data-row-id',
       getAttribute: (attr) => (attr === 'data-row-id' ? id : null),
       children: [{ innerText: text }],
-      classList: { toggle: () => {} },
+      classList: { toggle: () => { } },
       querySelector: (sel) => (sel.includes('input[type="checkbox"]') ? cb : null),
     };
     cb.closest = (sel) => (sel === 'tr' ? rowEl : null);
@@ -1402,7 +1402,7 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       if (sel.includes('tr:not(.data-table-row-detail)')) return rowsList;
       return [];
     },
-    appendChild: (el) => {},
+    appendChild: (el) => { },
   };
   const tableEl = {
     matches: (sel) => sel === 'table',
@@ -1415,8 +1415,8 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       if (sel === 'tbody') return tableBody;
       return null;
     },
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   const stdDt = new DataTable(tableEl, {
@@ -1430,10 +1430,10 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
   const sortHeader = {
     parentElement: {
       children: [
-        { classList: { remove: () => {}, add: () => {} } }
+        { classList: { remove: () => { }, add: () => { } } }
       ]
     },
-    classList: { add: () => {}, remove: () => {} },
+    classList: { add: () => { }, remove: () => { } },
   };
   stdDt.sortBy(sortHeader);
   assert.ok(stdDt._selectedRowIds.has('row-a'), 'DataTable selection should remain stable with row-a after sort');
@@ -1449,9 +1449,9 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       if (sel.includes('tbody td.data-table-select-col input[type="checkbox"]')) return [numRow1.cb];
       return [];
     },
-    querySelector: (sel) => (sel === 'tbody' ? { querySelectorAll: () => [numRow1.rowEl], appendChild: () => {} } : null),
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    querySelector: (sel) => (sel === 'tbody' ? { querySelectorAll: () => [numRow1.rowEl], appendChild: () => { } } : null),
+    addEventListener: () => { },
+    removeEventListener: () => { },
     dispatchEvent: () => true,
   };
   const numDt = new DataTable(numTable, {
@@ -1510,15 +1510,15 @@ test('Core JS Component Runtime fixes: teardown, listener hygiene, interaction c
       if (attr === 'role') return 'region';
       return null;
     },
-    setAttribute: function(attr, val) { this[attr] = val; },
-    removeAttribute: function(attr) { delete this[attr]; },
+    setAttribute: function (attr, val) { this[attr] = val; },
+    removeAttribute: function (attr) { delete this[attr]; },
     tabIndex: -1,
     innerHTML: '<span>Original text</span>',
     clientHeight: 400,
     scrollTop: 0,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    appendChild: () => {},
+    addEventListener: () => { },
+    removeEventListener: () => { },
+    appendChild: () => { },
   };
   const vl = new VirtualList(vlContainer, { items: ['Item 1', 'Item 2'], itemHeight: 40 });
   assert.ok(vlContainer.classList.contains('boodoo-virtual-list'));
