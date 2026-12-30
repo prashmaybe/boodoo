@@ -6,7 +6,7 @@
 // =====================================================================
 
 import { BaseComponent } from './base-component.js';
-import { triggerEvent, escapeHtml } from './util.js';
+import { triggerEvent } from './util.js';
 
 const PALETTE_FALLBACKS = [
   '#7c3aed', // primary (purple)
@@ -706,18 +706,36 @@ export class Chart extends BaseComponent {
 
   _showTooltip(item, mouseX, mouseY) {
     if (!this._tooltipEl) return;
-    const title = item.datasetLabel
-      ? `${escapeHtml(item.datasetLabel)}: ${escapeHtml(item.label)}`
-      : escapeHtml(item.label);
+    const title = item.datasetLabel ? `${item.datasetLabel}: ${item.label}` : String(item.label);
     const valueStr = item.percentage ? `${item.value} (${item.percentage}%)` : String(item.value);
 
-    this._tooltipEl.innerHTML = `
-      <div class="chart-tooltip-content">
-        <span class="chart-tooltip-indicator" style="--indicator-color: ${escapeHtml(item.color)};"></span>
-        <strong class="chart-tooltip-title">${title}</strong>
-        <span class="chart-tooltip-value">${escapeHtml(valueStr)}</span>
-      </div>
-    `;
+    const content = document.createElement('div');
+    content.className = 'chart-tooltip-content';
+
+    const indicator = document.createElement('span');
+    indicator.className = 'chart-tooltip-indicator';
+    if (item.color && indicator.style) {
+      if (typeof indicator.style.setProperty === 'function') {
+        indicator.style.setProperty('--indicator-color', String(item.color));
+      } else {
+        indicator.style['--indicator-color'] = String(item.color);
+      }
+    }
+
+    const titleEl = document.createElement('strong');
+    titleEl.className = 'chart-tooltip-title';
+    titleEl.textContent = title;
+
+    const valueEl = document.createElement('span');
+    valueEl.className = 'chart-tooltip-value';
+    valueEl.textContent = valueStr;
+
+    content.appendChild(indicator);
+    content.appendChild(titleEl);
+    content.appendChild(valueEl);
+
+    this._tooltipEl.textContent = '';
+    this._tooltipEl.appendChild(content);
 
     if (this._tooltipEl.classList) this._tooltipEl.classList.add('show');
     this._tooltipEl.style.left = `${mouseX + 12}px`;

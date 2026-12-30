@@ -139,7 +139,7 @@ export class CommandPalette extends BaseComponent {
       if (this._abortController) this._abortController.abort();
       this._abortController = new AbortController();
       const { signal } = this._abortController;
-      this._results.innerHTML = `<li class="command-palette-loading p-3 text-center text-secondary" role="status"><span>Searching…</span></li>`;
+      this._results.innerHTML = `<li class="command-palette-loading p-1 text-center text-secondary" role="status"><span>Searching…</span></li>`;
       try {
         const remote = await this._config.source(q, signal);
         if (signal.aborted) return;
@@ -173,7 +173,7 @@ export class CommandPalette extends BaseComponent {
 
   _renderResults(items) {
     if (!items.length) {
-      this._results.innerHTML = `<li class="p-3 text-center text-secondary"><span>No results found</span></li>`;
+      this._results.innerHTML = `<li class="p-1 text-center text-secondary"><span>No results found</span></li>`;
       return;
     }
 
