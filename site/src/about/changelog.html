@@ -65,6 +65,47 @@ order: 7
 
 <ul class="timeline changelog-timeline mt-4">
 
+  <!-- Version 1.4.9 -->
+  <li class="timeline-item">
+    <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
+    <div class="timeline-content">
+      <div
+        class="timeline-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1 pb-1 border-bottom">
+        <div>
+          <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-9">
+            <span>v1.4.9</span>
+            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
+          </h4>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="text-muted small"><span>December 30, 2026</span></span>
+          <a class="text-decoration-none fw-medium" href="https://github.com/prashmaybe/boodoo/releases/tag/v1.4.9"
+            target="_blank" rel="noopener">
+            <span>v1.4.9</span>
+          </a>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
+          <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
+          <span>WCAG Contrast Fixes, CSS Custom Properties &amp; Type Declarations</span>
+        </h3>
+        <ul class="mb-2">
+          <li><strong>Accessibility &amp; Contrast:</strong> Achieved 0 color-contrast violations across light and dark
+            visual snapshots on home and studio pages, used non-inverting tokens for dark mode contrast overrides, and
+            added <code>tabindex</code> to scrollable <code>&lt;pre&gt;</code> blocks.</li>
+          <li><strong>Dynamic Theme Tokens:</strong> Converted remaining static color literals to configurable CSS
+            custom properties across SCSS, LESS, and native styles, and centralized site color tokens.</li>
+          <li><strong>TypeScript Declarations:</strong> Removed duplicate <code>ApiKeyField</code>,
+            <code>NotificationCenter</code>, and <code>UsageMeter</code> exports in <code>js/boodoo.d.ts</code> and
+            switched to <code>declare class</code>.</li>
+          <li><strong>Docs &amp; Bundle Sync:</strong> Updated <code>README.md</code> bundle sizes,
+            <code>CHANGELOG.md</code>, and website changelog for <code>v1.4.9</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </li>
+
   <!-- Version 1.4.8 -->
   <li class="timeline-item">
     <div class="timeline-badge timeline-badge-primary"><i class="hi-star" aria-hidden="true"></i></div>
@@ -74,7 +115,6 @@ order: 7
         <div>
           <h4 class="border-0 mb-0 fw-bold mt-0 d-inline-flex align-items-center gap-2" id="v1-4-8">
             <span>v1.4.8</span>
-            <span class="badge bg-primary-subtle text-primary"><span>Latest</span></span>
           </h4>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">

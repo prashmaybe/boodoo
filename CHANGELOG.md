@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.9] - 2026-12-30
+
+### Fixed
+- **Accessibility & Contrast (`site/`)**:
+  - Achieved 0 color-contrast violations across light and dark visual snapshots on home and studio pages.
+  - Restored literal alphas in CSS and used non-inverting tokens for dark mode contrast overrides.
+  - Added `tabindex` to scrollable `<pre>` blocks and improved dark mode contrast for badges, table code elements, muted text, and outline buttons.
+- **TypeScript Declarations (`js/boodoo.d.ts`)**:
+  - Removed duplicate `ApiKeyField`, `NotificationCenter`, and `UsageMeter` exports and switched to `declare class`.
+
+### Changed
+- **Dynamic Theme Tokens (`scss/`, `less/`, `react-native/`)**:
+  - Converted static color literals to configurable CSS custom properties across core theme and native styles.
+- **Site CSS & Bundle Sync (`site/`, `README.md`)**:
+  - Extracted embedded site CSS and centralized site color tokens.
+  - Updated `README.md` bundle sizes, `CHANGELOG.md`, and `site/src/about/changelog.html` for `1.4.9`.
+
+---
+
 ## [1.4.8] - 2026-12-28
 
 ### Added
