@@ -59,3 +59,19 @@ test('bin/create-boodoo.mjs uses fileURLToPath instead of raw URL pathname', () 
   const src = fs.readFileSync(path.join(root, 'bin/create-boodoo.mjs'), 'utf8');
   assert.equal(src.includes('new URL(import.meta.url).pathname'), false, 'Use fileURLToPath(import.meta.url) for cross-platform paths with spaces');
 });
+
+test('SCSS and LESS compiled bundles have zero class parity gap', () => {
+  const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  const scssCss = stripComments(fs.readFileSync(path.join(root, 'dist/css/boodoo.css'), 'utf8'));
+  const lessCss = stripComments(fs.readFileSync(path.join(root, 'dist/css/boodoo.less.css'), 'utf8'));
+  const re = /\.([a-zA-Z_-][a-zA-Z0-9_\\/-]*)/g;
+  const scssClasses = new Set([...scssCss.matchAll(re)].map((m) => m[1]));
+  const lessClasses = new Set([...lessCss.matchAll(re)].map((m) => m[1]));
+
+  const missingInLess = [...scssClasses].filter((c) => !lessClasses.has(c));
+  assert.deepEqual(
+    missingInLess,
+    [],
+    `Found ${missingInLess.length} SCSS class(es) missing from dist/css/boodoo.less.css (run npm run css:less): ${missingInLess.slice(0, 20).join(', ')}`
+  );
+});

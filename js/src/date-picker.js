@@ -352,9 +352,9 @@ export class DatePicker extends BaseComponent {
       });
     }
 
-    // Chunk cells into rows of 7 with role="row" and style="display: contents;"
+    // Chunk cells into rows of 7 with role="row"
     for (let i = 0; i < cellsData.length; i += 7) {
-      html += `<div role="row" class="date-picker-row" style="display: contents;">`;
+      html += `<div role="row" class="date-picker-row">`;
       for (let j = 0; j < 7 && i + j < cellsData.length; j++) {
         html += cellsData[i + j].html;
       }

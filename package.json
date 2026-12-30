@@ -172,7 +172,7 @@
     "css:reboot": "sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-reboot.scss dist/css/boodoo-reboot.css && sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-reboot.scss dist/css/boodoo-reboot.min.css --style=compressed",
     "css:utilities": "sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-utilities.scss dist/css/boodoo-utilities.css && sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-utilities.scss dist/css/boodoo-utilities.min.css --style=compressed",
     "css:anim": "sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-animations.scss dist/css/boodoo-animations.css && sass --quiet-deps --silence-deprecation=global-builtin,color-functions,slash-div,import,if-function scss/boodoo-animations.scss dist/css/boodoo-animations.min.css --style=compressed",
-    "css:less": "lessc less/boodoo.less dist/css/boodoo.less.css",
+    "css:less": "node build/less-parity-sync.mjs && lessc less/boodoo.less dist/css/boodoo.less.css",
     "js": "node build/js-bundle.mjs",
     "site": "node build/site-build.mjs",
     "sitemap": "node build/sitemap-build.mjs",
