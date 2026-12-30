@@ -168,6 +168,16 @@ function getBuiltinItems() {
   return [...getBuiltinTemplates(), ...BUILTIN_EXAMPLES];
 }
 
+function resolveSafeDest(relPath) {
+  const cwd = path.resolve(process.cwd());
+  const dest = path.resolve(cwd, String(relPath || ''));
+  const rel = path.relative(cwd, dest);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Refusing to write outside working directory: ${relPath}`);
+  }
+  return dest;
+}
+
 async function installBuiltinItem(item, requestedStack) {
   let files = [];
   if (item.layer === 'template') {
@@ -198,10 +208,10 @@ async function installBuiltinItem(item, requestedStack) {
       throw new Error(`Failed to fetch ${rawUrl} (${res.status})`);
     }
     const content = await res.text();
-    const dest = path.resolve(process.cwd(), file.path);
+    const dest = resolveSafeDest(file.path);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, content, 'utf8');
-    console.log(`\x1b[32mâœ” Added ${path.relative(process.cwd(), dest)} (${item.name})\x1b[0m`);
+    console.log(`\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${item.name})\x1b[0m`);
   }
 }
 
@@ -259,7 +269,7 @@ function readRc() {
 }
 
 function writeRc(data) {
-  fs.writeFileSync(RC_PATH, JSON.stringify(data, null, 2), 'utf8');
+  fs.writeFileSync(RC_PATH, JSON.stringify(data, null, 2), { encoding: 'utf8', mode: 0o600 });
 }
 
 async function apiRequest(endpoint, options = {}) {
@@ -767,7 +777,7 @@ Options:
           );
         }
         for (const [relPath, content] of entries) {
-          const dest = path.resolve(process.cwd(), relPath);
+          const dest = resolveSafeDest(relPath);
           fs.mkdirSync(path.dirname(dest), { recursive: true });
           fs.writeFileSync(dest, String(content), 'utf8');
           console.log(
@@ -859,11 +869,11 @@ Options:
           throw new Error(`Failed to fetch ${rawUrl} (${res.status})`);
         }
         const content = await res.text();
-        const dest = path.resolve(process.cwd(), file.target || file.path);
+        const dest = resolveSafeDest(file.target || file.path);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, content, 'utf8');
         console.log(
-          `\x1b[32mâœ” Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
+          `\x1b[32m✔ Added ${path.relative(process.cwd(), dest)} (${component.name}@${component.version})\x1b[0m`
         );
       }
       return;
