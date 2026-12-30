@@ -88,9 +88,13 @@ order: 7
       <div class="timeline-body">
         <h3 class="text-uppercase fw-bold text-info d-flex align-items-center gap-1 mb-2">
           <span class="badge bg-info-subtle text-info"><span>Patch Release</span></span>
-          <span>WCAG Contrast Fixes, CSS Custom Properties &amp; Type Declarations</span>
+          <span>OAuth Security, WCAG Contrast Fixes &amp; CSS Custom Properties</span>
         </h3>
         <ul class="mb-2">
+          <li><strong>Registry API OAuth Security:</strong> Made <code>GOOGLE_CLIENT_ID</code> audience verification
+            mandatory and enforced <code>email_verified</code> on both Google <code>idToken</code> and
+            <code>accessToken</code> (<code>userinfo</code>) paths in <code>registry-api/src/routes/auth.ts</code>;
+            replaced raw 500 error messages with generic client responses.</li>
           <li><strong>Accessibility &amp; Contrast:</strong> Achieved 0 color-contrast violations across light and dark
             visual snapshots on home and studio pages, used non-inverting tokens for dark mode contrast overrides, and
             added <code>tabindex</code> to scrollable <code>&lt;pre&gt;</code> blocks.</li>
@@ -100,8 +104,10 @@ order: 7
             <code>NotificationCenter</code>, and <code>UsageMeter</code> exports in <code>js/boodoo.d.ts</code> and
             switched to <code>declare class</code>.
           </li>
-          <li><strong>Docs &amp; Bundle Sync:</strong> Updated <code>README.md</code> bundle sizes,
-            <code>CHANGELOG.md</code>, and website changelog for <code>v1.4.9</code>.
+          <li><strong>Docs, Templates &amp; Bundle Sync:</strong> Fixed height utility examples in
+            <code>sizing.html</code>, updated breadcrumb styles and docs/template pages, formatted templates with
+            Prettier, and synced <code>README.md</code> bundle sizes, <code>archives.json</code>, and changelogs for
+            <code>v1.4.9</code>.
           </li>
         </ul>
       </div>

@@ -10,19 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.4.9] - 2026-12-30
 
 ### Fixed
+- **Registry API OAuth Security (`registry-api/src/routes/auth.ts`)**:
+  - Made `GOOGLE_CLIENT_ID` audience verification mandatory for Google ID tokens and enforced `email_verified` on both `idToken` and `accessToken` (`userinfo`) verification paths before account lookup/linking.
+  - Replaced raw `res.status(500).json({ error: (err as Error).message })` responses with server-side logging and generic `{ error: 'Internal server error' }` responses.
 - **Accessibility & Contrast (`site/`)**:
   - Achieved 0 color-contrast violations across light and dark visual snapshots on home and studio pages.
   - Restored literal alphas in CSS and used non-inverting tokens for dark mode contrast overrides.
   - Added `tabindex` to scrollable `<pre>` blocks and improved dark mode contrast for badges, table code elements, muted text, and outline buttons.
 - **TypeScript Declarations (`js/boodoo.d.ts`)**:
   - Removed duplicate `ApiKeyField`, `NotificationCenter`, and `UsageMeter` exports and switched to `declare class`.
+- **Docs Sizing Examples (`site/src/utilities/sizing.html`)**:
+  - Added `demo-container-h10` to the height utility example wrapper so `h-25`, `h-50`, `h-75`, and `h-100` render relative to an explicit parent height.
 
 ### Changed
 - **Dynamic Theme Tokens (`scss/`, `less/`, `react-native/`)**:
   - Converted static color literals to configurable CSS custom properties across core theme and native styles.
-- **Site CSS & Bundle Sync (`site/`, `README.md`)**:
+- **Site, Templates & Bundle Sync (`site/`, `templates/`, `scss/`, `less/`, `README.md`)**:
   - Extracted embedded site CSS and centralized site color tokens.
-  - Updated `README.md` bundle sizes, `CHANGELOG.md`, and `site/src/about/changelog.html` for `1.4.9`.
+  - Updated breadcrumb styles (`_breadcrumb.scss` / `_breadcrumb.less`), docs pages (`layout.html`, `index.html`, `button-group`, `toasts`, `floating-bar`, `avatar`, `placeholder`, `tooltips`, `images`, `elevation`, `ratio`, `overflow`, `templates`, `saas-components`), and Prettier formatting across templates and CLI.
+  - Updated `README.md` bundle sizes, `site/archives/archives.json`, `CHANGELOG.md`, and `site/src/about/changelog.html` for `1.4.9`.
 
 ---
 
