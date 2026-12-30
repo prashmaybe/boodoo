@@ -227,7 +227,7 @@ test('Package Artifact Smoke: package.json exports mapping and built assets', as
     const jsFiles = [
       'hooks.js', 'theme.js', 'typography.js', 'layout.js', 'buttons.js',
       'surfaces.js', 'inputs.js', 'data-display.js', 'feedback.js',
-      'lists.js', 'navigation.js', 'overlays.js'
+      'lists.js', 'navigation.js', 'overlays.js', 'advanced.js', 'native.js'
     ];
     const exported = new Set();
     for (const file of jsFiles) {

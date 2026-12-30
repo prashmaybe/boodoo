@@ -7,7 +7,10 @@ export function foldAccents(str) {
   if (!str) return '';
   return String(str)
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[øØ]/g, 'o')
+    .replace(/[æÆ]/g, 'ae')
+    .toLowerCase();
 }
 
 export function highlightMatches(text, query) {
