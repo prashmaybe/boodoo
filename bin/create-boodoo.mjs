@@ -695,7 +695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self';">
   <title>${projectName}</title>
   <!-- Boodoo CSS -->
   <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
@@ -1019,7 +1019,10 @@ bootstrapApplication(AppComponent).catch((err) => console.error(err));
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
-      ...(isTs ? { devDependencies: { typescript: '^5.4.2' } } : {}),
+      devDependencies: {
+        sass: '^1.77.0',
+        ...(isTs ? { typescript: '^5.4.2' } : {}),
+      },
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
 
@@ -1658,7 +1661,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     const pkg = {
       name: projectName,
       version: '1.0.0',
-      main: 'expo-router/entry',
+      main: 'node_modules/expo/AppEntry.js',
       scripts: {
         start: 'expo start',
         android: 'expo start --android',
@@ -3239,7 +3242,10 @@ export default function App() {
       dependencies: {
         boodoo: `^${BOODOO_VERSION}`,
       },
-      ...(isTs ? { devDependencies: { typescript: '^5.4.2' } } : {}),
+      devDependencies: {
+        sass: '^1.77.0',
+        ...(isTs ? { typescript: '^5.4.2' } : {}),
+      },
     };
     fs.writeFileSync(path.join(targetDir, 'package.json'), JSON.stringify(pkg, null, 2));
 

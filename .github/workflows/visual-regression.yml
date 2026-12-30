@@ -38,10 +38,11 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      - run: npm run site
 
       - name: Install Playwright Chromium
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright @axe-core/playwright
           npx playwright install --with-deps chromium
 
       - name: Capture web snapshots (not committed to git)
@@ -51,5 +52,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boodoo-visual-snapshots-${{ github.sha }}
-          path: tests/visual-snapshots/*.png
+          path: |
+            tests/visual-snapshots/*.png
+            tests/visual-snapshots/a11y-report.json
           retention-days: 14
