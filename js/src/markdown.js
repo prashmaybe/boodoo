@@ -34,7 +34,7 @@ export class Markdown {
     // 3. Safe Links (only http, https, mailto, relative, and anchor protocols)
     md = md.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
       const trimmed = href.trim();
-      const isSafe = /^(https?:|\/|#|mailto:)/i.test(trimmed);
+      const isSafe = /^(https?:|\/(?![/\\])|#|mailto:)/i.test(trimmed);
       const safeHref = isSafe ? escapeHtml(trimmed) : '#';
       const linkHtml = `<a href="${safeHref}" class="boodoo-link" rel="noopener noreferrer"><span>${escapeHtml(label)}</span></a>`;
       return createPlaceholder(linkHtml);
@@ -91,9 +91,9 @@ export class Markdown {
 
     let output = result.join('\n');
 
-    // 10. Restore protected placeholders
+    // 10. Restore protected placeholders safely (avoid $-pattern interpretation)
     for (const ph of placeholders) {
-      output = output.replaceAll(ph.id, ph.html);
+      output = output.split(ph.id).join(ph.html);
     }
 
     return output;

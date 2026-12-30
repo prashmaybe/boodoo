@@ -8,7 +8,7 @@ import { getElementFromSelector, elements } from './util.js';
 export function initAccordion() {
   const parents = elements('[data-boodoo-accordion]');
   parents.forEach((parent) => {
-    const togglers = elements(`${parent} [data-boodoo-toggle="collapse"]`);
+    const togglers = Array.from(parent.querySelectorAll('[data-boodoo-toggle="collapse"]'));
     togglers.forEach((toggler) => {
       toggler.addEventListener('click', () => {
         const target = getElementFromSelector(toggler);
@@ -17,9 +17,9 @@ export function initAccordion() {
           return;
         }
         // Open one, close all siblings
-        const siblings = elements(`${parent} [data-boodoo-toggle="collapse"]`).filter(
-          (t) => t !== toggler
-        );
+        const siblings = Array.from(
+          parent.querySelectorAll('[data-boodoo-toggle="collapse"]')
+        ).filter((t) => t !== toggler);
         siblings.forEach((t) => {
           const siblingTarget = getElementFromSelector(t);
           if (siblingTarget && siblingTarget.classList.contains('show')) {

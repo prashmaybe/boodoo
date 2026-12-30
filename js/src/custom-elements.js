@@ -48,12 +48,16 @@ export function registerCustomElements() {
         this._initialized = true;
         const prefix = this.id || `bd-otp-${++bdOtpIdCounter}`;
         const length = parseInt(this.getAttribute('length') || '4', 10);
-        let inputs = '';
-        for (let i = 0; i < length; i++) {
-          inputs += `<input type="text" class="form-otp-input" id="${prefix}-digit-${i + 1}" name="otpDigit${i + 1}">`;
-        }
         this.className = 'form-otp';
-        this.innerHTML = inputs;
+        this.textContent = '';
+        for (let i = 0; i < length; i++) {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'form-otp-input';
+          input.id = `${prefix}-digit-${i + 1}`;
+          input.name = `otpDigit${i + 1}`;
+          this.appendChild(input);
+        }
         OTP.getOrCreateInstance(this);
       }
       disconnectedCallback() {

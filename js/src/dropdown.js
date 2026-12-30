@@ -88,7 +88,7 @@ class DropdownOpener {
     this._openDropdowns = [];
     this._boundOnClick = (event) => this._onClick(event);
     this._boundOnKeydown = (event) => this._onKeydown(event);
-    this._boundOnTouch = () => this._onTouch();
+    this._boundOnTouch = (event) => this._onTouch(event);
     if (typeof document === 'undefined') return;
     document.addEventListener('click', this._boundOnClick, true);
     document.addEventListener('keydown', this._boundOnKeydown, true);
@@ -131,8 +131,8 @@ class DropdownOpener {
 
   _onKeydown(event) {
     if (event.key === 'Escape' && this._openDropdowns.length) {
-      this._openDropdowns.slice().forEach((d) => d.hide());
       const toggler = this._openDropdowns[0]?._element;
+      this._openDropdowns.slice().forEach((d) => d.hide());
       toggler?.focus();
     }
   }
@@ -140,7 +140,7 @@ class DropdownOpener {
   _onTouch(event) {
     // close menus when tapping outside on touch devices
     const active = this._openDropdowns[0];
-    if (active) {
+    if (active && event?.touches?.length) {
       const touch = event.touches[0];
       const x = touch.clientX,
         y = touch.clientY;

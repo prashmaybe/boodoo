@@ -314,7 +314,7 @@ function escapeHtml(str) {
 // Build table of contents from headings in body
 function renderToc(body) {
   const headings = [];
-  const re = /<h([23])\s+id="([^"]+)"[^>]*>(.*?)<\/h\1>/g;
+  const re = /<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/h\1>/g;
   let m;
   while ((m = re.exec(body)) !== null) {
     headings.push({ level: Number(m[1]), id: m[2], text: stripHtml(m[3]) });

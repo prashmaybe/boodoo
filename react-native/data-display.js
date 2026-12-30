@@ -71,7 +71,7 @@ export function Chip({
 export function Badge({
   value,
   variant = 'primary',
-  status = 'primary',
+  status,
   size = 20,
   visible = true,
   children,

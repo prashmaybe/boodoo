@@ -7,14 +7,7 @@ import { useTheme } from './theme.js';
 /**
  * Universal Card Component
  */
-export function Card({
-  mode = 'elevated',
-  variant = 'elevated',
-  padding,
-  children,
-  style,
-  ...props
-}) {
+export function Card({ mode, variant = 'elevated', padding, children, style, ...props }) {
   const theme = useTheme();
   const cs = theme.componentSpacing || {};
   const sp = theme.spacing || {};

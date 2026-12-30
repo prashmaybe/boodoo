@@ -217,8 +217,8 @@ export class CommandPalette extends BaseComponent {
           item.action();
         } else if (item && item.href) {
           const href = String(item.href).trim();
-          // Safe navigation: only allow relative paths, http, https, or mailto
-          if (/^(?:https?:|\/|#|mailto:)/i.test(href)) {
+          // Safe navigation: only allow single-slash relative paths, http, https, hash, or mailto
+          if (/^(?:https?:|\/(?![/\\])|#|mailto:)/i.test(href)) {
             window.location.href = href;
           }
         }
@@ -234,6 +234,10 @@ export class CommandPalette extends BaseComponent {
   }
 
   open() {
+    if (this._releaseFocusTrap) {
+      this._releaseFocusTrap();
+      this._releaseFocusTrap = null;
+    }
     this._element.classList.add('show');
     this._isOpen = true;
     this._filter('');
@@ -260,13 +264,13 @@ export class CommandPalette extends BaseComponent {
   }
 
   setItems(items) {
-    this._items = items;
-    if (this._isOpen) this._filter(this._input.value);
+    this._items = Array.isArray(items) ? items : [];
+    if (this._isOpen && this._input) this._filter(this._input.value);
   }
 
   _bindShortcut() {
     this._onShortcutKeydown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && typeof e.key === 'string' && e.key.toLowerCase() === 'k') {
         const modal = document.querySelector(
           '.command-palette-backdrop, [data-boodoo="command-palette"]'
         );
@@ -308,6 +312,10 @@ export class CommandPalette extends BaseComponent {
       this._input.removeEventListener('keydown', this._onInputKeydown);
       this._onInputKeydown = null;
     }
+    if (this._element) {
+      this._element.classList.remove('show');
+    }
+    this._isOpen = false;
     this._input = null;
     this._results = null;
     super.dispose();
