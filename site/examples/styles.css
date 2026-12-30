@@ -1,0 +1,43 @@
+.examples-hero {
+  background: radial-gradient(circle at 50% 0%, rgba(var(--boodoo-primary-rgb), $1) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 35%, transparent 70%);
+  padding: 4.5rem 1rem 3.5rem;
+  border-bottom: 1px solid var(--boodoo-border-subtle);
+}
+
+.example-thumb-preview {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--boodoo-body-alt-bg);
+  border-bottom: 1px solid var(--boodoo-border-subtle);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.example-card:hover .example-thumb-preview {
+  background: linear-gradient(135deg, rgba(var(--boodoo-primary-rgb), $1) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 100%);
+}
+
+.example-badge-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.starter-code-block {
+  background: var(--boodoo-gray-900);
+  color: var(--boodoo-gray-200);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.825rem;
+}
+
+.filter-btn.active {
+  background-color: var(--boodoo-primary) !important;
+  color: var(--boodoo-white) !important;
+  border-color: var(--boodoo-primary) !important;
+}

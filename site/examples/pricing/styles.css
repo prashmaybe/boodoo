@@ -1,0 +1,11 @@
+.pricing-card-highlight {
+  border: 2px solid var(--boodoo-primary) !important;
+  position: relative;
+}
+
+.pricing-badge-popular {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  z-index: 1;
+}

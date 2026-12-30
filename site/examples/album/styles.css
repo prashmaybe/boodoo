@@ -1,0 +1,14 @@
+.album-header {
+  background-color: var(--boodoo-body-alt-bg);
+  border-bottom: 1px solid var(--boodoo-border-subtle);
+}
+
+.thumb-holder {
+  background: linear-gradient(135deg, var(--boodoo-primary) 0%, var(--site-color-ec4899) 100%);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--boodoo-white);
+  font-weight: 600;
+}

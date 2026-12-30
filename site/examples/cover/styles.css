@@ -1,0 +1,139 @@
+:root {
+  --cover-glow-1: rgba(124, 58, 237, 0.35);
+  --cover-glow-2: rgba(236, 72, 153, 0.22);
+  --cover-glow-3: rgba(14, 165, 233, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', var(--boodoo-font-sans-serif);
+  background-color: var(--site-color-060813) !important;
+  background: radial-gradient(circle at 50% 15%, var(--site-color-1e1442) 0%, var(--site-color-0d0f28) 40%, var(--site-color-060813) 100%) !important;
+  background-attachment: fixed;
+  color: var(--boodoo-white) !important;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient animated mesh backdrop */
+.cover-ambient-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+  background: radial-gradient(circle at 50% 35%, rgba(var(--boodoo-primary-rgb), $1) 0%, transparent 60%);
+  filter: blur(40px);
+}
+
+.cover-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 68rem;
+}
+
+.cover-card {
+  background: rgba(var(--site-rgb-17-20-61), 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(var(--boodoo-white-rgb), $1);
+  box-shadow: 0 24px 60px -12px rgba(var(--boodoo-black-rgb), $1), 0 0 40px rgba(var(--boodoo-primary-rgb), $1);
+}
+
+.nav-masthead .nav-link {
+  color: rgba(var(--boodoo-white-rgb), $1) !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.nav-masthead .nav-link:hover {
+  color: var(--boodoo-white) !important;
+  background-color: rgba(var(--boodoo-white-rgb), $1);
+}
+
+.nav-masthead .nav-link.active {
+  color: var(--boodoo-white) !important;
+  background-color: rgba(var(--boodoo-primary-rgb), $1);
+  border: 1px solid rgba(var(--site-rgb-168-85-247), 0.4);
+}
+
+.cover-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(var(--boodoo-primary-rgb), $1);
+  border: 1px solid rgba(var(--site-rgb-168-85-247), 0.35);
+  color: var(--site-color-c084fc);
+  box-shadow: 0 4px 14px rgba(var(--boodoo-primary-rgb), $1);
+}
+
+.cover-badge-pill .pulse-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--site-color-a855f7);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--site-color-a855f7);
+}
+
+.cover-hero-title {
+  color: var(--boodoo-white);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-shadow: 0 4px 20px rgba(var(--boodoo-black-rgb), $1);
+}
+
+.cover-hero-lead {
+  color: var(--boodoo-gray-300);
+  font-size: 1.2rem;
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(var(--boodoo-black-rgb), $1);
+}
+
+.cover-feature-pill {
+  background: rgba(var(--boodoo-white-rgb), $1);
+  border: 1px solid rgba(var(--boodoo-white-rgb), $1);
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--boodoo-gray-200);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-cover-primary {
+  background: linear-gradient(135deg, var(--boodoo-primary) 0%, var(--site-color-9333ea) 50%, var(--site-color-ec4899) 100%);
+  color: var(--boodoo-white) !important;
+  border: 1px solid rgba(var(--boodoo-white-rgb), $1);
+  box-shadow: 0 10px 25px -5px rgba(var(--boodoo-primary-rgb), $1), 0 0 20px rgba(var(--site-rgb-236-72-153), 0.25);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-cover-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -4px rgba(var(--boodoo-primary-rgb), $1), 0 0 25px rgba(var(--site-rgb-236-72-153), 0.4);
+  color: var(--boodoo-white) !important;
+}
+
+.btn-cover-secondary {
+  background: rgba(var(--boodoo-white-rgb), $1);
+  color: var(--boodoo-white) !important;
+  border: 1px solid rgba(var(--boodoo-white-rgb), $1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-cover-secondary:hover {
+  background: rgba(var(--boodoo-white-rgb), $1);
+  border-color: rgba(var(--boodoo-white-rgb), $1);
+  transform: translateY(-2px);
+  color: var(--boodoo-white) !important;
+}
