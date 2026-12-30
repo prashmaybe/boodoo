@@ -164,9 +164,9 @@ test('CommandPalette non-intrusive shortcut activation and safe navigation valid
     'CommandPalette must guard global shortcut registration'
   );
 
-  // Must validate navigation URL protocols
+  // Must validate navigation URL protocols (including blocking protocol-relative // and /\)
   assert.ok(
-    cpModuleSrc.includes('/^(?:https?:|\\/|#|mailto:)/i'),
+    cpModuleSrc.includes('/^(?:https?:|\\/(?![/\\\\])|#|mailto:)/i'),
     'CommandPalette must restrict item.href to safe protocols'
   );
 });

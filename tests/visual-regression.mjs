@@ -108,6 +108,12 @@ for (const p of pages) {
     violations = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
     if (violations.length > 0) {
       console.error(`A11y violations on ${p.name}:`, violations.map((v) => v.id));
+      for (const v of violations) {
+        console.error(`  [${v.id}] ${v.help} (${v.impact}):`);
+        for (const node of v.nodes.slice(0, 5)) {
+          console.error(`    - ${node.target.join(' ')}: ${node.failureSummary?.split('\n')[0] || ''}`);
+        }
+      }
       process.exitCode = 1;
     }
   }
