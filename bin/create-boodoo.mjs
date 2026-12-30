@@ -1092,7 +1092,7 @@ function onDeviceReady(): void {
   <meta charset="utf-8">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
   <title>${projectName}</title>
-  <link rel="stylesheet" href="node_modules/boodoo/dist/css/boodoo.min.css">
+  <link rel="stylesheet" href="../node_modules/boodoo/dist/css/boodoo.min.css">
   <style>
     body {
       padding-top: env(safe-area-inset-top);
@@ -1116,7 +1116,7 @@ function onDeviceReady(): void {
   </div>
 
   <script src="cordova.js"></script>
-  <script src="node_modules/boodoo/dist/js/boodoo.js"></script>
+  <script src="../node_modules/boodoo/dist/js/boodoo.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>`;
@@ -3595,7 +3595,15 @@ export async function main() {
 
 // Only invoke main when run directly as CLI
 /* node:coverage disable */
-if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(process.argv[1]);
+  } catch {
+    return import.meta.url.endsWith(path.basename(process.argv[1]));
+  }
+})();
+if (isMain) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);
