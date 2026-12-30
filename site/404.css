@@ -14,14 +14,14 @@
   border: 1px solid var(--bd-border-color, rgba(124, 58, 237, 0.15));
   border-radius: 1.5rem;
   padding: 3rem 2rem;
-  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-primary-rgb), $1);
+  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-primary-rgb), 0.85);
   text-align: center;
 }
 
 [data-boodoo-theme="dark"] .error-card {
   background: rgba(var(--site-rgb-15-23-42), 0.85);
   border-color: rgba(var(--site-rgb-167-139-250), 0.2);
-  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-black-rgb), $1);
+  box-shadow: 0 20px 40px -15px rgba(var(--boodoo-black-rgb), 0.15);
 }
 
 .error-code {
@@ -44,7 +44,7 @@
   border-radius: 50rem;
   font-size: 0.875rem;
   font-weight: 600;
-  background: rgba(var(--boodoo-primary-rgb), $1);
+  background: rgba(var(--boodoo-primary-rgb), 0.15);
   color: var(--boodoo-primary);
   margin-bottom: 1.5rem;
 }
@@ -74,7 +74,7 @@
 
 [data-boodoo-theme="dark"] .quick-link-item {
   background: rgba(var(--site-rgb-30-41-59), 0.7);
-  border-color: rgba(var(--boodoo-white-rgb), $1);
+  border-color: rgba(var(--boodoo-white-rgb), 0.5);
 }
 
 .quick-link-item:hover {

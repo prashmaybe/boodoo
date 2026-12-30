@@ -1,5 +1,5 @@
 .examples-hero {
-  background: radial-gradient(circle at 50% 0%, rgba(var(--boodoo-primary-rgb), $1) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 35%, transparent 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(var(--boodoo-primary-rgb), 0.18) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 35%, transparent 70%);
   padding: 4.5rem 1rem 3.5rem;
   border-bottom: 1px solid var(--boodoo-border-subtle);
 }
@@ -18,7 +18,7 @@
 }
 
 .example-card:hover .example-thumb-preview {
-  background: linear-gradient(135deg, rgba(var(--boodoo-primary-rgb), $1) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 100%);
+  background: linear-gradient(135deg, rgba(var(--boodoo-primary-rgb), 0.08) 0%, rgba(var(--site-rgb-236-72-153), 0.08) 100%);
 }
 
 .example-badge-tag {

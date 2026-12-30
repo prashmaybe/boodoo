@@ -3,7 +3,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 10%, rgba(var(--boodoo-primary-rgb), $1) 0%, rgba(var(--site-rgb-248-250-252), 1) 60%);
+  background: radial-gradient(circle at 50% 10%, rgba(var(--boodoo-primary-rgb), 0.15) 0%, rgba(var(--site-rgb-248-250-252), 1) 60%);
 }
 
 .form-signin {
