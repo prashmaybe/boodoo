@@ -1,11 +1,11 @@
 {
   "version": "1.4.9",
-  "generatedAt": "2026-12-30T09:21:07.462Z",
+  "generatedAt": "2026-12-30T09:34:02.151Z",
   "cdnBase": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives",
   "frameworkZip": "boodoo-v1.4.9.zip",
   "frameworkZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-v1.4.9.zip",
   "frameworkZipSizeKb": 1366,
-  "frameworkZipBytes": 1398571,
+  "frameworkZipBytes": 1398600,
   "latestZip": "boodoo-latest.zip",
   "latestZipCdnUrl": "https://cdn.jsdelivr.net/gh/prashmaybe/budu@main/site/archives/boodoo-latest.zip",
   "examplesZip": "boodoo-examples-v1.4.9.zip",

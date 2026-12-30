@@ -1480,7 +1480,7 @@ body {
 }
 
 .docs-nav-list li a.active {
-  color: var(--boodoo-primary);
+  color: var(--boodoo-white);
   background: linear-gradient(90deg, rgba(var(--boodoo-primary-rgb), 0.9) 0%, rgba(var(--boodoo-primary-rgb), 0.25) 100%);
   font-weight: 600;
   border-left: 3px solid var(--boodoo-primary);
@@ -3124,107 +3124,107 @@ svg {
 }
 
 .btn-link,
-.btn-link > span {
+.btn-link>span {
   color: var(--site-color-5b21b6) !important;
 }
 
 .text-danger,
-.text-danger > span {
+.text-danger>span {
   color: var(--site-color-b91c1c) !important;
 }
 
 .badge-soft-success,
-.badge-soft-success > span,
+.badge-soft-success>span,
 .btn-soft-success {
   color: var(--site-color-166534) !important;
 }
 
 .badge-soft-danger,
-.badge-soft-danger > span {
+.badge-soft-danger>span {
   color: var(--site-color-991b1b) !important;
 }
 
 [data-boodoo-theme="dark"] .btn-outline-primary,
-[data-boodoo-theme="dark"] .btn-outline-primary > span {
+[data-boodoo-theme="dark"] .btn-outline-primary>span {
   color: var(--site-color-c4b5fd) !important;
   border-color: var(--site-color-c4b5fd) !important;
 }
 
 [data-boodoo-theme="dark"] .btn-outline-secondary,
-[data-boodoo-theme="dark"] .btn-outline-secondary > span {
+[data-boodoo-theme="dark"] .btn-outline-secondary>span {
   color: var(--site-color-e2e8f0) !important;
   border-color: rgba(var(--site-rgb-226-232-240), 0.5) !important;
 }
 
 [data-boodoo-theme="dark"] .nav-link.active,
-[data-boodoo-theme="dark"] .nav-link.active > span,
+[data-boodoo-theme="dark"] .nav-link.active>span,
 [data-boodoo-theme="dark"] .dropdown-toggle,
-[data-boodoo-theme="dark"] .dropdown-toggle > span {
+[data-boodoo-theme="dark"] .dropdown-toggle>span {
   color: var(--site-color-e9d5ff) !important;
 }
 
 [data-boodoo-theme="dark"] .text-primary,
-[data-boodoo-theme="dark"] .text-primary > span,
+[data-boodoo-theme="dark"] .text-primary>span,
 [data-boodoo-theme="dark"] a.fw-medium.text-decoration-none {
   color: var(--site-color-c4b5fd) !important;
 }
 
 [data-boodoo-theme="dark"] .text-danger,
-[data-boodoo-theme="dark"] .text-danger > span {
+[data-boodoo-theme="dark"] .text-danger>span {
   color: var(--site-color-fda4af) !important;
 }
 
 .badge-outline-info,
-.badge-outline-info > span {
+.badge-outline-info>span {
   color: var(--site-color-0e7490) !important;
   border-color: var(--site-color-0e7490) !important;
 }
 
 .bg-warning,
-.bg-warning > span {
+.bg-warning>span {
   color: var(--site-color-111827) !important;
 }
 
-.form-floating > label[for="floatingDemo"] {
+.form-floating>label[for="floatingDemo"] {
   color: var(--site-color-374151) !important;
   opacity: 1 !important;
 }
 
 [data-boodoo-theme="dark"] .btn-link,
-[data-boodoo-theme="dark"] .btn-link > span {
+[data-boodoo-theme="dark"] .btn-link>span {
   color: var(--site-color-c4b5fd) !important;
 }
 
 [data-boodoo-theme="dark"] button[data-mcp-client],
-[data-boodoo-theme="dark"] button[data-mcp-client] > span,
+[data-boodoo-theme="dark"] button[data-mcp-client]>span,
 [data-boodoo-theme="dark"] button[data-platform],
-[data-boodoo-theme="dark"] button[data-platform] > span {
+[data-boodoo-theme="dark"] button[data-platform]>span {
   color: var(--site-color-f8fafc) !important;
 }
 
-[data-boodoo-theme="dark"] .form-floating > label[for="floatingDemo"] {
+[data-boodoo-theme="dark"] .form-floating>label[for="floatingDemo"] {
   color: var(--site-color-e2e8f0) !important;
 }
 
 [data-boodoo-theme="dark"] .badge-outline-info,
-[data-boodoo-theme="dark"] .badge-outline-info > span {
+[data-boodoo-theme="dark"] .badge-outline-info>span {
   color: var(--site-color-67e8f9) !important;
   border-color: var(--site-color-67e8f9) !important;
 }
 
 .bg-success-subtle,
-.bg-success-subtle > span {
+.bg-success-subtle>span {
   color: var(--site-color-166534) !important;
 }
 
 .bg-success,
-.bg-success > span,
+.bg-success>span,
 .bg-success.badge,
-.bg-success.badge > span,
+.bg-success.badge>span,
 [data-boodoo-theme="dark"] .bg-success,
-[data-boodoo-theme="dark"] .bg-success > span,
+[data-boodoo-theme="dark"] .bg-success>span,
 [data-boodoo-theme="dark"] .bg-success.badge,
-[data-boodoo-theme="dark"] .bg-success.badge > span {
+[data-boodoo-theme="dark"] .bg-success.badge>span {
   background-color: var(--site-color-166534) !important;
   color: var(--boodoo-white) !important;
 }
@@ -3233,32 +3233,32 @@ svg {
   color: #0369a1 !important;
 }
 
-.material-pillar > .card-body > .card-title {
+.material-pillar>.card-body>.card-title {
   color: #b45309 !important;
 }
 
 .btn-link,
-.btn-link > span {
+.btn-link>span {
   color: var(--site-color-5b21b6) !important;
 }
 
 .terminal-header .btn-link,
-.terminal-header .btn-link > span,
+.terminal-header .btn-link>span,
 .bg-dark .btn-link,
-.bg-dark .btn-link > span,
+.bg-dark .btn-link>span,
 .code-window .btn-link,
-.code-window .btn-link > span,
+.code-window .btn-link>span,
 .preview-dark .btn-link,
-.preview-dark .btn-link > span {
+.preview-dark .btn-link>span {
   color: var(--site-color-c4b5fd) !important;
 }
 
-.terminal-header .ms-2 > span,
-.terminal-card .ms-2 > span,
-.code-preview .ms-2 > span,
-.bg-dark .ms-2 > span,
-.code-window .ms-2 > span,
-.preview-dark .ms-2 > span {
+.terminal-header .ms-2>span,
+.terminal-card .ms-2>span,
+.code-preview .ms-2>span,
+.bg-dark .ms-2>span,
+.code-window .ms-2>span,
+.preview-dark .ms-2>span {
   color: var(--site-color-e2e8f0) !important;
 }
 
@@ -3271,7 +3271,7 @@ svg {
   color: var(--site-color-dedfec) !important;
 }
 
-[data-boodoo-theme="dark"] .search-btn-shortcut > kbd {
+[data-boodoo-theme="dark"] .search-btn-shortcut>kbd {
   color: var(--site-color-e2e8f0) !important;
   background-color: var(--site-color-1e1e2e) !important;
 }
@@ -3289,15 +3289,13 @@ svg {
   background-color: var(--site-color-1e1e2e) !important;
 }
 
-[data-boodoo-theme="dark"] .form-floating > label[for="floatingDemo"] {
+[data-boodoo-theme="dark"] .form-floating>label[for="floatingDemo"] {
   color: var(--site-color-e2e8f0) !important;
   background-color: transparent !important;
 }
 
 [data-boodoo-theme="dark"] .bg-success-subtle.text-success.badge,
-[data-boodoo-theme="dark"] .bg-success-subtle.text-success.badge > span {
+[data-boodoo-theme="dark"] .bg-success-subtle.text-success.badge>span {
   color: var(--site-color-86efac) !important;
   background-color: var(--site-color-052e16) !important;
 }
-
-
