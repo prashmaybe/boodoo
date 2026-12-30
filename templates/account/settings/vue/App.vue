@@ -20,7 +20,7 @@ function handleSubmit() {
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
         <header class="mb-4">
-          <h1 class="h3 mb-1">Account Settings</h1>
+          <h1 class="mb-1">Account Settings</h1>
           <p class="text-muted mb-0">Manage your profile and notification preferences</p>
         </header>
         <div class="card">

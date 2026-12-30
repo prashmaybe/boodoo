@@ -32,7 +32,7 @@ const posts = [
         <article class="card">
           <div class="card-body">
             <span class="badge bg-primary mb-2">{{ post.tag }}</span>
-            <h2 class="h5 mb-2">{{ post.title }}</h2>
+            <h2 class="mb-2">{{ post.title }}</h2>
             <p class="text-muted small mb-3">{{ post.excerpt }}</p>
             <a href="#article" class="btn btn-outline-primary btn-sm">Read more</a>
           </div>

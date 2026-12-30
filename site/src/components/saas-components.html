@@ -19,7 +19,7 @@ section: components
       <div class="col-md-6">
         <div class="pricing-card">
           <div class="pricing-card__header">
-            <h3 class="h5 mb-1"><span>Starter</span></h3>
+            <h3 class="mb-1"><span>Starter</span></h3>
             <p class="text-body-secondary small mb-0"><span>For small teams getting started</span></p>
           </div>
           <div class="pricing-card__price">
@@ -36,7 +36,7 @@ section: components
         <div class="pricing-card pricing-card--popular">
           <span class="badge bg-primary pricing-card__badge"><span>Popular</span></span>
           <div class="pricing-card__header">
-            <h3 class="h5 mb-1"><span>Pro</span></h3>
+            <h3 class="mb-1"><span>Pro</span></h3>
             <p class="text-body-secondary small mb-0"><span>For growing SaaS teams</span></p>
           </div>
           <div class="pricing-card__price">
@@ -57,7 +57,7 @@ section: components
   &lt;div class="col-md-6"&gt;
     &lt;div class="pricing-card"&gt;
       &lt;div class="pricing-card__header"&gt;
-        &lt;h3 class="h5 mb-1"&gt;&lt;span&gt;Starter&lt;/span&gt;&lt;/h3&gt;
+        &lt;h3 class="mb-1"&gt;&lt;span&gt;Starter&lt;/span&gt;&lt;/h3&gt;
         &lt;p class="text-body-secondary small mb-0"&gt;&lt;span&gt;For small teams getting started&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="pricing-card__price"&gt;
@@ -74,7 +74,7 @@ section: components
     &lt;div class="pricing-card pricing-card--popular"&gt;
       &lt;span class="badge bg-primary pricing-card__badge"&gt;&lt;span&gt;Popular&lt;/span&gt;&lt;/span&gt;
       &lt;div class="pricing-card__header"&gt;
-        &lt;h3 class="h5 mb-1"&gt;&lt;span&gt;Pro&lt;/span&gt;&lt;/h3&gt;
+        &lt;h3 class="mb-1"&gt;&lt;span&gt;Pro&lt;/span&gt;&lt;/h3&gt;
         &lt;p class="text-body-secondary small mb-0"&gt;&lt;span&gt;For growing SaaS teams&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="pricing-card__price"&gt;
@@ -88,54 +88,55 @@ section: components
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Badge, Button } from 'boodoo/react';
+    <template class="highlight-react">import { Badge, Button } from 'boodoo/react';
 
-export default function App() {
-  return (
-    &lt;div className="row g-4"&gt;
+      export default function App() {
+      return (
+      &lt;div className="row g-4"&gt;
       &lt;div className="col-md-6"&gt;
-        &lt;div className="pricing-card"&gt;
-          &lt;div className="pricing-card__header"&gt;
-            &lt;h3 className="h5 mb-1"&gt;Starter&lt;/h3&gt;
-            &lt;p className="text-body-secondary small mb-0"&gt;For small teams getting started&lt;/p&gt;
-          &lt;/div&gt;
-          &lt;div className="pricing-card__price"&gt;
-            &lt;span&gt;$19&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;ul className="pricing-card__features"&gt;
-            &lt;li&gt;Up to 5 team members&lt;/li&gt;
-            &lt;li&gt;10 GB storage&lt;/li&gt;
-          &lt;/ul&gt;
-          &lt;Button variant="primary" outline className="w-100"&gt;Choose Starter&lt;/Button&gt;
-        &lt;/div&gt;
+      &lt;div className="pricing-card"&gt;
+      &lt;div className="pricing-card__header"&gt;
+      &lt;h3 className="mb-1"&gt;Starter&lt;/h3&gt;
+      &lt;p className="text-body-secondary small mb-0"&gt;For small teams getting started&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div className="pricing-card__price"&gt;
+      &lt;span&gt;$19&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul className="pricing-card__features"&gt;
+      &lt;li&gt;Up to 5 team members&lt;/li&gt;
+      &lt;li&gt;10 GB storage&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;Button variant="primary" outline className="w-100"&gt;Choose Starter&lt;/Button&gt;
+      &lt;/div&gt;
       &lt;/div&gt;
       &lt;div className="col-md-6"&gt;
-        &lt;div className="pricing-card pricing-card--popular"&gt;
-          &lt;Badge variant="primary" className="pricing-card__badge"&gt;Popular&lt;/Badge&gt;
-          &lt;div className="pricing-card__header"&gt;
-            &lt;h3 className="h5 mb-1"&gt;Pro&lt;/h3&gt;
-            &lt;p className="text-body-secondary small mb-0"&gt;For growing SaaS teams&lt;/p&gt;
-          &lt;/div&gt;
-          &lt;div className="pricing-card__price"&gt;
-            &lt;span&gt;$49&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;ul className="pricing-card__features"&gt;
-            &lt;li&gt;Unlimited team members&lt;/li&gt;
-            &lt;li&gt;100 GB storage&lt;/li&gt;
-          &lt;/ul&gt;
-          &lt;Button variant="primary" className="w-100"&gt;Upgrade to Pro&lt;/Button&gt;
-        &lt;/div&gt;
+      &lt;div className="pricing-card pricing-card--popular"&gt;
+      &lt;Badge variant="primary" className="pricing-card__badge"&gt;Popular&lt;/Badge&gt;
+      &lt;div className="pricing-card__header"&gt;
+      &lt;h3 className="mb-1"&gt;Pro&lt;/h3&gt;
+      &lt;p className="text-body-secondary small mb-0"&gt;For growing SaaS teams&lt;/p&gt;
       &lt;/div&gt;
-    &lt;/div&gt;
-  );
-}</template>
+      &lt;div className="pricing-card__price"&gt;
+      &lt;span&gt;$49&lt;/span&gt;&lt;span className="pricing-card__period"&gt;/month&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul className="pricing-card__features"&gt;
+      &lt;li&gt;Unlimited team members&lt;/li&gt;
+      &lt;li&gt;100 GB storage&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;Button variant="primary" className="w-100"&gt;Upgrade to Pro&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;/div&gt;
+      );
+      }</template>
   </div>
 </section>
 
 <section class="docs-section">
   <h2><span>Usage Meter</span></h2>
   <p>Add <code>data-boodoo="usage-meter"</code> with <code>data-boodoo-used</code> and
-    <code>data-boodoo-limit</code> for automatic warning/danger thresholds.</p>
+    <code>data-boodoo-limit</code> for automatic warning/danger thresholds.
+  </p>
 
   <div class="bd-example">
     <div class="usage-meter mb-3" data-boodoo="usage-meter" data-boodoo-used="85" data-boodoo-limit="100">
@@ -159,25 +160,26 @@ export default function App() {
     &lt;div class="usage-meter__fill"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Progress } from 'boodoo/react';
+    <template class="highlight-react">import { Progress } from 'boodoo/react';
 
-export default function App() {
-  return (
-    &lt;div className="usage-meter mb-3"&gt;
+      export default function App() {
+      return (
+      &lt;div className="usage-meter mb-3"&gt;
       &lt;div className="usage-meter__header d-flex justify-content-between mb-1"&gt;
-        &lt;span&gt;API Requests&lt;/span&gt;
-        &lt;span&gt;85,000 / 100,000&lt;/span&gt;
+      &lt;span&gt;API Requests&lt;/span&gt;
+      &lt;span&gt;85,000 / 100,000&lt;/span&gt;
       &lt;/div&gt;
       &lt;Progress value={85} max={100} variant="warning" /&gt;
-    &lt;/div&gt;
-  );
-}</template>
+      &lt;/div&gt;
+      );
+      }</template>
   </div>
 </section>
 
 <section class="docs-section">
   <h2><span>API Key Field</span></h2>
-  <p>Use <code>data-boodoo="api-key-field"</code> for masked secret inputs with visibility toggle and clipboard copy.</p>
+  <p>Use <code>data-boodoo="api-key-field"</code> for masked secret inputs with visibility toggle and clipboard copy.
+  </p>
 
   <div class="bd-example">
     <div class="api-key-field" data-boodoo="api-key-field" data-boodoo-value="bd_live_9f8e7d6c5b4a3210">
@@ -201,18 +203,18 @@ export default function App() {
     &lt;button type="button" class="btn btn-sm btn-primary" data-boodoo-copy&gt;&lt;span&gt;Copy&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { ApiKeyField } from 'boodoo/react';
+    <template class="highlight-react">import { ApiKeyField } from 'boodoo/react';
 
-export default function App() {
-  return (
-    &lt;ApiKeyField
+      export default function App() {
+      return (
+      &lt;ApiKeyField
       id="docs-api-key"
       label="API Key"
       value="bd_live_9f8e7d6c5b4a3210"
       onCopy={(key) =&gt; console.log('Copied:', key)}
-    /&gt;
-  );
-}</template>
+      /&gt;
+      );
+      }</template>
   </div>
 </section>
 
@@ -236,17 +238,17 @@ export default function App() {
   &lt;span class="avatar avatar-sm bg-info text-white"&gt;CM&lt;/span&gt;
   &lt;span class="avatar-group__more"&gt;+4&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-  <template class="highlight-react">import { Avatar } from 'boodoo/react';
+    <template class="highlight-react">import { Avatar } from 'boodoo/react';
 
-export default function App() {
-  return (
-    &lt;div className="avatar-group"&gt;
+      export default function App() {
+      return (
+      &lt;div className="avatar-group"&gt;
       &lt;Avatar initials="AL" size="sm" className="bg-primary text-white" /&gt;
       &lt;Avatar initials="BK" size="sm" className="bg-success text-white" /&gt;
       &lt;Avatar initials="CM" size="sm" className="bg-info text-white" /&gt;
       &lt;span className="avatar-group__more"&gt;+4&lt;/span&gt;
-    &lt;/div&gt;
-  );
-}</template>
+      &lt;/div&gt;
+      );
+      }</template>
   </div>
 </section>

@@ -24,7 +24,7 @@ export default function ShopHomeTemplate({ variation = 'minimal' }) {
           <div key={c.name} className="col-12 col-md-4">
             <div className="card">
               <div className="card-body">
-                <h2 className="h5 mb-1">{c.name}</h2>
+                <h2 className="mb-1">{c.name}</h2>
                 <p className="text-muted mb-0">{c.desc}</p>
               </div>
             </div>

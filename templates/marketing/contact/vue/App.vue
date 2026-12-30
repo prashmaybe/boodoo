@@ -23,7 +23,7 @@ function handleSubmit() {
           <div class="card-body p-4">
             <header class="mb-4">
               <span class="badge bg-info mb-2">Avg. reply: 2 hours</span>
-              <h1 class="h3 mb-1">Get in touch</h1>
+              <h1 class="mb-1">Get in touch</h1>
               <p class="text-muted mb-0">
                 Have a question? Send us a message and we will respond shortly.
               </p>

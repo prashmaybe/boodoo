@@ -28,7 +28,7 @@ const items = [
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
         <header class="d-flex justify-content-between align-items-center mb-4">
-          <h1 class="h3 mb-0">Notifications</h1>
+          <h1 class="mb-0">Notifications</h1>
           <button type="button" class="btn btn-outline-secondary btn-sm">Mark all as read</button>
         </header>
         <div class="card">
@@ -44,7 +44,7 @@ const items = [
               ]"
             >
               <div>
-                <h2 class="h6 mb-1">{{ item.title }}</h2>
+                <h2 class="mb-1">{{ item.title }}</h2>
                 <p class="text-muted small mb-0">{{ item.desc }}</p>
               </div>
               <span v-if="item.unread" class="badge bg-primary">New</span>

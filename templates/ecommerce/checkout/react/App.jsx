@@ -11,12 +11,12 @@ export default function CheckoutTemplate({ variation = 'minimal' }) {
 
   return (
     <main className="container py-5" data-boodoo-theme={variation === 'dark' ? 'dark' : undefined}>
-      <h1 className="h3 mb-4">Checkout</h1>
+      <h1 className="mb-4">Checkout</h1>
       <div className="row g-4">
         <div className="col-12 col-lg-7">
           <div className="card">
             <div className="card-body p-4">
-              <h2 className="h5 mb-3">Shipping Details</h2>
+              <h2 className="mb-3">Shipping Details</h2>
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
                   <label htmlFor="checkout-name" className="form-label">
@@ -58,7 +58,7 @@ export default function CheckoutTemplate({ variation = 'minimal' }) {
         <div className="col-12 col-lg-5">
           <div className="card">
             <div className="card-body p-4">
-              <h2 className="h5 mb-3">Order Summary</h2>
+              <h2 className="mb-3">Order Summary</h2>
               <div className="d-flex justify-content-between mb-2">
                 <span>Studio Headphones</span>
                 <strong>$199</strong>

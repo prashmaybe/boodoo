@@ -33,7 +33,7 @@ const plans = [
 <template>
   <main class="container py-5" :data-boodoo-theme="props.variation === 'dark' ? 'dark' : undefined">
     <header class="text-center mb-5">
-      <h1 class="h2 mb-2">Simple, transparent pricing</h1>
+      <h1 class="mb-2">Simple, transparent pricing</h1>
       <p class="text-muted mb-0">Start free and scale as your team grows.</p>
     </header>
     <div class="row g-4">
@@ -41,8 +41,8 @@ const plans = [
         <div :class="['card', plan.featured ? 'border-primary' : '']">
           <div class="card-body d-flex flex-column">
             <span v-if="plan.featured" class="badge bg-primary align-self-start mb-2">Popular</span>
-            <h2 class="h5 mb-1">{{ plan.name }}</h2>
-            <p class="h2 mb-3">{{ plan.price }}</p>
+            <h2 class="mb-1">{{ plan.name }}</h2>
+            <p class="mb-3">{{ plan.price }}</p>
             <p class="text-muted mb-4">{{ plan.desc }}</p>
             <button
               type="button"

@@ -26,7 +26,7 @@ const categories = [
       <div v-for="c in categories" :key="c.name" class="col-12 col-md-4">
         <div class="card">
           <div class="card-body">
-            <h2 class="h5 mb-1">{{ c.name }}</h2>
+            <h2 class="mb-1">{{ c.name }}</h2>
             <p class="text-muted mb-0">{{ c.desc }}</p>
           </div>
         </div>

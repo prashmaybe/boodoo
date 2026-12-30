@@ -98,9 +98,11 @@ order: 7
             custom properties across SCSS, LESS, and native styles, and centralized site color tokens.</li>
           <li><strong>TypeScript Declarations:</strong> Removed duplicate <code>ApiKeyField</code>,
             <code>NotificationCenter</code>, and <code>UsageMeter</code> exports in <code>js/boodoo.d.ts</code> and
-            switched to <code>declare class</code>.</li>
+            switched to <code>declare class</code>.
+          </li>
           <li><strong>Docs &amp; Bundle Sync:</strong> Updated <code>README.md</code> bundle sizes,
-            <code>CHANGELOG.md</code>, and website changelog for <code>v1.4.9</code>.</li>
+            <code>CHANGELOG.md</code>, and website changelog for <code>v1.4.9</code>.
+          </li>
         </ul>
       </div>
     </div>
@@ -134,15 +136,18 @@ order: 7
           <li><strong>Registry Live Preview &amp; Modular Frontend:</strong> Added toggleable live preview
             (<code>preview.js</code>) and modularized registry frontend JavaScript into
             <code>registry/public/js/</code> (<code>api.js</code>, <code>cards.js</code>, <code>carousels.js</code>,
-            <code>catalog.js</code>, <code>detail.js</code>, <code>dom.js</code>, <code>preview.js</code>).</li>
+            <code>catalog.js</code>, <code>detail.js</code>, <code>dom.js</code>, <code>preview.js</code>).
+          </li>
           <li><strong>Pre-commit Hook:</strong> Added <code>.githooks/pre-commit</code> for ESLint and Prettier checks
             and renamed <code>prepare</code> to <code>hooks:install</code> to keep <code>npm pack</code> clean.</li>
           <li><strong><code>.random-delay</code> Parse Fix &amp; Parity:</strong> Replaced
             <code>unquote("random(0s, 1s)")</code> / <code>~"random(0s, 1s)"</code> with
             <code>var(--boodoo-random-delay, 0s)</code> in both SCSS and LESS and updated
-            <code>tests/css-tokens.test.mjs</code>.</li>
+            <code>tests/css-tokens.test.mjs</code>.
+          </li>
           <li><strong>Dependency &amp; Release Sync:</strong> Bumped <code>mongodb</code>, added missing
-            <code>v1.4.7</code> docs changelog entry, and synced versions to <code>1.4.8</code>.</li>
+            <code>v1.4.7</code> docs changelog entry, and synced versions to <code>1.4.8</code>.
+          </li>
         </ul>
       </div>
     </div>
@@ -179,14 +184,17 @@ order: 7
             dev fallback when <code>NODE_ENV === 'production'</code>, added <code>try/catch</code> error handling plus
             JSON <code>404</code> and global error handlers in <code>server.ts</code>, enforced 8-character minimum
             passwords on <code>POST /register</code>, resolved OAuth handle collisions, and removed the unused
-            <code>requestedVersion</code> variable in <code>GET /:slug/install</code>.</li>
+            <code>requestedVersion</code> variable in <code>GET /:slug/install</code>.
+          </li>
           <li><strong>Registry Layer Validation:</strong> Enforced the 7 canonical Boodoo registry layers
             (<code>atom</code>, <code>molecule</code>, <code>organism</code>, <code>page-template</code>,
             <code>multi-page-template</code>, <code>email-template</code>, <code>other</code>) and replaced
-            <code>'general'</code> / <code>'community'</code> fallbacks with <code>'other'</code>.</li>
+            <code>'general'</code> / <code>'community'</code> fallbacks with <code>'other'</code>.
+          </li>
           <li><strong>Registry Component Detail Repo Link:</strong> Mapped <code>repoUrl</code> to
             <code>repository</code> in <code>normalizeRegistryItem()</code> so GitHub repository links render on catalog
-            cards and <code>component.html</code>.</li>
+            cards and <code>component.html</code>.
+          </li>
           <li><strong>Release Bump:</strong> Bumped package and metadata versions to <code>1.4.7</code>.</li>
         </ul>
       </div>
@@ -219,17 +227,21 @@ order: 7
         </h3>
         <ul class="mb-2">
           <li><strong>Registry API Proxy &amp; Health:</strong> Enabled <code>app.set('trust proxy', 1)</code> for
-            <code>express-rate-limit</code> and exposed <code>dbState</code> in <code>GET /health</code>.</li>
+            <code>express-rate-limit</code> and exposed <code>dbState</code> in <code>GET /health</code>.
+          </li>
           <li><strong>Endpoint Alignment:</strong> Updated the registry frontend, <code>create-boodoo</code> CLI, and
             docs from <code>/api/components</code> to <code>/api/registry</code>, with response normalization via
-            <code>normalizeRegistryItem()</code>.</li>
+            <code>normalizeRegistryItem()</code>.
+          </li>
           <li><strong>Dynamic Version &amp; Component Count:</strong> Added <code>getComponentCount()</code> /
             <code>{{componentCount}}</code> in <code>build/site-build.mjs</code> and created
             <code>build/sync-docs.mjs</code> to sync <code>README.md</code>, <code>site/llms.txt</code>, and
-            <code>site/llms-full.txt</code>.</li>
+            <code>site/llms-full.txt</code>.
+          </li>
           <li><strong>Release Bump:</strong> Updated stale <code>50+</code> counts to <code>92</code>, replaced
             hardcoded CDN versions with <code>{{version}}</code> in <code>rtl.html</code>, and bumped version to
-            <code>1.4.6</code> across all manifests and docs.</li>
+            <code>1.4.6</code> across all manifests and docs.
+          </li>
         </ul>
       </div>
     </div>
@@ -262,18 +274,21 @@ order: 7
         <ul class="mb-2">
           <li><strong>Registry Variant Support:</strong> Added optional <code>variants</code> map to the
             <code>Component</code> schema, validator, and API routes (<code>POST /</code>,
-            <code>GET /:slug/install</code>).</li>
+            <code>GET /:slug/install</code>).
+          </li>
           <li><strong>CLI Variant Picker &amp; Validation:</strong> Added <code>--variant &lt;name&gt;</code> and
             interactive selection (including <code>all</code>) to <code>npx create-boodoo add</code>, with explicit
             errors for invalid variants and default installation when no variants are defined.</li>
           <li><strong>Built-in Templates &amp; Examples:</strong> Exposed all Boodoo <code>templates/</code>
             (<code>template:&lt;id&gt;</code>) and <code>examples/</code>
             (<code>example:&lt;category&gt;/&lt;name&gt;</code>) in <code>create-boodoo list</code>,
-            <code>search</code>, and <code>add</code>.</li>
+            <code>search</code>, and <code>add</code>.
+          </li>
           <li><strong>Docs &amp; Release Bump:</strong> Updated <code>registry/public/how-to.html</code>, expanded
             <code>create-boodoo</code> CLI docs (20 templates, <code>--platform</code>, registry commands, variants,
             built-in templates &amp; examples), updated <code>CHANGELOG.md</code> and
-            <code>site/data/versions.json</code>, and bumped version to <code>1.4.5</code>.</li>
+            <code>site/data/versions.json</code>, and bumped version to <code>1.4.5</code>.
+          </li>
         </ul>
       </div>
     </div>
@@ -379,7 +394,7 @@ order: 7
         <p><span>boodoo <strong>v1.4.3</strong> introduces the community Component Registry and API, achieves 1:1
             HTML/JS and React component parity across all 77 components, expands <code>create-boodoo</code> presets,
             and strengthens accessibility, visual regression, and CI coverage.</span></p>
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
         <ul class="mb-2">
           <li><span><strong>Component Registry &amp; API</strong>: Added <code>registry-api/</code>
               (Node/TS/MongoDB) and the frontend-only <code>registry/</code> site with detail pages, theme toggle,
@@ -400,13 +415,13 @@ order: 7
           <li><span><strong>SEO &amp; Metadata</strong>: Added extended Open Graph, Twitter Card, and
               <code>CollectionPage</code> JSON-LD tags and v1.4.3 <code>archives.json</code> metadata.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>Changed</span></h4>
+        <h4 class="fw-bold text-info mt-3 mb-2"><span>Changed</span></h4>
         <ul class="mb-2">
           <li><span><strong>Haticons Upgrade</strong>: Upgraded <code>haticons</code> dependency version.</span></li>
           <li><span><strong>Docs, Archives &amp; Sitemap</strong>: Updated dropdown, lightbox, empty-state, and
               component docs, styles, archives, and sitemap.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
         <ul class="mb-0">
           <li><span><strong>Switch Off-State Nozzle</strong>: Made off-state nozzle visible in SCSS and LESS.</span>
           </li>
@@ -445,7 +460,7 @@ order: 7
         </h3>
         <p><span>boodoo <strong>v1.4.2</strong> adds SaaS components with HTML auto-init, React data display
             components, MCP server documentation, AI framework-clash rules, and MVP readiness fixes.</span></p>
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
         <ul class="mb-2">
           <li><span><strong>SaaS Components &amp; Auto-Init</strong>: Added SaaS components,
               <code>data-boodoo-*</code> HTML auto-initialization, and documentation.</span></li>
@@ -457,7 +472,7 @@ order: 7
           <li><span><strong>CLI &amp; Windows Tests</strong>: Added CLI version and Windows scaffold tests in
               <code>tests/cli.test.mjs</code>.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
         <ul class="mb-2">
           <li><span><strong>CLI Version Derivation</strong>: Derived CLI version dynamically from
               <code>package.json</code>.</span></li>
@@ -465,7 +480,7 @@ order: 7
               native utilities (<code>.fs-xs</code>&ndash;<code>.fs-5xl</code>) and enforced <code>haticons</code>
               across templates.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>Changed</span></h4>
+        <h4 class="fw-bold text-info mt-3 mb-2"><span>Changed</span></h4>
         <ul class="mb-0">
           <li><span><strong>Docs &amp; Snippets Sync</strong>: Synced HTML code snippets with demo examples, updated AI
               CDN docs, and cleaned up the npm guide.</span></li>
@@ -501,7 +516,7 @@ order: 7
         <p><span>boodoo <strong>v1.4.1</strong> introduces 20 production-oriented UI templates across 5 categories with
             live variations, Haticons, <code>create-boodoo</code> CLI scaffolding, and a dedicated
             <code>getting-started/templates</code> docs page.</span></p>
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
         <ul class="mb-2">
           <li><span><strong>20 UI Templates (<code>templates/</code>)</strong>: Authentication, Marketing, E-commerce,
               Account, and Content templates in HTML, React, and Vue.</span></li>
@@ -510,7 +525,7 @@ order: 7
           <li><span><strong>Docs &amp; Downloads</strong>: Added <code>getting-started/templates</code> with Preview,
               Download, and Copy Code actions.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Fixed</span></h4>
         <ul class="mb-0">
           <li><span><strong>Dark Mode &amp; Icons</strong>: Enforced <code>[data-boodoo-theme="dark"]</code> contrast
               rules and Haticons CDN paths across all templates.</span></li>
@@ -545,7 +560,7 @@ order: 7
         </h3>
         <p><span>boodoo <strong>v1.4.0</strong> adds new interactive Vanilla JS components, expands custom elements, and
             introduces OKLCH wide-gamut color tokens.</span></p>
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Added</span></h4>
         <ul class="mb-2">
           <li><span><strong>New Vanilla JS Components</strong>: <code>TimePicker</code>, <code>Sortable</code>,
               <code>MentionInput</code>, <code>FormValidator</code>, and <code>ViewTransition</code> with TypeScript
@@ -579,7 +594,7 @@ order: 7
           </a>
         </div>
       </div>
-      <h5 class="h6 fw-bold mb-2">
+      <h5 class="fw-bold mb-2">
         <span>Version 1.3.9 Release &mdash; Svelte &amp; Solid Adapters, CLI Scaffolding &amp; Docs</span>
       </h5>
       <p><span>boodoo <strong>v1.3.9</strong> expands <code>boodoo/svelte</code> and <code>boodoo/solid</code> adapters
@@ -607,7 +622,7 @@ order: 7
           </a>
         </div>
       </div>
-      <h5 class="h6 fw-bold mb-2">
+      <h5 class="fw-bold mb-2">
         <span>Version 1.3.8 Release &mdash; AI Catalog Sync, JS Subpath Exports &amp; Behavioral Tests</span>
       </h5>
       <p><span>boodoo <strong>v1.3.8</strong> adds code-generated <code>docs/ai/component-index.json</code> (72
@@ -635,7 +650,7 @@ order: 7
           </a>
         </div>
       </div>
-      <h5 class="h6 fw-bold mb-2">
+      <h5 class="fw-bold mb-2">
         <span>Version 1.3.7 Release &mdash; 16 Modern CSS Features (SCSS &amp; LESS Parity)</span>
       </h5>
       <p><span>boodoo <strong>v1.3.7</strong> adds 16 modern CSS utilities and custom-property helpers across both SCSS
@@ -708,7 +723,7 @@ order: 7
             inclusion in the published npm tarball allowlist, DatePicker local timezone parsing and WAI-ARIA grid
             navigation, and DataTable virtual selection with VirtualList disposal cleanup.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Security &amp; Sanitization</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Security &amp; Sanitization</span></h4>
         <ul class="mb-2">
           <li><span><strong>Markdown XSS Hardening (<code>js/src/markdown.js</code>, <code>react/index.js</code>,
                 <code>vue/components.js</code>)</strong>: Enforced strict link protocol validation against unsafe
@@ -718,14 +733,14 @@ order: 7
           </li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Package Distribution &amp; Packaging</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Package Distribution &amp; Packaging</span></h4>
         <ul class="mb-2">
           <li><span><strong>Package Allowlist Parity (<code>package.json</code>)</strong>: Added <code>svelte/</code>
               and <code>solid/</code> directories to the published npm package <code>files</code> allowlist, ensuring
               full multi-framework adapter availability upon installation.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Component Bug Fixes &amp; A11y</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Component Bug Fixes &amp; A11y</span></h4>
         <ul class="mb-0">
           <li><span><strong>DatePicker Timezone &amp; Keyboard A11y (<code>js/src/date-picker.js</code>)</strong>:
               Resolved date parsing offsets by adhering strictly to local timezone date boundaries, and added full
@@ -768,7 +783,7 @@ order: 7
             expanded official component wrappers across React, Solid, and Svelte, full Vue 3 suite parity, an
             interactive Theme Studio and REPL Playground, WCAG Contrast Checker, and modern PWA support.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>New Primitives &amp; Multi-Framework Adapters</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>New Primitives &amp; Multi-Framework Adapters</span></h4>
         <ul class="mb-2">
           <li><span><strong>Core Performance &amp; Content Primitives (<code>js/src/virtual-list.js</code>,
                 <code>js/src/markdown.js</code>, <code>js/src/gestures.js</code>, <code>js/src/icon.js</code>)</strong>:
@@ -793,7 +808,7 @@ order: 7
                 Guides</strong>.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Framework &amp; Distribution Synchronization</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Framework &amp; Distribution Synchronization</span></h4>
         <ul class="mb-0">
           <li><span><strong>Sitewide Release Manifest Alignment</strong>: Synchronized v1.3.4 release manifests,
               real-time compression benchmarks (~550 KB min CSS / ~139 KB min JS), CDN endpoints, AI specifications
@@ -834,7 +849,7 @@ order: 7
             accessible zero-dependency DatePicker &amp; DateRangePicker, 10,000+ row virtualized DataTables, Vue 3 SFC
             component wrappers, and automated Figma Tokens export tooling.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>New Components &amp; Architecture</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>New Components &amp; Architecture</span></h4>
         <ul class="mb-2">
           <li><span><strong>Accessible DatePicker &amp; DateRangePicker (<code>scss/components/_date-picker.scss</code>,
                 <code>less/components/_date-picker.less</code>, <code>js/src/date-picker.js</code>)</strong>: Pure
@@ -857,7 +872,7 @@ order: 7
               <code>boodoo/tokens/figma</code>.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Framework &amp; Distribution Synchronization</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Framework &amp; Distribution Synchronization</span></h4>
         <ul class="mb-0">
           <li><span><strong>Sitewide Release Manifest Alignment</strong>: Synchronized v1.3.3 release manifests,
               real-time compression benchmarks (~550 KB CSS / ~131 KB JS), CDN endpoints, AI specifications
@@ -898,7 +913,7 @@ order: 7
             for Vue headless combobox option collections, automated packed tarball validation in CI, and synchronized
             distribution manifests.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Security &amp; Bug Fixes</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Security &amp; Bug Fixes</span></h4>
         <ul class="mb-2">
           <li><span><strong>MCP Server Path Traversal Protection</strong>: Secured <code>get_component_example</code>
               tool in <code>mcp/server.mjs</code> with target allowlist validation (<code>vanilla-js</code>,
@@ -912,7 +927,7 @@ order: 7
               (<code>boodoo/vue</code>) for search dropdowns.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Tooling, MCP &amp; CLI Addons</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Tooling, MCP &amp; CLI Addons</span></h4>
         <ul class="mb-2">
           <li><span><strong>MCP Server Design Token &amp; Linter Tools</strong>: Added <code>get_design_token</code>
               (query tokens by name or path) and <code>validate_component_usage</code> (semantic and a11y linter) to
@@ -922,7 +937,7 @@ order: 7
               <code>create-boodoo</code> for instant IDE rules setup.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
         <ul class="mb-0">
           <li><span><strong>Automated Tarball &amp; Package Verification</strong>: Added dry-run tarball smoke tests
               verifying packaged asset inclusion and excluding internal directories (<code>tests/</code>,
@@ -968,7 +983,7 @@ order: 7
             complete RTL (Right-to-Left) bidirectional support, and zero-JS background page scroll locking behind native
             HTML5 dialogs.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>AI &amp; LLM Compatibility Suite</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>AI &amp; LLM Compatibility Suite</span></h4>
         <ul class="mb-2">
           <li><span><strong>Machine-Readable LLM Specifications</strong>: Published canonical <code>/llms.txt</code> and
               comprehensive <code>/llms-full.txt</code> at domain root for autonomous agents and LLM ingestion.</span>
@@ -992,7 +1007,7 @@ order: 7
           </li>
         </ul>
 
-        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>RTL &amp; Accessibility Enhancements</span></h4>
+        <h4 class="fw-bold text-info mt-3 mb-2"><span>RTL &amp; Accessibility Enhancements</span></h4>
         <ul class="mb-2">
           <li><span><strong>Right-to-Left (RTL) Bidirectional Support</strong>: Added full RTL support across SCSS,
               LESS, Vanilla JS, React (<code>useDirection</code>, <code>BoodooProvider</code>), Vue 3
@@ -1003,7 +1018,7 @@ order: 7
               from scrolling when native dialogs are open.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
         <ul class="mb-0">
           <li><span><strong>Framework &amp; Package Version Alignment</strong>: Synchronized v1.3.1 release manifests
               across <code>package.json</code>, <code>package-lock.json</code>, <code>README.md</code>, CLI scaffolders,
@@ -1044,7 +1059,7 @@ order: 7
             by ref-wrapping <code>onClose</code>, and delivers framework distribution synchronization across all
             packages and starters.</span></p>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Bug Fixes &amp; Stability</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Bug Fixes &amp; Stability</span></h4>
         <ul class="mb-2">
           <li><span><strong>Bundler Portal Resolution</strong>: Replaced runtime dynamic lookup with static
               <code>createPortal</code> from <code>react-dom</code> so portals render cleanly into
@@ -1057,7 +1072,7 @@ order: 7
               to the topmost active overlay when dialogs are stacked.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Release Engineering &amp; Distribution</span></h4>
         <ul class="mb-0">
           <li><span><strong>Framework &amp; Package Version Alignment</strong>: Synchronized v1.3.0 release manifests
               across <code>package.json</code>, <code>package-lock.json</code>, <code>README.md</code>, CLI scaffolders,
@@ -1100,7 +1115,7 @@ order: 7
             directly in the documentation, sitewide Google Analytics 4 integration, formal GitHub community profile
             standards and issue templates, and resolution of upstream security advisories.</span></p>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>React Overlays &amp; Internationalization</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>React Overlays &amp; Internationalization</span></h4>
         <ul class="mb-2">
           <li><span><strong>Keyboard Accessibility &amp; Focus Trapping</strong>: Added automatic focus management,
               active focus trapping (<code>Tab</code> / <code>Shift+Tab</code>), focus restoration on teardown, and
@@ -1118,7 +1133,7 @@ order: 7
               with <code>useId()</code> and configurable <code>id</code> props to prevent DOM attribute
               collisions.</span></li>
         </ul>
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>New Features &amp; Showcase</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>New Features &amp; Showcase</span></h4>
         <ul class="mb-2">
           <li><span><strong>React Native Interactive Snack Showcase</strong>: Added a live interactive Expo Snack
               showcase page embedding the complete Boodoo React Native component suite with real-time iOS, Android, and
@@ -1129,7 +1144,7 @@ order: 7
               across all documentation layouts, error pages, and example portals.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Community &amp; Security</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Community &amp; Security</span></h4>
         <ul class="mb-2">
           <li><span><strong>GitHub Community Standards</strong>: Added structured issue templates for bug reports and
               feature requests, pull request template, and Contributor Covenant Code of Conduct.</span></li>
@@ -1170,7 +1185,7 @@ order: 7
             calculation, transition-aware disclosure callbacks, Vue combobox asynchronous item observation, React public
             barrel export parity tests, and standardized package lockfile format.</span></p>
 
-        <h4 class="h6 fw-bold text-success mt-3 mb-2"><span>Bug Fixes &amp; Stability</span></h4>
+        <h4 class="fw-bold text-success mt-3 mb-2"><span>Bug Fixes &amp; Stability</span></h4>
         <ul class="mb-2">
           <li><span><strong>React Native Flexbox Gap Alignment</strong>: Raised minimum React Native peer dependency to
               <code>&gt;=0.71.0</code> for native Flexbox <code>gap</code> compatibility across <code>HStack</code>,
@@ -1187,7 +1202,7 @@ order: 7
               format <code>lockfileVersion: 3</code> for clean, deterministic CI installations.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Engineering &amp; Testing</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Engineering &amp; Testing</span></h4>
         <ul class="mb-2">
           <li><span><strong>React Barrel Export Parity</strong>: Directly asserted public barrel exports from
               <code>boodoo/react</code> against TypeScript definitions and consumer smoke imports.</span></li>
@@ -1228,7 +1243,7 @@ order: 7
             Component Studio and Admin Dashboard examples, accessibility polish across documentation pages, tightened
             form control spacing in starter CLI scaffolds, and synchronized distribution manifests.</span></p>
 
-        <h4 class="h6 fw-bold text-warning mt-3 mb-2"><span>Changes &amp; Improvements</span></h4>
+        <h4 class="fw-bold text-warning mt-3 mb-2"><span>Changes &amp; Improvements</span></h4>
         <ul class="mb-2">
           <li><span><strong>Documentation Portal &amp; Semantic Text Wrapping</strong>: Refined container layouts and
               wrapped naked text nodes across documentation guides and comparative architecture breakdowns.</span></li>
@@ -1274,7 +1289,7 @@ order: 7
             variable bridging for non-invasive theming, accent-folded search and context metadata for Combobox,
             controlled column sorting and child row rendering for Table, and compact density support.</span></p>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
         <ul class="mb-2">
           <li><span><strong>Modular DOM React Components Suite</strong>: Exported pure DOM React components on
               <code>boodoo/react</code> across modular submodules (<code>buttons</code>, <code>data-display</code>,
@@ -1309,7 +1324,7 @@ order: 7
               <code>/docs/getting-started/react.html</code>.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-warning mt-3 mb-2"><span>Changes &amp; Improvements</span></h4>
+        <h4 class="fw-bold text-warning mt-3 mb-2"><span>Changes &amp; Improvements</span></h4>
         <ul class="mb-2">
           <li><span><strong>Subpath Exports</strong>: Exposed <code>./css/react</code> in <code>package.json</code>
               pointing directly to scoped React stylesheet distributions.</span></li>
@@ -1319,7 +1334,7 @@ order: 7
               across documentation navigation, modal search, sitemap, and LLM text specs.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-danger mt-3 mb-2"><span>Bug Fixes</span></h4>
+        <h4 class="fw-bold text-danger mt-3 mb-2"><span>Bug Fixes</span></h4>
         <ul class="mb-2">
           <li><span><strong>Form Control Unique Identifiers</strong>: Enforced auto-generated IDs via
               <code>useId()</code> across all React input primitives when <code>id</code> is omitted, preventing
@@ -1368,7 +1383,7 @@ order: 7
             sorting, secures CDN publishing scripts against credential leaks, and exposes granular Sass/Less subpath
             exports.</span></p>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
         <ul class="mb-2">
           <li><span><strong>Production Readiness &amp; Enterprise SLA Dashboard</strong>: Published a comprehensive <a
                 href="production-readiness.html"><span>Production Readiness &amp; SLA Dashboard</span></a> documenting
@@ -1404,7 +1419,7 @@ order: 7
               into GitHub Actions CI.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>Improvements &amp; Performance</span></h4>
+        <h4 class="fw-bold text-info mt-3 mb-2"><span>Improvements &amp; Performance</span></h4>
         <ul class="mb-2">
           <li><span><strong>35% Bundle Size Reduction</strong>: Production minified bundle <code>boodoo.min.js</code>
               shrunk from ~179 KB to ~113 KB (~27.1 KB gzipped / ~23.4 KB brotli) with real identifier mangling and
@@ -1431,7 +1446,7 @@ order: 7
               utility classes standard.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-warning mt-3 mb-2"><span>Fixes &amp; Lifecycle Hardening</span></h4>
+        <h4 class="fw-bold text-warning mt-3 mb-2"><span>Fixes &amp; Lifecycle Hardening</span></h4>
         <ul class="mb-2">
           <li><span><strong>Interactive Component Lifecycle Teardown (Zero Memory Leaks)</strong>: Implemented
               comprehensive <code>dispose()</code> overrides across <code>BottomSheet</code>, <code>Carousel</code>,
@@ -1472,7 +1487,7 @@ order: 7
               compiler artifacts.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-danger mt-3 mb-2"><span>Security &amp; Hardening</span></h4>
+        <h4 class="fw-bold text-danger mt-3 mb-2"><span>Security &amp; Hardening</span></h4>
         <ul class="mb-2">
           <li><span><strong>CDN Publishing Credential Protection</strong>: Removed hardcoded API secrets from
               <code>build/cdn-upload.mjs</code>, requiring explicit environment variables (<code>CDN_APP_ID</code> and
@@ -1525,7 +1540,7 @@ order: 7
             bundling errors, aligns icon count references, and introduces automated syntax verification tests.</span>
         </p>
 
-        <h4 class="h6 fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
+        <h4 class="fw-bold text-primary mt-3 mb-2"><span>Additions</span></h4>
         <ul class="mb-2">
           <li><span><strong>Official Haticons Suite Adoption</strong>: Adopted Haticons as the framework's official
               vector icon suite (569+ icons), loaded via CDN across website and documentation, with native font-icon
@@ -1555,7 +1570,7 @@ order: 7
               for mobile primitives.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-info mt-3 mb-2"><span>Changes</span></h4>
+        <h4 class="fw-bold text-info mt-3 mb-2"><span>Changes</span></h4>
         <ul class="mb-2">
           <li><span><strong>Test Runner Orchestration</strong>: Restructured framework testing architecture to compose
               isolated, decoupled test modules via <code>import</code> statements rather than maintaining a monolithic
@@ -1573,7 +1588,7 @@ order: 7
               portal.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-danger mt-3 mb-2"><span>Security &amp; CodeQL Hardening</span></h4>
+        <h4 class="fw-bold text-danger mt-3 mb-2"><span>Security &amp; CodeQL Hardening</span></h4>
         <ul class="mb-2">
           <li><span><strong>CI Workflow Permissions</strong>: Configured explicit top-level
               <code>permissions: { contents: read }</code> in <code>.github/workflows/ci.yml</code> enforcing least
@@ -1596,7 +1611,7 @@ order: 7
               (<code>href="..."</code>, <code>(...)</code>) rather than ambiguous bare domain substrings.</span></li>
         </ul>
 
-        <h4 class="h6 fw-bold text-warning mt-3 mb-2"><span>Fixes</span></h4>
+        <h4 class="fw-bold text-warning mt-3 mb-2"><span>Fixes</span></h4>
         <ul class="mb-2">
           <li><span><strong>React Native Data Display Export Deduplication</strong>: Removed redundant duplicate
               declarations of <code>EmptyState</code>, <code>TimelineItem</code>, <code>Timeline</code>,

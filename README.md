@@ -47,7 +47,7 @@ Get Boodoo running in any Vite + React project in under 30 seconds:
      return (
        <div className="container py-4">
          <div className="card p-4">
-           <h1 className="h3 mb-2">Boodoo + React</h1>
+           <h1 className="mb-2">Boodoo + React</h1>
            <p className="text-muted mb-3">Zero-dependency UI with dynamic CSS variables.</p>
            <button className="btn btn-primary" onClick={onOpen}>Open Modal</button>
          </div>

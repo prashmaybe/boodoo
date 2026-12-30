@@ -38,7 +38,7 @@ export default function ProductListTemplate({ variation = 'minimal' }) {
     <main className="container py-5" data-boodoo-theme={variation === 'dark' ? 'dark' : undefined}>
       <header className="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 className="h3 mb-1">Catalog</h1>
+          <h1 className="mb-1">Catalog</h1>
           <p className="text-muted mb-0">Explore our latest collection</p>
         </div>
         <div>
@@ -64,10 +64,10 @@ export default function ProductListTemplate({ variation = 'minimal' }) {
             <div className="card">
               <div className="card-body d-flex flex-column">
                 <span className="badge bg-secondary align-self-start mb-2">{p.category}</span>
-                <h2 className="h5 mb-1">{p.name}</h2>
+                <h2 className="mb-1">{p.name}</h2>
                 <p className="text-muted small mb-3">{p.desc}</p>
                 <div className="d-flex justify-content-between align-items-center mt-auto">
-                  <strong className="h5 mb-0">${p.price}</strong>
+                  <strong className="mb-0">${p.price}</strong>
                   <button type="button" className="btn btn-primary btn-sm">
                     Add to cart
                   </button>

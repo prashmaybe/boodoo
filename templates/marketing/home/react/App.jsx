@@ -40,7 +40,7 @@ export default function HomeTemplate({ variation = 'minimal' }) {
             <div key={f.title} className="col-12 col-md-4">
               <div className="card">
                 <div className="card-body">
-                  <h2 className="h5 mb-2">{f.title}</h2>
+                  <h2 className="mb-2">{f.title}</h2>
                   <p className="text-muted mb-0">{f.desc}</p>
                 </div>
               </div>
