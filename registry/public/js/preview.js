@@ -30,7 +30,21 @@ export function buildSrcdocFromFiles(fileContents, theme) {
   const effectiveTheme = theme === 'dark' ? 'dark' : 'light';
 
   if (isFullDoc) {
-    return rawHtml;
+    let doc = rawHtml;
+    // Strip relative stylesheet links since srcdoc cannot resolve them; inline all CSS files instead.
+    doc = doc.replace(
+      /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](?!https?:|\/\/|data:)[^"']*["'][^>]*\/?>/gi,
+      ''
+    );
+    if (cssParts.length > 0) {
+      const styleBlock = `<style>\n${cssParts.join('\n')}\n</style>`;
+      if (/<\/head>/i.test(doc)) {
+        doc = doc.replace(/<\/head>/i, `${styleBlock}\n</head>`);
+      } else {
+        doc = `${styleBlock}\n${doc}`;
+      }
+    }
+    return doc;
   }
 
   return `<!doctype html>
