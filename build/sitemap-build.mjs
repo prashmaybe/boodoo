@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..');
 const sitemapFile = path.join(root, 'site', 'sitemap.xml');
 const srcDir = path.join(root, 'site', 'src');
 const examplesDir = path.join(root, 'site', 'examples');
+const registryPublicDir = path.join(root, 'registry', 'public');
 
 const BASE_URL = 'https://boodooframework.com';
 const TODAY = new Date().toISOString().split('T')[0];
@@ -33,6 +34,7 @@ function walkHtml(dir, base = '') {
 
 const docsPages = walkHtml(srcDir);
 const examplePages = walkHtml(examplesDir);
+const registryPages = walkHtml(registryPublicDir);
 
 const urls = [
   { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'weekly' },
@@ -48,6 +50,22 @@ for (const relPath of examplePages) {
     loc: `${BASE_URL}/examples/${relPath}`,
     priority: '0.8',
     changefreq: 'monthly',
+  });
+}
+
+for (const relPath of registryPages) {
+  if (relPath === 'index.html') {
+    urls.push({
+      loc: `${BASE_URL}/registry/`,
+      priority: '0.9',
+      changefreq: 'weekly',
+    });
+    continue;
+  }
+  urls.push({
+    loc: `${BASE_URL}/registry/${relPath}`,
+    priority: relPath === 'browse.html' ? '0.8' : '0.7',
+    changefreq: relPath === 'browse.html' ? 'weekly' : 'monthly',
   });
 }
 
