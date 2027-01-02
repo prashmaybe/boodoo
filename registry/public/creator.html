@@ -1,16 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-boodoo-theme="light">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Developer Profile — Boodoo Component Registry</title>
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <link rel="icon" type="image/svg+xml" href="/registry/assets/brand/boodoo-icon.svg" />
     <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/boodoo@1.4.9/dist/css/boodoo.min.css"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/registry/assets/brand/boodoo-icon-32.png"
     />
     <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/registry/assets/brand/boodoo-icon-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/registry/assets/brand/boodoo-icon-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/registry/assets/brand/boodoo-icon-180.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/haticons.min.css"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo/dist/css/boodoo.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/haticons@1.0.7/dist/css/haticons.min.css"
     />
     <link rel="stylesheet" href="/registry/styles.css" />
     <!-- Google tag (gtag.js) -->
@@ -27,17 +56,70 @@
   </head>
 
   <body>
-    <header class="border-bottom py-0.5 mb-2">
-      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-1">
-        <a class="fw-bold text-decoration-none fs-lg" href="/registry/">
-          <span>Boodoo Registry</span>
+    <header class="reg-header">
+      <nav class="container reg-nav" aria-label="Registry navigation">
+        <a href="/registry/" class="reg-brand">
+          <img
+            src="/registry/assets/brand/boodoo-icon.svg"
+            alt="boodoo Framework"
+            width="28"
+            height="28"
+            loading="lazy"
+          />
+          <span class="fw-bold text-gradient">boodoo</span>
+          <span class="text-muted fw-medium fs-sm">Registry</span>
         </a>
-        <nav class="d-flex flex-wrap gap-1">
-          <a class="text-decoration-none" href="/registry/browse.html"><span>Browse</span></a>
-          <a class="text-decoration-none" href="/registry/layers.html"><span>Layers</span></a>
-          <a class="text-decoration-none" href="/registry/how-to.html"><span>How To</span></a>
-        </nav>
-      </div>
+        <div class="reg-nav-actions">
+          <button
+            id="theme-toggle"
+            class="reg-theme-btn"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Dark mode"
+          >
+            <i class="hi-moon" aria-hidden="true"></i>
+          </button>
+          <button
+            id="nav-toggle"
+            class="reg-nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="reg-hamburger" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="nav-links" class="reg-nav-links">
+          <a href="/registry/" class="nav-link"
+            ><i class="hi-home me-0.5" aria-hidden="true"></i><span>Home</span></a
+          >
+          <a href="/registry/browse.html" class="nav-link"
+            ><i class="hi-grid me-0.5" aria-hidden="true"></i><span>Browse</span></a
+          >
+          <a href="/registry/how-it-works.html" class="nav-link"
+            ><i class="hi-cpu me-0.5" aria-hidden="true"></i><span>How It Works</span></a
+          >
+          <a href="/registry/layers.html" class="nav-link"
+            ><i class="hi-layers me-0.5" aria-hidden="true"></i><span>Layers</span></a
+          >
+          <a href="/registry/how-to.html" class="nav-link"
+            ><i class="hi-upload me-0.5" aria-hidden="true"></i><span>Publish</span></a
+          >
+          <a href="/registry/faq.html" class="nav-link"
+            ><i class="hi-help-circle me-0.5" aria-hidden="true"></i><span>FAQs</span></a
+          >
+          <a
+            href="https://boodooframework.com/"
+            class="btn btn-sm btn-outline-primary"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="hi-external-link me-0.5" aria-hidden="true"></i>
+            <span>Docs</span>
+          </a>
+        </div>
+      </nav>
     </header>
 
     <main class="container mb-4">

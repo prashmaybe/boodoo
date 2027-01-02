@@ -272,20 +272,67 @@ function writeRc(data) {
   fs.writeFileSync(RC_PATH, JSON.stringify(data, null, 2), { encoding: 'utf8', mode: 0o600 });
 }
 
+let verboseMode = process.env.BOODOO_VERBOSE === '1' || process.env.BOODOO_VERBOSE === 'true';
+
 async function apiRequest(endpoint, options = {}) {
-  const res = await fetch(`${REGISTRY_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
-  const body = await res.json().catch(() => ({}));
+  const timeoutMs = Number(process.env.BOODOO_API_TIMEOUT_MS) || 30000;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const method = options.method || 'GET';
+  const url = `${REGISTRY_URL}${endpoint}`;
+  const startTime = Date.now();
+  if (verboseMode) {
+    const bodyBytes = options.body ? Buffer.byteLength(options.body, 'utf8') : 0;
+    console.log(`[verbose] → ${method} ${url}${bodyBytes ? ` (${bodyBytes} bytes)` : ''}`);
+  }
+  let res;
+  try {
+    res = await fetch(url, {
+      ...options,
+      signal: options.signal || controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      },
+    });
+    if (verboseMode) {
+      console.log(`[verbose] ← ${res.status} ${res.statusText} (${Date.now() - startTime}ms)`);
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error(`Request to ${url} timed out after ${timeoutMs / 1000}s.`);
+    }
+    if (verboseMode) {
+      console.log(
+        `[verbose] ✖ ${method} ${url} failed after ${Date.now() - startTime}ms: ${err.message}`
+      );
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+  const contentType = res.headers.get('content-type') || '';
+  const body = contentType.includes('application/json') ? await res.json().catch(() => ({})) : {};
   if (!res.ok) {
     if (res.status === 401 && !body.error && !body.message) {
       throw new Error('Invalid email or password.');
     }
-    let msg = body.error || body.message || `Request failed (${res.status})`;
+    if (
+      (res.status === 502 || res.status === 503 || res.status === 504) &&
+      !body.error &&
+      !body.message
+    ) {
+      throw new Error(
+        `Registry API is temporarily unavailable (HTTP ${res.status} from ${url}). Please try again later.`
+      );
+    }
+    if (res.status === 429 && !body.error && !body.message) {
+      throw new Error(`Too many requests (HTTP 429 from ${url}). Please wait and retry.`);
+    }
+    let msg =
+      body.error ||
+      body.message ||
+      `Request failed (${res.status}${res.statusText ? ` ${res.statusText}` : ''})`;
     if (body.checkReport) {
       if (Array.isArray(body.checkReport)) {
         const lines = body.checkReport.map((item) => {
@@ -414,6 +461,9 @@ async function validateManifestPayload(manifest) {
 }
 
 export async function handleRegistryCommand(cmd, args) {
+  if (args.includes('--verbose') || args.includes('-v')) {
+    verboseMode = true;
+  }
   switch (cmd) {
     case 'register': {
       const { token, username: currentUser } = readRc();
@@ -590,6 +640,7 @@ export async function handleRegistryCommand(cmd, args) {
       }
 
       const slug = payload.slug || payload.name;
+      console.log(`Publishing ${slug}@${payload.version} to ${REGISTRY_URL}...`);
       let data;
       try {
         data = await apiRequest('/api/registry', {

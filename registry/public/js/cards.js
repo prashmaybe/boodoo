@@ -113,11 +113,14 @@ export function buildComponentCard(item) {
     'div',
     'd-flex justify-content-between align-items-center pt-0.5 gap-0.5'
   );
+  const installCount = item.downloads || item.installs || 0;
   footer.appendChild(
     createEl(
       'span',
       'text-muted fs-xs',
-      `v${item.version || '1.0.0'} · ${item.downloads || 0} installs`
+      installCount > 0
+        ? `v${item.version || '1.0.0'} · ${installCount} installs`
+        : `v${item.version || '1.0.0'}`
     )
   );
   const footerLinks = createEl('div', 'd-flex align-items-center gap-0.5');

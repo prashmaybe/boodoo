@@ -315,63 +315,78 @@ registryRouter.post('/:slug/reports', requireAuth, async (req: AuthRequest, res:
 
 // Publish a new component (runs automated checks before going live)
 registryRouter.post('/', requireAuth, async (req: AuthRequest, res: Response) => {
-  const payload = req.body || {};
-  const check = runAutomatedChecks(payload);
-  if (!check.passed) {
-    res.status(422).json({
-      published: false,
-      message: 'Automated checks failed. Fix issues and reapply.',
+  try {
+    const payload = req.body || {};
+    const check = runAutomatedChecks(payload);
+    if (!check.passed) {
+      res.status(422).json({
+        published: false,
+        message: 'Automated checks failed. Fix issues and reapply.',
+        checkReport: check.report,
+      });
+      return;
+    }
+
+    const slug = String(payload.slug).toLowerCase();
+    const existing = await Component.findOne({ slug });
+    if (existing) {
+      res
+        .status(409)
+        .json({ error: `Slug "${slug}" already exists. Publish a new version instead.` });
+      return;
+    }
+
+    const description =
+      typeof payload.description === 'string' && payload.description.trim()
+        ? payload.description.trim()
+        : '';
+    if (!description) {
+      res.status(400).json({ error: 'Field "description" is required.' });
+      return;
+    }
+
+    const component = await Component.create({
+      slug,
+      creatorId: req.creatorId,
+      title: payload.title || slug,
+      description,
+      category: normalizeLayer(payload.layer || payload.category),
+      keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
+      repoUrl: payload.repoUrl,
+      platforms: payload.platforms,
+      variants: payload.variants,
+      dependencies: normalizeDependencies(payload.dependencies),
+      latestVersion: payload.version,
+      versionCount: 1,
+      status: 'live',
+    });
+
+    const versionDoc = await ComponentVersion.create({
+      componentId: component._id,
+      slug,
+      version: payload.version,
+      minBoodooVersion: payload.minBoodooVersion,
+      maxBoodooVersion: payload.maxBoodooVersion,
+      platforms: payload.platforms,
+      dependencies: normalizeDependencies(payload.dependencies),
+      changelog: typeof payload.changelog === 'string' ? payload.changelog.trim() : '',
+      schemaJson: payload.schemaJson || payload,
+      files: payload.files || {},
+      checkStatus: 'passed',
       checkReport: check.report,
     });
-    return;
+
+    res.status(201).json({
+      published: true,
+      component,
+      version: versionDoc,
+      checkReport: check.report,
+    });
+  } catch (err) {
+    const e = err as { name?: string; message?: string };
+    const status = e.name === 'ValidationError' ? 400 : 500;
+    res.status(status).json({ error: e.message || 'Failed to publish component' });
   }
-
-  const slug = String(payload.slug).toLowerCase();
-  const existing = await Component.findOne({ slug });
-  if (existing) {
-    res
-      .status(409)
-      .json({ error: `Slug "${slug}" already exists. Publish a new version instead.` });
-    return;
-  }
-
-  const component = await Component.create({
-    slug,
-    creatorId: req.creatorId,
-    title: payload.title || slug,
-    description: payload.description || '',
-    category: normalizeLayer(payload.layer || payload.category),
-    keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
-    repoUrl: payload.repoUrl,
-    platforms: payload.platforms,
-    variants: payload.variants,
-    dependencies: normalizeDependencies(payload.dependencies),
-    latestVersion: payload.version,
-    versionCount: 1,
-    status: 'live',
-  });
-
-  const versionDoc = await ComponentVersion.create({
-    componentId: component._id,
-    slug,
-    version: payload.version,
-    minBoodooVersion: payload.minBoodooVersion,
-    maxBoodooVersion: payload.maxBoodooVersion,
-    platforms: payload.platforms,
-    dependencies: normalizeDependencies(payload.dependencies),
-    changelog: typeof payload.changelog === 'string' ? payload.changelog.trim() : '',
-    schemaJson: payload.schemaJson || payload,
-    files: payload.files || {},
-    checkStatus: 'passed',
-    checkReport: check.report,
-  });
-
-  res.status(201).json({
-    published: true,
-    component,
-    version: versionDoc,
-    checkReport: check.report,
-  });
 });
 
 // Publish a new version of an existing component
