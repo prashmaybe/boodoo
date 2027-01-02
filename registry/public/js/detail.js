@@ -91,12 +91,16 @@ export function initDetailPage() {
 
     // Metadata strip
     const metaRow = createEl('div', 'row g-1 mb-2');
-    const installsLabel =
-      item.weeklyInstalls > 0
-        ? `${item.installs || item.downloads || 0} (${item.weeklyInstalls}/wk)`
-        : String(item.installs || item.downloads || 0);
-    const metaItems = [
-      { label: 'Installs', value: installsLabel },
+    const installCount = item.installs || item.downloads || 0;
+    const metaItems = [];
+    if (installCount > 0) {
+      const installsLabel =
+        item.weeklyInstalls > 0
+          ? `${installCount} (${item.weeklyInstalls}/wk)`
+          : String(installCount);
+      metaItems.push({ label: 'Installs', value: installsLabel });
+    }
+    metaItems.push(
       { label: 'Boodoo Version', value: item.boodooVersion || '>=1.4.9' },
       {
         label: 'Author',
@@ -110,8 +114,8 @@ export function initDetailPage() {
         label: 'Rating',
         value:
           item.ratingCount > 0 ? `${item.ratingAvg.toFixed(1)} / 5 (${item.ratingCount})` : '—',
-      },
-    ];
+      }
+    );
     for (const meta of metaItems) {
       const col = createEl('div', 'col-6 col-md-3');
       const stat = createEl('div', 'reg-stat-card');

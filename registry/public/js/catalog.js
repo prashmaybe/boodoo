@@ -17,8 +17,25 @@ export function initCatalogPage() {
   const pillButtons = document.querySelectorAll('.reg-pill[data-layer]');
   const sourcePillButtons = document.querySelectorAll('.reg-pill[data-source]');
 
+  const PAGE_SIZE = 12;
   let activeSource = '';
   let cachedApiItems = [];
+  let filteredItems = [];
+  let renderedCount = 0;
+  let sentinelEl = null;
+  let loadMoreBtn = null;
+  let observer = null;
+
+  if (grid && grid.parentElement) {
+    sentinelEl = createEl('div', 'justify-content-center align-items-center py-2 d-none');
+    sentinelEl.id = 'scroll-sentinel';
+    sentinelEl.hidden = true;
+    loadMoreBtn = createEl('button', 'btn btn-outline-primary btn-sm', 'Load more');
+    loadMoreBtn.type = 'button';
+    loadMoreBtn.addEventListener('click', () => appendNextPage());
+    sentinelEl.appendChild(loadMoreBtn);
+    grid.parentElement.appendChild(sentinelEl);
+  }
 
   if (statCore && Array.isArray(window.BOODOO_CORE_CATALOG)) {
     statCore.textContent = String(window.BOODOO_CORE_CATALOG.length);
@@ -66,9 +83,51 @@ export function initCatalogPage() {
     return true;
   }
 
+  function updateCountAndSentinel() {
+    const total = filteredItems.length;
+    if (resultCount) {
+      if (renderedCount < total) {
+        resultCount.textContent = `Showing ${renderedCount} of ${total} component${total === 1 ? '' : 's'}`;
+      } else {
+        resultCount.textContent = `Showing ${total} component${total === 1 ? '' : 's'}`;
+      }
+    }
+    if (sentinelEl) {
+      const hasMore = renderedCount < total;
+      sentinelEl.hidden = !hasMore;
+      sentinelEl.classList.toggle('d-flex', hasMore);
+      sentinelEl.classList.toggle('d-none', !hasMore);
+    }
+    if (loadMoreBtn) {
+      loadMoreBtn.hidden = renderedCount >= total;
+    }
+  }
+
+  function appendNextPage() {
+    if (!grid || renderedCount >= filteredItems.length) return;
+    const nextBatch = filteredItems.slice(renderedCount, renderedCount + PAGE_SIZE);
+    const fragment = document.createDocumentFragment();
+    for (const item of nextBatch) {
+      const col = createEl('div', 'col-12 col-md-6 col-lg-4');
+      col.appendChild(buildComponentCard(item));
+      fragment.appendChild(col);
+    }
+    grid.appendChild(fragment);
+    renderedCount += nextBatch.length;
+    updateCountAndSentinel();
+  }
+
   function renderEmpty(message) {
     if (!grid) return;
     grid.textContent = '';
+    filteredItems = [];
+    renderedCount = 0;
+    if (sentinelEl) {
+      sentinelEl.hidden = true;
+      sentinelEl.classList.remove('d-flex');
+      sentinelEl.classList.add('d-none');
+    }
+    if (loadMoreBtn) loadMoreBtn.hidden = true;
     if (resultCount) resultCount.textContent = '0 components shown';
     const col = createEl('div', 'col-12');
     const card = createEl('div', 'reg-card');
@@ -89,19 +148,26 @@ export function initCatalogPage() {
       return;
     }
 
-    if (resultCount) {
-      resultCount.textContent = `Showing ${items.length} component${items.length === 1 ? '' : 's'}`;
-    }
     if (statTotal) {
       statTotal.textContent = String(items.length);
     }
 
+    filteredItems = items;
+    renderedCount = 0;
     grid.textContent = '';
-    for (const item of items) {
-      const col = createEl('div', 'col-12 col-md-6 col-lg-4');
-      col.appendChild(buildComponentCard(item));
-      grid.appendChild(col);
-    }
+    appendNextPage();
+  }
+
+  if (sentinelEl && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          appendNextPage();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    observer.observe(sentinelEl);
   }
 
   function applyClientFilters() {
