@@ -39,7 +39,7 @@ registryRouter.use(
 // List, search, filter, sort live components
 registryRouter.get('/', async (req: Request, res: Response) => {
   const { q, platform, category, sort = 'updated' } = req.query as Record<string, unknown>;
-  const filter: Record<string, unknown> = { status: 'live' };
+  const filter: Record<string, unknown> = { status: 'live', visibility: { $ne: 'private' } };
 
   if (typeof q === 'string' && q.trim()) {
     filter.$text = { $search: q.trim() };

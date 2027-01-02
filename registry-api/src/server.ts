@@ -4,6 +4,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import { authRouter } from './routes/auth';
 import { creatorsRouter } from './routes/creators';
+import { organisationsRouter } from './routes/organisations';
 import { registryRouter } from './routes/registry';
 
 const app = express();
@@ -53,6 +54,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/creators', creatorsRouter);
+app.use('/api/organisations', organisationsRouter);
 app.use('/api/registry', registryRouter);
 
 app.use((_req, res) => {

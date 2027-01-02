@@ -27,6 +27,7 @@ export interface IComponentVariant {
 export interface IComponent extends Document {
   slug: string;
   creatorId: Types.ObjectId;
+  organisationId?: Types.ObjectId;
   title: string;
   description: string;
   category: string;
@@ -42,6 +43,7 @@ export interface IComponent extends Document {
   latestVersion: string;
   versionCount: number;
   status: 'live' | 'removed';
+  visibility: 'public' | 'private';
   publishedAt: Date;
   updatedAt: Date;
 }
@@ -50,6 +52,7 @@ const ComponentSchema = new Schema<IComponent>(
   {
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     creatorId: { type: Schema.Types.ObjectId, ref: 'Creator', required: true, index: true },
+    organisationId: { type: Schema.Types.ObjectId, ref: 'Organisation', index: true },
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
     category: { type: String, enum: VALID_LAYERS, default: 'other', index: true },
@@ -72,6 +75,7 @@ const ComponentSchema = new Schema<IComponent>(
     latestVersion: { type: String, required: true },
     versionCount: { type: Number, default: 1 },
     status: { type: String, enum: ['live', 'removed'], default: 'live', index: true },
+    visibility: { type: String, enum: ['public', 'private'], default: 'public', index: true },
     publishedAt: { type: Date, default: () => new Date() },
   },
   { timestamps: true }

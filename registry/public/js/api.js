@@ -158,3 +158,58 @@ export async function fetchCoreDownloads() {
     return {};
   }
 }
+
+export async function fetchMyOrganisations(token) {
+  const res = await fetch(`${API_BASE}/api/organisations/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return Array.isArray(data.organisations) ? data.organisations : [];
+}
+
+export async function fetchOrganisation(handle) {
+  const res = await fetch(`${API_BASE}/api/organisations/${encodeURIComponent(handle)}`);
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export async function createOrganisation(token, payload) {
+  const res = await fetch(`${API_BASE}/api/organisations`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data.organisation;
+}
+
+export async function linkComponentToOrganisation(token, orgHandle, slug) {
+  const res = await fetch(
+    `${API_BASE}/api/organisations/${encodeURIComponent(orgHandle)}/components/${encodeURIComponent(slug)}`,
+    {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+export async function unlinkComponentFromOrganisation(token, orgHandle, slug) {
+  const res = await fetch(
+    `${API_BASE}/api/organisations/${encodeURIComponent(orgHandle)}/components/${encodeURIComponent(slug)}`,
+    {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}

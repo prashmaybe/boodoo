@@ -21,7 +21,11 @@ creatorsRouter.get('/:handle', async (req: Request, res: Response) => {
       res.status(404).json({ error: 'Creator not found' });
       return;
     }
-    const components = await Component.find({ creatorId: creator._id, status: 'live' }).sort({
+    const components = await Component.find({
+      creatorId: creator._id,
+      status: 'live',
+      visibility: { $ne: 'private' },
+    }).sort({
       updatedAt: -1,
     });
     const totalInstalls = components.reduce((sum, c) => sum + (c.installs || 0), 0);
