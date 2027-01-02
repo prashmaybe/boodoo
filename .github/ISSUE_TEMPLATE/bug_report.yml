@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Boodoo Version
-      description: What version of Boodoo are you using? (e.g. 1.4.9)
-      placeholder: '1.4.9'
+      description: What version of Boodoo are you using? (e.g. 1.5.0)
+      placeholder: '1.5.0'
     validations:
       required: true
   - type: dropdown

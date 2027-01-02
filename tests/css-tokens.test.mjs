@@ -381,7 +381,7 @@ test('Extended v1.1.8 CSS class compilation and SCSS/LESS token integration', ()
 });
 
 
-test('Advanced v1.4.9 CSS class compilation and SCSS/LESS token integration', () => {
+test('Advanced v1.5.0 CSS class compilation and SCSS/LESS token integration', () => {
   const css = readFileSync(resolve(rootDir, 'dist/css/boodoo.css'), 'utf8');
   const minCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.min.css'), 'utf8');
   const lessCss = readFileSync(resolve(rootDir, 'dist/css/boodoo.less.css'), 'utf8');

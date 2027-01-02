@@ -1,6 +1,6 @@
 {
   "name": "@boodoo/registry-api",
-  "version": "1.4.9",
+  "version": "1.5.0",
   "description": "Standalone Node.js + TypeScript + MongoDB backend for the Boodoo Community Component Registry.",
   "main": "dist/server.js",
   "scripts": {

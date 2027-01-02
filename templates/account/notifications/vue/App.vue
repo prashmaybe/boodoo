@@ -9,7 +9,7 @@ const items = [
   {
     id: 1,
     title: 'Deployment succeeded',
-    desc: 'Production build v1.4.9 is now live.',
+    desc: 'Production build v1.5.0 is now live.',
     unread: true,
     time: 'Just now',
   },

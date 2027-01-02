@@ -322,7 +322,7 @@ test('Extended v1.1.8 components (FABDock, DialogFullscreen, Tour) verification'
 });
 
 
-test('Advanced v1.4.9 JavaScript components and full lifecycle execution', async () => {
+test('Advanced v1.5.0 JavaScript components and full lifecycle execution', async () => {
   const { FilterBar, TransferList, ColorPicker, BackToTop } = await import(pathToFileURL(resolve(rootDir, 'js/src/advanced-components.js')).href);
 
   assert.equal(FilterBar.NAME, 'filter-bar');

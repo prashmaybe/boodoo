@@ -101,7 +101,7 @@ export function initDetailPage() {
       metaItems.push({ label: 'Installs', value: installsLabel });
     }
     metaItems.push(
-      { label: 'Boodoo Version', value: item.boodooVersion || '>=1.4.9' },
+      { label: 'Boodoo Version', value: item.boodooVersion || '>=1.5.0' },
       {
         label: 'Author',
         value: item.author?.name || item.author?.github || 'Unknown',

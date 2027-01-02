@@ -19,7 +19,7 @@ import './cli.test.mjs';
 import './site-docs.test.mjs';
 
 
-test('New v1.4.9+ modules (purgeCss, ViewTransition, Svelte/Solid createTimeSlots, new exports)', async () => {
+test('New v1.5.0+ modules (purgeCss, ViewTransition, Svelte/Solid createTimeSlots, new exports)', async () => {
   const { extractUsedClasses, purgeCss } = await import('../build/purge-css.mjs');
   const used = extractUsedClasses('<div class="btn btn-primary"><span class="badge">New</span></div>');
   assert.ok(used.has('btn') && used.has('btn-primary') && used.has('badge'));
@@ -50,7 +50,7 @@ test('New v1.4.9+ modules (purgeCss, ViewTransition, Svelte/Solid createTimeSlot
 });
 
 
-test('v1.4.9 comprehensive behavioral coverage (TimePicker, Sortable, MentionInput, FormValidator, React, OKLCH)', async () => {
+test('v1.5.0 comprehensive behavioral coverage (TimePicker, Sortable, MentionInput, FormValidator, React, OKLCH)', async () => {
   const { TimePicker, Sortable, MentionInput, FormValidator } = await import('../js/boodoo.js');
   assert.equal(TimePicker.NAME, 'timePicker');
   assert.equal(Sortable.NAME, 'sortable');
