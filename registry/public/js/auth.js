@@ -84,6 +84,11 @@ function createAuthDialog() {
   errorBox.className = 'alert alert-danger py-0.5 px-1 fs-sm d-none mb-1';
   errorBox.setAttribute('role', 'alert');
 
+  const successBox = document.createElement('div');
+  successBox.id = 'reg-auth-success';
+  successBox.className = 'alert alert-success py-0.5 px-1 fs-sm d-none mb-1';
+  successBox.setAttribute('role', 'status');
+
   const form = document.createElement('form');
   form.id = 'reg-auth-form';
   form.className = 'd-flex flex-column gap-1';
@@ -144,6 +149,11 @@ function createAuthDialog() {
   passInput.placeholder = 'Enter password';
   passGroup.append(passLabel, passInput);
 
+  const forgotBtn = document.createElement('button');
+  forgotBtn.type = 'button';
+  forgotBtn.className = 'btn btn-link btn-sm p-0 align-self-end';
+  forgotBtn.textContent = 'Forgot password?';
+
   const submitBtn = document.createElement('button');
   submitBtn.type = 'submit';
   submitBtn.className = 'btn btn-primary w-100 mt-0.5';
@@ -161,18 +171,41 @@ function createAuthDialog() {
   function syncMode() {
     errorBox.classList.add('d-none');
     errorBox.textContent = '';
+    successBox.classList.add('d-none');
+    successBox.textContent = '';
     const isRegister = mode === 'register';
-    title.textContent = isRegister ? 'Create Registry Account' : 'Sign in to Registry';
-    submitBtn.textContent = isRegister ? 'Create account' : 'Sign in';
+    const isForgot = mode === 'forgot';
+    title.textContent = isRegister
+      ? 'Create Registry Account'
+      : isForgot
+        ? 'Reset Password'
+        : 'Sign in to Registry';
+    submitBtn.textContent = isRegister
+      ? 'Create account'
+      : isForgot
+        ? 'Send reset link'
+        : 'Sign in';
     handleGroup.classList.toggle('d-none', !isRegister);
     nameGroup.classList.toggle('d-none', !isRegister);
+    passGroup.classList.toggle('d-none', isForgot);
+    forgotBtn.classList.toggle('d-none', isRegister || isForgot);
     handleInput.required = isRegister;
     nameInput.required = isRegister;
+    passInput.required = !isForgot;
     passInput.minLength = isRegister ? 8 : 0;
     passInput.placeholder = isRegister ? 'At least 8 characters' : 'Enter password';
-    switchText.textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
-    switchBtn.textContent = isRegister ? 'Sign in' : 'Create account';
+    switchText.textContent = isRegister
+      ? 'Already have an account?'
+      : isForgot
+        ? 'Remembered your password?'
+        : "Don't have an account?";
+    switchBtn.textContent = isRegister || isForgot ? 'Sign in' : 'Create account';
   }
+
+  forgotBtn.addEventListener('click', () => {
+    mode = 'forgot';
+    syncMode();
+  });
 
   switchBtn.addEventListener('click', () => {
     mode = mode === 'login' ? 'register' : 'login';
@@ -181,15 +214,33 @@ function createAuthDialog() {
 
   syncMode();
 
-  form.append(handleGroup, nameGroup, emailGroup, passGroup, submitBtn);
+  form.append(handleGroup, nameGroup, emailGroup, passGroup, forgotBtn, submitBtn);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorBox.classList.add('d-none');
     errorBox.textContent = '';
+    successBox.classList.add('d-none');
+    successBox.textContent = '';
     submitBtn.disabled = true;
     const isRegister = mode === 'register';
+    const isForgot = mode === 'forgot';
     try {
+      if (isForgot) {
+        const res = await fetch(`${API_BASE}/api/auth/forgot-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailInput.value.trim() }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not send reset link');
+        }
+        successBox.textContent =
+          data.message || 'If that email exists, a password reset link has been sent.';
+        successBox.classList.remove('d-none');
+        return;
+      }
       const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
       const payload = isRegister
         ? {
@@ -222,7 +273,7 @@ function createAuthDialog() {
     }
   });
 
-  body.append(header, errorBox, form, switchRow);
+  body.append(header, errorBox, successBox, form, switchRow);
   dialog.appendChild(body);
   document.body.appendChild(dialog);
   return dialog;
