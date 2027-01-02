@@ -702,3 +702,21 @@ main {
   height: 480px;
   border: 0;
 }
+
+/* ── Auth Dialog ─────────────────────────────────────────── */
+.reg-auth-dialog {
+  width: min(420px, calc(100vw - 2rem));
+  height: fit-content;
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--boodoo-border-color, rgba(0, 0, 0, 0.12));
+  background: var(--boodoo-card-bg, #fff);
+  color: var(--boodoo-body-color, inherit);
+  overflow: auto;
+}
+
+.reg-auth-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}

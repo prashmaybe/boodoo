@@ -49,8 +49,13 @@ function createAuthDialog() {
 
   const dialog = document.createElement('dialog');
   dialog.id = 'reg-auth-dialog';
-  dialog.className = 'card p-0 border shadow-lg rounded-3';
+  dialog.className = 'reg-auth-dialog shadow-lg rounded-3';
   dialog.setAttribute('aria-labelledby', 'reg-auth-title');
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) {
+      dialog.close();
+    }
+  });
 
   const body = document.createElement('div');
   body.className = 'card-body p-2';
