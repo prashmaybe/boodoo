@@ -9,7 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.5.0] - 2027-01-02
 
+### Fixed
+- **Registry UI & Vulnerability Fixes (`registry/`, `registry-api/`)**:
+  - Resolved security vulnerabilities and polished the Registry UI (#101).
+  - Inlined CSS in the `srcdoc` live preview, added the Google Analytics tag, and included registry pages in the sitemap (#99).
+
 ### Changed
+- **Dependency Updates**:
+  - Bumped dev dependencies `ws` (#100) and `minimatch` (#98).
+- **Version Bump**:
+  - Bumped framework version to `1.5.0` across packages, docs, templates, and AI specs.
 
 ---
 
