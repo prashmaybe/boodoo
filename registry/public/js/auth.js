@@ -47,6 +47,8 @@ function createAuthDialog() {
   const existing = document.getElementById('reg-auth-dialog');
   if (existing) return existing;
 
+  let mode = 'login';
+
   const dialog = document.createElement('dialog');
   dialog.id = 'reg-auth-dialog';
   dialog.className = 'reg-auth-dialog shadow-lg rounded-3';
@@ -86,6 +88,34 @@ function createAuthDialog() {
   form.id = 'reg-auth-form';
   form.className = 'd-flex flex-column gap-1';
 
+  const handleGroup = document.createElement('div');
+  handleGroup.className = 'd-none';
+  const handleLabel = document.createElement('label');
+  handleLabel.htmlFor = 'reg-auth-handle';
+  handleLabel.className = 'form-label fs-sm mb-0.5';
+  handleLabel.textContent = 'Handle';
+  const handleInput = document.createElement('input');
+  handleInput.id = 'reg-auth-handle';
+  handleInput.name = 'handle';
+  handleInput.type = 'text';
+  handleInput.className = 'form-control';
+  handleInput.placeholder = 'e.g. jane-doe';
+  handleGroup.append(handleLabel, handleInput);
+
+  const nameGroup = document.createElement('div');
+  nameGroup.className = 'd-none';
+  const nameLabel = document.createElement('label');
+  nameLabel.htmlFor = 'reg-auth-display-name';
+  nameLabel.className = 'form-label fs-sm mb-0.5';
+  nameLabel.textContent = 'Display name';
+  const nameInput = document.createElement('input');
+  nameInput.id = 'reg-auth-display-name';
+  nameInput.name = 'displayName';
+  nameInput.type = 'text';
+  nameInput.className = 'form-control';
+  nameInput.placeholder = 'Jane Doe';
+  nameGroup.append(nameLabel, nameInput);
+
   const emailGroup = document.createElement('div');
   const emailLabel = document.createElement('label');
   emailLabel.htmlFor = 'reg-auth-email';
@@ -119,38 +149,80 @@ function createAuthDialog() {
   submitBtn.className = 'btn btn-primary w-100 mt-0.5';
   submitBtn.textContent = 'Sign in';
 
-  form.append(emailGroup, passGroup, submitBtn);
+  const switchRow = document.createElement('div');
+  switchRow.className = 'd-flex align-items-center justify-content-center gap-0.5 mt-1 fs-sm';
+  const switchText = document.createElement('span');
+  switchText.className = 'text-muted';
+  const switchBtn = document.createElement('button');
+  switchBtn.type = 'button';
+  switchBtn.className = 'btn btn-link btn-sm p-0';
+  switchRow.append(switchText, switchBtn);
+
+  function syncMode() {
+    errorBox.classList.add('d-none');
+    errorBox.textContent = '';
+    const isRegister = mode === 'register';
+    title.textContent = isRegister ? 'Create Registry Account' : 'Sign in to Registry';
+    submitBtn.textContent = isRegister ? 'Create account' : 'Sign in';
+    handleGroup.classList.toggle('d-none', !isRegister);
+    nameGroup.classList.toggle('d-none', !isRegister);
+    handleInput.required = isRegister;
+    nameInput.required = isRegister;
+    passInput.minLength = isRegister ? 8 : 0;
+    passInput.placeholder = isRegister ? 'At least 8 characters' : 'Enter password';
+    switchText.textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
+    switchBtn.textContent = isRegister ? 'Sign in' : 'Create account';
+  }
+
+  switchBtn.addEventListener('click', () => {
+    mode = mode === 'login' ? 'register' : 'login';
+    syncMode();
+  });
+
+  syncMode();
+
+  form.append(handleGroup, nameGroup, emailGroup, passGroup, submitBtn);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorBox.classList.add('d-none');
     errorBox.textContent = '';
     submitBtn.disabled = true;
+    const isRegister = mode === 'register';
     try {
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
+      const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
+      const payload = isRegister
+        ? {
+            handle: handleInput.value.trim().toLowerCase(),
+            displayName: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            password: passInput.value,
+          }
+        : {
+            email: emailInput.value.trim(),
+            password: passInput.value,
+          };
+      const res = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: emailInput.value.trim(),
-          password: passInput.value,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Sign in failed');
+        throw new Error(data.error || (isRegister ? 'Registration failed' : 'Sign in failed'));
       }
       setAuthSession(data.token, data.creator);
       form.reset();
       dialog.close();
     } catch (err) {
-      errorBox.textContent = err.message || 'Sign in failed';
+      errorBox.textContent = err.message || (isRegister ? 'Registration failed' : 'Sign in failed');
       errorBox.classList.remove('d-none');
     } finally {
       submitBtn.disabled = false;
     }
   });
 
-  body.append(header, errorBox, form);
+  body.append(header, errorBox, form, switchRow);
   dialog.appendChild(body);
   document.body.appendChild(dialog);
   return dialog;
